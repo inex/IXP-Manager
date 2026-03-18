@@ -113,7 +113,7 @@ class Cabinet extends Model
     /**
      * Get the switchers for the cabinet
      *
-     * @return HasMany<Switcher, Cabinet>
+     * @return HasMany<Switcher, self>
      */
     public function switchers(): HasMany
     {
@@ -123,7 +123,7 @@ class Cabinet extends Model
     /**
      * Get the customerEquipments for the cabinet
      *
-     * @return HasMany<CustomerEquipment,Cabinet>
+     * @return HasMany<CustomerEquipment,self>
      */
     public function customerEquipment(): HasMany
     {
@@ -133,7 +133,7 @@ class Cabinet extends Model
     /**
      * Get the console servers for the cabinet
      *
-     * @return HasMany<ConsoleServer, Cabinet>
+     * @return HasMany<ConsoleServer, self>
      */
     public function consoleServers(): HasMany
     {
@@ -143,7 +143,7 @@ class Cabinet extends Model
     /**
      * Get the patch panels for the cabinet
      *
-     * @return HasMany<PatchPanel, Cabinet>
+     * @return HasMany<PatchPanel, self>
      */
     public function patchPanels(): HasMany
     {
@@ -153,7 +153,7 @@ class Cabinet extends Model
     /**
      * Get the location for the cabinet
      *
-     * @return BelongsTo<Location,Cabinet>
+     * @return BelongsTo<Location,self>
      */
     public function location(): BelongsTo
     {

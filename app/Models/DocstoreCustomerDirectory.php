@@ -136,7 +136,7 @@ class DocstoreCustomerDirectory extends Model
     /**
      * Get the customer
      *
-     * @return BelongsTo<Customer, DocstoreCustomerDirectory>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {
@@ -155,7 +155,7 @@ class DocstoreCustomerDirectory extends Model
     /**
      * Get the parent directory
      *
-     * @return BelongsTo<self, DocstoreCustomerDirectory>
+     * @return BelongsTo<self, self>
      */
     public function parentDirectory(): BelongsTo
     {
@@ -165,7 +165,7 @@ class DocstoreCustomerDirectory extends Model
     /**
      * Get the files in this directory
      *
-     * @return HasMany<DocstoreCustomerFile, DocstoreCustomerDirectory>
+     * @return HasMany<DocstoreCustomerFile, self>
      */
     public function files(): HasMany
     {

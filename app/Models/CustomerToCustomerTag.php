@@ -69,7 +69,7 @@ class CustomerToCustomerTag extends Model
     /**
      * Get the customer that own the customer to contact
      *
-     * @return BelongsTo<Customer, CustomerToCustomerTag>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {
@@ -79,7 +79,7 @@ class CustomerToCustomerTag extends Model
     /**
      * Get the tag that own the customer to contact
      *
-     * @return BelongsTo<CustomerTag, CustomerToCustomerTag>
+     * @return BelongsTo<CustomerTag, self>
      */
     public function tag(): BelongsTo
     {

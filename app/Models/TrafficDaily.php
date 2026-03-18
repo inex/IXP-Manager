@@ -112,7 +112,7 @@ class TrafficDaily extends Model
     /**
      * Get the customer that own the traffic daily
      *
-     * @return BelongsTo<Customer, TrafficDaily>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {

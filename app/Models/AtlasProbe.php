@@ -108,7 +108,7 @@ class AtlasProbe extends Model
     /**
      * Get the customer that owns the Atlas probe
      *
-     * @return BelongsTo<Customer, AtlasProbe>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {

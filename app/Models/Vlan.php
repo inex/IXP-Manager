@@ -123,7 +123,7 @@ class Vlan extends Model
     /**
      * Get the vlan interfaces that are in this vlan
      *
-     * @return HasMany<VlanInterface, Vlan>
+     * @return HasMany<VlanInterface, self>
      */
     public function vlanInterfaces(): HasMany
     {
@@ -133,7 +133,7 @@ class Vlan extends Model
     /**
      * Get the vlan interfaces that are in this vlan
      *
-     * @return HasMany<Router, Vlan>
+     * @return HasMany<Router, self>
      */
     public function routers(): HasMany
     {
@@ -143,7 +143,7 @@ class Vlan extends Model
     /**
      * Get the ipv4addresses for the vlan
      *
-     * @return HasMany<IPv4Address, Vlan>
+     * @return HasMany<IPv4Address, self>
      */
     public function ipv4Addresses(): HasMany
     {
@@ -153,7 +153,7 @@ class Vlan extends Model
     /**
      * Get the ipv6addresses for the vlan
      *
-     * @return HasMany<IPv6Address, Vlan>
+     * @return HasMany<IPv6Address, self>
      */
     public function ipv6Addresses(): HasMany
     {
@@ -163,7 +163,7 @@ class Vlan extends Model
     /**
      * Get the route server filters for the vlan
      *
-     * @return HasMany<RouteServerFilter, Vlan>
+     * @return HasMany<RouteServerFilter, self>
      */
     public function routeServerFilters(): HasMany
     {
@@ -173,7 +173,7 @@ class Vlan extends Model
     /**
      * Get the networks info for the vlan
      *
-     * @return HasMany<NetworkInfo, Vlan>
+     * @return HasMany<NetworkInfo, self>
      */
     public function networksInfo(): HasMany
     {
@@ -183,7 +183,7 @@ class Vlan extends Model
     /**
      * Get the atlas run that are in this vlan
      *
-     * @return HasMany<AtlasRun, Vlan>
+     * @return HasMany<AtlasRun, self>
      */
     public function atlasRun(): HasMany
     {
@@ -193,7 +193,7 @@ class Vlan extends Model
     /**
      * Get the infrastructure that own the vlan
      *
-     * @return BelongsTo<Infrastructure, Vlan>
+     * @return BelongsTo<Infrastructure, self>
      */
     public function infrastructure(): BelongsTo
     {

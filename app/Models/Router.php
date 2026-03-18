@@ -248,7 +248,7 @@ class Router extends Model
     /**
      * Get the vlan that own the router
      *
-     * @return BelongsTo<Vlan, Router>
+     * @return BelongsTo<Vlan, self>
      */
     public function vlan(): BelongsTo
     {
@@ -258,7 +258,7 @@ class Router extends Model
     /**
      * Get the router's configuration / isolation pair
      *
-     * @return BelongsTo<Router, Router>
+     * @return BelongsTo<Router, self>
      */
     public function pair(): BelongsTo
     {
