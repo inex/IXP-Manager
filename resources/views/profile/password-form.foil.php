@@ -5,7 +5,7 @@ use Illuminate\Support\Js;
 ?>
 <div class="col-lg-6 col-md-12 mb-4">
     <h3>
-        Change Your Password
+        <?= __( 'Change Your Password' ) ?>
     </h3>
     <hr>
 

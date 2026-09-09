@@ -14,15 +14,12 @@
             <div class="card">
                 <div class="card-header">
                     <h3>
-                        Two Factor Authentication
+                        <?= __( 'Two Factor Authentication' ) ?>
                     </h3>
                 </div>
                 <div class="card-body">
                     <p>
-                        Two factor authentication (2FA) strengthens access security by requiring two authentication methods
-                        to verify your identity. Two-factor authentication protects against phishing, social
-                        engineering and password brute force attacks and secures your logins from attackers exploiting weak
-                        or stolen credentials.
+                        <?= __( 'Two factor authentication (2FA) strengthens access security by requiring two authentication methods to verify your identity. Two-factor authentication protects against phishing, social engineering and password brute force attacks and secures your logins from attackers exploiting weak or stolen credentials.' ) ?>
                     </p>
                     <p class="tw:pb-8 tw:border-b-2">
                         <b>IXP Manager</b> supports a Time-based One-time Password (TOTP) algorithm specified in

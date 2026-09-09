@@ -15,7 +15,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
                     <img alt="IXP Manager Logo" class="tw:inline img-fluid tw:w-full tw:max-w-sm tw:mx-auto" src="<?= $t->ee( config( "identity.biglogo" ), "attr" ) ?>" />
                 <?php else: ?>
                     <h2>
-                        [Your Logo Here]
+                        <?= __( '[Your Logo Here]' ) ?>
                     </h2>
                     <div>
                         Configure <code>IDENTITY_BIGLOGO</code> in <code>.env</code>.
@@ -34,12 +34,12 @@ $this->layout( 'layouts/ixpv4' ) ?>
                  ?>
 
                  <p class="tw:mb-6 tw:text-grey-dark tw:font-bold">
-                     Please enter your username, the token that was emailed to you and a new password below.
+                     <?= __( 'Please enter your username, the token that was emailed to you and a new password below.' ) ?>
                  </p>
 
                  <div class="tw:mb-6">
                      <label class="control-label" for="username">
-                         Username
+                         <?= __( 'Username' ) ?>
                      </label>
 
                      <input name="username" class="form-control" id="username" type="text" placeholder="Username" value="<?= $t->username ? $t->ee( $t->username ) : $t->ee( old('username') ) ?>">
@@ -50,7 +50,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
 
                  <div class="tw:mb-6">
                      <label class="control-label" for="token">
-                         Token
+                         <?= __( 'Token' ) ?>
                      </label>
                      <input name="token" class="form-control" id="token" type="text" placeholder="" value="<?= $t->token ? $t->ee( $t->token ) : $t->ee( old('token') ) ?>">
                      <?php foreach( $t->errors->get( 'token' ) as $err ): ?>
@@ -60,7 +60,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
 
                  <div class="tw:mb-6">
                      <label class="control-label" for="password">
-                         Password
+                         <?= __( 'Password' ) ?>
                      </label>
                      <input name="password" class="form-control" id="password" type="password" autofocus placeholder="******************">
                      <?php foreach( $t->errors->get( 'password' ) as $err ): ?>
@@ -70,7 +70,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
 
                  <div class="tw:mb-6">
                      <label class="control-label" for="password_confirmation">
-                         Confirm Password
+                         <?= __( 'Confirm Password' ) ?>
                      </label>
                      <input name="password_confirmation" class="form-control" id="password_confirmation" type="password" placeholder="******************">
                      <?php foreach( $t->errors->get( 'password_confirmation' ) as $err ): ?>
@@ -80,10 +80,10 @@ $this->layout( 'layouts/ixpv4' ) ?>
 
                  <div class="tw:flex tw:items-center tw:justify-between">
                      <a href="<?= route( "login@login" ) ?>">
-                         Return to Login
+                         <?= __( 'Return to Login' ) ?>
                      </a>
                      <button class="btn btn-primary" type="submit">
-                         Reset
+                         <?= __( 'Reset' ) ?>
                      </button>
                  </div>
 
