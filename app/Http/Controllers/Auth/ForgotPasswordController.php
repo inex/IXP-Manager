@@ -165,7 +165,7 @@ class ForgotPasswordController extends Controller
             event( new ForgotUsernameEvent( $users, $r->email ) );
         }
 
-        AlertContainer::push( 'If your email matches user(s) on the system, then an email listing those users has been sent to you.', Alert::INFO );
+        AlertContainer::push( __( 'If your email matches user(s) on the system, then an email listing those users has been sent to you.' ), Alert::INFO );
         return redirect( route( "login@showForm" ));
     }
 }
