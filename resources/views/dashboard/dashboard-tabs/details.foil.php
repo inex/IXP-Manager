@@ -22,24 +22,19 @@
         <?= Former::phone( 'nocphone' )
             ->label( 'Phone' )
             ->placeholder( $t->ee( config( 'ixp_fe.customer.form.placeholders.phone' ), "attr" ) )
-            ->blockHelp( 'Working hours phone number for contacting the ' . $t->ee( config( 'ixp_fe.lang.customer.one' ) ) . ' NOC.<br><br>'
-                . 'This is available to all other ' . $t->ee( config( 'ixp_fe.lang.customer.many' ) ) . '.' );
+            ->blockHelp( __c( 'Working hours phone number for contacting the :customer NOC.<br><br>This is available to all other :customers.', escape: true ) );
         ?>
 
         <?= Former::phone( 'noc24hphone' )
             ->label( '24h Phone' )
             ->placeholder( $t->ee( config( 'ixp_fe.customer.form.placeholders.phone' ), "attr" ) )
-            ->blockHelp( '24/7 emergency phone number for contacting the ' . $t->ee( config( 'ixp_fe.lang.customer.one' ) ) . ' NOC.<br><br>'
-                . 'This is available to all other ' . $t->ee( config( 'ixp_fe.lang.customer.many' ) ) . '.' );
+            ->blockHelp( __c( '24/7 emergency phone number for contacting the :customer NOC.<br><br>This is available to all other :customers.', escape: true ) );
         ?>
 
         <?= Former::email( 'nocemail' )
             ->label( 'Email' )
             ->placeholder( 'noc@example.com' )
-            ->blockHelp( 'The NOC email is used in ' . $t->ee( config( 'ixp_fe.lang.customer.one' ) ) . ' lists. We try to encourage '
-                . 'the use of a role alias such as noc@example.com but this does not '
-                . 'always work out.<br><br>'
-                . 'This is available to all other ' . $t->ee( config( 'ixp_fe.lang.customer.many' ) ) . '.' );
+            ->blockHelp( __c( 'The NOC email is used in :customer lists. We try to encourage the use of a role alias such as noc@example.com but this does not always work out.<br><br>This is available to all other :customers.', escape: true ) );
         ?>
 
         <?= Former::select( 'nochours' )

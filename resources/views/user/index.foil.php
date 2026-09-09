@@ -40,7 +40,7 @@
                         </th>
                         <?php if( $isSuperUser ): ?>
                             <th>
-                                <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>
+                                <?= $t->ee( __c( ':Customer' ) ) ?>
                             </th>
                         <?php endif; ?>
                         <th>

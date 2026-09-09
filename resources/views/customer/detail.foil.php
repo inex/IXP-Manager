@@ -8,10 +8,10 @@
 <?php $this->section( 'page-header-preamble' ) ?>
     <?php if( Auth::check() && $isSuperUser ): ?>
         <a href="<?= route( $c->typeAssociate() ? 'customer@associates' : 'customer@details' )?>">
-            <?= $c->typeAssociate() ? 'Associate ' : '' ?><?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) ?>
+            <?= $t->ee( $c->typeAssociate() ? __c( 'Associate :Customers' ) : __c( ':Customers' ) ) ?>
         </a>
     <?php else: ?>
-        <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> Detail
+        <?= $t->ee( __c( ':Customer Detail' ) ) ?>
     <?php endif; ?>
 
     <?php if( Auth::check() && $isSuperUser ): ?>

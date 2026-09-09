@@ -39,11 +39,11 @@
                 <?php if( $isSuperUser ):?>
                     <?= Former::select( 'custid' )
                         ->id( 'cust' )
-                        ->label( $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) )
-                        ->placeholder( 'Select a ' . $t->ee( config( 'ixp_fe.lang.customer.one' ), "attr" ) )
+                        ->label( $t->ee( __c( ':Customer' ) ) )
+                        ->placeholder( $t->ee( __c( 'Select a :customer' ), "attr" ) )
                         ->fromQuery( $t->data[ 'params'][ 'custs' ], fn ($model) => $t->ee( $model->name ) )
                         ->addClass( 'chzn-select' )
-                        ->blockHelp( $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) . ' to assign this contact to.' );
+                        ->blockHelp( $t->ee( __c( ':Customer to assign this contact to.' ) ) );
                     ?>
                 <?php endif; ?>
 

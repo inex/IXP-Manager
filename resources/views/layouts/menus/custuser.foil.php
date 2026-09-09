@@ -20,14 +20,14 @@
 
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle <?= !request()->is( 'customer/*' , 'switch/configuration', 'docstore/*' ) ?: 'active' ?>" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> Information
+                    <?= $t->ee( __c( ':Customer Information' ) ) ?>
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                     <a class="dropdown-item <?= !request()->is( 'customer/details' ) ?: 'active' ?>" href="<?= route('customer@details') ?>">
-                        <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> Details
+                        <?= $t->ee( __c( ':Customer Details' ) ) ?>
                     </a>
                     <a class="dropdown-item <?= !request()->is( 'customer/associates' ) ?: 'active' ?>" href="<?= route( "customer@associates" ) ?>">
-                        Associate <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) ?>
+                        <?= $t->ee( __c( 'Associate :Customers' ) ) ?>
                     </a>
                     <a class="dropdown-item <?= !request()->is( 'switch/configuration' ) ?: 'active' ?>" href="<?= route('switch@configuration') ?>">
                         <?= __( 'Switch Configuration' ) ?>
@@ -150,7 +150,7 @@
                         <div class="dropdown-divider"></div>
 
                         <a class="dropdown-item <?= !request()->is( 'statistics/members' ) ?: 'active' ?>" href="<?= route( 'statistics@members' ) ?>">
-                            <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> Graphs
+                            <?= $t->ee( __c( ':Customer Graphs' ) ) ?>
                         </a>
                     <?php endif; ?>
 

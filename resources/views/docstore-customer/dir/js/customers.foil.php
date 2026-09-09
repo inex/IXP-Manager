@@ -3,10 +3,9 @@
         $( '.btn-delete' ).click( function( e ) {
             e.preventDefault();
             let url = this.href;
-            let userType = "<?= $t->ee( $t->ee( config( 'ixp_fe.lang.customer.one' ), 'html' ), 'js' ) ?>";
             let html = `<form id="form-delete" method="POST" action="${url}">
-                            <div>Do you really want to purge this ${userType}?
-                                <p><b>All directories, subdirectories and all files for this ${userType} will be deleted.</b></p>
+                            <div><?= $t->ee( $t->ee( __c( 'Do you really want to purge this :customer?' ), 'html' ), 'js' ) ?>
+                                <p><b><?= $t->ee( $t->ee( __c( 'All directories, subdirectories and all files for this :customer will be deleted.' ), 'html' ), 'js' ) ?></b></p>
                             </div>
                             <input type="hidden" name="_method" value="delete" />
                             <input type="hidden" name="_token" value="<?= csrf_token() ?>">
@@ -14,7 +13,7 @@
 
             bootbox.dialog({
                 message: html,
-                title: `Delete ${userType}`,
+                title: `<?= $t->ee( $t->ee( __c( 'Delete :customer' ), 'html' ), 'js' ) ?>`,
                 buttons: {
                     cancel: {
                         label: 'Close',

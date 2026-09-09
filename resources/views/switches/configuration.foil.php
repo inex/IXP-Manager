@@ -119,7 +119,7 @@
                             <?= __( 'ID' ) ?>
                         </th>
                         <th>
-                            <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>
+                            <?= $t->ee( __c( ':Customer' ) ) ?>
                         </th>
                         <th>
                             <?= __( 'Switch' ) ?>

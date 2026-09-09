@@ -5,7 +5,7 @@
 ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-    <?= $t->associates ? 'Associate' : '' ?> <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) ?>
+    <?= $t->ee( $t->associates ? __c( 'Associate :Customers' ) : __c( ':Customers' ) ) ?>
 <?php $this->append() ?>
 
 
@@ -18,7 +18,7 @@
                 <thead class="thead-dark">
                     <tr>
                         <th>
-                            <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>
+                            <?= $t->ee( __c( ':Customer' ) ) ?>
                         </th>
                         <th class="tw:hidden tw:md:table-cell">
                             <?= __( 'Joined' ) ?>

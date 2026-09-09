@@ -116,8 +116,8 @@
                 });
 
                 <?php if( $authCheck && $privs === User::AUTH_SUPERUSER ): ?>
-                    let userType = "<?= $t->ee( $t->ee( config( 'ixp_fe.lang.customer.one' ), 'html' ), 'js' ) ?>";
-                    $( "#menu-select-customer" ).select2({ width: '100%',placeholder: `Jump to ${userType}...`, allowClear: true }).change( function(){
+                    // select2 escapes the placeholder itself, so it only needs JS escaping here
+                    $( "#menu-select-customer" ).select2({ width: '100%',placeholder: "<?= $t->ee( __c( 'Jump to :customer...' ), 'js' ) ?>", allowClear: true }).change( function(){
                         document.location.href = '<?= url( "/admin/customer/overview" ) ?>/' + $( "#menu-select-customer" ).val();
                     });
 
