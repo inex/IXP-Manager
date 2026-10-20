@@ -374,6 +374,10 @@ if( !function_exists( '__c' ) ) {
             $nouns = array_map( fn( $noun ) => e( $noun ), $nouns );
         }
 
-        return $t->get( $key, array_merge( $nouns, $replace ) );
+        $line = $t->get( $key, array_merge( $nouns, $replace ) );
+
+        // get() returns an array when the key names a whole translation file
+        // (e.g. 'validation'), which is never what a caller of this wants:
+        return is_string( $line ) ? $line : $key;
     }
 }
