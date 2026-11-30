@@ -70,7 +70,8 @@ class SnmpPoll extends Command
     public function handle(): int
     {
         if( $this->argument('switch') ) {
-            if( ! ( $switches = Switcher::where( 'name', $this->argument('switch') )->get() ) ) {
+            $switches = Switcher::where( 'name', $this->argument('switch') )->get();
+            if( $switches->isEmpty() ) {
                 $this->error( "ERR: No switch found with name: " . $this->argument('switch' ) );
                 return -1;
             }

@@ -25,15 +25,14 @@ namespace IXP\Services\Diagnostics\Suites;
 
 use Carbon\Carbon;
 use Illuminate\Contracts\Container\BindingResolutionException;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\App;
 use IXP\Models\Router;
 use IXP\Services\Diagnostics\DiagnosticResult;
 use IXP\Services\Diagnostics\DiagnosticSuite;
 use IXP\Models\VlanInterface;
-
-use IXP\Services\Diagnostics\Exception;
 use IXP\Services\LookingGlass as LookingGlassService;
 use IXP\Contracts\LookingGlass as LookingGlassContract;
-use App;
 
 /**
  * Diagnostics Service - Router BGP Suite
@@ -48,10 +47,10 @@ use App;
 
 class RouterBgpSessionsDiagnosticSuite extends DiagnosticSuite
 {
-    /** @var Router[]  */
-    private $routers = [];
+    /** @var Collection<int, Router> */
+    private Collection $routers;
 
-    /** @var LookingGlassContract[] */
+    /** @var array<string, LookingGlassContract> */
     private array $lg = [];
 
     /**

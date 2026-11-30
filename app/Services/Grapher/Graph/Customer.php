@@ -234,7 +234,7 @@ class Customer extends Graph
 
         // if we're not an admin, default to the currently logged in customer
         if( !$i && Auth::check() && !$us->isSuperUser() && !$us->customer->typeAssociate() ) {
-            return CustomerModel::find( $us->custid );
+            return CustomerModel::findOrFail( $us->custid );
         }
 
         return CustomerModel::findOrFail( $i );

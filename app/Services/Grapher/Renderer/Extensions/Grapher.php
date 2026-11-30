@@ -51,9 +51,6 @@ class Grapher implements ExtensionInterface
      * @return void
      */
     #[\Override]
-    /**
-     * @return void
-     */
     public function setup(array $args = [])
     {
         $this->args = $args;
@@ -65,11 +62,6 @@ class Grapher implements ExtensionInterface
      * @psalm-return array<never, never>
      */
     #[\Override]
-    /**
-     * @return array
-     *
-     * @psalm-return array<never, never>
-     */
     public function provideFilters()
     {
        return [];
@@ -81,11 +73,6 @@ class Grapher implements ExtensionInterface
      * @psalm-return array{grapher: list{static, 'getObject'}}
      */
     #[\Override]
-    /**
-     * @return (static|string)[][]
-     *
-     * @psalm-return array{grapher: list{static, 'getObject'}}
-     */
     public function provideFunctions()
     {
         return [
@@ -155,7 +142,7 @@ class Grapher implements ExtensionInterface
 
         for( $i = 0; $i < sizeof( $formats ); $i++ )
         {
-            $format = $i>4 ? $formats[4] : $formats[$i];
+            $format = $formats[$i];
             if( ( $value / 1000.0 < 1.0 ) || ( sizeof( $formats ) === $i + 1 ) ) {
                 if( $returnType == 0 )
                     return number_format( $value, $decimals ) . "&nbsp;" . $format;

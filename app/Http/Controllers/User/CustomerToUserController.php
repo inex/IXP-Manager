@@ -83,7 +83,8 @@ class CustomerToUserController extends Controller
             abort( 403, 'Action no allowed' );
         }
         // search user via email address
-        if( !( $listUsers = User::where( 'email', strtolower( trim( $email ) ) )->get() ) ) {
+        $listUsers = User::where( 'email', strtolower( trim( $email ) ) )->get();
+        if( $listUsers->isEmpty() ) {
             abort(404, 'User not found');
         }
 

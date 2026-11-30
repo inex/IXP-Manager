@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Utils\Former\Framework;
-
 /*
- * Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -22,10 +19,12 @@ namespace IXP\Utils\Former\Framework;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
+
+namespace IXP\Utils\Former\Framework;
+
 use Former\Framework\TwitterBootstrap4 as FormerTwitterBootstrap4;
-
+use Former\Traits\Field;
 use HtmlObject\Element;
-
 use Illuminate\Foundation\Application;
 
 /**
@@ -35,6 +34,7 @@ use Illuminate\Foundation\Application;
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
  * @copyright  Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee
  * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
+ * @psalm-suppress ImplementedReturnTypeMismatch  - upstream has a mismatch between template and the interface, so we'll never pass
  */
 class TwitterBootstrap4 extends FormerTwitterBootstrap4
 {
@@ -52,13 +52,13 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
      * Wrap a field with potential additional tags
      *
      *
-     * @param $field
+     * @param Field $field
      *
      * @return Element A wrapped field
      * @psalm-suppress UndefinedDocblockClass - Former Container type confusing psalm
      */
     #[\Override]
-    public function wrapField( $field ): Element
+    public function wrapField( $field )
     {
         $width = $this->app[ 'former.form' ]->getAttributes()[ 'custom-input-width-class' ] ?? $this->fieldWidth;
 
@@ -106,6 +106,7 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
     /**
      * Wrap an item to be prepended or appended to the current field
      *
+     * @param string|object $item
      * @return Element A wrapped item
      */
     #[\Override]
@@ -171,10 +172,11 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
     /**
      * Wrap actions block with potential additional tags
      *
-     * @param  $actions
+     * @param \Former\Form\Actions $actions
      *
      * @return string A wrapped actions block
-     * @psalm-suppress UndefinedDocblockClass - Former Container type confusing psalm
+     * @psalm-suppress UndefinedDocblockClass, ImplementedParamTypeMismatch, NullableReturnStatement, InvalidNullableReturnType
+     *         Former/HtmlObject docblocks are wrong: missing Actions import in parent; Tag::__toString() says string|null but PHP guarantees string
      */
     #[\Override]
     public function wrapActions( $actions ): string
@@ -184,11 +186,11 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
             $class = $this->app[ 'former.form' ]->getAttributes()[ 'action-buttons-custom-class' ] ?? "";
 
             if( $class === 'grey-box' ){
-                return Element::create('div', $actions )->addClass( "bg-light p-4 mt-4 shadow-sm text-center col-lg-12" );
+                return (string) Element::create('div', $actions )->addClass( "bg-light p-4 mt-4 shadow-sm text-center col-lg-12" );
             }
-            return  Element::create('div', $actions )->addClass( $this->fieldOffset.' '.$this->fieldWidth.' '.$class );
+            return (string) Element::create('div', $actions )->addClass( $this->fieldOffset.' '.$this->fieldWidth.' '.$class );
         }
 
-        return $actions;
+        return (string) $actions;
     }
 }

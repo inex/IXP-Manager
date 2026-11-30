@@ -123,20 +123,17 @@ class IXP implements ExtensionInterface
     {
         static $max_size = null;
 
-        $parseSize = /**
-         * @return numeric-string
-         */
-        function( $size ): string {
+        $parseSize = function( string $size ): float {
             $unit = preg_replace( '/[^bkmgtpezy]/i', '', $size ); // Remove the non-unit characters from the size.
-            $size = preg_replace( '/[^0-9\.]/',      '', $size ); // Remove the non-numeric characters from the size.
+            $size = (float) preg_replace( '/[^0-9\.]/',      '', $size ); // Remove the non-numeric characters from the size.
 
             if( $unit ) {
                 // Find the position of the unit in the ordered string which is the power of magnitude to multiply a kilobyte by.
                 /** @psalm-suppress InvalidLiteralArgument - we intend the literal argument here */
-                return (string)round( $size * ( 1024 ** stripos( 'bkmgtpezy', $unit[0] ) ) );
+                return round( $size * ( 1024 ** stripos( 'bkmgtpezy', $unit[0] ) ) );
             }
 
-            return (string)round( $size * 1 );
+            return round( $size * 1 );
         };
 
         if( $max_size === null ) {
@@ -199,7 +196,7 @@ class IXP implements ExtensionInterface
 
         $num_formats = count( $formats );
         for( $i = 0; $i < $num_formats; $i++ ) {
-            $format = $i > 4 ? $formats[ 4 ] : $formats[ $i ];
+            $format = $formats[ $i ];
             if( ( $v / 1000.0 < 1.0 ) || ( $num_formats === $i + 1 ) ) {
                 if( $returnType === 0 ) {
                     return number_format( $v, $decs ) . ' ' . $format;

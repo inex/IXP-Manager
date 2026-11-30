@@ -55,7 +55,6 @@ use IXP\Services\Auth\PasswordLockoutPolicy;
  * @method static Builder<static>|UnknownUserLoginAttempt wherePasswordFailCount($value)
  * @method static Builder<static>|UnknownUserLoginAttempt wherePasswordLastFailAt($value)
  * @method static Builder<static>|UnknownUserLoginAttempt whereUsername($value)
- * @mixin \Eloquent
  */
 class UnknownUserLoginAttempt extends Model
 {

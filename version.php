@@ -25,10 +25,11 @@
 # Basic version information
 #
 
-define( 'APPLICATION_VERSION', '7.5.0' );
-define( 'APPLICATION_VERDATE', '2026112700' );
-define( 'DOCUMENTATION_VERSION', '7.5' );
-define( 'APPLICATION_MANIFEST', [
+# Gate these definitions so testing can override:
+defined( 'APPLICATION_VERSION'   ) || define( 'APPLICATION_VERSION', '7.5.0' );
+defined( 'APPLICATION_VERDATE'   ) || define( 'APPLICATION_VERDATE', '2026112700' );
+defined( 'DOCUMENTATION_VERSION' ) || define( 'DOCUMENTATION_VERSION', '7.5' );
+defined( 'APPLICATION_MANIFEST'  ) || define( 'APPLICATION_MANIFEST', [
     'php_version' => [
         'min' => '8.4.0',
         'recommended' => '8.4.',

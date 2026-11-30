@@ -197,8 +197,10 @@ final class Grapher implements Validator
         if (file_exists(config_path() . '/grapher_trunks.php')) {
             $backend->info("Found grapher_trunks.php configuration file");
 
-            if (is_array(config('grapher.backends.mrtg.trunks'))) {
-                $numTrunks = count(config()->array('grapher.backends.mrtg.trunks'));
+            /** @var mixed $trunks - workaround, widen the type, decide later if we want to change psalms config type inspection */
+            $trunks = config('grapher.backends.mrtg.trunks');
+            if (is_array($trunks)) {
+                $numTrunks = count($trunks);
                 $backend->info($numTrunks . " trunks defined in configuration");
             } else {
                 $backend->error("MRTG trunks appears misconfigured. grapher_trunks.php file may contain invalid structure.");

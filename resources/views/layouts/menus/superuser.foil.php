@@ -169,7 +169,7 @@
 
                     <?php
                         $customers = Auth::getUser()->customers()->active()->notDeleted()->get();
-                    if( $customers ):?>
+                    if( $customers->isNotEmpty() ):?>
                         <div class="dropdown-divider"></div>
 
                         <h6 class="dropdown-header">
