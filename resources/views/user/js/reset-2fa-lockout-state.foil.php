@@ -8,7 +8,7 @@
 
         let url = this.href;
 
-        let html = $('<p>').text('Do you really want to reset the 2FA failure count for this user?')
+        let html = $('<p>').text( <?= \Illuminate\Support\Js::from( __( 'Do you really want to reset the 2FA failure count for this user?' ) ) ?> )
             .add(
                 $('<form>', {
                     id: 'd2f-form-reset-2fa-lockout-state',
@@ -23,10 +23,10 @@
 
         bootbox.dialog( {
             message: html,
-            title: "Reset 2FA Lockout State",
+            title: <?= \Illuminate\Support\Js::from( __( 'Reset 2FA Lockout State' ) ) ?>,
             buttons: {
                 cancel: {
-                    label: 'Close',
+                    label: <?= \Illuminate\Support\Js::from( __( 'Close' ) ) ?>,
                     className: 'btn-secondary',
                     callback: function () {
                         $('.bootbox.modal').modal('hide');
@@ -34,7 +34,7 @@
                     }
                 },
                 submit: {
-                    label: 'Reset',
+                    label: <?= \Illuminate\Support\Js::from( __( 'Reset' ) ) ?>,
                     className: 'btn-danger',
                     callback: function () {
                         $('#d2f-form-reset-2fa-lockout-state').submit();

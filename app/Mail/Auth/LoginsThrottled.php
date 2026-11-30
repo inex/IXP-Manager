@@ -40,6 +40,6 @@ final class LoginsThrottled extends Mailable
     public function build(): self
     {
         return $this->markdown( 'auth/emails/logins-throttled' )
-            ->subject( config('identity.sitename' ) . " - Logins Throttled" );
+            ->subject( __( ':site - Logins Throttled', [ 'site' => config( 'identity.sitename' ) ] ) );
     }
 }

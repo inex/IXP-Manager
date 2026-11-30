@@ -1,21 +1,25 @@
 @component('mail::message')
+@php
+    // the support address as a markdown link, kept out of the translatable text
+    $email = '[' . config( 'identity.email' ) . '](mailto:' . config( 'identity.email' ) . ')';
+@endphp
 
-{{ config( 'identity.sitename' ) }} - Account Restricted
+{{ __( ':site - Account Restricted', [ 'site' => config( 'identity.sitename' ) ] ) }}
 
 
-To whom it may concern,
+{{ __( 'To whom it may concern,' ) }}
 
-Your user account on **{{ config( 'identity.sitename' ) }}** has been locked due to too many failed two factor login attempts.
+{{ __( 'Your user account on :site has been locked due to too many failed two factor login attempts.', [ 'site' => '**' . config( 'identity.sitename' ) . '**' ] ) }}
 
-If this wasn't you, it means that someone else has your username and password and you should reset your password immediately and contact our operations team on [{{ config( 'identity.email' ) }}](mailto:{{ config( 'identity.email' ) }}) and let us know.
+{{ __( "If this wasn't you, it means that someone else has your username and password and you should reset your password immediately and contact our operations team on :email and let us know.", [ 'email' => $email ] ) }}
 
 @if($referToCustAdmin)
-To have the 2FA restriction removed, you will need to contact support [{{ config( 'identity.email' ) }}](mailto:{{ config( 'identity.email' ) }}), or an admin user at {{ $referToCustAdmin->name }}.
+{{ __( 'To have the 2FA restriction removed, you will need to contact support :email, or an admin user at :name.', [ 'email' => $email, 'name' => $referToCustAdmin->name ] ) }}
 @else
-To have the 2FA restriction removed, you will need to contact support [{{ config( 'identity.email' ) }}](mailto:{{ config( 'identity.email' ) }}).
+{{ __( 'To have the 2FA restriction removed, you will need to contact support :email.', [ 'email' => $email ] ) }}
 @endif
 
-Thanks and kind regards,
+{{ __( 'Thanks and kind regards,' ) }}
 
 
 {{ config( 'identity.name' ) }}

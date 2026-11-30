@@ -109,7 +109,7 @@ class User2FAController extends Controller
         }
 
         $this->google2faLogin( $r );
-        AlertContainer::push( "2FA successfully enabled.", Alert::SUCCESS );
+        AlertContainer::push( __( "2FA successfully enabled." ), Alert::SUCCESS );
         return redirect('');
     }
 
@@ -133,7 +133,7 @@ class User2FAController extends Controller
         $rememberTokenService->resetIs2faCompleteForTokens( $r->user() );
 
         $this->google2faLogin( $r, false );
-        AlertContainer::push( "2FA successfully disabled.", Alert::SUCCESS );
+        AlertContainer::push( __( "2FA successfully disabled." ), Alert::SUCCESS );
         return redirect( route('profile@edit' ) );
     }
 
@@ -152,7 +152,7 @@ class User2FAController extends Controller
         // 2FA if/when it is re-enabled with a new secret:
         $rememberTokenService->resetIs2faCompleteForTokens( $user );
 
-        AlertContainer::push( "2FA successfully deleted for {$user->username}.", Alert::SUCCESS );
+        AlertContainer::push( __( '2FA successfully deleted for :username.', [ 'username' => $user->username ] ), Alert::SUCCESS );
         return redirect( route('user@list' ) );
     }
 
@@ -167,20 +167,20 @@ class User2FAController extends Controller
         // users in their customer account, they cannot reset 2FA of an account that is a member of multiple customers.
         if ( Auth::user()->isCustAdmin() ) {
             if ( $user->customers()->count() > 1 ) {
-                AlertContainer::push( "{$user->username} is associated with multiple customers - their 2FA can only be unlocked by support.", Alert::WARNING );
+                AlertContainer::push( __c( ':username is associated with multiple :customers - their 2FA can only be unlocked by support.', [ 'username' => $user->username ] ), Alert::WARNING );
                 return redirect()->route('user@list' );
             }
         }
 
         if ( !$user->user2FA ) {
-            AlertContainer::push( "This user does not have 2FA enabled", Alert::WARNING );
+            AlertContainer::push( __( 'This user does not have 2FA enabled' ), Alert::WARNING );
             return redirect()->route('user@list' );
         }
 
         $user->user2FA->resetLockoutState();
         Log::notice( "User 2FA lockout state reset by " . Auth::user()->username . " for " . $user->username );
 
-        AlertContainer::push( "2FA lockout state reset for {$user->username}.", Alert::SUCCESS );
+        AlertContainer::push( __( '2FA lockout state reset for :username.', [ 'username' => $user->username ] ), Alert::SUCCESS );
         return redirect( route('user@list' ) );
     }
 
@@ -230,7 +230,7 @@ class User2FAController extends Controller
     private function checkUserPassword( Request $r ): bool
     {
         if( !Hash::check( $r->password, $r->user()->password ) ) {
-            AlertContainer::push( 'Incorrect user password - please check your password and try again.', Alert::DANGER );
+            AlertContainer::push( __( 'Incorrect user password - please check your password and try again.' ), Alert::DANGER );
             return false;
         }
 
@@ -255,7 +255,7 @@ class User2FAController extends Controller
         $google2fa = app( 'pragmarx.google2fa' );
 
         if( !$google2fa->verifyKey( $r->user()->user2FA->secret, $r->one_time_password ) ) {
-            AlertContainer::push( "Incorrect one time code - please check your code and try again.", Alert::DANGER );
+            AlertContainer::push( __( "Incorrect one time code - please check your code and try again." ), Alert::DANGER );
             return false;
         }
 

@@ -79,7 +79,7 @@ class TwoFactorController
                 return $this->sendLockoutResponse();
             }
 
-            AlertContainer::push( "The one time password entered was wrong.", Alert::DANGER );
+            AlertContainer::push( __( 'The one time password entered was wrong.' ), Alert::DANGER );
             return redirect()->back();
         }
 
@@ -130,7 +130,7 @@ class TwoFactorController
         Auth::logout();
 
         AlertContainer::push(
-            "Too many failed two factor authentication attempts. You have been logged out. See your email for more info",
+            __( 'Too many failed two factor authentication attempts. You have been logged out. See your email for more info' ),
             Alert::DANGER
         );
 

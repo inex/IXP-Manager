@@ -10,12 +10,12 @@
         let message;
         let objectName  = 'User';
 
-        let customerTypeOne = "<?= $t->ee( $t->ee( config( 'ixp_fe.lang.customer.one' ), "html" ), "js" ) ?>";
         if( superUser && !$(this).hasClass( "btn-delete-c2u"  )  ) {
-            message = `Are you sure you want to delete this user and its ${nbC2U} ${customerTypeOne} links?`;
+            // the count is filled in here: JS-escaping would turn a ${} placeholder into literal text
+            message = '<?= $t->ee( $t->ee( __c( 'Are you sure you want to delete this user and its :count :customer links?', [ 'count' => '%count%' ] ), 'html' ), 'js' ) ?>'.replace( '%count%', nbC2U );
         } else {
-            message = `Do you really want to unlink this ${customerTypeOne} from this user ?`;
-            objectName = '<?= $t->ee( $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ), "html" ), "js" ) ?> To User';
+            message = '<?= $t->ee( $t->ee( __c( 'Do you really want to unlink this :customer from this user ?' ), 'html' ), 'js' ) ?>';
+            objectName = '<?= $t->ee( $t->ee( __c( ':Customer To User' ), 'html' ), 'js' ) ?>';
         }
 
         let html = `<form id="d2f-form-delete" method="POST" action="${urlDelete}">
@@ -39,7 +39,7 @@
         if ( superUser && !$(this).hasClass( "btn-delete-user"  ) && !$(this).hasClass( "btn-delete-c2u"  ) ){
             buttons.seeC2U = {
                 id: "btn-delete-user-see-links",
-                label: `See ${customerTypeOne} links`,
+                label: `<?= $t->ee( $t->ee( __c( 'See :customer links' ), 'html' ), 'js' ) ?>`,
                 display: 'none',
                 className: 'btn-warning',
                 callback: function () {

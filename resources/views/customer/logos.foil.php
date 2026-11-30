@@ -3,7 +3,7 @@
 ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-    <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) ?> / Logos
+    <?= $t->ee( __c( ':Customers' ) ) ?> / <?= __( 'Logos' ) ?>
 <?php $this->append() ?>
 
 <?php $this->section( 'page-header-postamble' ) ?>

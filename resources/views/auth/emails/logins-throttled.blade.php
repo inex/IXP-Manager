@@ -1,17 +1,17 @@
 @component('mail::message')
 
-{{ config( 'identity.sitename' ) }} - Logins Throttled
+{{ __( ':site - Logins Throttled', [ 'site' => config( 'identity.sitename' ) ] ) }}
 
 
-To whom it may concern,
+{{ __( 'To whom it may concern,' ) }}
 
-Logins to your user account on **{{ config( 'identity.sitename' ) }}** have been throttled due to too many logins with the wrong password.
+{{ __( 'Logins to your user account on :site have been throttled due to too many logins with the wrong password.', [ 'site' => '**' . config( 'identity.sitename' ) . '**' ] ) }}
 
-You will have to wait between login attempts until the throttle clears.
+{{ __( 'You will have to wait between login attempts until the throttle clears.' ) }}
 
-If this is unexpected, or you require assistance, please contact support on the email below.
+{{ __( 'If this is unexpected, or you require assistance, please contact support on the email below.' ) }}
 
-Thanks and kind regards,
+{{ __( 'Thanks and kind regards,' ) }}
 
 
 {{ config( 'identity.name' ) }}
