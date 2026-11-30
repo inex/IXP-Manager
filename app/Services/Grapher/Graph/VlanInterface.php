@@ -46,22 +46,12 @@ use IXP\Models\{
  */
 class VlanInterface extends Graph
 {
-    /**
-     * VlanInterface to graph
-     *
-     * @var VlanInterfaceModel
-     */
-    private $vlanint = null;
-
-    /**
-     * Constructor
-     * @param Grapher $grapher
-     * @param VlanInterfaceModel $vli
-     */
-    public function __construct( Grapher $grapher, VlanInterfaceModel $vli )
-    {
+    public function __construct(
+        Grapher $grapher,
+        /** VlanInterface to graph  */
+        private VlanInterfaceModel $vlanint
+    ) {
         parent::__construct( $grapher );
-        $this->vlanint = $vli;
     }
 
     /**

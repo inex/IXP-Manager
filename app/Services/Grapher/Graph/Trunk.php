@@ -49,18 +49,19 @@ class Trunk extends Graph
      *
      * @var string
      */
-    private $trunkname = null;
+    private string $trunkname;
 
     /**
      * Constructor
      *
      * @param Grapher $grapher
      * @param string $n
-     *
-     * @throws
+     * @throws ParameterException
      */
-    public function __construct( Grapher $grapher, string $n )
-    {
+    public function __construct(
+        Grapher $grapher,
+        string $n
+    ) {
         parent::__construct( $grapher );
         $this->setTrunkname($n);
     }
@@ -79,17 +80,19 @@ class Trunk extends Graph
      * Set the trunk we should use
      *
      * @param string $n
-     *
-     * @throws
+     * @return static
+     * @throws ParameterException
      */
     public function setTrunkname( string $n ): static
     {
-        if( !is_array( config('grapher.backends.mrtg.trunks.'.$n) ) ) {
-            throw new ParameterException("Invalid trunk name in constructor");
+        foreach( array_keys( config()->array( 'grapher.backends.mrtg.trunks', [] ) ) as $name ) {
+            if( $name === $n ) {
+                $this->trunkname = $n;
+                return $this;
+            }
         }
-        
-        $this->trunkname = $n;
-        return $this;
+
+        throw new ParameterException("Invalid trunk name in constructor");
     }
 
     /**
@@ -189,9 +192,12 @@ class Trunk extends Graph
      */
     public static function processParameterTrunkname( string $n ): string
     {
-        if( !is_array( config('grapher.backends.mrtg.trunks.'.$n) ) ) {
-            abort(404);
+        foreach( array_keys( config()->array( 'grapher.backends.mrtg.trunks', [] ) ) as $name ) {
+            if( $name === $n ) {
+                return $name;
+            }
         }
-        return $n;
+
+        abort( 404 );
     }
 }

@@ -244,10 +244,10 @@ class CoreBundle extends Graph
      */
     public static function processParameterSide( string $s ): string
     {
-        $s = strtolower( $s );
-        if( !in_array( $s, [ 'a', 'b'] ) ) {
-            abort(404);
-        }
-        return $s;
+        return match(strtolower($s)) {
+            'a' => 'a',
+            'b' => 'b',
+            default => abort(404),
+        };
     }
 }

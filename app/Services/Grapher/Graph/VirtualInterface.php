@@ -46,23 +46,12 @@ use IXP\Models\{
  */
 class VirtualInterface extends Graph
 {
-    /**
-     * VirtualInterface to graph
-     *
-     * @var VirtualInterfaceModel
-     */
-    private $virtint = null;
-
-    /**
-     * Constructor
-     *
-     * @param Grapher               $grapher
-     * @param VirtualInterfaceModel $vi
-     */
-    public function __construct( Grapher $grapher, VirtualInterfaceModel $vi )
-    {
+    public function __construct(
+        Grapher $grapher,
+        /** VirtualInterface to graph */
+        private VirtualInterfaceModel $virtint
+    ) {
         parent::__construct( $grapher );
-        $this->virtint = $vi;
     }
 
     /**

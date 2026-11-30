@@ -45,27 +45,14 @@ use IXP\Services\Grapher\{Graph};
  */
 class P2p extends Graph
 {
-    /**
-     * Source VlanInterface to graph
-     */
-    private VlanInterfaceModel $svli;
-
-    /**
-     * Destination VlanInterface to graph
-     */
-    private VlanInterfaceModel $dvli;
-
-    /**
-     * Constructor
-     *
-     * @param Grapher $grapher
-     * @param VlanInterfaceModel $svli
-     * @param VlanInterfaceModel $dvli
-     */
-    public function __construct( Grapher $grapher, VlanInterfaceModel $svli, VlanInterfaceModel $dvli ) {
+    public function __construct(
+        Grapher $grapher,
+        /** Source VlanInterface to graph */
+        private VlanInterfaceModel $svli,
+        /** Destination VlanInterface to graph */
+        private VlanInterfaceModel $dvli
+    ) {
         parent::__construct( $grapher );
-        $this->svli = $svli;
-        $this->dvli = $dvli;
     }
 
     /**

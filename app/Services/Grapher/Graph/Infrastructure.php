@@ -46,23 +46,17 @@ use IXP\Models\{
 class Infrastructure extends Graph
 {
     /**
-     * Infrastructure to graph
-     *
-     * @var InfrastructureModel
-     */
-    private $infrastructure = null;
-
-    /**
      * Constructor
      *
      * @param Grapher $grapher
      *
-     * @param InfrastructureModel $i
+     * @param InfrastructureModel $infrastructure
      */
-    public function __construct( Grapher $grapher, InfrastructureModel $i )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private InfrastructureModel $infrastructure
+    ) {
         parent::__construct( $grapher );
-        $this->infrastructure = $i;
     }
 
     /**

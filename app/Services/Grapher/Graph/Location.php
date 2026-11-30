@@ -45,22 +45,16 @@ use IXP\Services\Grapher\{Graph};
 class Location extends Graph
 {
     /**
-     * Switcher to graph
-     *
-     * @var LocationModel
-     */
-    private $location = null;
-
-    /**
      * Constructor
      *
      * @param Grapher       $grapher
      * @param LocationModel $l
      */
-    public function __construct( Grapher $grapher, LocationModel $l )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private LocationModel $location
+    ) {
         parent::__construct( $grapher );
-        $this->location = $l;
     }
 
     /**
@@ -76,7 +70,7 @@ class Location extends Graph
     /**
      * Set the switch we should use
      *
-     * @param LocationModel $switch
+     * @param LocationModel $location
      *
      * @return static Fluid interface
      */

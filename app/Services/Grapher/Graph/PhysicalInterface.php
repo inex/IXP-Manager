@@ -47,22 +47,17 @@ use IXP\Services\Grapher\{Graph};
 class PhysicalInterface extends Graph
 {
     /**
-     * PhysicalInterface to graph
-     *
-     * @var PhysicalInterfaceModel
-     */
-    private $physint = null;
-
-    /**
      * Constructor
      *
      * @param Grapher $grapher
      * @param PhysicalInterfaceModel $pi
      */
-    public function __construct( Grapher $grapher, PhysicalInterfaceModel $pi )
-    {
+    public function __construct(
+        Grapher $grapher,
+        /** PhysicalInterface to graph */
+        private PhysicalInterfaceModel $physint
+    ) {
         parent::__construct( $grapher );
-        $this->physint = $pi;
     }
 
     /**

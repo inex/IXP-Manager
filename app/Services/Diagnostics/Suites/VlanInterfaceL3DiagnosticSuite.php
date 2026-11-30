@@ -87,7 +87,7 @@ class VlanInterfaceL3DiagnosticSuite extends DiagnosticSuite
         $mainName = $vli->getIPAddress($protocol)->address . ' responds to pings';
 
         try {
-            $result = Process::run( sprintf( config( "ixp.exec.ping{$protocol}" ),  $vli->getIPAddress($protocol)->address ) );
+            $result = Process::run( sprintf( config( "ixp.exec.ping{$protocol}" ), escapeshellarg( $vli->getIPAddress( $protocol )->address ) ) );
 
             if( $result->successful() ) {
 

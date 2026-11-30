@@ -45,23 +45,12 @@ use IXP\Services\Grapher\{Graph};
  */
 class Switcher extends Graph
 {
-    /**
-     * Switcher to graph
-     *
-     * @var SwitcherModel
-     */
-    private $switch = null;
-
-    /**
-     * Constructor
-     *
-     * @param Grapher       $grapher
-     * @param SwitcherModel $s
-     */
-    public function __construct( Grapher $grapher, SwitcherModel $s )
-    {
+    public function __construct(
+        Grapher $grapher,
+        /** Switcher to graph */
+        private SwitcherModel $switch
+    ) {
         parent::__construct( $grapher );
-        $this->switch = $s;
     }
 
     /**

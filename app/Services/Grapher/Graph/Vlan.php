@@ -45,24 +45,12 @@ use IXP\Services\Grapher\{Graph};
  */
 class Vlan extends Graph
 {
-    /**
-     * Vlan to graph
-     *
-     * @var VlanModel
-     */
-    private $vlan = null;
-
-    /**
-     * Constructor
-     *
-     * @param Grapher $grapher
-     * @param VlanModel $v
-     *
-     */
-    public function __construct( Grapher $grapher, VlanModel $v )
-    {
+    public function __construct(
+        Grapher $grapher,
+        /** Vlan to graph */
+        private VlanModel $vlan
+    ) {
         parent::__construct( $grapher );
-        $this->vlan = $v;
     }
 
     /**

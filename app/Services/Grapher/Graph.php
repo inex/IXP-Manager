@@ -1030,17 +1030,12 @@ abstract class Graph
      * @param string|null $default The preferred default value
      * @param bool        $withExtended Whether to include extended periods
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string|null
+    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string
     {
-        if( $withExtended && !isset( self::PERIODS_EXTENDED[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        } else if( !isset( self::PERIODS[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        }
-
-        return $value;
+        $periods = $withExtended ? self::PERIODS_EXTENDED : self::PERIODS;
+        return $periods[ $value ] ?? $default ?? self::PERIOD_DEFAULT;
     }
 
     /**
@@ -1051,14 +1046,11 @@ abstract class Graph
      *
      * @param string|null $value The user input value
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterProtocol( ?string $value = null ): string|null
+    public static function processParameterProtocol( ?string $value = null ): string
     {
-        if( !isset( self::PROTOCOLS[ $value ] ) ) {
-            $value = self::PROTOCOL_DEFAULT;
-        }
-        return $value;
+        return self::PROTOCOLS[ $value ] ?? self::PROTOCOL_DEFAULT;
     }
 
     /**
@@ -1068,14 +1060,11 @@ abstract class Graph
      * If you want to force an exception in such cases, use setProtocol()
      *
      * @param string|null $value The user input value
-     * @return string|null The verified / sanitised / default value
+     * @return string verified / sanitised / default value
      */
-    public static function processParameterRealProtocol( ?string $value = null ): string|null
+    public static function processParameterRealProtocol( ?string $value = null ): string
     {
-        if( !isset( self::PROTOCOLS_REAL[ $value ] ) ) {
-            $value = self::PROTOCOL_IPV4;
-        }
-        return $value;
+        return self::PROTOCOLS_REAL[ $value ] ?? self::PROTOCOL_IPV4;
     }
 
     /**
@@ -1087,14 +1076,12 @@ abstract class Graph
      * @param string|null $value The user input value
      * @param bool $bits_pkts_only
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterCategory( ?string $value = null, bool $bits_pkts_only = false ): string|null
+    public static function processParameterCategory( ?string $value = null, bool $bits_pkts_only = false ): string
     {
-        if( ( $bits_pkts_only && !isset( self::CATEGORIES_BITS_PKTS[$value] ) ) || ( !$bits_pkts_only && !isset( self::CATEGORIES[ $value ] ) ) ) {
-            $value = self::CATEGORY_DEFAULT;
-        }
-        return $value;
+        $categories = $bits_pkts_only ? self::CATEGORIES_BITS_PKTS : self::CATEGORIES;
+        return $categories[ $value ] ?? self::CATEGORY_DEFAULT;
     }
 
     /**
@@ -1107,11 +1094,8 @@ abstract class Graph
      *
      * @return string The verified / sanitised / default value
      */
-    public static function processParameterType( ?string $value = null ): string|null
+    public static function processParameterType( ?string $value = null ): string
     {
-        if( !isset( self::TYPES[ $value ] ) ) {
-            $value = self::TYPE_DEFAULT;
-        }
-        return $value;
+        return self::TYPES[ $value ] ?? self::TYPE_DEFAULT;
     }
 }

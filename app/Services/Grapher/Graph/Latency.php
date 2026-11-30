@@ -54,13 +54,6 @@ use IXP\Services\Grapher\Graph;
 class Latency extends Graph
 {
     /**
-     * VLAN interface to graph
-     *
-     * @var VlanInterfaceModel
-     */
-    private $vli = null;
-
-    /**
      * Period of three hours for graphs
      */
     public const PERIOD_3HOURS   = '3hours';
@@ -118,10 +111,11 @@ class Latency extends Graph
      *
      * @throws ParameterException
      */
-    public function __construct( Grapher $grapher, VlanInterfaceModel $vli )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private VlanInterfaceModel $vli
+    ) {
         parent::__construct( $grapher );
-        $this->vli = $vli;
         $this->setPeriod( self::PERIOD_3HOURS );
     }
 
@@ -175,20 +169,15 @@ class Latency extends Graph
      *
      * @param string|null $value        The user input value
      * @param string|null $default      The preferred default value
-     * @param bool        $withExtended The preferred default value
+     * @param bool        $withExtended Whether to include extended periods
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
     #[\Override]
-    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string|null
+    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string
     {
-        if( $withExtended && !isset( self::PERIODS_EXTENDED[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        } else if( !isset( self::PERIODS[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        }
-
-        return $value;
+        // While the parent class defines $withExtended, Latency doesn't, so we only test self::PERIODS here
+        return self::PERIODS[ $value ] ?? $default ?? self::PERIOD_DEFAULT;
     }
 
     /**
