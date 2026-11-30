@@ -44,6 +44,6 @@ final class TwoFactorLocked extends Mailable
     public function build(): self
     {
         return $this->markdown( 'auth/emails/two-factor-locked' )
-            ->subject( config('identity.sitename' ) . " - Account Restricted" );
+            ->subject( __( ':site - Account Restricted', [ 'site' => config( 'identity.sitename' ) ] ) );
     }
 }

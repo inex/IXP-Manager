@@ -11,11 +11,11 @@
             });
 
             bootbox.dialog({
-                title: "Password Policy",
+                title: <?= \Illuminate\Support\Js::from( __( 'Password Policy' ) ) ?>,
                 message: list,
                 buttons: {
                     cancel: {
-                        label: 'Close',
+                        label: <?= \Illuminate\Support\Js::from( __( 'Close' ) ) ?>,
                         className: 'btn-primary',
                         callback: function () {
                             $('.bootbox.modal').modal('hide');

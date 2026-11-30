@@ -33,16 +33,26 @@ use Illuminate\Validation\Rules\Password;
  */
 class PasswordPolicyExplainer
 {
-    private array $messages = [
-        'min'                  => "Minimum length is :value characters",
-        'max'                  => "Maximum length is :value characters",
-        'mixedCase'            => "Password must contain at least one uppercase and one lowercase letter",
-        'letters'              => "Password must contain at least one letter",
-        'numbers'              => "Password must contain at least one number",
-        'symbols'              => "Password must contain at least one symbol",
-        'uncompromised'        => "Password must not be found in leaked password lists",
-        'compromisedThreshold' => "Password must not be found in leaked password lists more than :value times",
-    ];
+    /**
+     * The requirement texts, in the current locale. A method rather than a
+     * property so that each is a literal __() call: lang:extract can find them,
+     * and they are translated per request rather than once.
+     *
+     * @return array<string,string>
+     */
+    private function messages(): array
+    {
+        return [
+            'min'                  => __( 'Minimum length is :value characters' ),
+            'max'                  => __( 'Maximum length is :value characters' ),
+            'mixedCase'            => __( 'Password must contain at least one uppercase and one lowercase letter' ),
+            'letters'              => __( 'Password must contain at least one letter' ),
+            'numbers'              => __( 'Password must contain at least one number' ),
+            'symbols'              => __( 'Password must contain at least one symbol' ),
+            'uncompromised'        => __( 'Password must not be found in leaked password lists' ),
+            'compromisedThreshold' => __( 'Password must not be found in leaked password lists more than :value times' ),
+        ];
+    }
 
     public function explain( Password $policy ): array
     {
@@ -54,14 +64,16 @@ class PasswordPolicyExplainer
             unset($rules['letters']);
         }
 
+        $messages = $this->messages();
+
         foreach ( $rules as $rule => $value) {
-            if (!array_key_exists($rule, $this->messages)) {
+            if (!array_key_exists($rule, $messages)) {
                 continue;
             }
             if (!$value) {
                 continue;
             }
-            $message = $this->messages[$rule];
+            $message = $messages[$rule];
             if (str_contains($message, ":value")) {
                 $message = str_replace(":value", (string) $value, $message);
             }

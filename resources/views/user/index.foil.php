@@ -106,7 +106,7 @@
                                         <?php
                                         $locks = [];
                                         if ( $u[ 'password_throttled' ] ) {
-                                            $locks[] = 'PW';
+                                            $locks[] = __( 'PW' );
                                         }
                                         if ( $u[ 'u2fa_fail_count' ] >= config( 'auth.lockout.two_factor_attempts' ) ) {
                                             $locks[] = '2FA';
@@ -168,13 +168,13 @@
 
                                             <?php if( $u['password_fail_count'] > 0 ): ?>
                                                 <a id="d2f-option-reset-password-lockout-state-<?= $u[ 'id' ] ?>" class="dropdown-item reset-password-lockout-state" href="<?= route('user@reset-password-lockout-state', [ 'user' => $u[ 'id' ] ] ) ?>">
-                                                    Reset password lockout state
+                                                    <?= __( 'Reset password lockout state' ) ?>
                                                 </a>
                                             <?php endif;?>
 
                                             <?php if( config('google2fa.enabled') && $u['u2fa_fail_count'] > 0 ): ?>
                                                 <a id="d2f-option-reset-2fa-lockout-state-<?= $u[ 'id' ] ?>" class="dropdown-item reset-2fa-lockout-state" href="<?= route('2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) ?>">
-                                                    Reset 2FA lockout state
+                                                    <?= __( 'Reset 2FA lockout state' ) ?>
                                                 </a>
                                             <?php endif;?>
                                         </ul>
@@ -185,7 +185,7 @@
                                         <ul class="dropdown-menu dropdown-menu-right">
                                             <?php if( $u['u2fa_fail_count'] > 0 ): ?>
                                                 <a id="d2f-option-reset-2fa-lockout-state-<?= $u[ 'id' ] ?>" class="dropdown-item reset-2fa-lockout-state" href="<?= route( '2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) ?>">
-                                                    Reset 2FA lockout state
+                                                    <?= __( 'Reset 2FA lockout state' ) ?>
                                                 </a>
                                             <?php endif;?>
                                         </ul>
@@ -202,7 +202,7 @@
     <div class="tw:mt-16 tw:border-2 tw:border-gray-400 tw:rounded-lg">
         <p class="tw:p-6 tw:m-0">
             <b><?= __( 'Privileges:' ) ?></b> <?= __( 'CU - Cust User; CA - Cust Admin; SU - Super User.' ) ?><br>
-            <b><?= __( 'Flags:' ) ?></b> <span class="badge badge-success"><?= __( '2FA' ) ?></span> <?= __( '- Two-factor authentication is enabled;' ) ?> <span class="badge badge-success"><?= __( 'OAuth' ) ?></span> - user created via PeeringDB OAuth; <span class="badge badge-danger"><i class="fa fa-lock"></i>PW</span> - user's login is throttled due to recent failed password attempts; <span class="badge badge-danger"><i class="fa fa-lock"></i>2FA</span> - user's 2FA is locked because of <?= config('auth.lockout.two_factor_attempts') ?> failed attempts. <br>
+            <b><?= __( 'Flags:' ) ?></b> <span class="badge badge-success"><?= __( '2FA' ) ?></span> <?= __( '- Two-factor authentication is enabled;' ) ?> <span class="badge badge-success"><?= __( 'OAuth' ) ?></span> <?= __( '- user created via PeeringDB OAuth;' ) ?> <span class="badge badge-danger"><i class="fa fa-lock"></i><?= __( 'PW' ) ?></span> <?= __( "- user's login is throttled due to recent failed password attempts;" ) ?> <span class="badge badge-danger"><i class="fa fa-lock"></i><?= __( '2FA' ) ?></span> <?= __( "- user's 2FA is locked because of :count failed attempts.", [ 'count' => (int) config( 'auth.lockout.two_factor_attempts' ) ] ) ?> <br>
             <b><?= __( 'Disabled Users:' ) ?></b> <?= __( '- identified with' ) ?> <span class="badge badge-danger">X</span> <?= __( 'badge beside username.' ) ?>
         </p>
     </div>

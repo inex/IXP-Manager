@@ -142,6 +142,23 @@ Roughly half a day, most of it mechanical. The audit is what makes it
 tractable: it names every string that drifted instead of leaving you to find
 them by clicking around.
 
+### v7.4.1 -> v7.5.0
+
+- A security release: password policy, login and 2FA lockouts, and
+  `$t->ee()` escaping added across the templates, often on lines the
+  translation had wrapped. About 35 files conflicted.
+- Where upstream escaped a configured noun that the translation had turned into
+  `__c()`, the call site became `$t->ee( __c( ... ) )`. A `__c()` string that
+  carries its own markup takes `escape: true` instead, which escapes only the
+  nouns. In JavaScript, follow upstream: `$t->ee( $t->ee( ..., 'html' ), 'js' )`
+  for text bootbox renders as HTML, or `Js::from()`.
+- The audit cannot see new text that is not yet wrapped. List what upstream
+  added to files that already use `__()`, and to new files that members reach:
+  here, two notification emails, the password policy dialog, and the lockout
+  messages. That came to 38 strings. Admin-only screens stay in English.
+- Six translations were orphaned because upstream removed or rewrote their text.
+  They were pruned by hand, keeping the four noun entries.
+
 ## Adding a language
 
 1. Add it to `locales` in `config/ixp_fe.php`.

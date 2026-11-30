@@ -36,7 +36,7 @@ use Illuminate\Support\Js;
     ?>
 
     <?= Former::actions(
-            Former::secondary_link( 'Password Policy' )->href("#")->class( "btn-password-policy" )->data_policy( Js::encode( $this->passwordPolicy ) ),
+            Former::secondary_link( __( 'Password Policy' ) )->href("#")->class( "btn-password-policy" )->data_policy( Js::encode( $this->passwordPolicy ) ),
             Former::primary_submit( 'Update Password' ),
     );
     ?>

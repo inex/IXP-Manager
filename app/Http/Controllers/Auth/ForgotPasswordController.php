@@ -125,7 +125,7 @@ class ForgotPasswordController extends Controller
      */
     protected function sendResetLinkResponse(): RedirectResponse
     {
-        AlertContainer::push( 'If your username exists on the system, then a password reset link has been sent to you.', Alert::INFO );
+        AlertContainer::push( __( 'If your username exists on the system, then a password reset link has been sent to you.' ), Alert::INFO );
         return redirect( route( 'login@showForm' ) );
     }
 
@@ -136,7 +136,7 @@ class ForgotPasswordController extends Controller
      */
     protected function sendResetLinkFailedResponse(): RedirectResponse
     {
-        AlertContainer::push( 'If your username exists on the system, then a password reset link has been sent to you.', Alert::INFO );
+        AlertContainer::push( __( 'If your username exists on the system, then a password reset link has been sent to you.' ), Alert::INFO );
         return redirect( route( 'login@showForm' ) );
     }
 

@@ -167,20 +167,20 @@ class User2FAController extends Controller
         // users in their customer account, they cannot reset 2FA of an account that is a member of multiple customers.
         if ( Auth::user()->isCustAdmin() ) {
             if ( $user->customers()->count() > 1 ) {
-                AlertContainer::push( "{$user->username} is associated with multiple customers - their 2FA can only be unlocked by support.", Alert::WARNING );
+                AlertContainer::push( __c( ':username is associated with multiple :customers - their 2FA can only be unlocked by support.', [ 'username' => $user->username ] ), Alert::WARNING );
                 return redirect()->route('user@list' );
             }
         }
 
         if ( !$user->user2FA ) {
-            AlertContainer::push( "This user does not have 2FA enabled", Alert::WARNING );
+            AlertContainer::push( __( 'This user does not have 2FA enabled' ), Alert::WARNING );
             return redirect()->route('user@list' );
         }
 
         $user->user2FA->resetLockoutState();
         Log::notice( "User 2FA lockout state reset by " . Auth::user()->username . " for " . $user->username );
 
-        AlertContainer::push( "2FA lockout state reset for {$user->username}.", Alert::SUCCESS );
+        AlertContainer::push( __( '2FA lockout state reset for :username.', [ 'username' => $user->username ] ), Alert::SUCCESS );
         return redirect( route('user@list' ) );
     }
 

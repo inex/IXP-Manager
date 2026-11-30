@@ -195,8 +195,8 @@ class LoginController extends Controller
             ? CarbonInterval::seconds( $seconds )->cascade()->forHumans( [ 'parts' => 1 ] )
             : CarbonInterval::minutes( ceil($seconds / 60) )->cascade()->forHumans( [ 'parts' => 1 ] );
 
-        $message = $wasAttempt ? "Invalid username or password. " : "";
-        $message .= "Your account is temporarily locked due to failed login attempts - try again in " . $fmtDuration . ".";
+        $message = $wasAttempt ? __( 'Invalid username or password.' ) . ' ' : '';
+        $message .= __( 'Your account is temporarily locked due to failed login attempts - try again in :duration.', [ 'duration' => $fmtDuration ] );
         AlertContainer::push( $message, Alert::DANGER );
         return redirect()->back()->withInput( $request->only('username') );
     }
@@ -212,7 +212,10 @@ class LoginController extends Controller
     protected function authenticated( Request $request, User $user )
     {
         if ($errors = $this->passwordPolicyErrors($request)) {
-            return $this->logout( $request, [ 'message' => "Your password no longer meets the password policy requirements. <a href='" . route("forgot-password@show-form") . "'>Reset your password to login</a>.<br />Reason: " . $errors->first(), 'class' => Alert::WARNING ] );
+            return $this->logout( $request, [ 'message' => __( 'Your password no longer meets the password policy requirements. :link.<br />Reason: :reason', [
+                'link'   => "<a href='" . route("forgot-password@show-form") . "'>" . __( 'Reset your password to login' ) . "</a>",
+                'reason' => $errors->first(),
+            ] ), 'class' => Alert::WARNING ] );
         }
 
         // Check if the user has Customer(s) linked

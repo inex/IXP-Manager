@@ -90,7 +90,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
                  <hr>
 
                  <div>
-                     <a class="btn-password-policy" href="#" data-policy="<?= $t->ee( Js::encode( $t->policy ), "attr" ) ?>">Show password policy</a>
+                     <a class="btn-password-policy" href="#" data-policy="<?= $t->ee( Js::encode( $t->policy ), "attr" ) ?>"><?= __( 'Show password policy' ) ?></a>
                  </div>
             </div>
             <?= Former::close() ?>

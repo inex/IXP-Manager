@@ -107,6 +107,17 @@ return [
     'not_in'                => 'La valeur sélectionnée pour :attribute est invalide.',
     'not_regex'             => 'Le format du champ :attribute est invalide.',
     'numeric'               => 'Le champ :attribute doit être un nombre.',
+
+    // Laravel's Password rule, which the password policy (config/password_policy.php)
+    // applies when a password is set or changed
+    'password'              => [
+        'letters'       => 'Le champ :attribute doit contenir au moins une lettre.',
+        'mixed'         => 'Le champ :attribute doit contenir au moins une majuscule et une minuscule.',
+        'numbers'       => 'Le champ :attribute doit contenir au moins un chiffre.',
+        'symbols'       => 'Le champ :attribute doit contenir au moins un symbole.',
+        'uncompromised' => 'Ce :attribute figure dans une fuite de données. Veuillez choisir un autre :attribute.',
+    ],
+
     'present'               => 'Le champ :attribute doit être présent.',
     'regex'                 => 'Le format du champ :attribute est invalide.',
     'required'              => 'Le champ :attribute est obligatoire.',
