@@ -35,7 +35,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Helpdesk Backend
+    | Default Grapher Backend
     |--------------------------------------------------------------------------
     |
     | Options are defined above in 'providers'

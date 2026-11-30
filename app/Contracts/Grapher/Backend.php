@@ -3,7 +3,7 @@
 namespace IXP\Contracts\Grapher;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -26,7 +26,7 @@ namespace IXP\Contracts\Grapher;
 use IXP\Services\Grapher\Graph;
 
  /**
-  * Helpdesk Contract - any concrete implementation of a Helpdesk provider must
+  * Grapher Backend - any concrete implementation of a grapher backend must
   * implement this interface
   *
   * @see        http://laravel.com/docs/5.0/contracts
