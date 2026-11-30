@@ -69,7 +69,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Contact wherePhone($value)
  * @method static Builder<static>|Contact wherePosition($value)
  * @method static Builder<static>|Contact whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class Contact extends Model
 {

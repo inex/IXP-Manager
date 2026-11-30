@@ -81,7 +81,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Vlan wherePeeringMatrix($value)
  * @method static Builder<static>|Vlan wherePrivate($value)
  * @method static Builder<static>|Vlan whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class Vlan extends Model
 {

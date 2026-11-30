@@ -105,7 +105,6 @@ use IXP\Models\User;
  * @method static Builder<static>|RouterAggregator whereType($value)
  * @method static Builder<static>|RouterAggregator whereUpdatedAt($value)
  * @method static Builder<static>|RouterAggregator whereVlanId($value)
- * @mixin \Eloquent
  */
 class RouterAggregator extends Router
 {

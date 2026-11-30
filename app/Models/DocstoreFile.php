@@ -73,7 +73,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|DocstoreFile wherePath($value)
  * @method static Builder<static>|DocstoreFile whereSha256($value)
  * @method static Builder<static>|DocstoreFile whereUpdatedAt($value)
- * @mixin Eloquent
  */
 
 class DocstoreFile extends Model

@@ -28,7 +28,6 @@ use Illuminate\Database\Eloquent\{
     Model,
     Relations\BelongsTo
 };
-use Eloquent;
 use Illuminate\Support\Carbon;
 
 /**
@@ -60,7 +59,6 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|ApiKey whereTokenIdentifier($value)
  * @method static Builder<static>|ApiKey whereUpdatedAt($value)
  * @method static Builder<static>|ApiKey whereUserId($value)
- * @mixin Eloquent
  */
 class ApiKey extends Model
 {

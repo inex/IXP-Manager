@@ -112,7 +112,6 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|TrafficDailyPhysInt whereYearMaxOutAt($value)
  * @method static Builder<static>|TrafficDailyPhysInt whereYearTotIn($value)
  * @method static Builder<static>|TrafficDailyPhysInt whereYearTotOut($value)
- * @mixin \Eloquent
  */
 class TrafficDailyPhysInt extends Model
 {

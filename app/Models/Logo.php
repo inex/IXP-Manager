@@ -57,7 +57,6 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Logo whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Logo whereUploadedBy($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Logo whereWidth($value)
- * @mixin \Eloquent
  */
 class Logo extends Model
 {

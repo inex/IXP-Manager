@@ -78,7 +78,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|PatchPanel wherePortPrefix($value)
  * @method static Builder<static>|PatchPanel whereUPosition($value)
  * @method static Builder<static>|PatchPanel whereUpdatedAt($value)
- * @mixin Eloquent
  */
 
 class PatchPanel extends Model

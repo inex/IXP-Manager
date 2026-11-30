@@ -75,7 +75,6 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyBillingDetail whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyBillingDetail whereVatNumber($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyBillingDetail whereVatRate($value)
- * @mixin \Eloquent
  */
 class CompanyBillingDetail extends Model
 {

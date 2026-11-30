@@ -107,7 +107,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Router whereType($value)
  * @method static Builder<static>|Router whereUpdatedAt($value)
  * @method static Builder<static>|Router whereVlanId($value)
- * @mixin \Eloquent
  */
 class Router extends Model
 {

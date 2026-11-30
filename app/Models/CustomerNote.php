@@ -54,7 +54,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|CustomerNote wherePrivate($value)
  * @method static Builder<static>|CustomerNote whereTitle($value)
  * @method static Builder<static>|CustomerNote whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class CustomerNote extends Model
 {

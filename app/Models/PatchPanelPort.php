@@ -112,7 +112,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|PatchPanelPort whereSwitchPortId($value)
  * @method static Builder<static>|PatchPanelPort whereTicketRef($value)
  * @method static Builder<static>|PatchPanelPort whereUpdatedAt($value)
- * @mixin Eloquent
+ *
  */
 
 class PatchPanelPort extends Model

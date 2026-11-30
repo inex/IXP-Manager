@@ -180,7 +180,6 @@ use Illuminate\Support\Collection;
  * @method static Builder<static>|CustomerAggregator whereStatus($value)
  * @method static Builder<static>|CustomerAggregator whereType($value)
  * @method static Builder<static>|CustomerAggregator whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class CustomerAggregator extends Customer
 {

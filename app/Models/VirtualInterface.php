@@ -72,7 +72,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|VirtualInterface whereName($value)
  * @method static Builder<static>|VirtualInterface whereTrunk($value)
  * @method static Builder<static>|VirtualInterface whereUpdatedAt($value)
- * @mixin Eloquent
  */
 class VirtualInterface extends Model
 {

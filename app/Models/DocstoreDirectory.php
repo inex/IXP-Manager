@@ -66,7 +66,6 @@ use Illuminate\Support\Facades\{
  * @method static Builder<static>|DocstoreDirectory whereName($value)
  * @method static Builder<static>|DocstoreDirectory whereParentDirId($value)
  * @method static Builder<static>|DocstoreDirectory whereUpdatedAt($value)
- * @mixin Eloquent
  */
 
 class DocstoreDirectory extends Model

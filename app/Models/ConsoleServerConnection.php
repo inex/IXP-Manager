@@ -65,7 +65,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|ConsoleServerConnection whereSpeed($value)
  * @method static Builder<static>|ConsoleServerConnection whereStopbits($value)
  * @method static Builder<static>|ConsoleServerConnection whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class ConsoleServerConnection extends Model
 {

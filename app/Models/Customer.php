@@ -184,7 +184,6 @@ use IXP\Exceptions\GeneralException as IXP_Exception;
  * @method static Builder<static>|Customer whereStatus($value)
  * @method static Builder<static>|Customer whereType($value)
  * @method static Builder<static>|Customer whereUpdatedAt($value)
- * @mixin Eloquent
  */
 class Customer extends Model
 {

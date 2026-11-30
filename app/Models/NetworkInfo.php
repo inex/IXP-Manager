@@ -58,7 +58,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|NetworkInfo whereRs2address($value)
  * @method static Builder<static>|NetworkInfo whereUpdatedAt($value)
  * @method static Builder<static>|NetworkInfo whereVlanid($value)
- * @mixin \Eloquent
  */
 class NetworkInfo extends Model
 {

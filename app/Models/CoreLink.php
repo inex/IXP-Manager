@@ -61,7 +61,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|CoreLink whereIpv4Subnet($value)
  * @method static Builder<static>|CoreLink whereIpv6Subnet($value)
  * @method static Builder<static>|CoreLink whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class CoreLink extends Model
 {

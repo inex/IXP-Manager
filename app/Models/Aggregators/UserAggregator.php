@@ -102,7 +102,6 @@ use IXP\Models\{
  * @method static Builder<static>|UserAggregator whereUid($value)
  * @method static Builder<static>|UserAggregator whereUpdatedAt($value)
  * @method static Builder<static>|UserAggregator whereUsername($value)
- * @mixin \Eloquent
  */
 class UserAggregator extends User
 {

@@ -51,7 +51,6 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|CustomerTag whereInternalOnly($value)
  * @method static Builder<static>|CustomerTag whereTag($value)
  * @method static Builder<static>|CustomerTag whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class CustomerTag extends Model
 {

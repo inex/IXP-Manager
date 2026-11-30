@@ -56,7 +56,6 @@ use Illuminate\Database\Eloquent\{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PeeringManager wherePeerid($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PeeringManager whereRejected($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PeeringManager whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class PeeringManager extends Model
 {

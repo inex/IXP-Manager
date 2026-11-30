@@ -47,7 +47,6 @@ use IXP\Models\PatchPanelPort;
  * @method static Builder<static>|PatchPanelPortAggregator newModelQuery()
  * @method static Builder<static>|PatchPanelPortAggregator newQuery()
  * @method static Builder<static>|PatchPanelPortAggregator query()
- * @mixin \Eloquent
  */
 class PatchPanelPortAggregator extends PatchPanelPort
 {

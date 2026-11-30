@@ -66,7 +66,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Infrastructure wherePeeringdbIxId($value)
  * @method static Builder<static>|Infrastructure whereShortname($value)
  * @method static Builder<static>|Infrastructure whereUpdatedAt($value)
- * @mixin Eloquent
  */
 class Infrastructure extends Model
 {

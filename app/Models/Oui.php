@@ -41,7 +41,6 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Oui whereOrganisation($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Oui whereOui($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Oui whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class Oui extends Model
 {

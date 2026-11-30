@@ -50,7 +50,6 @@ use Illuminate\Database\Eloquent\{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User2FA whereSecret($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User2FA whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|User2FA whereUserId($value)
- * @mixin \Eloquent
  */
 class User2FA extends Model
 {

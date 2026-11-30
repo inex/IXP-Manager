@@ -47,7 +47,6 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbAsn whereLastSeen($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbAsn whereProtocol($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbAsn whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class IrrdbAsn extends Model
 {

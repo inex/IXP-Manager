@@ -53,7 +53,6 @@ use IXP\Models\ContactGroup;
  * @method static Builder<static>|ContactGroupAggregator whereName($value)
  * @method static Builder<static>|ContactGroupAggregator whereType($value)
  * @method static Builder<static>|ContactGroupAggregator whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class ContactGroupAggregator extends ContactGroup
 {

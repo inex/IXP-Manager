@@ -47,7 +47,6 @@ use Illuminate\Database\Eloquent\{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IPv6Address whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IPv6Address whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IPv6Address whereVlanid($value)
- * @mixin \Eloquent
  */
 class IPv6Address extends Model
 {

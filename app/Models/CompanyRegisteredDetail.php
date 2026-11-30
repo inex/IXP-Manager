@@ -63,7 +63,6 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyRegisteredDetail whereRegisteredName($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyRegisteredDetail whereTownCity($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CompanyRegisteredDetail whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class CompanyRegisteredDetail extends Model
 {

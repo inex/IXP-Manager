@@ -74,7 +74,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|PhysicalInterface whereSwitchportid($value)
  * @method static Builder<static>|PhysicalInterface whereUpdatedAt($value)
  * @method static Builder<static>|PhysicalInterface whereVirtualinterfaceid($value)
- * @mixin Eloquent
  */
 class PhysicalInterface extends Model
 {

@@ -11,7 +11,6 @@ use IXP\Models\ApiKey;
  * @method static Builder<static>|ApiKeyAggregator newModelQuery()
  * @method static Builder<static>|ApiKeyAggregator newQuery()
  * @method static Builder<static>|ApiKeyAggregator query()
- * @mixin \Eloquent
  */
 class ApiKeyAggregator extends ApiKey
 {

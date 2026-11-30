@@ -73,7 +73,6 @@ use IXP\Exceptions\GeneralException;
  * @method static Builder<static>|VirtualInterfaceAggregator whereName($value)
  * @method static Builder<static>|VirtualInterfaceAggregator whereTrunk($value)
  * @method static Builder<static>|VirtualInterfaceAggregator whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class VirtualInterfaceAggregator extends VirtualInterface
 {

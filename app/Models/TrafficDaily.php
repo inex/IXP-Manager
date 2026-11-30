@@ -98,7 +98,6 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|TrafficDaily whereYearMaxOut($value)
  * @method static Builder<static>|TrafficDaily whereYearTotIn($value)
  * @method static Builder<static>|TrafficDaily whereYearTotOut($value)
- * @mixin \Eloquent
  */
 class TrafficDaily extends Model
 {

@@ -43,7 +43,6 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CustomerToCustomerTag whereCustomerId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CustomerToCustomerTag whereCustomerTagId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CustomerToCustomerTag whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class CustomerToCustomerTag extends Model
 {

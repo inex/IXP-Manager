@@ -47,7 +47,6 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BgpSessionData whereSrcipaddressid($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BgpSessionData whereTimestamp($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BgpSessionData whereVlan($value)
- * @mixin \Eloquent
  */
 class BgpSessionData extends Model
 {

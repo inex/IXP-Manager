@@ -61,7 +61,6 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|AtlasRun whereStartedAt($value)
  * @method static Builder<static>|AtlasRun whereUpdatedAt($value)
  * @method static Builder<static>|AtlasRun whereVlanId($value)
- * @mixin Eloquent
  */
 class AtlasRun extends Model
 {

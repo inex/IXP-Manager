@@ -30,7 +30,6 @@ use IXP\Exceptions\GeneralException as IXP_Exception;
  * @method static Builder<static>|BgpSessionDataAggregator whereSrcipaddressid($value)
  * @method static Builder<static>|BgpSessionDataAggregator whereTimestamp($value)
  * @method static Builder<static>|BgpSessionDataAggregator whereVlan($value)
- * @mixin \Eloquent
  */
 class BgpSessionDataAggregator extends BgpSessionData
 {

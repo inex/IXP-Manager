@@ -51,7 +51,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|IrrdbConfig whereNotes($value)
  * @method static Builder<static>|IrrdbConfig whereSource($value)
  * @method static Builder<static>|IrrdbConfig whereUpdatedAt($value)
- * @mixin \Eloquent
  */
 class IrrdbConfig extends Model
 {

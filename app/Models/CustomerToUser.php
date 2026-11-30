@@ -63,7 +63,6 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|CustomerToUser wherePrivs($value)
  * @method static Builder<static>|CustomerToUser whereUpdatedAt($value)
  * @method static Builder<static>|CustomerToUser whereUserId($value)
- * @mixin \Eloquent
  */
 class CustomerToUser extends Model
 {
