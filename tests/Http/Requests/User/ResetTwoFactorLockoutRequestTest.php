@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\Http\Requests\User;
 
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Request as RequestFacade;
@@ -31,10 +32,13 @@ use IXP\Http\Requests\User\ResetTwoFactorLockoutRequest;
 use IXP\Models\Customer;
 use IXP\Models\CustomerToUser;
 use IXP\Models\User;
+use Tests\Http\Requests\Trait\UsesFormRequest;
 use Tests\TestCase;
 
 class ResetTwoFactorLockoutRequestTest extends TestCase
 {
+    use UsesFormRequest;
+
     /**
      * Provide custom configuration early so 2FA routes are registered
      */
@@ -43,40 +47,64 @@ class ResetTwoFactorLockoutRequestTest extends TestCase
         $app['config']->set( [ 'google2fa.enabled' => true ] );
     }
 
-    public function testAuthorize(): void
+    public function testAuthorizeSuperUser(): void
     {
-        // no params here, auth user is superuser..
-        $request = new ResetTwoFactorLockoutRequest();
-        $request->setUserResolver( fn() => $this->getSuperUser() );
-        $this->assertTrue( $request->authorize() );
+        $request = $this->resolveFormRequest(ResetTwoFactorLockoutRequest::class, '2fa@reset-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], $this->getSuperUser());
+        $this->assertTrue($request->authorize());
+    }
 
-        // no params here, auth user is custuser..
-        $request = new ResetTwoFactorLockoutRequest();
-        $request->setUserResolver( fn() => $this->getCustUser() );
-        $this->assertFalse( $request->authorize() );
+    public function testAuthorizeNoCustUsers(): void
+    {
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
 
-        // no params here, auth user is null..
-        $request = new ResetTwoFactorLockoutRequest();
-        $request->setUserResolver( fn() => null );
-        $this->assertFalse( $request->authorize() );
+        $this->resolveFormRequest(ResetTwoFactorLockoutRequest::class, '2fa@reset-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], $this->getCustUser());
+    }
 
-        // custadmin, custuser in same organization
-        $request = $this->requestFor($this->getCustAdminUser(), $this->getCustUser());
-        $this->assertTrue( $request->authorize() );
+    public function testAuthorizeNoGuest(): void
+    {
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
 
-        // custadmin, custadmin in same organization
-        $anotherCustAdmin = $this->linkedToCustomer($this->anotherUser(), $this->getCustAdminUser()->customer, User::AUTH_CUSTADMIN);
-        $request = $this->requestFor($this->getCustAdminUser(), $anotherCustAdmin);
-        $this->assertTrue( $request->authorize() );
+        $this->resolveFormRequest(ResetTwoFactorLockoutRequest::class, '2fa@reset-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], null);
+    }
 
+    public function testAuthorizeCustAdminAndCustUserSameOrg(): void
+    {
+        $request = $this->resolveFormRequest(ResetTwoFactorLockoutRequest::class, '2fa@reset-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], $this->getCustAdminUser());
+        $this->assertTrue($request->authorize());
+    }
+
+    public function testAuthorizeCustAdminCannotResetSuperUser(): void
+    {
         // custadmin, superadmin in same organization
         $anotherSuperUser = $this->linkedToCustomer($this->anotherUser(), $this->getCustAdminUser()->customer, User::AUTH_SUPERUSER);
-        $request = $this->requestFor($this->getCustAdminUser(), $anotherSuperUser);
-        $this->assertFalse( $request->authorize() );
 
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
+
+        $this->resolveFormRequest(ResetTwoFactorLockoutRequest::class, '2fa@reset-lockout-state', [
+            'user' => $anotherSuperUser,
+        ], [], $this->getCustAdminUser());
+    }
+
+    public function testAuthorizeCustUsersDifferentOrg(): void
+    {
         // custadmin, custuser in different organization
-        $request = $this->requestFor($this->getCustAdminUser(), User::whereUsername('hecustuser')->first());
-        $this->assertFalse( $request->authorize() );
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
+
+        $this->resolveFormRequest(ResetTwoFactorLockoutRequest::class, '2fa@reset-lockout-state', [
+            'user' => User::whereUsername('hecustuser')->first(),
+        ], [], $this->getCustAdminUser());
     }
 
     private function anotherUser(): User
@@ -96,16 +124,4 @@ class ResetTwoFactorLockoutRequestTest extends TestCase
         return $user;
     }
 
-    private function requestFor( User $actor, User $subject ): ResetTwoFactorLockoutRequest
-    {
-        $route = ( new Route( 'POST', route('2fa@reset-lockout-state', ['user' => $subject->id] ) , [] ) )
-            ->bind( RequestFacade::create( route('2fa@reset-lockout-state', [ 'user' => $subject->id] ), 'POST' ) );
-        $route->setParameter( 'user', $subject );   // the bound model, as route model binding would give
-
-        $request = new ResetTwoFactorLockoutRequest();
-        $request->setUserResolver( fn() => $actor );
-        $request->setRouteResolver( fn() => $route );
-
-        return $request;
-    }
 }
