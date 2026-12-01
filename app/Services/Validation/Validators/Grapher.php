@@ -197,7 +197,7 @@ final class Grapher implements Validator
         if (file_exists(config_path() . '/grapher_trunks.php')) {
             $backend->info("Found grapher_trunks.php configuration file");
 
-            /** @var mixed $trunks - workaround, widen the type, decide later if we want to change psalms config type inspection */
+            /** @var mixed $trunks - psalm resolveConfigReturnTypes workaround */
             $trunks = config('grapher.backends.mrtg.trunks');
             if (is_array($trunks)) {
                 $numTrunks = count($trunks);

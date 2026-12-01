@@ -279,7 +279,7 @@ class StatisticsController extends Controller
      */
     public function trunk( ?string $trunk = null, string $category = Graph::CATEGORY_BITS ): RedirectResponse|View
     {
-        /** @var mixed $trunks - workaround, widen the type, decide later if we want to change psalms config type inspection */
+        /** @var mixed $trunks - psalm resolveConfigReturnTypes workaround */
         $trunks = config('grapher.backends.mrtg.trunks');
         if( !is_array( $trunks ) || !count( $trunks ) ) {
             AlertContainer::push(

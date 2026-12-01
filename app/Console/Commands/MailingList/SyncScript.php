@@ -72,7 +72,7 @@ class SyncScript extends MailingList
         }
         
         // do we have mailing lists defined?
-        /** @var mixed $lists - workaround, widen the type, decide later if we want to change psalms config type inspection */
+        /** @var mixed $lists - psalm resolveConfigReturnTypes workaround */
         $lists = config( 'mailinglists.lists' );
         if( !is_array( $lists ) || !count( $lists ) ) {
             $this->error( "No valid mailing lists defined in config/mailinglist.php" );
