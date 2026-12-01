@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,15 +23,13 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth;
-
-use IXP\Services\Grapher;
-use IXP\Services\Grapher\{Graph};
-
+use Illuminate\Support\Facades\Auth;
 use IXP\Models\{
     CoreBundle as CoreBundleModel,
     User
 };
+use IXP\Services\Grapher;
+use IXP\Services\Grapher\Graph;
 
 /**
  * Grapher -> Core Bundle Graph
@@ -46,31 +44,18 @@ use IXP\Models\{
 class CoreBundle extends Graph
 {
     /**
-     * CoreBundle to graph
-     *
-     * @var CoreBundleModel
-     */
-    private $cb = null;
-
-    /**
-     * Which side of the core bundle to show?
-     *
-     * @var string
-     */
-    private $side = 'a';
-
-    /**
      * Constructor
      *
      * @param Grapher           $grapher
-     * @param CoreBundleModel   $cb
-     * @param string            $side
-     *
+     * @param CoreBundleModel   $cb - Core bundle to graph
+     * @param string            $side - side of core bundle
      */
-    public function __construct( Grapher $grapher, CoreBundleModel $cb, string $side = 'a' )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private CoreBundleModel $cb,
+        private string $side = 'a'
+    ) {
         parent::__construct( $grapher );
-        $this->cb = $cb;
         $this->side = strtolower( $side );
     }
 

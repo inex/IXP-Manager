@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,13 +23,12 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth;
 
+use Illuminate\Support\Facades\Auth;
 use IXP\Models\{
     Location as LocationModel,
     User
 };
-
 use IXP\Services\Grapher;
 use IXP\Services\Grapher\{Graph};
 
@@ -47,8 +46,8 @@ class Location extends Graph
     /**
      * Constructor
      *
-     * @param Grapher       $grapher
-     * @param LocationModel $l
+     * @param   Grapher             $grapher
+     * @param   LocationModel       $location - location to graph
      */
     public function __construct(
         Grapher $grapher,
@@ -68,7 +67,7 @@ class Location extends Graph
     }
 
     /**
-     * Set the switch we should use
+     * Set the location we should use
      *
      * @param LocationModel $location
      *

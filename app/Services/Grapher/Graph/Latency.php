@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,20 +23,15 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Log;
-
 use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
-
-use IXP\Exceptions\Services\Grapher\{
-    ParameterException
-};
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use IXP\Exceptions\Services\Grapher\ParameterException;
 use IXP\Models\{
-    VlanInterface as VlanInterfaceModel,
-    User
+    User,
+    VlanInterface as VlanInterfaceModel
 };
-
 use IXP\Services\Grapher;
 use IXP\Services\Grapher\Graph;
 
@@ -107,13 +102,13 @@ class Latency extends Graph
      * Constructor
      *
      * @param   Grapher             $grapher
-     * @param   VlanInterfaceModel  $vli
+     * @param   VlanInterfaceModel  $vli - VLAN interface latency to graph
      *
      * @throws ParameterException
      */
     public function __construct(
         Grapher $grapher,
-        private VlanInterfaceModel $vli
+        private readonly VlanInterfaceModel $vli
     ) {
         parent::__construct( $grapher );
         $this->setPeriod( self::PERIOD_3HOURS );
