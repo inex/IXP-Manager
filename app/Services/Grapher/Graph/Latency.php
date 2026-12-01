@@ -51,32 +51,33 @@ class Latency extends Graph
     /**
      * Period of three hours for graphs
      */
-    public const PERIOD_3HOURS   = '3hours';
+    public const string PERIOD_3HOURS   = '3hours';
 
     /**
      * Period of thirty hours for graphs
      */
-    public const PERIOD_30HOURS  = '30hours';
+    public const string PERIOD_30HOURS  = '30hours';
 
     /**
      * Period of ten days for graphs
      */
-    public const PERIOD_10DAYS = '10days';
+    public const string PERIOD_10DAYS = '10days';
 
     /**
      * Period of one year for graphs
      */
-    public const PERIOD_1YEAR  = '1year';
+    public const string PERIOD_1YEAR  = '1year';
 
     /**
      * Default period
      */
-    public const PERIOD_DEFAULT  = self::PERIOD_3HOURS;
+    public const string PERIOD_DEFAULT  = self::PERIOD_3HOURS;
 
     /**
      * Array of valid periods for drill down graphs
+     * @var array<string, string>
      */
-    public const PERIODS = [
+    public const array PERIODS = [
         self::PERIOD_3HOURS     => "3hours",
         self::PERIOD_30HOURS    => "30hours",
         self::PERIOD_10DAYS     => "10days",
@@ -85,8 +86,9 @@ class Latency extends Graph
 
     /**
      * Array of valid periods for drill down graphs - descriptions
+     * @var array<string, string>
      */
-    public const PERIODS_DESC = [
+    public const array PERIODS_DESC = [
         self::PERIOD_3HOURS     => "3 hours",
         self::PERIOD_30HOURS    => "30 hours",
         self::PERIOD_10DAYS     => "10 days",
@@ -96,7 +98,7 @@ class Latency extends Graph
     /**
      * Default protocol for graphs
      */
-    public const PROTOCOL_DEFAULT = self::PROTOCOL_IPV4;
+    public const string PROTOCOL_DEFAULT = self::PROTOCOL_IPV4;
 
     /**
      * Constructor
@@ -118,7 +120,8 @@ class Latency extends Graph
      * Set the period we should use
      *
      * @param string $value
-     *
+     * @param Carbon|null $start
+     * @param Carbon|null $end
      * @return static Fluid interface
      *
      * @throws ParameterException
