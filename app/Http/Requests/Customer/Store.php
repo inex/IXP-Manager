@@ -50,10 +50,8 @@ class Store extends FormRequest
      */
     public function authorize(): bool
     {
-        /** @var User $us */
-        $us = Auth::getUser();
         // middleware ensures superuser access only so always authorised here:
-        return $us->isSuperUser();
+        return $this->user()->isSuperUser();
     }
 
     /**
@@ -68,7 +66,7 @@ class Store extends FormRequest
         $validateCommonDetails = [
             'name'                  => 'required|string|max:255',
             'type'                  => 'required|integer|in:' . implode( ',', array_keys( Customer::$CUST_TYPES_TEXT ) ),
-            'shortname'             => 'required|string|max:30|regex:/[a-z0-9]+/|unique:cust,shortname'. ( $this->cust ? ','. $this->cust->id : '' ),
+            'shortname'             => 'required|string|max:30|regex:/^[a-z0-9]+$/|unique:cust,shortname'. ( $this->cust ? ','. $this->cust->id : '' ),
             'corpwww'               => 'nullable|url|max:255',
             'datejoin'              => 'required|date',
             'dateleft'              => 'nullable|date',
@@ -93,7 +91,6 @@ class Store extends FormRequest
             'nocwww'                => 'nullable|url|max:255',
             'reseller'              => 'nullable|integer|exists:cust,id',
         ];
-
 
         return $this->type == Customer::TYPE_ASSOCIATE  ? $validateCommonDetails : array_merge( $validateCommonDetails, $validateOtherDetails ) ;
     }

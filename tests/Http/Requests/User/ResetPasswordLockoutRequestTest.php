@@ -24,24 +24,51 @@ declare(strict_types=1);
 
 namespace Tests\Http\Requests\User;
 
+use Illuminate\Auth\Access\AuthorizationException;
 use IXP\Http\Requests\User\ResetPasswordLockoutRequest;
+use Tests\Http\Requests\Trait\UsesFormRequest;
 use Tests\TestCase;
 
 class ResetPasswordLockoutRequestTest extends TestCase
 {
-    public function testAuthorize(): void
+    use UsesFormRequest;
+
+    public function testAuthorizeAllowsSuperuser(): void
     {
-        $request = new ResetPasswordLockoutRequest();
-        $request->setUserResolver( fn() => $this->getSuperUser() );
+        $request = $this->resolveFormRequest(ResetPasswordLockoutRequest::class, 'user@reset-password-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], $this->getSuperUser());
+
         $this->assertTrue( $request->authorize() );
+    }
 
-        $request->setUserResolver( fn() => $this->getCustAdminUser() );
-        $this->assertFalse( $request->authorize() );
+    public function testAuthorizeDeniesCustAdmin(): void
+    {
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
 
-        $request->setUserResolver( fn() => $this->getCustUser() );
-        $this->assertFalse( $request->authorize() );
+        $this->resolveFormRequest(ResetPasswordLockoutRequest::class, 'user@reset-password-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], $this->getCustAdminUser());
+    }
 
-        $request->setUserResolver( fn() => null );
-        $this->assertFalse( $request->authorize() );
+    public function testAuthorizeDeniesCustUser(): void
+    {
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
+
+        $this->resolveFormRequest(ResetPasswordLockoutRequest::class, 'user@reset-password-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], $this->getCustUser());
+    }
+
+    public function testAuthorizeDeniesGuest(): void
+    {
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This action is unauthorized.');
+
+        $this->resolveFormRequest(ResetPasswordLockoutRequest::class, 'user@reset-password-lockout-state', [
+            'user' => $this->getCustUser(),
+        ], [], null);
     }
 }
