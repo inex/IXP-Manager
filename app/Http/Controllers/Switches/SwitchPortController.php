@@ -647,7 +647,7 @@ class SwitchPortController extends EloquentController
         }
 
         foreach( $r->spid as $id ) {
-            /** @var int $id */
+            /** @var numeric-string $id */
             $sp = SwitchPort::findOrFail( $id );
             $sp->type = $r->type;
             $sp->save();
@@ -671,7 +671,7 @@ class SwitchPortController extends EloquentController
     {
         if( $r->spid ) {
             foreach( $r->spid as $id ) {
-                /** @var int $id */
+                /** @var numeric-string $id */
                 $sp = SwitchPort::findOrFail( $id );
                 $sp->active = $r->active ? 1 : 0;
                 $sp->save();
