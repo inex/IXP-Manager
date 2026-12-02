@@ -81,24 +81,6 @@ class LookingGlass extends Controller
     private $lg = null;
 
     /**
-     * The request object
-     *
-     * @var Request $request
-     */
-    private $request = null;
-
-    /**
-     * Constructor
-     *
-     * @param Request $request
-     */
-    public function __construct( Request $request )
-    {
-        // NB: Constructor happens before middleware...
-        $this->request = $request;
-    }
-
-    /**
      * Looking glass accessor
      *
      * @return LookingGlassContract
@@ -107,24 +89,8 @@ class LookingGlass extends Controller
      */
     private function lg(): LookingGlassContract
     {
-        if( $this->lg === null ) {
-            $this->lg = $this->request()->attributes->get('lg' );
-            // if there's no graph then the middleware went wrong... safety net:
-            if( $this->lg === null ) {
-                throw new LookingGlassGeneralException('Middleware could not load looking glass but did not throw a 404' );
-            }
-        }
-        return $this->lg;
-    }
-
-    /**
-     * Request accessor
-     *
-     * @return Request
-     */
-    private function request(): Request
-    {
-        return $this->request;
+        return request()->attributes->get('lg' ) ??
+            throw new LookingGlassGeneralException('Middleware could not load looking glass but did not throw a 404' );
     }
 
     /**
@@ -163,7 +129,7 @@ class LookingGlass extends Controller
         return view('services/lg/index' )->with( [
             'lg'            => false,
             'routers'       => RouterAggregator::forDropdown( $cust, $user ),
-            'tabRouters'    => RouterAggregator::forTab( $cust, $user )
+            'tabRouters'    => RouterAggregator::forTab( $cust, $user ),
         ] );
     }
 
@@ -250,7 +216,7 @@ class LookingGlass extends Controller
         $view = view('services/lg/routes' )->with([
             'content'   => json_decode($routes, false, 512, JSON_THROW_ON_ERROR),
             'source'    => 'table',
-            'name'      => $table
+            'name'      => $table,
         ]);
 
         return $this->addCommonParams( $view );
@@ -269,7 +235,7 @@ class LookingGlass extends Controller
             $view = view('services/lg/routes' )->with([
                 'content' => json_decode( $this->lg()->routesForProtocol( $protocol ), false, 512, JSON_THROW_ON_ERROR),
                 'source'  => 'protocol',
-                'name'    => $protocol
+                'name'    => $protocol,
             ]);
             return $this->addCommonParams( $view );
         } catch( \Exception $e ){
@@ -292,7 +258,7 @@ class LookingGlass extends Controller
         $view = view('services/lg/routes' )->with([
             'content'   => json_decode( $this->lg()->routesForExport( $protocol ), false, 512, JSON_THROW_ON_ERROR),
             'source'    => 'export to protocol',
-            'name'      => $protocol
+            'name'      => $protocol,
         ]);
         return $this->addCommonParams( $view );
     }
