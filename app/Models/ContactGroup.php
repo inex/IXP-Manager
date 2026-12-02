@@ -54,6 +54,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|ContactGroup whereName($value)
  * @method static Builder<static>|ContactGroup whereType($value)
  * @method static Builder<static>|ContactGroup whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class ContactGroup extends Model
 {

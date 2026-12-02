@@ -64,6 +64,7 @@ use IXP\Utils\FilenameFormatter;
  * @method static Builder<static>|PatchPanelPortFile whereUpdatedAt($value)
  * @method static Builder<static>|PatchPanelPortFile whereUploadedAt($value)
  * @method static Builder<static>|PatchPanelPortFile whereUploadedBy($value)
+ * @mixin Eloquent
  */
 
 class PatchPanelPortFile extends Model

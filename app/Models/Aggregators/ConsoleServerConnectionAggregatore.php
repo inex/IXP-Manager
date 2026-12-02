@@ -62,6 +62,7 @@ use IXP\Models\ConsoleServerConnection;
  * @method static Builder<static>|ConsoleServerConnectionAggregatore whereSpeed($value)
  * @method static Builder<static>|ConsoleServerConnectionAggregatore whereStopbits($value)
  * @method static Builder<static>|ConsoleServerConnectionAggregatore whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class ConsoleServerConnectionAggregatore extends ConsoleServerConnection
 {

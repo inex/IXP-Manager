@@ -56,6 +56,7 @@ use Illuminate\Database\Eloquent\{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AppPassword whereSalt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AppPassword whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|AppPassword whereUserId($value)
+ * @mixin \Eloquent
  */
 class AppPassword extends Model
 {

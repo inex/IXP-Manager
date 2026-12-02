@@ -46,6 +46,7 @@ use Illuminate\Database\Eloquent\{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CoreInterface whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CoreInterface wherePhysicalInterfaceId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|CoreInterface whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class CoreInterface extends Model
 {

@@ -49,6 +49,7 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SflowReceiver whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SflowReceiver whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|SflowReceiver whereVirtualInterfaceId($value)
+ * @mixin \Eloquent
  */
 class SflowReceiver extends Model
 {

@@ -68,6 +68,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Cabinet whereType($value)
  * @method static Builder<static>|Cabinet whereUCountsFrom($value)
  * @method static Builder<static>|Cabinet whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class Cabinet extends Model
 {

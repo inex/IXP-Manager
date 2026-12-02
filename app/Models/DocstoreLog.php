@@ -56,6 +56,7 @@ use Illuminate\Support\Facades\DB;
  * @method static Builder<static>|DocstoreLog whereDownloadedBy($value)
  * @method static Builder<static>|DocstoreLog whereId($value)
  * @method static Builder<static>|DocstoreLog whereUpdatedAt($value)
+ * @mixin Eloquent
  */
 class DocstoreLog extends Model
 {

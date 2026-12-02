@@ -74,6 +74,7 @@ use Illuminate\Support\{
  * @method static Builder<static>|AtlasProbe whereUpdatedAt($value)
  * @method static Builder<static>|AtlasProbe whereV4Enabled($value)
  * @method static Builder<static>|AtlasProbe whereV6Enabled($value)
+ * @mixin Eloquent
  */
 class AtlasProbe extends Model
 {

@@ -54,6 +54,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|UserRememberToken whereToken($value)
  * @method static Builder<static>|UserRememberToken whereUpdatedAt($value)
  * @method static Builder<static>|UserRememberToken whereUserId($value)
+ * @mixin \Eloquent
  */
 class UserRememberToken extends Model
 {

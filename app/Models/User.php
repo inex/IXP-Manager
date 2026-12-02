@@ -117,6 +117,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|User whereUid($value)
  * @method static Builder<static>|User whereUpdatedAt($value)
  * @method static Builder<static>|User whereUsername($value)
+ * @mixin Eloquent
  */
 class User extends Model implements AuthenticatableContract, CanResetPasswordContract
 {

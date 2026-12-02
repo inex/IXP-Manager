@@ -39,6 +39,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Asn whereClass($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Asn whereCountryCode($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Asn whereName($value)
+ * @mixin \Eloquent
  */
 class Asn extends Model
 {

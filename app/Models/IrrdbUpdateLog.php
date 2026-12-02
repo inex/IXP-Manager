@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbUpdateLog wherePrefixV4($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbUpdateLog wherePrefixV6($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbUpdateLog whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class IrrdbUpdateLog extends Model
 {

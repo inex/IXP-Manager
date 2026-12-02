@@ -62,6 +62,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|PatchPanelPortHistoryFile whereUpdatedAt($value)
  * @method static Builder<static>|PatchPanelPortHistoryFile whereUploadedAt($value)
  * @method static Builder<static>|PatchPanelPortHistoryFile whereUploadedBy($value)
+ * @mixin Eloquent
  */
 
 class PatchPanelPortHistoryFile extends Model

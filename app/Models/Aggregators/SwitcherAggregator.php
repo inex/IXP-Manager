@@ -98,6 +98,7 @@ use IXP\Models\SwitchPort;
  * @method static Builder<static>|SwitcherAggregator whereSnmppasswd($value)
  * @method static Builder<static>|SwitcherAggregator whereUpdatedAt($value)
  * @method static Builder<static>|SwitcherAggregator whereVendorid($value)
+ * @mixin \Eloquent
  */
 class SwitcherAggregator extends Switcher
 {

@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|SwitchPortAggregator newModelQuery()
  * @method static Builder<static>|SwitchPortAggregator newQuery()
  * @method static Builder<static>|SwitchPortAggregator query()
+ * @mixin \Eloquent
  */
 class SwitchPortAggregator extends Model
 {

@@ -100,6 +100,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|VlanInterface whereUpdatedAt($value)
  * @method static Builder<static>|VlanInterface whereVirtualinterfaceid($value)
  * @method static Builder<static>|VlanInterface whereVlanid($value)
+ * @mixin Eloquent
  */
 class VlanInterface extends Model
 {

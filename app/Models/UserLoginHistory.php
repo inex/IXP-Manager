@@ -53,6 +53,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|UserLoginHistory whereUpdatedAt($value)
  * @method static Builder<static>|UserLoginHistory whereUserId($value)
  * @method static Builder<static>|UserLoginHistory whereVia($value)
+ * @mixin \Eloquent
  */
 class UserLoginHistory extends Model
 {

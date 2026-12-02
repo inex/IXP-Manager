@@ -73,6 +73,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Location whereShortname($value)
  * @method static Builder<static>|Location whereTag($value)
  * @method static Builder<static>|Location whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class Location extends Model
 {

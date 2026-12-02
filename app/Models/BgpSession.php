@@ -49,5 +49,6 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BgpSession whereSource($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BgpSession whereSrcipaddressid($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|BgpSession whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class BgpSession extends Model{}

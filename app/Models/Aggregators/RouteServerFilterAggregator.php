@@ -68,6 +68,7 @@ use IXP\Models\RouteServerFilterProd;
  * @method static Builder<static>|RouteServerFilterAggregator whereReceivedPrefix($value)
  * @method static Builder<static>|RouteServerFilterAggregator whereUpdatedAt($value)
  * @method static Builder<static>|RouteServerFilterAggregator whereVlanId($value)
+ * @mixin \Eloquent
  */
 class RouteServerFilterAggregator extends RouteServerFilter
 {

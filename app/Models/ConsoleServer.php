@@ -64,6 +64,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|ConsoleServer whereSerialNumber($value)
  * @method static Builder<static>|ConsoleServer whereUpdatedAt($value)
  * @method static Builder<static>|ConsoleServer whereVendorId($value)
+ * @mixin \Eloquent
  */
 class ConsoleServer extends Model
 {

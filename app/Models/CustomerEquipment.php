@@ -52,6 +52,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|CustomerEquipment whereId($value)
  * @method static Builder<static>|CustomerEquipment whereName($value)
  * @method static Builder<static>|CustomerEquipment whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class CustomerEquipment extends Model
 {

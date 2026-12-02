@@ -52,6 +52,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Layer2Address whereMac($value)
  * @method static Builder<static>|Layer2Address whereUpdatedAt($value)
  * @method static Builder<static>|Layer2Address whereVlanInterfaceId($value)
+ * @mixin \Eloquent
  */
 class Layer2Address extends Model
 {

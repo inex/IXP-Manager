@@ -113,6 +113,7 @@ use \OSS_SNMP\MIBS\Iface as SNMPIface;
  * @method static Builder<static>|Switcher whereSnmppasswd($value)
  * @method static Builder<static>|Switcher whereUpdatedAt($value)
  * @method static Builder<static>|Switcher whereVendorid($value)
+ * @mixin \Eloquent
  */
 class Switcher extends Model
 {

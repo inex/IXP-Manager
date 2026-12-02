@@ -55,6 +55,7 @@ use IXP\Traits\Observable;
  * @method static Builder<static>|Vendor whereName($value)
  * @method static Builder<static>|Vendor whereShortname($value)
  * @method static Builder<static>|Vendor whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class Vendor extends Model
 {

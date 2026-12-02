@@ -39,6 +39,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TaskLastRun whereLastRunAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TaskLastRun whereParameters($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|TaskLastRun whereTaskKey($value)
+ * @mixin \Eloquent
  */
 class TaskLastRun extends Model
 {

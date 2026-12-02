@@ -70,6 +70,7 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|AtlasMeasurement whereId($value)
  * @method static Builder<static>|AtlasMeasurement whereRunId($value)
  * @method static Builder<static>|AtlasMeasurement whereUpdatedAt($value)
+ * @mixin Eloquent
  */
 
 class AtlasMeasurement extends Model

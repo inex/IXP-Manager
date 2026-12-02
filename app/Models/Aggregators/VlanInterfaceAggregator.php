@@ -98,6 +98,7 @@ use IXP\Models\{Customer, PhysicalInterface, Router, Vlan, VlanInterface};
  * @method static Builder<static>|VlanInterfaceAggregator whereUpdatedAt($value)
  * @method static Builder<static>|VlanInterfaceAggregator whereVirtualinterfaceid($value)
  * @method static Builder<static>|VlanInterfaceAggregator whereVlanid($value)
+ * @mixin \Eloquent
  */
 class VlanInterfaceAggregator extends VlanInterface
 {

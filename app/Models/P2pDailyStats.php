@@ -63,6 +63,7 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|P2pDailyStats whereIpv6TotalOut($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|P2pDailyStats wherePeerId($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|P2pDailyStats whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class P2pDailyStats extends Model
 {

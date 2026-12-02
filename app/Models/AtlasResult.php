@@ -50,6 +50,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|AtlasResult wherePath($value)
  * @method static Builder<static>|AtlasResult whereRouting($value)
  * @method static Builder<static>|AtlasResult whereUpdatedAt($value)
+ * @mixin Eloquent
  */
 
 class AtlasResult extends Model

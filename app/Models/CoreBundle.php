@@ -70,6 +70,7 @@ use OSS_SNMP\MIBS\Iface;
  * @method static Builder<static>|CoreBundle whereStp($value)
  * @method static Builder<static>|CoreBundle whereType($value)
  * @method static Builder<static>|CoreBundle whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class CoreBundle extends Model
 {

@@ -114,6 +114,7 @@ use \IXP\Models\TrafficDailyPhysInt;
  * @method static Builder<static>|TrafficDailyPhysIntAggregator whereYearMaxOutAt($value)
  * @method static Builder<static>|TrafficDailyPhysIntAggregator whereYearTotIn($value)
  * @method static Builder<static>|TrafficDailyPhysIntAggregator whereYearTotOut($value)
+ * @mixin \Eloquent
  */
 class TrafficDailyPhysIntAggregator extends TrafficDailyPhysInt
 {

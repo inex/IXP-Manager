@@ -80,6 +80,7 @@ use IXP\Models\{
  * @method static Builder<static>|VlanAggregator wherePeeringMatrix($value)
  * @method static Builder<static>|VlanAggregator wherePrivate($value)
  * @method static Builder<static>|VlanAggregator whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class VlanAggregator extends Vlan
 {

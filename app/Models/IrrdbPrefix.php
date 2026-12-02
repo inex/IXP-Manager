@@ -51,6 +51,7 @@ use Illuminate\Database\Eloquent\{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbPrefix wherePrefix($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbPrefix whereProtocol($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IrrdbPrefix whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class IrrdbPrefix extends Model
 {

@@ -68,6 +68,7 @@ use IXP\Traits\Observable;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RouteServerFilterProd whereReceivedPrefix($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RouteServerFilterProd whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|RouteServerFilterProd whereVlanId($value)
+ * @mixin \Eloquent
  */
 class RouteServerFilterProd extends RouteServerFilter
 {

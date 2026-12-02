@@ -97,6 +97,7 @@ use OSS_SNMP\SNMP;
  * @method static Builder<static>|SwitchPort whereSwitchid($value)
  * @method static Builder<static>|SwitchPort whereType($value)
  * @method static Builder<static>|SwitchPort whereUpdatedAt($value)
+ * @mixin \Eloquent
  */
 class SwitchPort extends Model
 {

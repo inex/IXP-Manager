@@ -53,6 +53,7 @@ use Illuminate\Database\Eloquent\Builder;
  * @method static Builder<static>|Log whereModels($value)
  * @method static Builder<static>|Log whereUpdatedAt($value)
  * @method static Builder<static>|Log whereUserId($value)
+ * @mixin \Eloquent
  */
 class Log extends Model
 {

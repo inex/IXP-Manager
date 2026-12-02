@@ -44,6 +44,7 @@ use Illuminate\Database\Eloquent\Builder;
  * @method static Builder<static>|CustomerToUserAggregator newModelQuery()
  * @method static Builder<static>|CustomerToUserAggregator newQuery()
  * @method static Builder<static>|CustomerToUserAggregator query()
+ * @mixin \Eloquent
  */
 class CustomerToUserAggregator extends CustomerToUser
 {

@@ -50,6 +50,7 @@ use Illuminate\Database\Eloquent\{
  * @method static Builder<static>|MacAddress whereMac($value)
  * @method static Builder<static>|MacAddress whereUpdatedAt($value)
  * @method static Builder<static>|MacAddress whereVirtualinterfaceid($value)
+ * @mixin \Eloquent
  */
 class MacAddress extends Model
 {

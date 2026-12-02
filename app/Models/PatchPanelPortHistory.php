@@ -95,6 +95,7 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|PatchPanelPortHistory whereSwitchport($value)
  * @method static Builder<static>|PatchPanelPortHistory whereTicketRef($value)
  * @method static Builder<static>|PatchPanelPortHistory whereUpdatedAt($value)
+ * @mixin Eloquent
  */
 
 class PatchPanelPortHistory extends Model
