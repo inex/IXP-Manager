@@ -130,6 +130,7 @@ class Kernel extends HttpKernel
 
         'lookingglass' => [
             'web',
+            '2fa',
             Middleware\ControllerEnabled::class,
             Middleware\Services\LookingGlass::class,
         ],
