@@ -80,6 +80,7 @@ abstract class Graph
 
     /**
      * Array of valid periods for drill down graphs
+     * @var array<string, string>
      */
     public const array PERIODS = [
         self::PERIOD_DAY     => self::PERIOD_DAY,
@@ -90,6 +91,7 @@ abstract class Graph
 
     /**
      * Array of valid periods for drill down graphs
+     * @var array<string, string>
      */
     public const array PERIODS_EXTENDED = [
         self::PERIOD_DAY     => self::PERIOD_DAY,
@@ -101,6 +103,7 @@ abstract class Graph
 
     /**
      * Array of valid periods for drill down graphs
+     * @var array<string, string>
      */
     public const array PERIOD_DESCS = [
         self::PERIOD_DAY     => 'Day',
@@ -111,6 +114,7 @@ abstract class Graph
 
     /**
      * Array of valid periods for drill down graphs
+     * @var array<string, string>
      */
     public const array PERIOD_DESCS_EXTENDED = [
         self::PERIOD_DAY     => 'Day',
@@ -152,6 +156,7 @@ abstract class Graph
 
     /**
      * Array of valid categories for graphs
+     * @var array<string, string>
      */
     public const array CATEGORIES = [
         self::CATEGORY_BITS       => self::CATEGORY_BITS,
