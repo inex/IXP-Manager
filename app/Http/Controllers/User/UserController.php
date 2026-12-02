@@ -496,7 +496,7 @@ class UserController extends Controller
         $u->appPasswords()->delete();
         
         // preserve and delete logs
-        foreach( \IXP\Models\Log::whereUserId( $u->id )->orderBy( 'id', 'ASC' )->get() as $l ) {
+        foreach( \IXP\Models\Log::whereUserId( $u->id )->orderBy( 'id', 'asc' )->get() as $l ) {
             Log::info( "[USER DEL - PRESERVING LOG {$l->id}] {$l->model}:{$l->model_id}:{$l->action} ::: {$l->message} ::: " . json_encode( $l->models ) . " ::: {$l->created_at->format('Y-m-d H:i:s')} :::ENDS:::" );
             $l->delete();
         }
