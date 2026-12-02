@@ -82,7 +82,7 @@ class RouterBgpSessionsDiagnosticSuite extends DiagnosticSuite
     {
         foreach( $this->routers as $router ) {
 
-            if( $router->hasApi() ) {
+            if( $router->api_type !== Router::API_TYPE_NONE ) {
 
                 try {
                     $this->lg[$router->handle] = App::make( LookingGlassService::class )->forRouter( $router );
