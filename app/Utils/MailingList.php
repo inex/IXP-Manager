@@ -74,9 +74,7 @@ class MailingList
      *
      * @param bool $subscribed
      *
-     * @return array
-     *
-     * @psalm-return array<int, lowercase-string>
+     * @return array<int, lowercase-string>
      */
     public function getSubscriberEmails( bool $subscribed = true ): array
     {
