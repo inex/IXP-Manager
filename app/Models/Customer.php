@@ -402,7 +402,7 @@ class Customer extends Model
     /**
      * Get the virtual interfaces for the customer
      *
-     * @psalm-return HasManyThrough<VlanInterface, VirtualInterface, self>
+     * @return HasManyThrough<VlanInterface, VirtualInterface, self>
      */
     public function vlanInterfaces(): HasManyThrough
     {
@@ -786,11 +786,9 @@ class Customer extends Model
      *
      * @param Builder $query
      *
-     * @return Builder
-     *
-     * @psalm-return Builder<Model>
+     * @return Builder<Model>
      */
-    public function scopeCurrent( Builder $query): Builder
+    public function scopeCurrent( Builder $query ): Builder
     {
         return $query->whereRaw( self::SQL_CUST_CURRENT );
     }
@@ -824,9 +822,7 @@ class Customer extends Model
      *
      * @param Builder $query
      *
-     * @return Builder
-     *
-     * @psalm-return Builder<Model>
+     * @return Builder<Model>
      */
     public function scopeActive( Builder $query ): Builder
     {
@@ -1219,7 +1215,7 @@ class Customer extends Model
      * @param int $cust
      * @param int $protocol
      *
-     * @psalm-return \Illuminate\Database\Eloquent\Collection<int, Model>
+     * @return \Illuminate\Database\Eloquent\Collection<int, Model>
      */
     public function scopeAddressesForVlan( $query, int $vlanid, int $cust, int $protocol ): \Illuminate\Database\Eloquent\Collection
     {

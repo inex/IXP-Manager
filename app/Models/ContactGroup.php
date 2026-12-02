@@ -86,7 +86,7 @@ class ContactGroup extends Model
     ];
 
     /**
-     * @psalm-return BelongsToMany<Contact, self>
+     * @return BelongsToMany<Contact, self>
      */
     public function contacts(): BelongsToMany
     {
