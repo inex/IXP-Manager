@@ -109,7 +109,5 @@
         "platform": {
             "php": "8.4.11"
         }
-    },
-   "minimum-stability": "beta",
-   "prefer-stable": true
+    }
 }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "21dcc08186ebf0bf459cd6e7cad0423b",
+    "content-hash": "5794f650cc88d82ee86ca69d834bf395",
     "packages": [
         {
             "name": "anahkiasen/former",
@@ -13933,9 +13933,9 @@
         }
     ],
     "aliases": [],
-    "minimum-stability": "beta",
+    "minimum-stability": "stable",
     "stability-flags": {},
-    "prefer-stable": true,
+    "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.4",
