@@ -80,11 +80,11 @@ class ConcurrentJobRunnerTest extends TestCase
             $failureInOrder[] = [$taskKey, $throwable];
         });
 
-        // is this racey? mm, perhaps. the exception could take
+        // the failing task finishes first and counts towards progress, so the slow task completes at 100%
         $this->assertCount(1, $resultsInCompletionOrder);
         $this->assertEquals(0, $resultsInCompletionOrder[0][0]);
         $this->assertEquals(3, $resultsInCompletionOrder[0][1]);
-        $this->assertEquals(50.0, $resultsInCompletionOrder[0][2]);
+        $this->assertEquals(100.0, $resultsInCompletionOrder[0][2]);
 
         $this->assertCount(1, $failureInOrder);
         $this->assertEquals(1, $failureInOrder[0][0]);

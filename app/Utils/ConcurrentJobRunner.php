@@ -29,6 +29,7 @@ use Illuminate\Process\Exceptions\ProcessTimedOutException;
 use Illuminate\Process\InvokedProcess;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Str;
 use Laravel\SerializableClosure\SerializableClosure;
@@ -76,27 +77,21 @@ class ConcurrentJobRunner
     public function run(\Closure|array $tasks, ?\Closure $onTaskComplete = null, ?\Closure $onTaskTimeout = null, ?\Closure $onTaskError = null): array
     {
         $tasks = Arr::wrap($tasks);
-        $totalTasks = count($tasks);
         $artisanCommand = Application::formatCommandString('invoke-serialized-closure');
 
-        // Keys of completed tasks go here:
-        $completedTaskKeys = [];
-
-        // Results of a task go here (keyed by task key)
-        $finalResults = [];
+        // Tracks finished tasks, results, and each task's envelope signing key
+        $state = new ConcurrentJobRunState( array_keys( $tasks ) );
 
         // Build our pending processes. We don't use Pool here because we need
         // direct access to the InvokedProcesses to monitor if they're still running.
         // Each task gets its own key, used by the child to HMAC-sign its result envelope.
-        $envelopeKeys = [];
         $pendingProcesses = [];
         foreach( $tasks as $key => $task ) {
-            $envelopeKeys[ $key ] = bin2hex( random_bytes( 32 ) );
             $pendingProcesses[ $key ] = Process::timeout( $this->timeout )
                 ->command( $artisanCommand )
                 ->path( base_path() )
                 ->env( [
-                    'LARAVEL_CONCURRENCY_HMAC_KEY' => $envelopeKeys[ $key ],
+                    'LARAVEL_CONCURRENCY_HMAC_KEY' => $state->envelopeKey( $key ),
                     'LARAVEL_INVOKABLE_CLOSURE'    => base64_encode(
                         serialize( new SerializableClosure( $task ) )
                     ),
@@ -113,37 +108,8 @@ class ConcurrentJobRunner
                     $process->ensureNotTimedOut();
 
                     // Check if it's not running and we haven't handled it yet
-                    if (!$process->running() && !in_array($key, $completedTaskKeys)) {
-                        $completedTaskKeys[] = $key;
-
-                        // Safely extract and unserialize the closure return value
-                        $cmdJsonOutput = $this->processOutput($process, $envelopeKeys[$key]);
-
-                        if (! $cmdJsonOutput['successful']) {
-                            $exception = new $cmdJsonOutput['exception'](
-                                ...(! empty(array_filter($cmdJsonOutput['parameters']))
-                                ? $cmdJsonOutput['parameters']
-                                : [$cmdJsonOutput['message']])
-                            );
-                            \Log::error("An unhandled exception was raised while processing concurrent jobs - tasks should ensure they catch their own exceptions");
-                            if ($onTaskError) {
-                                $onTaskError($key, $exception);
-                            }
-                            continue;
-                        }
-
-                        // success is true, so result is serialized
-                        $taskOutput = unserialize($cmdJsonOutput['result']);
-
-                        $finalResults[$key] = $taskOutput;
-
-                        // Calculate real-time progress percentage
-                        $progress = round((count($completedTaskKeys) / $totalTasks) * 100);
-
-                        // Fire the optional feedback callback dynamically
-                        if ($onTaskComplete) {
-                            $onTaskComplete($key, $taskOutput, $progress);
-                        }
+                    if (!$process->running() && !$state->isFinished($key)) {
+                        $this->handleFinishedTask( $state, $key, $process, $onTaskComplete, $onTaskError );
                     }
                 }
 
@@ -152,37 +118,14 @@ class ConcurrentJobRunner
 
             // Final pass in case we missed any tasks that stopped
             foreach ($invokedProcesses as $key => $process) {
-                if (!in_array($key, $completedTaskKeys)) {
-                    $cmdJsonOutput = $this->processOutput($process, $envelopeKeys[$key]);
-
-                    if (! $cmdJsonOutput['successful']) {
-                        $exception = new $cmdJsonOutput['exception'](
-                            ...(! empty(array_filter($cmdJsonOutput['parameters']))
-                            ? $cmdJsonOutput['parameters']
-                            : [$cmdJsonOutput['message']])
-                        );
-                        \Log::error("An unhandled exception was raised while processing concurrent jobs - tasks should ensure they catch their own exceptions");
-                        if ($onTaskError) {
-                            $onTaskError($key, $exception);
-                        }
-                        continue;
-                    }
-
-                    // success is true, so result is serialized
-                    $taskOutput = unserialize($cmdJsonOutput['result']);
-
-                    $finalResults[$key] = $taskOutput;
-
-                    if ($onTaskComplete) {
-                        $progress = round((count($finalResults) / $totalTasks) * 100);
-                        $onTaskComplete($key, $taskOutput, $progress);
-                    }
+                if (!$state->isFinished($key)) {
+                    $this->handleFinishedTask( $state, $key, $process, $onTaskComplete, $onTaskError );
                 }
             }
 
         } catch (ProcessTimedOutException $e) {
             foreach ($invokedProcesses as $key => $process) {
-                if (!in_array($key, $completedTaskKeys)) {
+                if (!$state->isFinished($key)) {
                     if ($onTaskTimeout) {
                         $onTaskTimeout($key);
                     }
@@ -190,7 +133,41 @@ class ConcurrentJobRunner
             }
         }
 
-        return $finalResults;
+        return $state->results();
+    }
+
+    /**
+     * Handle a task whose process has stopped: mark it finished, then report its
+     * result via $onTaskComplete or its exception via $onTaskError.
+     */
+    private function handleFinishedTask( ConcurrentJobRunState $state, int|string $key, InvokedProcess $process, ?\Closure $onTaskComplete, ?\Closure $onTaskError ): void
+    {
+        $state->markFinished( $key );
+
+        // Safely extract and unserialize the closure return value
+        $cmdJsonOutput = $this->processOutput( $process, $state->envelopeKey( $key ) );
+
+        if( !$cmdJsonOutput[ 'successful' ] ) {
+            $exception = new $cmdJsonOutput[ 'exception' ](
+                ...( !empty( array_filter( $cmdJsonOutput[ 'parameters' ] ) )
+                ? $cmdJsonOutput[ 'parameters' ]
+                : [ $cmdJsonOutput[ 'message' ] ] )
+            );
+            Log::error( "An unhandled exception was raised while processing concurrent jobs - tasks should ensure they catch their own exceptions" );
+            if( $onTaskError ) {
+                $onTaskError( $key, $exception );
+            }
+            return;
+        }
+
+        // success is true, so result is serialized
+        $taskOutput = unserialize( $cmdJsonOutput[ 'result' ] );
+
+        $state->recordResult( $key, $taskOutput );
+
+        if( $onTaskComplete ) {
+            $onTaskComplete( $key, $taskOutput, $state->progress() );
+        }
     }
 
     /**
