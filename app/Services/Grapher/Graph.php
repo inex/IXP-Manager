@@ -1040,7 +1040,7 @@ abstract class Graph
      * If you want to force an exception in such cases, use setProtocol()
      *
      * @param string|null $value The user input value
-     * @return string verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
     public static function processParameterRealProtocol( ?string $value = null ): string
     {
