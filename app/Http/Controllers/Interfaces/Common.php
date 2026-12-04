@@ -381,7 +381,9 @@ abstract class Common extends Controller
             $physicalInterface = [];
             $coreInterface = [];
             foreach( $virtualInterfaces as $side => $virtualInterface ) {
-                $switchPort[$side] = SwitchPort::find( $coreLinkDetail[ "hidden-sp-$side" ] );
+                /** @var numeric-string $spId */
+                $spId = $coreLinkDetail[ "hidden-sp-$side" ];
+                $switchPort[$side] = SwitchPort::find( $spId );
                 if( !$switchPort[$side] ) {
                     return Redirect::back()->withInput( $request->all() );
                 }

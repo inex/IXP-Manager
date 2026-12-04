@@ -138,7 +138,7 @@ class PatchPanelPortHistory extends Model
     /**
      * Get the Patch Panel Port that owns this patch panel port history
      *
-     * @return BelongsTo<PatchPanelPort, PatchPanelPortHistory>
+     * @return BelongsTo<PatchPanelPort, self>
      */
     public function patchPanelPort(): BelongsTo
     {
@@ -148,7 +148,7 @@ class PatchPanelPortHistory extends Model
     /**
      * Get the patch panel port history files for this patch panel port history
      *
-     * @return HasMany<PatchPanelPortHistoryFile, PatchPanelPortHistory>
+     * @return HasMany<PatchPanelPortHistoryFile, self>
      */
     public function patchPanelPortHistoryFiles(): HasMany
     {

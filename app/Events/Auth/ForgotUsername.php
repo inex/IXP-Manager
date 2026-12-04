@@ -39,6 +39,9 @@ class ForgotUsername
 {
     use SerializesModels;
 
+    /**
+     * @param Collection<int, \IXP\Models\User> $users
+     */
     public function __construct(
         public readonly Collection $users,
         public readonly string $email

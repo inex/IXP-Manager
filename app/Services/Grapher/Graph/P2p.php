@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,15 +23,14 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Log;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use IXP\Models\{
     User,
     VlanInterface as VlanInterfaceModel
 };
-
 use IXP\Services\Grapher;
-use IXP\Services\Grapher\{Graph};
+use IXP\Services\Grapher\Graph;
 
 /**
  * Grapher -> P2P Graph
@@ -46,26 +45,16 @@ use IXP\Services\Grapher\{Graph};
 class P2p extends Graph
 {
     /**
-     * Source VlanInterface to graph
+     * @param Grapher            $grapher
+     * @param VlanInterfaceModel $svli - source VLAN interface to graph
+     * @param VlanInterfaceModel $dvli - destination VLAN interface to graph
      */
-    private VlanInterfaceModel $svli;
-
-    /**
-     * Destination VlanInterface to graph
-     */
-    private VlanInterfaceModel $dvli;
-
-    /**
-     * Constructor
-     *
-     * @param Grapher $grapher
-     * @param VlanInterfaceModel $svli
-     * @param VlanInterfaceModel $dvli
-     */
-    public function __construct( Grapher $grapher, VlanInterfaceModel $svli, VlanInterfaceModel $dvli ) {
+    public function __construct(
+        Grapher $grapher,
+        private VlanInterfaceModel $svli,
+        private VlanInterfaceModel $dvli
+    ) {
         parent::__construct( $grapher );
-        $this->svli = $svli;
-        $this->dvli = $dvli;
     }
 
     /**

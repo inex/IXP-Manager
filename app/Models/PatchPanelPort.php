@@ -304,7 +304,7 @@ class PatchPanelPort extends Model
     /**
      * Get the Patch Panel that owns this patch panel port
      *
-     * @return BelongsTo<PatchPanel, PatchPanelPort>
+     * @return BelongsTo<PatchPanel, self>
      */
     public function patchPanel(): BelongsTo
     {
@@ -314,7 +314,7 @@ class PatchPanelPort extends Model
     /**
      * Get the switch port that owns this patch panel port
      *
-     * @return BelongsTo<SwitchPort, PatchPanelPort>
+     * @return BelongsTo<SwitchPort, self>
      */
     public function switchPort(): BelongsTo
     {
@@ -324,7 +324,7 @@ class PatchPanelPort extends Model
     /**
      * Get the customer that owns this patch panel port
      *
-     * @return BelongsTo<Customer, PatchPanelPort>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {
@@ -334,7 +334,7 @@ class PatchPanelPort extends Model
     /**
      * Get the duplex master port that owns this patch panel port
      *
-     * @psalm-return BelongsTo<self, PatchPanelPort>
+     * @return BelongsTo<self, self>
      */
     public function duplexMasterPort(): BelongsTo
     {
@@ -344,7 +344,7 @@ class PatchPanelPort extends Model
     /**
      * Get the patch panel port files for this patch panel port
      *
-     * @return HasMany<PatchPanelPortFile, PatchPanelPort>
+     * @return HasMany<PatchPanelPortFile, self>
      */
     public function patchPanelPortFiles(): HasMany
     {
@@ -354,7 +354,7 @@ class PatchPanelPort extends Model
     /**
      * Get the patch panel port histories for this patch panel port
      *
-     * @return HasMany<PatchPanelPortHistory, PatchPanelPort>
+     * @return HasMany<PatchPanelPortHistory, self>
      */
     public function patchPanelPortHistories(): HasMany
     {
@@ -375,7 +375,7 @@ class PatchPanelPort extends Model
     /**
      * Get the duplex slaves ports for this patch panel port
      *
-     * @return HasMany<PatchPanelPort, PatchPanelPort>
+     * @return HasMany<PatchPanelPort, self>
      */
     public function duplexSlavePorts(): HasMany
     {

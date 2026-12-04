@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,12 +23,9 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth;
-
+use Illuminate\Support\Facades\Auth;
 use IXP\Models\User;
-
-use IXP\Services\Grapher;
-use IXP\Services\Grapher\{Graph};
+use IXP\Services\Grapher\Graph;
 
 /**
  * Grapher -> Abstract Graph

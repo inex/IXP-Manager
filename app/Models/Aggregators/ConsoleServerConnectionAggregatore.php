@@ -45,7 +45,7 @@ use IXP\Models\ConsoleServerConnection;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \IXP\Models\ConsoleServer|null $consoleServer
- * @property-read \IXP\Models\CustomerTag|null $customer
+ * @property-read \IXP\Models\Customer|null $customer
  * @method static Builder<static>|ConsoleServerConnectionAggregatore newModelQuery()
  * @method static Builder<static>|ConsoleServerConnectionAggregatore newQuery()
  * @method static Builder<static>|ConsoleServerConnectionAggregatore query()

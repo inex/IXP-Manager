@@ -74,29 +74,24 @@ class MailingList
      *
      * @param bool $subscribed
      *
-     * @return array
-     *
-     * @psalm-return array<never, mixed>
+     * @return array<int, lowercase-string>
      */
     public function getSubscriberEmails( bool $subscribed = true ): array
     {
-        $filtered_users = collect();
+        $filteredUsers = collect();
 
-        $users = User::when( $subscribed, function ( $query ) {
-            return $query->whereJsonContains( 'prefs->mailinglist', [ $this->key => "1" ] );
-        }, function ($query) {
-            return $query->whereJsonContains( 'prefs->mailinglist', [ $this->key => "0" ] );
-        })->orderBy( 'email' )->get();
+        $users = User::whereJsonContains( 'prefs->mailinglist', [ $this->key => $subscribed ? "1" : "0" ] )
+            ->orderBy('email')
+            ->get('email');
 
         foreach( $users as $user ) {
             $email = strtolower( $user->email );
-            if( !$filtered_users->contains( $email ) && filter_var( $email, FILTER_VALIDATE_EMAIL ) !== false ) {
-                /** @psalm-suppress InvalidArgument - it is not invalid */
-                $filtered_users->add( $email );
+            if( !$filteredUsers->contains( $email ) && filter_var( $email, FILTER_VALIDATE_EMAIL ) !== false ) {
+                $filteredUsers->add( $email );
             }
         }
 
-        return $filtered_users->toArray();
+        return $filteredUsers->toArray();
     }
 
     /**
@@ -111,7 +106,7 @@ class MailingList
      * - unsubscribed: users with a preference added to indicate they are unsubscribed
      * - unknown: no matching user
      *
-     * @param Collection $addresses Addresses to initialise IXP Manager user preferences with.
+     * @param Collection<int, lowercase-string> $addresses Addresses to initialise IXP Manager user preferences with.
      *                       NB: ensure all addresses passed are normalised to lower case!
      *
      * @return array[]

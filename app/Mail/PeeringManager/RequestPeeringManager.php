@@ -38,6 +38,7 @@ use IXP\Models\{
     Customer,
     User
 };
+use IXP\Mail\Trait\FilterEmails;
 use IXP\Mail\Trait\MarkdownContent;
 
 /**
@@ -53,7 +54,7 @@ use IXP\Mail\Trait\MarkdownContent;
  */
 final class RequestPeeringManager extends Mailable
 {
-    use Queueable, SerializesModels, MarkdownContent;
+    use Queueable, SerializesModels, MarkdownContent, FilterEmails;
 
     /**
      * Create a new message instance.
@@ -72,6 +73,7 @@ final class RequestPeeringManager extends Mailable
      * Set up recipients and subject from a POST request.
      *
      * @param PeeringManagerRequest $r
+     * @return $this
      */
     protected function prepareFromRequest( PeeringManagerRequest $r ): static
     {
@@ -82,12 +84,7 @@ final class RequestPeeringManager extends Mailable
                     continue;
                 }
 
-                foreach( explode( ',', $field ) as $emaddr ) {
-                    $email = trim( $emaddr );
-                    if( filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-                        $this->$p( $email );
-                    }
-                }
+                $this->$p( self::validCommaSeparatedEmails( $field ) );
             }
         }
 
@@ -124,6 +121,7 @@ final class RequestPeeringManager extends Mailable
                 $this->to  = [];
                 $this->cc  = [];
                 $this->bcc = [];
+                /** @psalm-suppress TaintedInput - symfony validates emails */
                 $this->to( $user->email, $user->username );
             } else {
                 $this->to( $this->peer->peeringemail, $this->peer->name . " Peering Team" );

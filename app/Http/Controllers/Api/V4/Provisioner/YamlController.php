@@ -84,6 +84,7 @@ class YamlController extends Controller
             $httpResponse = 200;
         }
 
+        /** @psalm-suppress TaintedInput - text/plain response, not rendered as HTML */
         return response( $output, $httpResponse )->header('Content-Type', $contentType );
     }
 

@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,20 +23,15 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Log;
-
 use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
-
-use IXP\Exceptions\Services\Grapher\{
-    ParameterException
-};
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use IXP\Exceptions\Services\Grapher\ParameterException;
 use IXP\Models\{
-    VlanInterface as VlanInterfaceModel,
-    User
+    User,
+    VlanInterface as VlanInterfaceModel
 };
-
 use IXP\Services\Grapher;
 use IXP\Services\Grapher\Graph;
 
@@ -54,41 +49,35 @@ use IXP\Services\Grapher\Graph;
 class Latency extends Graph
 {
     /**
-     * VLAN interface to graph
-     *
-     * @var VlanInterfaceModel
-     */
-    private $vli = null;
-
-    /**
      * Period of three hours for graphs
      */
-    public const PERIOD_3HOURS   = '3hours';
+    public const string PERIOD_3HOURS   = '3hours';
 
     /**
      * Period of thirty hours for graphs
      */
-    public const PERIOD_30HOURS  = '30hours';
+    public const string PERIOD_30HOURS  = '30hours';
 
     /**
      * Period of ten days for graphs
      */
-    public const PERIOD_10DAYS = '10days';
+    public const string PERIOD_10DAYS = '10days';
 
     /**
      * Period of one year for graphs
      */
-    public const PERIOD_1YEAR  = '1year';
+    public const string PERIOD_1YEAR  = '1year';
 
     /**
      * Default period
      */
-    public const PERIOD_DEFAULT  = self::PERIOD_3HOURS;
+    public const string PERIOD_DEFAULT  = self::PERIOD_3HOURS;
 
     /**
      * Array of valid periods for drill down graphs
+     * @var array<string, string>
      */
-    public const PERIODS = [
+    public const array PERIODS = [
         self::PERIOD_3HOURS     => "3hours",
         self::PERIOD_30HOURS    => "30hours",
         self::PERIOD_10DAYS     => "10days",
@@ -97,8 +86,9 @@ class Latency extends Graph
 
     /**
      * Array of valid periods for drill down graphs - descriptions
+     * @var array<string, string>
      */
-    public const PERIODS_DESC = [
+    public const array PERIODS_DESC = [
         self::PERIOD_3HOURS     => "3 hours",
         self::PERIOD_30HOURS    => "30 hours",
         self::PERIOD_10DAYS     => "10 days",
@@ -108,20 +98,21 @@ class Latency extends Graph
     /**
      * Default protocol for graphs
      */
-    public const PROTOCOL_DEFAULT = self::PROTOCOL_IPV4;
+    public const string PROTOCOL_DEFAULT = self::PROTOCOL_IPV4;
 
     /**
      * Constructor
      *
      * @param   Grapher             $grapher
-     * @param   VlanInterfaceModel  $vli
+     * @param   VlanInterfaceModel  $vli - VLAN interface latency to graph
      *
      * @throws ParameterException
      */
-    public function __construct( Grapher $grapher, VlanInterfaceModel $vli )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private readonly VlanInterfaceModel $vli
+    ) {
         parent::__construct( $grapher );
-        $this->vli = $vli;
         $this->setPeriod( self::PERIOD_3HOURS );
     }
 
@@ -129,7 +120,8 @@ class Latency extends Graph
      * Set the period we should use
      *
      * @param string $value
-     *
+     * @param Carbon|null $start
+     * @param Carbon|null $end
      * @return static Fluid interface
      *
      * @throws ParameterException
@@ -175,20 +167,15 @@ class Latency extends Graph
      *
      * @param string|null $value        The user input value
      * @param string|null $default      The preferred default value
-     * @param bool        $withExtended The preferred default value
+     * @param bool        $withExtended Whether to include extended periods
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
     #[\Override]
-    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string|null
+    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string
     {
-        if( $withExtended && !isset( self::PERIODS_EXTENDED[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        } else if( !isset( self::PERIODS[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        }
-
-        return $value;
+        // While the parent class defines $withExtended, Latency doesn't, so we only test self::PERIODS here
+        return self::PERIODS[ $value ] ?? $default ?? self::PERIOD_DEFAULT;
     }
 
     /**

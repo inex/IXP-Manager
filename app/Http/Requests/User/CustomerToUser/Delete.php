@@ -23,9 +23,8 @@ namespace IXP\Http\Requests\User\CustomerToUser;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Log;
-
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Validator;
 
 /**
@@ -73,8 +72,8 @@ class Delete extends FormRequest
     public function withValidator( Validator $validator ): bool
     {
         $validator->after( function( ) {
-            if( $this->c2u->customer_id !== $this->user()->custid && !$this->user()->isSuperUser() ) {
-                Log::notice( $this->user()->username . " tried to delete another customer's user: " . $this->c2u->user->name . " from " . $this->c2u->customer->name );
+            if( $this->route('c2u')->customer_id !== $this->user()->custid && !$this->user()->isSuperUser() ) {
+                Log::notice( $this->user()->username . " tried to delete another customer's user: " . $this->route('c2u')->user->name . " from " . $this->route('c2u')->customer->name );
                 abort( 403, 'You are not authorised to delete this user. The administrators have been notified.' );
             }
         });

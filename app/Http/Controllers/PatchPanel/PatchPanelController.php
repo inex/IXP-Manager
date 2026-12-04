@@ -190,7 +190,7 @@ class PatchPanelController extends Controller
         $pp->update( $r->all() );
 
         // create the patch panel ports
-        $pp->createPorts( $r->numberOfPorts );
+        $pp->createPorts( (int) $r->numberOfPorts );
         return redirect( route( 'patch-panel-port@list-for-patch-panel', [ "pp" => $pp->id ] )  );
     }
 

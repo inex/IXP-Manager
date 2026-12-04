@@ -76,7 +76,7 @@ class AtlasResult extends Model
     /**
      * Get the atlas measurement
      *
-     * @return BelongsTo<AtlasMeasurement, AtlasResult>
+     * @return BelongsTo<AtlasMeasurement, self>
      */
     public function atlasMeasurement(): BelongsTo
     {

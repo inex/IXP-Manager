@@ -21,6 +21,9 @@
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+// Pull in version constants for the app to use
+require_once __DIR__ . '/../version.php';
+
 /*
 |--------------------------------------------------------------------------
 | Create The Application

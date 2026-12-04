@@ -203,7 +203,7 @@ class Switcher extends Model
     /**
      * Get the infrastructure that own the switcher
      *
-     * @return BelongsTo<Infrastructure, Switcher>
+     * @return BelongsTo<Infrastructure, self>
      */
     public function infrastructureModel(): BelongsTo
     {
@@ -213,7 +213,7 @@ class Switcher extends Model
     /**
      * Get the cabinet that own the switcher
      *
-     * @return BelongsTo<Cabinet, Switcher>
+     * @return BelongsTo<Cabinet, self>
      */
     public function cabinet(): BelongsTo
     {
@@ -223,7 +223,7 @@ class Switcher extends Model
     /**
      * Get the vendor that own the switcher
      *
-     * @return BelongsTo<Vendor, Switcher>
+     * @return BelongsTo<Vendor, self>
      */
     public function vendor(): BelongsTo
     {
@@ -233,7 +233,7 @@ class Switcher extends Model
     /**
      * Get the switch ports for the switcher
      *
-     * @return HasMany<SwitchPort, Switcher>
+     * @return HasMany<SwitchPort, self>
      */
     public function switchPorts(): HasMany
     {
@@ -453,27 +453,27 @@ class Switcher extends Model
     /**
      * Return an array of core bundles
      *
-     * @return (CoreBundle|null)[]
+     * @return (CoreBundle)[]
      *
-     * @psalm-return list<IXP\Models\CoreBundle|null>
+     * @psalm-return list<CoreBundle>
      */
     public function getCoreBundles(): array
     {
         $cbs = $cbids = [];
 
         foreach( $this->switchPorts as $sp ) {
-            if( $sp->physicalInterface && $sp->physicalInterface->coreinterface ) {
-                if( $sp->physicalInterface->coreinterface->corelinksidea ) {
-                    if( !in_array( $sp->physicalInterface->coreinterface->corelinksidea->corebundle->id, $cbids, true ) ) {
-                        $sideA = $sp->physicalInterface->coreinterface->corelinksidea;
-                        $cbids[] = $sideA->corebundle->id;
-                        $cbs[]   = $sideA->corebundle;
+            if( $sp->physicalInterface && $sp->physicalInterface->coreInterface ) {
+                if( $sp->physicalInterface->coreInterface->coreLinkSideA ) {
+                    if( !in_array( $sp->physicalInterface->coreInterface->coreLinkSideA->coreBundle->id, $cbids, true ) ) {
+                        $sideA = $sp->physicalInterface->coreInterface->coreLinkSideA;
+                        $cbids[] = $sideA->coreBundle->id;
+                        $cbs[]   = $sideA->coreBundle;
                     }
-                } elseif( $sp->physicalInterface->coreinterface->corelinksideb ) {
-                    if( !in_array( $sp->physicalInterface->coreinterface->corelinksideb->corebundle->id, $cbids, true ) ) {
-                        $sideB = $sp->physicalInterface->coreinterface->corelinksideb;
-                        $cbids[] = $sideB->corebundle->id;
-                        $cbs[]   = $sideB->corebundle;
+                } elseif( $sp->physicalInterface->coreInterface->coreLinkSideB ) {
+                    if( !in_array( $sp->physicalInterface->coreInterface->coreLinkSideB->coreBundle->id, $cbids, true ) ) {
+                        $sideB = $sp->physicalInterface->coreInterface->coreLinkSideB;
+                        $cbids[] = $sideB->coreBundle->id;
+                        $cbs[]   = $sideB->coreBundle;
                     }
                 }
             }

@@ -111,9 +111,10 @@ final class Config implements Validator
         if ( config()->has( 'contact_group' ) ) {
             $backend->info("Contact groups file was found");
 
-            /** @psalm-suppress RedundantCondition */
-            if ( config()->has( 'contact_group.types' ) && is_array( config( 'contact_group.types' ) ) ) {
-                $numTypes = count(config()->array( 'contact_group.types' ) );
+            /** @var mixed $types - psalm resolveConfigReturnTypes workaround */
+            $types = config( 'contact_group.types' );
+            if( is_array( $types ) ) {
+                $numTypes = count( $types );
                 $backend->info($numTypes . " contact groups defined in configuration");
 
                 foreach ( config()->array( 'contact_group.types' ) as $key => $value) {

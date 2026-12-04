@@ -160,6 +160,7 @@ class MailingListController extends Controller
             }
         }
 
+        /** @psalm-suppress TaintedInput - text/plain response, not rendered as HTML */
         return response( $output, 200, [ 'Content-Type' => 'text/plain; charset=utf-8' ] );
     }
 }

@@ -32,6 +32,7 @@ use IXP\Exceptions\Mailable as MailableException;
 
 use IXP\Http\Requests\EmailPatchPanelPort as EmailPatchPanelPortRequest;
 
+use IXP\Mail\Trait\FilterEmails;
 use IXP\Mail\Trait\MarkdownContent;
 use IXP\Models\PatchPanelPort;
 
@@ -48,7 +49,7 @@ use IXP\Models\PatchPanelPort;
  */
 abstract class Email extends Mailable
 {
-    use Queueable, SerializesModels, MarkdownContent;
+    use Queueable, SerializesModels, MarkdownContent, FilterEmails;
 
     /**
      * @var string
@@ -137,9 +138,8 @@ abstract class Email extends Mailable
                 continue;
             }
 
-            foreach( explode(',', $field ) as $emaddr ) {
-                $email = trim( $emaddr );
-                if( filter_var( $email, FILTER_VALIDATE_EMAIL ) && !$this->$hasFn( $email ) ) {
+            foreach( self::validCommaSeparatedEmails( $field ) as $email ) {
+                if( !$this->$hasFn( $email ) ) {
                     $this->$r($email);
                 }
             }

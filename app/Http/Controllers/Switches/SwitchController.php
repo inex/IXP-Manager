@@ -743,8 +743,7 @@ class SwitchController extends EloquentController
         $sessionKey = "switch-configuration-{$inputName}";
 
         if ( is_string($selection) && $selection !== '' ) {
-            /** @psalm-suppress InvalidMethodCall */
-            $instance = $classType::find( $selection );
+            $instance = $classType::query()->first( $selection );
             if ( !$instance ) {
                 $r->session()->remove( $sessionKey );
                 return false;

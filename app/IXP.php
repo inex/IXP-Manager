@@ -107,7 +107,7 @@ class IXP
 
         $num_formats = count( $formats );
         for( $i = 0; $i < $num_formats; $i++ ) {
-            $format = $i > 4 ? $formats[ 4 ] : $formats[ $i ];
+            $format = $formats[ $i ];
             if( ( $v / 1000.0 < 1.0 ) || ( $num_formats === $i + 1 ) ) {
                 if( $returnType === 0 ) {
                     return number_format( $v, $decs ) . ' ' . $format;

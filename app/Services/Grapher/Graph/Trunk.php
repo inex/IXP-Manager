@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,14 +23,11 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth;
-
-use IXP\Exceptions\Services\Grapher\{ParameterException};
-
+use Illuminate\Support\Facades\Auth;
+use IXP\Exceptions\Services\Grapher\ParameterException;
 use IXP\Models\User;
-
 use IXP\Services\Grapher;
-use IXP\Services\Grapher\{Graph};
+use IXP\Services\Grapher\Graph;
 
 /**
  * Grapher -> Switch Graph
@@ -46,23 +43,22 @@ class Trunk extends Graph
 {
     /**
      * Trunk to graph
-     *
-     * @var string
      */
-    private $trunkname = null;
+    private string $trunkname;
 
     /**
      * Constructor
      *
      * @param Grapher $grapher
-     * @param string $n
-     *
-     * @throws
+     * @param string  $name - name of trunk to graph
+     * @throws ParameterException
      */
-    public function __construct( Grapher $grapher, string $n )
-    {
+    public function __construct(
+        Grapher $grapher,
+        string $name
+    ) {
         parent::__construct( $grapher );
-        $this->setTrunkname($n);
+        $this->setTrunkname($name);
     }
 
     /**
@@ -79,17 +75,21 @@ class Trunk extends Graph
      * Set the trunk we should use
      *
      * @param string $n
-     *
-     * @throws
+     * @return static
+     * @throws ParameterException
      */
     public function setTrunkname( string $n ): static
     {
-        if( !is_array( config('grapher.backends.mrtg.trunks.'.$n) ) ) {
-            throw new ParameterException("Invalid trunk name in constructor");
+        // Return the config key, not the user's input, so psalm doesn't treat the result as tainted.
+        foreach( array_keys( config()->array( 'grapher.backends.mrtg.trunks', [] ) ) as $name ) {
+            // (string) because PHP turns numeric keys like '1' into int.
+            if( (string) $name === $n ) {
+                $this->trunkname = $name;
+                return $this;
+            }
         }
-        
-        $this->trunkname = $n;
-        return $this;
+
+        throw new ParameterException("Invalid trunk name in constructor");
     }
 
     /**
@@ -181,7 +181,7 @@ class Trunk extends Graph
     /**
      * Process user input for the parameter: switch
      *
-     * Does a abort(404) if invalid
+     * Does an abort(404) if invalid
      *
      * @param string $n The user input value
      *
@@ -189,9 +189,14 @@ class Trunk extends Graph
      */
     public static function processParameterTrunkname( string $n ): string
     {
-        if( !is_array( config('grapher.backends.mrtg.trunks.'.$n) ) ) {
-            abort(404);
+        // Return the config key, not the user's input, so psalm doesn't treat the result as tainted.
+        foreach( array_keys( config()->array( 'grapher.backends.mrtg.trunks', [] ) ) as $name ) {
+            // (string) because PHP turns numeric keys like '1' into int.
+            if( (string) $name === $n ) {
+                return $name;
+            }
         }
-        return $n;
+
+        abort( 404 );
     }
 }

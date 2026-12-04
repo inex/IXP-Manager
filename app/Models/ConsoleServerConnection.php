@@ -48,7 +48,7 @@ use IXP\Traits\Observable;
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \IXP\Models\ConsoleServer|null $consoleServer
- * @property-read \IXP\Models\CustomerTag|null $customer
+ * @property-read \IXP\Models\Customer|null $customer
  * @method static Builder<static>|ConsoleServerConnection newModelQuery()
  * @method static Builder<static>|ConsoleServerConnection newQuery()
  * @method static Builder<static>|ConsoleServerConnection query()
@@ -140,17 +140,17 @@ class ConsoleServerConnection extends Model
     /**
      * Get the customer that own the console server connection
      *
-     * @return BelongsTo<CustomerTag, ConsoleServerConnection>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {
-        return $this->belongsTo(CustomerTag::class, 'custid' );
+        return $this->belongsTo(Customer::class, 'custid' );
     }
 
     /**
      * Get the console server that own the console server connection
      *
-     * @return BelongsTo<ConsoleServer, ConsoleServerConnection>
+     * @return BelongsTo<ConsoleServer, self>
      */
     public function consoleServer(): BelongsTo
     {

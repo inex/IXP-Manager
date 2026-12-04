@@ -72,14 +72,16 @@ class SyncScript extends MailingList
         }
         
         // do we have mailing lists defined?
-        if( !is_array( config( 'mailinglists.lists' ) ) || !count( config( 'mailinglists.lists' ) ) ) {
+        /** @var mixed $lists - psalm resolveConfigReturnTypes workaround */
+        $lists = config( 'mailinglists.lists' );
+        if( !is_array( $lists ) || !count( $lists ) ) {
             $this->error( "No valid mailing lists defined in config/mailinglist.php" );
             $this->info( "See: https://docs.ixpmanager.org/latest/features/mailing-lists/" );
             return -1;
         }
 
         echo view( 'console/commands/mailing-list/sync-' . ( $this->option( 'sh' ) ? 'sh' : 'apiv4' ) )
-            ->with( [ 'lists' => config( 'mailinglists.lists' ) ] )
+            ->with( [ 'lists' => $lists ] )
             ->render();
 
         return 0;

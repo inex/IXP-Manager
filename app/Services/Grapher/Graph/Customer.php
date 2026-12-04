@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,15 +23,14 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Log;
-
-use IXP\Services\Grapher;
-use IXP\Services\Grapher\{Graph};
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use IXP\Models\{
     Customer as CustomerModel,
     User
 };
+use IXP\Services\Grapher;
+use IXP\Services\Grapher\Graph;
 
 /**
  * Grapher -> Customer Graph (LAGs)
@@ -46,23 +45,16 @@ use IXP\Models\{
 class Customer extends Graph
 {
     /**
-     * Customer to graph
-     *
-     * @var CustomerModel
-     */
-    private $cust = null;
-
-    /**
      * Constructor
      *
-     * @param Grapher $grapher
-     *
-     * @param CustomerModel $c
+     * @param Grapher       $grapher
+     * @param CustomerModel $cust - Customer to graph
      */
-    public function __construct( Grapher $grapher, CustomerModel $c )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private CustomerModel $cust
+    ) {
         parent::__construct( $grapher );
-        $this->cust = $c;
     }
 
     /**
@@ -234,7 +226,7 @@ class Customer extends Graph
 
         // if we're not an admin, default to the currently logged in customer
         if( !$i && Auth::check() && !$us->isSuperUser() && !$us->customer->typeAssociate() ) {
-            return CustomerModel::find( $us->custid );
+            return CustomerModel::findOrFail( $us->custid );
         }
 
         return CustomerModel::findOrFail( $i );

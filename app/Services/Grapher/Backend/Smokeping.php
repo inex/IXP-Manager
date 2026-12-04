@@ -146,6 +146,7 @@ class Smokeping extends GrapherBackend implements GrapherBackendContract
         }
         ksort( $orderedVlis, SORT_STRING | SORT_FLAG_CASE );
 
+        /** @psalm-suppress TaintedInput - template name stripped, and existence checked with FacadeView::exists */
         return [
             View::make( $tmpl, [
                 'vlan'     => $v,
