@@ -495,16 +495,16 @@ IXP_FE_FRONTEND_DISABLED_LOGO=false
 #######################################################################################
 ### Email Settings.
 #
-# We use Laravel's mail system which in turn uses SwiftMailer.
+# We use Laravel's mail system which uses symfony/mailer internally.
 #
-# See config/mail.php abd https://laravel.com/docs/5.5/mail
+# The documentation for this feature can be found at https://docs.ixpmanager.org/latest/usage/email/
 #
-# The default setting is 'sendmail' which tries to use your local systems mail client.
+# The settings below reflect an unencrypted SMTP over localhost.
 #
-# MAIL_MAILER="sendmail"
+# MAIL_MAILER="smtp"
 # MAIL_HOST="localhost"
 # MAIL_PORT=25
-# MAIL_ENCRYPTION="tls"
+# MAIL_SCHEME="smtp"
 
 
 #######################################################################################

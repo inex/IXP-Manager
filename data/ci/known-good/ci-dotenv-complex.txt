@@ -56,7 +56,7 @@ DB_PASSWORD=password
 # MAIL_MAILER=smtp
 # MAIL_HOST=localhost
 # MAIL_PORT=25
-# MAIL_ENCRYPTION=false
+# MAIL_SCHEME=smtp
 
 
 
