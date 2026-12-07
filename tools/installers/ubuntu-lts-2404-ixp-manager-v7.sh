@@ -501,10 +501,10 @@ IXP_FE_FRONTEND_DISABLED_LOGO=false
 #
 # The settings below reflect an unencrypted SMTP over localhost.
 #
-# MAIL_MAILER="smtp"
-# MAIL_HOST="localhost"
+# MAIL_MAILER=smtp
+# MAIL_HOST=localhost
 # MAIL_PORT=25
-# MAIL_SCHEME="smtp"
+# MAIL_SCHEME=smtp
 
 
 #######################################################################################
