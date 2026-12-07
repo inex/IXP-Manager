@@ -148,7 +148,7 @@ class DocstoreCustomerFile extends Model
     /**
      * Get the directory that owns the file.
      *
-     * @return BelongsTo<DocstoreCustomerDirectory, DocstoreCustomerFile>
+     * @return BelongsTo<DocstoreCustomerDirectory, self>
      */
     public function directory(): BelongsTo
     {
@@ -158,7 +158,7 @@ class DocstoreCustomerFile extends Model
     /**
      * Get the customer that owns the file
      *
-     * @return BelongsTo<Customer, DocstoreCustomerFile>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {

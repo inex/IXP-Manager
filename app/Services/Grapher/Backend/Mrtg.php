@@ -274,9 +274,10 @@ class Mrtg extends GrapherBackend implements GrapherBackendContract
 
                     foreach( $cb->corelinks as $cl ) {
                         foreach( [ 'sidea', 'sideb' ] as $side ) {
-                            $pi = ( $side === 'sidea' ) ?
-                                $cl->coreinterfacesidea->physicalinterface
-                                : $cl->coreinterfacesideb->physicalinterface;
+                            /** @var PhysicalInterface $pi */
+                            $pi = $side === 'sidea'
+                                ? $cl->coreInterfaceSideA->physicalInterface
+                                : $cl->coreInterfaceSideB->physicalInterface;
 
                             $data[ 'cbports' ][ $cb->id ][ $cl->id ][ $side ] = $pi->id;
 

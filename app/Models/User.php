@@ -209,7 +209,7 @@ class User extends Model implements AuthenticatableContract, CanResetPasswordCon
     /**
      * Get the remember tokens for the user
      *
-     * @return HasMany<UserRememberToken, User>
+     * @return HasMany<UserRememberToken, self>
      */
     public function userRememberTokens(): HasMany
     {
@@ -219,7 +219,7 @@ class User extends Model implements AuthenticatableContract, CanResetPasswordCon
     /**
      * Get the remember tokens for the user
      *
-     * @return HasOne<User2FA, User>
+     * @return HasOne<User2FA, self>
      */
     public function user2FA(): HasOne
     {
@@ -229,7 +229,7 @@ class User extends Model implements AuthenticatableContract, CanResetPasswordCon
     /**
      * Get the customer
      *
-     * @return BelongsTo<Customer, User>
+     * @return BelongsTo<Customer, self>
      */
     public function customer(): BelongsTo
     {
@@ -239,7 +239,7 @@ class User extends Model implements AuthenticatableContract, CanResetPasswordCon
     /**
      * Get the api keys for the user
      *
-     * @return HasMany<ApiKey, User>
+     * @return HasMany<ApiKey, self>
      */
     public function apiKeys(): HasMany
     {
@@ -269,7 +269,7 @@ class User extends Model implements AuthenticatableContract, CanResetPasswordCon
     /**
      * Get all the customers for the user
      *
-     * @return HasMany<CustomerToUser, User>
+     * @return HasMany<CustomerToUser, self>
      */
     public function customerToUser(): HasMany
     {

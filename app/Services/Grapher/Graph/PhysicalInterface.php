@@ -3,7 +3,7 @@
 namespace IXP\Services\Grapher\Graph;
 
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,14 +23,13 @@ namespace IXP\Services\Grapher\Graph;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Log;
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use IXP\Models\{
     Customer,
     PhysicalInterface as PhysicalInterfaceModel,
     User
 };
-
 use IXP\Services\Grapher;
 use IXP\Services\Grapher\{Graph};
 
@@ -47,22 +46,16 @@ use IXP\Services\Grapher\{Graph};
 class PhysicalInterface extends Graph
 {
     /**
-     * PhysicalInterface to graph
-     *
-     * @var PhysicalInterfaceModel
-     */
-    private $physint = null;
-
-    /**
      * Constructor
      *
      * @param Grapher $grapher
-     * @param PhysicalInterfaceModel $pi
+     * @param PhysicalInterfaceModel $physint
      */
-    public function __construct( Grapher $grapher, PhysicalInterfaceModel $pi )
-    {
+    public function __construct(
+        Grapher $grapher,
+        private PhysicalInterfaceModel $physint
+    ) {
         parent::__construct( $grapher );
-        $this->physint = $pi;
     }
 
     /**

@@ -54,7 +54,7 @@ class CsvReader
             rewind( $memory );
 
             $headersFromFile = null;
-            while ( ($line = fgetcsv( $memory) ) != false ) {
+            while ( ($line = fgetcsv( $memory, escape: "\\" ) ) != false ) {
                 if ( null === $headersFromFile ) {
                     // The first line is the header - check they match the columns we are expecting
                     if (count($line) < count($headers)) {

@@ -103,7 +103,7 @@ class PatchPanelPortFile extends Model
     /**
      * Get the Patch Panel Port that owns this patch panel port file
      *
-     * @return BelongsTo<PatchPanelPort, PatchPanelPortFile>
+     * @return BelongsTo<PatchPanelPort, self>
      */
     public function patchPanelPort(): BelongsTo
     {

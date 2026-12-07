@@ -47,79 +47,315 @@ use Illuminate\Auth\Access\AuthorizationException;
  */
 abstract class Graph
 {
-    /**
-     * Category to use
-     *
-     * @var
-     */
-    private $category = self::CATEGORY_DEFAULT;
-
-    /**
-     * Protocol to use
-     *
-     * @var
-     */
-    private $protocol = self::PROTOCOL_DEFAULT;
-
-    /**
-     * Grapher Service
-     *
-     * @var Grapher
-     */
-    private $grapher;
-
-    /**
-     * Backend to use
-     *
-     * @var GrapherBackend
-     */
-    private $backend = null;
-
-    /**
-     * Data points (essentially a cache which is wiped as appropriate)
-     *
-     * @var array
-     */
-    private $data = null;
-
-    /**
-     * Statistics object (essentially a cache which is wiped as appropriate)
-     * @var Statistics
-     */
-    private $statistics = null;
-
-    /**
-     * Renderer object (essentially a cache which is wiped as appropriate)
-     *
-     * @var Renderer
-     */
-    private $renderer = null;
-
 
     /**
      * Period of one day for graphs
      */
-    public const PERIOD_DAY   = 'day';
+    public const string PERIOD_DAY   = 'day';
 
     /**
      * Period of one week for graphs
      */
-    public const PERIOD_WEEK  = 'week';
+    public const string PERIOD_WEEK  = 'week';
 
     /**
      * Period of one month for graphs
      */
-    public const PERIOD_MONTH = 'month';
+    public const string PERIOD_MONTH = 'month';
 
     /**
      * Period of one year for graphs
      */
-    public const PERIOD_YEAR  = 'year';
+    public const string PERIOD_YEAR  = 'year';
 
     /**
      * Custom periods allow any start time and an end time that is not "now"
      */
-    public const PERIOD_CUSTOM  = 'custom';
+    public const string PERIOD_CUSTOM  = 'custom';
+
+    /**
+     * Default period
+     */
+    public const string PERIOD_DEFAULT  = self::PERIOD_DAY;
+
+    /**
+     * Array of valid periods for drill down graphs
+     * @var array<string, string>
+     */
+    public const array PERIODS = [
+        self::PERIOD_DAY     => self::PERIOD_DAY,
+        self::PERIOD_WEEK    => self::PERIOD_WEEK,
+        self::PERIOD_MONTH   => self::PERIOD_MONTH,
+        self::PERIOD_YEAR    => self::PERIOD_YEAR,
+    ];
+
+    /**
+     * Array of valid periods for drill down graphs
+     * @var array<string, string>
+     */
+    public const array PERIODS_EXTENDED = [
+        self::PERIOD_DAY     => self::PERIOD_DAY,
+        self::PERIOD_WEEK    => self::PERIOD_WEEK,
+        self::PERIOD_MONTH   => self::PERIOD_MONTH,
+        self::PERIOD_YEAR    => self::PERIOD_YEAR,
+        self::PERIOD_CUSTOM  => self::PERIOD_CUSTOM,
+    ];
+
+    /**
+     * Array of valid periods for drill down graphs
+     * @var array<string, string>
+     */
+    public const array PERIOD_DESCS = [
+        self::PERIOD_DAY     => 'Day',
+        self::PERIOD_WEEK    => 'Week',
+        self::PERIOD_MONTH   => 'Month',
+        self::PERIOD_YEAR    => 'Year',
+    ];
+
+    /**
+     * Array of valid periods for drill down graphs
+     * @var array<string, string>
+     */
+    public const array PERIOD_DESCS_EXTENDED = [
+        self::PERIOD_DAY     => 'Day',
+        self::PERIOD_WEEK    => 'Week',
+        self::PERIOD_MONTH   => 'Month',
+        self::PERIOD_YEAR    => 'Year',
+        self::PERIOD_CUSTOM  => 'Custom',
+    ];
+
+    /**
+     * 'Bits' category for graphs
+     */
+    public const string CATEGORY_BITS     = 'bits';
+
+    /**
+     * 'Packets' category for graphs
+     */
+    public const string CATEGORY_PACKETS  = 'pkts';
+
+    /**
+     * 'Errors' category for graphs
+     */
+    public const string CATEGORY_ERRORS   = 'errs';
+
+    /**
+     * 'Discards' category for graphs
+     */
+    public const string CATEGORY_DISCARDS = 'discs';
+
+    /**
+     * 'Broadcasts' category for graphs
+     */
+    public const string CATEGORY_BROADCASTS = 'bcasts';
+
+    /**
+     * Default category
+     */
+    public const string CATEGORY_DEFAULT  = self::CATEGORY_BITS;
+
+    /**
+     * Array of valid categories for graphs
+     * @var array<string, string>
+     */
+    public const array CATEGORIES = [
+        self::CATEGORY_BITS       => self::CATEGORY_BITS,
+        self::CATEGORY_PACKETS    => self::CATEGORY_PACKETS,
+        self::CATEGORY_ERRORS     => self::CATEGORY_ERRORS,
+        self::CATEGORY_DISCARDS   => self::CATEGORY_DISCARDS,
+        self::CATEGORY_BROADCASTS => self::CATEGORY_BROADCASTS,
+    ];
+
+    /**
+     * Useful array of just bits and packets categories for graphs
+     * @var array<string, string>
+     */
+    public const array CATEGORIES_BITS_PKTS = [
+        self::CATEGORY_BITS     => self::CATEGORY_BITS,
+        self::CATEGORY_PACKETS  => self::CATEGORY_PACKETS,
+    ];
+
+    /**
+     * Array of valid categories for graphs
+     * @var array<string, string>
+     */
+    public const array CATEGORY_DESCS = [
+        self::CATEGORY_BITS       => 'Bits',
+        self::CATEGORY_PACKETS    => 'Packets',
+        self::CATEGORY_ERRORS     => 'Errors',
+        self::CATEGORY_DISCARDS   => 'Discards',
+        self::CATEGORY_BROADCASTS => 'Broadcasts',
+    ];
+
+    /**
+     * Useful array of just bits and packets categories for graphs
+     * @var array<string, string>
+     */
+    public const array CATEGORIES_BITS_PKTS_DESCS = [
+        self::CATEGORY_BITS     => 'Bits',
+        self::CATEGORY_PACKETS  => 'Packets',
+    ];
+
+    /**
+     * Protocols for graphs
+     */
+    public const string PROTOCOL_IPV4 = 'ipv4';
+
+    /**
+     * Protocols for graphs
+     */
+    public const string PROTOCOL_IPV6 = 'ipv6';
+
+    /**
+     * Protocols for graphs
+     */
+    public const string PROTOCOL_ALL = 'all';
+
+    /**
+     * Default protocol for graphs
+     */
+    public const string PROTOCOL_DEFAULT = self::PROTOCOL_ALL;
+
+    /**
+     * Array of valid protocols
+     * @var array<string, string>
+     */
+    public const array PROTOCOLS = [
+        self::PROTOCOL_ALL  => self::PROTOCOL_ALL,
+        self::PROTOCOL_IPV4 => self::PROTOCOL_IPV4,
+        self::PROTOCOL_IPV6 => self::PROTOCOL_IPV6
+    ];
+
+    /**
+     * Array of valid real protocols
+     * @var array<string, string>
+     */
+    public const array PROTOCOLS_REAL = [
+        self::PROTOCOL_IPV4 => self::PROTOCOL_IPV4,
+        self::PROTOCOL_IPV6 => self::PROTOCOL_IPV6
+    ];
+
+    /**
+     * Array of valid protocol
+     * @var array<string, string>
+     */
+    public const array PROTOCOL_DESCS = [
+        self::PROTOCOL_ALL  => 'All',
+        self::PROTOCOL_IPV4 => 'IPv4',
+        self::PROTOCOL_IPV6 => 'IPv6'
+    ];
+
+    /**
+     * Array of valid real protocols
+     * @var array<string, string>
+     */
+    public const array PROTOCOL_REAL_DESCS = [
+        self::PROTOCOL_IPV4 => 'IPv4',
+        self::PROTOCOL_IPV6 => 'IPv6'
+    ];
+
+    /**
+     * Grapher file format return type: png
+     */
+    public const string TYPE_PNG   = 'png';
+
+    /**
+     * Grapher file format return type: log
+     */
+    public const string TYPE_LOG   = 'log';
+
+    /**
+     * Grapher file format return type: rrd
+     */
+    public const string TYPE_RRD   = 'rrd';
+
+    /**
+     * Grapher file format return type: json
+     */
+    public const string TYPE_JSON  = 'json';
+
+    /**
+     * Default type
+     */
+    public const string TYPE_DEFAULT = self::TYPE_PNG;
+
+    /**
+     * Possible types and descriptions
+     * @var array<string, string>
+     */
+    public const array TYPES = [
+        self::TYPE_PNG  => self::TYPE_PNG,
+        self::TYPE_LOG  => self::TYPE_LOG,
+        self::TYPE_RRD  => self::TYPE_RRD,
+        self::TYPE_JSON => self::TYPE_JSON,
+    ];
+
+    /**
+     * Possible types and descriptions
+     * @var array<string, string>
+     */
+    public const array TYPE_DESCS = [
+        self::TYPE_PNG  => 'PNG',
+        self::TYPE_LOG  => 'LOG',
+        self::TYPE_RRD  => 'RRD',
+        self::TYPE_JSON => 'JSON',
+    ];
+
+    /**
+     * Possible content types
+     * @var array<string, string>
+     */
+    public const array CONTENT_TYPES = [
+        self::TYPE_PNG  => 'image/png',
+        self::TYPE_LOG  => 'application/json',
+        self::TYPE_RRD  => 'application/octet-stream',
+        self::TYPE_JSON => 'application/json',
+    ];
+
+    /**
+     * Type to use
+     */
+    private string $type = self::TYPE_DEFAULT;
+
+    /**
+     * Category to use
+     */
+    private string $category = self::CATEGORY_DEFAULT;
+
+    /**
+     * Protocol to use
+     */
+    private string $protocol = self::PROTOCOL_DEFAULT;
+
+    /**
+     * Period to use
+     */
+    protected string $period = self::PERIOD_DEFAULT;
+
+    /**
+     * Grapher Service
+     */
+    private Grapher $grapher;
+
+    /**
+     * Backend to use
+     */
+    private ?GrapherBackend $backend = null;
+
+    /**
+     * Data points (essentially a cache which is wiped as appropriate)
+     */
+    private ?array $data = null;
+
+    /**
+     * Statistics object (essentially a cache which is wiped as appropriate)
+     */
+    private ?Statistics $statistics = null;
+
+    /**
+     * Renderer object (essentially a cache which is wiped as appropriate)
+     */
+    private ?Renderer $renderer = null;
 
     /**
      * Custom Period range parameters - start
@@ -130,262 +366,6 @@ abstract class Graph
      * Custom Period range parameters - end
      */
     protected ?Carbon $custom_date_end;
-
-
-    /**
-     * Default period
-     */
-    public const PERIOD_DEFAULT  = self::PERIOD_DAY;
-
-    /**
-     * Period to use
-     * @var
-     */
-    protected $period = self::PERIOD_DEFAULT;
-
-    /**
-     * Array of valid periods for drill down graphs
-     */
-    public const PERIODS = [
-        self::PERIOD_DAY     => self::PERIOD_DAY,
-        self::PERIOD_WEEK    => self::PERIOD_WEEK,
-        self::PERIOD_MONTH   => self::PERIOD_MONTH,
-        self::PERIOD_YEAR    => self::PERIOD_YEAR,
-    ];
-
-    /**
-     * Array of valid periods for drill down graphs
-     */
-    public const PERIODS_EXTENDED = [
-        self::PERIOD_DAY     => self::PERIOD_DAY,
-        self::PERIOD_WEEK    => self::PERIOD_WEEK,
-        self::PERIOD_MONTH   => self::PERIOD_MONTH,
-        self::PERIOD_YEAR    => self::PERIOD_YEAR,
-        self::PERIOD_CUSTOM  => self::PERIOD_CUSTOM,
-    ];
-
-
-    /**
-     * Array of valid periods for drill down graphs
-     */
-    public const PERIOD_DESCS = [
-        self::PERIOD_DAY     => 'Day',
-        self::PERIOD_WEEK    => 'Week',
-        self::PERIOD_MONTH   => 'Month',
-        self::PERIOD_YEAR    => 'Year',
-    ];
-
-    /**
-     * Array of valid periods for drill down graphs
-     */
-    public const PERIOD_DESCS_EXTENDED = [
-        self::PERIOD_DAY     => 'Day',
-        self::PERIOD_WEEK    => 'Week',
-        self::PERIOD_MONTH   => 'Month',
-        self::PERIOD_YEAR    => 'Year',
-        self::PERIOD_CUSTOM  => 'Custom',
-    ];
-
-
-    /**
-     * 'Bits' category for graphs
-     */
-    public const CATEGORY_BITS     = 'bits';
-
-    /**
-     * 'Packets' category for graphs
-     */
-    public const CATEGORY_PACKETS  = 'pkts';
-
-    /**
-     * 'Errors' category for graphs
-     */
-    public const CATEGORY_ERRORS   = 'errs';
-
-    /**
-     * 'Discards' category for graphs
-     */
-    public const CATEGORY_DISCARDS = 'discs';
-
-    /**
-     * 'Broadcasts' category for graphs
-     */
-    public const CATEGORY_BROADCASTS = 'bcasts';
-
-    /**
-     * Default category
-     */
-    public const CATEGORY_DEFAULT  = self::CATEGORY_BITS;
-
-    /**
-     * Array of valid categories for graphs
-     */
-    public const CATEGORIES = [
-        self::CATEGORY_BITS       => self::CATEGORY_BITS,
-        self::CATEGORY_PACKETS    => self::CATEGORY_PACKETS,
-        self::CATEGORY_ERRORS     => self::CATEGORY_ERRORS,
-        self::CATEGORY_DISCARDS   => self::CATEGORY_DISCARDS,
-        self::CATEGORY_BROADCASTS => self::CATEGORY_BROADCASTS,
-    ];
-
-    /**
-     * Useful array of just bits and packets categories for graphs
-     */
-    public const CATEGORIES_BITS_PKTS = [
-        self::CATEGORY_BITS     => self::CATEGORY_BITS,
-        self::CATEGORY_PACKETS  => self::CATEGORY_PACKETS,
-    ];
-
-    /**
-     * Array of valid categories for graphs
-     */
-    public const CATEGORY_DESCS = [
-        self::CATEGORY_BITS       => 'Bits',
-        self::CATEGORY_PACKETS    => 'Packets',
-        self::CATEGORY_ERRORS     => 'Errors',
-        self::CATEGORY_DISCARDS   => 'Discards',
-        self::CATEGORY_BROADCASTS => 'Broadcasts',
-    ];
-
-    /**
-     * Useful array of just bits and packets categories for graphs
-     */
-    public const CATEGORIES_BITS_PKTS_DESCS = [
-        self::CATEGORY_BITS     => 'Bits',
-        self::CATEGORY_PACKETS  => 'Packets',
-    ];
-
-    /**
-     * Protocols for graphs
-     */
-    public const PROTOCOL_IPV4 = 'ipv4';
-
-    /**
-     * Protocols for graphs
-     */
-    public const PROTOCOL_IPV6 = 'ipv6';
-
-    /**
-     * Protocols for graphs
-     */
-    public const PROTOCOL_ALL = 'all';
-
-    /**
-     * Default protocol for graphs
-     */
-    public const PROTOCOL_DEFAULT = self::PROTOCOL_ALL;
-
-    /**
-     * Array of valid protocols
-     */
-    public const PROTOCOLS = [
-        self::PROTOCOL_ALL  => self::PROTOCOL_ALL,
-        self::PROTOCOL_IPV4 => self::PROTOCOL_IPV4,
-        self::PROTOCOL_IPV6 => self::PROTOCOL_IPV6
-    ];
-
-    /**
-     * Array of valid real protocols
-     */
-    public const PROTOCOLS_REAL = [
-        self::PROTOCOL_IPV4 => self::PROTOCOL_IPV4,
-        self::PROTOCOL_IPV6 => self::PROTOCOL_IPV6
-    ];
-
-    /**
-     * Array of valid protocols
-     */
-    public const PROTOCOL_DESCS = [
-        self::PROTOCOL_ALL  => 'All',
-        self::PROTOCOL_IPV4 => 'IPv4',
-        self::PROTOCOL_IPV6 => 'IPv6'
-    ];
-
-    /**
-     * Array of valid real protocols
-     */
-    public const PROTOCOL_REAL_DESCS = [
-        self::PROTOCOL_IPV4 => 'IPv4',
-        self::PROTOCOL_IPV6 => 'IPv6'
-    ];
-
-    /**
-     * Grapher file format return type: png
-     *
-     * @var string
-     */
-    public const TYPE_PNG   = 'png';
-
-    /**
-     * Grapher file format return type: log
-     *
-     * @var string
-     */
-    public const TYPE_LOG   = 'log';
-
-    /**
-     * Grapher file format return type: rrd
-     *
-     * @var string
-     */
-    public const TYPE_RRD   = 'rrd';
-
-    /**
-     * Grapher file format return type: json
-     *
-     * @var string
-     */
-    public const TYPE_JSON  = 'json';
-
-    /**
-     * Default type
-     *
-     * @var string
-     */
-    public const TYPE_DEFAULT = self::TYPE_PNG;
-
-    /**
-     * Type to use
-     *
-     * @var string
-     */
-    private $type = self::TYPE_DEFAULT;
-
-    /**
-     * Possible types and descriptions
-     *
-     * @var array
-     */
-    public const TYPES = [
-        self::TYPE_PNG  => self::TYPE_PNG,
-        self::TYPE_LOG  => self::TYPE_LOG,
-        self::TYPE_RRD  => self::TYPE_RRD,
-        self::TYPE_JSON => self::TYPE_JSON,
-    ];
-
-    /**
-     * Possible types and descriptions
-     *
-     * @var array
-     */
-    public const TYPE_DESCS = [
-        self::TYPE_PNG  => 'PNG',
-        self::TYPE_LOG  => 'LOG',
-        self::TYPE_RRD  => 'RRD',
-        self::TYPE_JSON => 'JSON',
-    ];
-
-    /**
-     * Possible content types
-     *
-     * @var array
-     */
-    public const CONTENT_TYPES = [
-        self::TYPE_PNG  => 'image/png',
-        self::TYPE_LOG  => 'application/json',
-        self::TYPE_RRD  => 'application/octet-stream',
-        self::TYPE_JSON => 'application/json',
-    ];
 
     /**
      * Constructor
@@ -1030,17 +1010,12 @@ abstract class Graph
      * @param string|null $default The preferred default value
      * @param bool        $withExtended Whether to include extended periods
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string|null
+    public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string
     {
-        if( $withExtended && !isset( self::PERIODS_EXTENDED[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        } else if( !isset( self::PERIODS[ $value ] ) ) {
-            $value = $default ?? self::PERIOD_DEFAULT;
-        }
-
-        return $value;
+        $periods = $withExtended ? self::PERIODS_EXTENDED : self::PERIODS;
+        return $periods[ $value ?? '' ] ?? $default ?? self::PERIOD_DEFAULT;
     }
 
     /**
@@ -1051,14 +1026,11 @@ abstract class Graph
      *
      * @param string|null $value The user input value
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterProtocol( ?string $value = null ): string|null
+    public static function processParameterProtocol( ?string $value = null ): string
     {
-        if( !isset( self::PROTOCOLS[ $value ] ) ) {
-            $value = self::PROTOCOL_DEFAULT;
-        }
-        return $value;
+        return self::PROTOCOLS[ $value ?? '' ] ?? self::PROTOCOL_DEFAULT;
     }
 
     /**
@@ -1068,14 +1040,11 @@ abstract class Graph
      * If you want to force an exception in such cases, use setProtocol()
      *
      * @param string|null $value The user input value
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterRealProtocol( ?string $value = null ): string|null
+    public static function processParameterRealProtocol( ?string $value = null ): string
     {
-        if( !isset( self::PROTOCOLS_REAL[ $value ] ) ) {
-            $value = self::PROTOCOL_IPV4;
-        }
-        return $value;
+        return self::PROTOCOLS_REAL[ $value ?? '' ] ?? self::PROTOCOL_IPV4;
     }
 
     /**
@@ -1087,14 +1056,12 @@ abstract class Graph
      * @param string|null $value The user input value
      * @param bool $bits_pkts_only
      *
-     * @return string|null The verified / sanitised / default value
+     * @return string The verified / sanitised / default value
      */
-    public static function processParameterCategory( ?string $value = null, bool $bits_pkts_only = false ): string|null
+    public static function processParameterCategory( ?string $value = null, bool $bits_pkts_only = false ): string
     {
-        if( ( $bits_pkts_only && !isset( self::CATEGORIES_BITS_PKTS[$value] ) ) || ( !$bits_pkts_only && !isset( self::CATEGORIES[ $value ] ) ) ) {
-            $value = self::CATEGORY_DEFAULT;
-        }
-        return $value;
+        $categories = $bits_pkts_only ? self::CATEGORIES_BITS_PKTS : self::CATEGORIES;
+        return $categories[ $value ?? '' ] ?? self::CATEGORY_DEFAULT;
     }
 
     /**
@@ -1107,11 +1074,8 @@ abstract class Graph
      *
      * @return string The verified / sanitised / default value
      */
-    public static function processParameterType( ?string $value = null ): string|null
+    public static function processParameterType( ?string $value = null ): string
     {
-        if( !isset( self::TYPES[ $value ] ) ) {
-            $value = self::TYPE_DEFAULT;
-        }
-        return $value;
+        return self::TYPES[ $value ?? '' ] ?? self::TYPE_DEFAULT;
     }
 }

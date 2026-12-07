@@ -351,7 +351,7 @@ class Customer extends Model
     /**
      * Get the customer equipments for the customer
      *
-     * @return HasMany<CustomerEquipment, Customer>
+     * @return HasMany<CustomerEquipment, self>
      */
     public function customerEquipments(): HasMany
     {
@@ -361,7 +361,7 @@ class Customer extends Model
     /**
      * Get the virtual interfaces for the customer
      *
-     * @return HasMany<VirtualInterface,Customer>
+     * @return HasMany<VirtualInterface, self>
      */
     public function virtualInterfaces(): HasMany
     {
@@ -371,7 +371,7 @@ class Customer extends Model
     /**
      * Get the virtual interfaces for the customer
      *
-     * @return HasOne<IrrdbUpdateLog, Customer>
+     * @return HasOne<IrrdbUpdateLog, self>
      */
     public function irrdbUpdateLog(): HasOne
     {
@@ -383,7 +383,7 @@ class Customer extends Model
     /**
      * Get the peers for the customer
      *
-     * @return HasMany<PeeringManager, Customer>
+     * @return HasMany<PeeringManager, self>
      */
     public function peers(): HasMany
     {
@@ -393,7 +393,7 @@ class Customer extends Model
     /**
      * Get the peers with for the customer
      *
-     * @return HasMany<PeeringManager, Customer>
+     * @return HasMany<PeeringManager, self>
      */
     public function peersWith(): HasMany
     {
@@ -403,7 +403,7 @@ class Customer extends Model
     /**
      * Get the virtual interfaces for the customer
      *
-     * @psalm-return HasManyThrough<VlanInterface>
+     * @return HasManyThrough<VlanInterface, VirtualInterface, self>
      */
     public function vlanInterfaces(): HasManyThrough
     {
@@ -415,7 +415,7 @@ class Customer extends Model
     /**
      * Get the docstore customer directories for the customer
      *
-     * @return HasMany<DocstoreCustomerDirectory, Customer>
+     * @return HasMany<DocstoreCustomerDirectory, self>
      */
     public function docstoreCustomerDirectories(): HasMany
     {
@@ -425,7 +425,7 @@ class Customer extends Model
     /**
      * Get the docstore customer files for the customer
      *
-     * @return HasMany<DocstoreCustomerFile, Customer>
+     * @return HasMany<DocstoreCustomerFile, self>
      */
     public function docstoreCustomerFiles(): HasMany
     {
@@ -435,7 +435,7 @@ class Customer extends Model
     /**
      * Get the contacts for the customer
      *
-     * @return HasMany<Contact, Customer>
+     * @return HasMany<Contact, self>
      */
     public function contacts(): HasMany
     {
@@ -445,7 +445,7 @@ class Customer extends Model
     /**
      * Get the console server connections for the customer
      *
-     * @return HasMany<ConsoleServerConnection, Customer>
+     * @return HasMany<ConsoleServerConnection, self>
      */
     public function consoleServerConnections(): HasMany
     {
@@ -455,7 +455,7 @@ class Customer extends Model
     /**
      * Get the route server filters for the customer
      *
-     * @return HasMany<RouteServerFilter,Customer>
+     * @return HasMany<RouteServerFilter, self>
      */
     public function routeServerFilters(): HasMany
     {
@@ -465,7 +465,7 @@ class Customer extends Model
     /**
      * Get the route server filters for the customer (in production)
      *
-     * @return HasMany<RouteServerFilterProd,Customer>
+     * @return HasMany<RouteServerFilterProd, self>
      */
     public function routeServerFiltersInProduction(): HasMany
     {
@@ -475,7 +475,7 @@ class Customer extends Model
     /**
      * Get the peer route server filters for the customer
      *
-     * @return HasMany<RouteServerFilter,Customer>
+     * @return HasMany<RouteServerFilter, self>
      */
     public function peerRouteServerFilters(): HasMany
     {
@@ -485,7 +485,7 @@ class Customer extends Model
     /**
      * Get the irrdb Prefixes for the customer
      *
-     * @return HasMany<IrrdbPrefix,Customer>
+     * @return HasMany<IrrdbPrefix, self>
      */
     public function irrdbPrefixes(): HasMany
     {
@@ -495,7 +495,7 @@ class Customer extends Model
     /**
      * Get the traffic dailies for the customer
      *
-     * @return HasMany<TrafficDaily,Customer>
+     * @return HasMany<TrafficDaily, self>
      */
     public function trafficDailies(): HasMany
     {
@@ -505,7 +505,7 @@ class Customer extends Model
     /**
      * Get the patch panel portss for the customer
      *
-     * @return HasMany<PatchPanelPort,Customer>
+     * @return HasMany<PatchPanelPort, self>
      */
     public function patchPanelPorts(): HasMany
     {
@@ -515,7 +515,7 @@ class Customer extends Model
     /**
      * Get the patch panel port histories for the customer
      *
-     * @return HasMany<PatchPanelPortHistory,Customer>
+     * @return HasMany<PatchPanelPortHistory, self>
      */
     public function patchPanelPortHistories(): HasMany
     {
@@ -535,7 +535,7 @@ class Customer extends Model
     /**
      * Get the atlas probes for the customer
      *
-     * @return HasMany<AtlasProbe, Customer>
+     * @return HasMany<AtlasProbe, self>
      */
     public function AtlasProbes(): HasMany
     {
@@ -545,7 +545,7 @@ class Customer extends Model
     /**
      * Get the atlas measurement source for the customer
      *
-     * @return HasMany<AtlasMeasurement, Customer>
+     * @return HasMany<AtlasMeasurement, self>
      */
     public function AtlasMeasurementsSource(): HasMany
     {
@@ -555,7 +555,7 @@ class Customer extends Model
     /**
      * Get the atlas measurement destination for the customer
      *
-     * @return HasMany<AtlasMeasurement, Customer>
+     * @return HasMany<AtlasMeasurement, self>
      */
     public function AtlasMeasurementsDest(): HasMany
     {
@@ -565,7 +565,7 @@ class Customer extends Model
     /**
      * Get the logo for the customer
      *
-     * @return HasOne<Logo, Customer>
+     * @return HasOne<Logo, self>
      */
     public function logo(): HasOne
     {
@@ -575,7 +575,7 @@ class Customer extends Model
     /**
      * Get the billing details for the customer
      *
-     * @return BelongsTo<CompanyBillingDetail, Customer>
+     * @return BelongsTo<CompanyBillingDetail, self>
      */
     public function companyBillingDetail(): BelongsTo
     {
@@ -585,7 +585,7 @@ class Customer extends Model
     /**
      * Get the registered detail for the customer
      *
-     * @return BelongsTo<CompanyRegisteredDetail, Customer>
+     * @return BelongsTo<CompanyRegisteredDetail, self>
      */
     public function companyRegisteredDetail(): BelongsTo
     {
@@ -595,7 +595,7 @@ class Customer extends Model
     /**
      * Get the resold customers for the customer
      *
-     * @return HasMany<Customer, Customer>
+     * @return HasMany<Customer, self>
      */
     public function resoldCustomers(): HasMany
     {
@@ -605,7 +605,7 @@ class Customer extends Model
     /**
      * Get the reseller for the customer
      *
-     * @return BelongsTo<Customer, Customer>
+     * @return BelongsTo<Customer, self>
      */
     public function resellerObject(): BelongsTo
     {
@@ -615,7 +615,7 @@ class Customer extends Model
     /**
      * Get the irrdbconfig that own the customer
      *
-     * @return BelongsTo<IrrdbConfig, Customer>
+     * @return BelongsTo<IrrdbConfig, self>
      */
     public function irrdbConfig(): BelongsTo
     {
@@ -625,7 +625,7 @@ class Customer extends Model
     /**
      * Get all the users for the customer
      *
-     * @return BelongsToMany<User,Customer>
+     * @return BelongsToMany<User, self>
      */
     public function users(): BelongsToMany
     {
@@ -635,7 +635,7 @@ class Customer extends Model
     /**
      * Get all the customer to user for the customer
      *
-     * @return HasMany<CustomerToUser, Customer>
+     * @return HasMany<CustomerToUser, self>
      */
     public function customerToUser(): HasMany
     {
@@ -645,7 +645,7 @@ class Customer extends Model
     /**
      * The tags that belong to the customer.
      *
-     * @return BelongsToMany<CustomerTag,Customer>
+     * @return BelongsToMany<CustomerTag, self>
      */
     public function tags(): BelongsToMany
     {
@@ -787,11 +787,9 @@ class Customer extends Model
      *
      * @param Builder $query
      *
-     * @return Builder
-     *
-     * @psalm-return Builder<Model>
+     * @return Builder<Model>
      */
-    public function scopeCurrent( Builder $query): Builder
+    public function scopeCurrent( Builder $query ): Builder
     {
         return $query->whereRaw( self::SQL_CUST_CURRENT );
     }
@@ -825,9 +823,7 @@ class Customer extends Model
      *
      * @param Builder $query
      *
-     * @return Builder
-     *
-     * @psalm-return Builder<Model>
+     * @return Builder<Model>
      */
     public function scopeActive( Builder $query ): Builder
     {
@@ -871,9 +867,9 @@ class Customer extends Model
             throw new \Exception( 'Invalid / unknown protocol. 4/6 accepted only.' );
 
         // find the appropriate ASN or macro
-        if( $protocol === 6 && strlen( $this->peeringmacrov6 ) > 3 ) {
+        if( $protocol === 6 && strlen( $this->peeringmacrov6 ?? '' ) > 3 ) {
             $asmacro = $this->peeringmacrov6;
-        } else if( strlen( $this->peeringmacro ) > 3 ) {
+        } else if( strlen( $this->peeringmacro ?? '' ) > 3 ) {
             $asmacro = $this->peeringmacro;
         } else if( $nullIfNoMacro ) {
             $asmacro = null;
@@ -1220,7 +1216,7 @@ class Customer extends Model
      * @param int $cust
      * @param int $protocol
      *
-     * @psalm-return \Illuminate\Database\Eloquent\Collection<int, Model>
+     * @return \Illuminate\Database\Eloquent\Collection<int, Model>
      */
     public function scopeAddressesForVlan( $query, int $vlanid, int $cust, int $protocol ): \Illuminate\Database\Eloquent\Collection
     {

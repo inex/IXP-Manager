@@ -303,7 +303,7 @@ class PeeringManagerController extends Controller
         if( !$pm ){
             $pm = PeeringManager::create(
                 [
-                    'note'      => '',
+                    'notes'      => '',
                     'peered'    => false,
                     'rejected'  => false,
                 ]

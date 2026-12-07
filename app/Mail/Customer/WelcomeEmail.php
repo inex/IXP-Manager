@@ -32,6 +32,7 @@ use IXP\Exceptions\Mailable as MailableException;
 
 use IXP\Http\Requests\Customer\WelcomeEmail as WelcomeEmailRequest;
 
+use IXP\Mail\Trait\FilterEmails;
 use IXP\Mail\Trait\MarkdownContent;
 use IXP\Models\Customer;
 
@@ -48,7 +49,7 @@ use IXP\Models\Customer;
  */
 final class WelcomeEmail extends Mailable
 {
-    use Queueable, SerializesModels, MarkdownContent;
+    use Queueable, SerializesModels, MarkdownContent, FilterEmails;
 
     /**
      * Create a new message instance.
@@ -68,6 +69,7 @@ final class WelcomeEmail extends Mailable
      * Set up recipients and subject from a POST request.
      *
      * @param WelcomeEmailRequest $r
+     * @return $this
      */
     protected function prepareFromRequest( WelcomeEmailRequest $r ): static
     {
@@ -76,12 +78,8 @@ final class WelcomeEmail extends Mailable
             if ( !( $field = $r->input( $p ) ) ) {
                 continue;
             }
-            foreach( explode(',', $field ) as $emaddr ) {
-                $email = trim( $emaddr );
-                if( filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-                    $this->$p($email);
-                }
-            }
+
+            $this->$p( self::validCommaSeparatedEmails( $field ) );
         }
 
         $this->subject( $r->subject );

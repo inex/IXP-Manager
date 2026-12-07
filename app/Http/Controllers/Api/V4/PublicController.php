@@ -53,6 +53,7 @@ class PublicController extends Controller
     public function test( Request $r ): JsonResponse|Response
     {
         if( $r->input( 'format' ) !== 'json' ) {
+            /** @psalm-suppress TaintedInput - text/plain response, not rendered as HTML, usernames are validated with regex */
             return response()->make( "API Test Function!\n\nAuthenticated: "
                     . ( Auth::check() ? 'Yes, as: ' . Auth::getUser()->username : 'No' ) . "\n\n", 200 )
                 ->header( 'Content-Type', 'text/plain; charset=utf-8' );
@@ -70,7 +71,6 @@ class PublicController extends Controller
             'current_customer_id' => Auth::getUser()->customer->id,
             'current_customer' => Auth::getUser()->customer->name,
         ]);
-
     }
 
     /**

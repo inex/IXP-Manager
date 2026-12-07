@@ -197,6 +197,6 @@ class LogoController extends Controller
         if( $us->isSuperUser() ) {
             return Customer::findOrFail( $id );
         }
-        return Customer::find( Auth::getUser()->custid );
+        return Customer::findOrFail( Auth::getUser()->custid );
     }
 }

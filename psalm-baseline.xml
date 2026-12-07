@@ -23,14 +23,6 @@
       <code><![CDATA[$today]]></code>
     </ImplicitToStringCast>
   </file>
-  <file src="app/Console/Commands/Helpdesk/HelpdeskCommand.php">
-    <InvalidPropertyAssignmentValue>
-      <code><![CDATA[App::make( Helpdesk::class )]]></code>
-    </InvalidPropertyAssignmentValue>
-    <TypeDoesNotContainType>
-      <code><![CDATA[$this->helpdesk === false]]></code>
-    </TypeDoesNotContainType>
-  </file>
   <file src="app/Console/Commands/InManrs.php">
     <InvalidPropertyAssignmentValue>
       <code><![CDATA[true]]></code>
@@ -1514,10 +1506,6 @@
     <ImplementedReturnTypeMismatch>
       <code><![CDATA[array{protocol: mixed, period: mixed, category: mixed, type: mixed, period_start?: \Carbon\Carbon|null, period_end?: \Carbon\Carbon|null, id: string}]]></code>
     </ImplementedReturnTypeMismatch>
-    <MissingDocblockType>
-      <code><![CDATA[public function __construct( Grapher $grapher, string $n )]]></code>
-      <code><![CDATA[public function setTrunkname( string $n ): static]]></code>
-    </MissingDocblockType>
     <RedundantCast>
       <code><![CDATA[(int)config( 'grapher.access.trunk' )]]></code>
     </RedundantCast>
@@ -1559,24 +1547,6 @@
     <RedundantCondition>
       <code><![CDATA[is_array( $data )]]></code>
     </RedundantCondition>
-  </file>
-  <file src="app/Services/Helpdesk/Zendesk.php">
-    <ImplicitToStringCast>
-      <code><![CDATA[now()]]></code>
-    </ImplicitToStringCast>
-    <InvalidScalarArgument>
-      <code><![CDATA[60/200]]></code>
-    </InvalidScalarArgument>
-    <MissingDocblockType>
-      <code><![CDATA[#[\Override]]]></code>
-      <code><![CDATA[#[\Override]]]></code>
-      <code><![CDATA[#[\Override]]]></code>
-      <code><![CDATA[protected function callApi( \Closure $fn )]]></code>
-      <code><![CDATA[public function __construct( $config )]]></code>
-    </MissingDocblockType>
-    <UndefinedMagicPropertyAssignment>
-      <code><![CDATA[$cust->helpdesk_id]]></code>
-    </UndefinedMagicPropertyAssignment>
   </file>
   <file src="app/Services/IXF.php">
     <TooManyArguments>

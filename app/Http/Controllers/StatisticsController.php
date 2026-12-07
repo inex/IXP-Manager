@@ -94,10 +94,12 @@ class StatisticsController extends Controller
      */
     private function processGraphParams( StatisticsRequest $request ): void
     {
-        $request->period   = Graph::processParameterPeriod( $request->period );
-        $request->category = Graph::processParameterCategory( $request->category );
-        $request->protocol = Graph::processParameterProtocol( $request->protocol );
-        $request->type     = Graph::processParameterType( $request->type );
+        $request->merge( [
+            'period'   => Graph::processParameterPeriod( $request->period ),
+            'category' => Graph::processParameterCategory( $request->category ),
+            'protocol' => Graph::processParameterProtocol( $request->protocol ),
+            'type'     => Graph::processParameterType( $request->type ),
+        ] );
     }
 
     /**
@@ -279,7 +281,9 @@ class StatisticsController extends Controller
      */
     public function trunk( ?string $trunk = null, string $category = Graph::CATEGORY_BITS ): RedirectResponse|View
     {
-        if( !is_array( config('grapher.backends.mrtg.trunks') ) || !count( config('grapher.backends.mrtg.trunks') ) ) {
+        /** @var mixed $trunks - psalm resolveConfigReturnTypes workaround */
+        $trunks = config('grapher.backends.mrtg.trunks');
+        if( !is_array( $trunks ) || !count( $trunks ) ) {
             AlertContainer::push(
                 "Trunk graphs have not been configured. Please see <a target='_blank' href=\"https://docs.ixpmanager.org/latest/grapher/introduction/\">this documentation</a> for instructions.",
                 Alert::DANGER
@@ -290,7 +294,7 @@ class StatisticsController extends Controller
         // get the available graphs
         $images = [];
         $graphs = [];
-        foreach( config('grapher.backends.mrtg.trunks') as $g ) {
+        foreach( $trunks as $g ) {
             $images[]               = $g[ 'name' ];
             $graphs[ $g['name'] ]   = $g[ 'title' ];
         }

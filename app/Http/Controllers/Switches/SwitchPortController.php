@@ -642,13 +642,13 @@ class SwitchPortController extends EloquentController
             return response()->json( [ 'success' => false ] );
         }
 
+        if( !array_key_exists( $r->type, SwitchPort::$TYPES ) ){
+            return response()->json( [ 'success' => false ] );
+        }
+
         foreach( $r->spid as $id ) {
+            /** @var numeric-string $id */
             $sp = SwitchPort::findOrFail( $id );
-
-            if( !array_key_exists( $r->type, SwitchPort::$TYPES ) ){
-                return response()->json( [ 'success' => false ] );
-            }
-
             $sp->type = $r->type;
             $sp->save();
         }
@@ -671,6 +671,7 @@ class SwitchPortController extends EloquentController
     {
         if( $r->spid ) {
             foreach( $r->spid as $id ) {
+                /** @var numeric-string $id */
                 $sp = SwitchPort::findOrFail( $id );
                 $sp->active = $r->active ? 1 : 0;
                 $sp->save();

@@ -94,7 +94,7 @@ class DocstoreDirectory extends Model
     /**
      * Get the parent directory
      *
-     * @return BelongsTo<self, DocstoreDirectory>
+     * @return BelongsTo<self, self>
      */
     public function parentDirectory(): BelongsTo
     {
@@ -104,7 +104,7 @@ class DocstoreDirectory extends Model
     /**
      * Get the files in this directory
      *
-     * @return HasMany<DocstoreFile, DocstoreDirectory>
+     * @return HasMany<DocstoreFile, self>
      */
     public function files(): HasMany
     {
@@ -201,7 +201,7 @@ class DocstoreDirectory extends Model
         return Cache::remember( self::CACHE_KEY_FOR_USER_CLASS_HIERARCHY . $priv, 86400, function() use ( $priv ) {
             self::where('parent_dir_id', null )->orderBy('name' )->get()->each( function( $sd ) use ( $priv ) {
                 if( self::recurseForHierarchyForUserClass( $sd, $priv ) ) {
-                    self::$dirs[ $sd->parent_dir_id ][] = [ 'id' => $sd->id, 'name' => $sd->name ];
+                    self::$dirs[ $sd->parent_dir_id ?? '' ][] = [ 'id' => $sd->id, 'name' => $sd->name ];
                 }
             });
 
