@@ -3,7 +3,7 @@
 use IXP\Models\User;
 
 $is2faEnabled = (bool) env( 'TWO_FACTOR_ENABLED', env( '2FA_ENABLED', true ) );
-$is2FASiteWide = (int) env( 'TWO_FACTOR_ENFORCE_FOR_USERS', env( '2FA_ENFORCE_FOR_USERS', User::AUTH_CUSTUSER ) );
+$is2FASiteWide = (int) env( 'TWO_FACTOR_ENFORCE_FOR_USERS', env( '2FA_ENFORCE_FOR_USERS', User::AUTH_CUSTUSER ) ) === User::AUTH_CUSTUSER;
 
 $defaultMinLength = ($is2faEnabled && $is2FASiteWide) ? 8 : 15;
 
