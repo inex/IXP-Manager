@@ -94,10 +94,12 @@ class StatisticsController extends Controller
      */
     private function processGraphParams( StatisticsRequest $request ): void
     {
-        $request->period   = Graph::processParameterPeriod( $request->period );
-        $request->category = Graph::processParameterCategory( $request->category );
-        $request->protocol = Graph::processParameterProtocol( $request->protocol );
-        $request->type     = Graph::processParameterType( $request->type );
+        $request->merge( [
+            'period'   => Graph::processParameterPeriod( $request->period ),
+            'category' => Graph::processParameterCategory( $request->category ),
+            'protocol' => Graph::processParameterProtocol( $request->protocol ),
+            'type'     => Graph::processParameterType( $request->type ),
+        ] );
     }
 
     /**

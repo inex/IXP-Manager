@@ -867,9 +867,9 @@ class Customer extends Model
             throw new \Exception( 'Invalid / unknown protocol. 4/6 accepted only.' );
 
         // find the appropriate ASN or macro
-        if( $protocol === 6 && strlen( $this->peeringmacrov6 ) > 3 ) {
+        if( $protocol === 6 && strlen( $this->peeringmacrov6 ?? '' ) > 3 ) {
             $asmacro = $this->peeringmacrov6;
-        } else if( strlen( $this->peeringmacro ) > 3 ) {
+        } else if( strlen( $this->peeringmacro ?? '' ) > 3 ) {
             $asmacro = $this->peeringmacro;
         } else if( $nullIfNoMacro ) {
             $asmacro = null;

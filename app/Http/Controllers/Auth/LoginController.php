@@ -192,7 +192,7 @@ class LoginController extends Controller
 
         // produce a duration like '1 second' or '5 minutes', taking care of pluralisation.
         $fmtDuration = $seconds < 30
-            ? CarbonInterval::seconds( $seconds )->cascade()->forHumans( [ 'parts' => 1 ] )
+            ? CarbonInterval::seconds( (int) $seconds )->cascade()->forHumans( [ 'parts' => 1 ] )
             : CarbonInterval::minutes( ceil($seconds / 60) )->cascade()->forHumans( [ 'parts' => 1 ] );
 
         $message = $wasAttempt ? "Invalid username or password. " : "";

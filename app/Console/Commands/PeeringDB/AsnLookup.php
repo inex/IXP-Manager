@@ -36,7 +36,7 @@ class AsnLookup extends Command
             $this->warn( $w );
         }
 
-        if( $net = $pdb->getNetworkByAsn( (integer)$this->argument('asn') ) ) {
+        if( $net = $pdb->getNetworkByAsn( (int) $this->argument('asn') ) ) {
             echo $pdb->netAsAscii($net);
             return 0;
         }

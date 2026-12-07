@@ -155,7 +155,7 @@ class Latency extends Graph
     #[\Override]
     public static function resolvePeriod( ?string $period = null ): string
     {
-        return self::PERIODS[ $period ] ?? 'Unknown';
+        return self::PERIODS[ $period ?? '' ] ?? 'Unknown';
     }
 
 
@@ -175,7 +175,7 @@ class Latency extends Graph
     public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string
     {
         // While the parent class defines $withExtended, Latency doesn't, so we only test self::PERIODS here
-        return self::PERIODS[ $value ] ?? $default ?? self::PERIOD_DEFAULT;
+        return self::PERIODS[ $value ?? '' ] ?? $default ?? self::PERIOD_DEFAULT;
     }
 
     /**

@@ -1015,7 +1015,7 @@ abstract class Graph
     public static function processParameterPeriod( ?string $value = null, ?string $default = null, bool $withExtended = false ): string
     {
         $periods = $withExtended ? self::PERIODS_EXTENDED : self::PERIODS;
-        return $periods[ $value ] ?? $default ?? self::PERIOD_DEFAULT;
+        return $periods[ $value ?? '' ] ?? $default ?? self::PERIOD_DEFAULT;
     }
 
     /**
@@ -1030,7 +1030,7 @@ abstract class Graph
      */
     public static function processParameterProtocol( ?string $value = null ): string
     {
-        return self::PROTOCOLS[ $value ] ?? self::PROTOCOL_DEFAULT;
+        return self::PROTOCOLS[ $value ?? '' ] ?? self::PROTOCOL_DEFAULT;
     }
 
     /**
@@ -1044,7 +1044,7 @@ abstract class Graph
      */
     public static function processParameterRealProtocol( ?string $value = null ): string
     {
-        return self::PROTOCOLS_REAL[ $value ] ?? self::PROTOCOL_IPV4;
+        return self::PROTOCOLS_REAL[ $value ?? '' ] ?? self::PROTOCOL_IPV4;
     }
 
     /**
@@ -1061,7 +1061,7 @@ abstract class Graph
     public static function processParameterCategory( ?string $value = null, bool $bits_pkts_only = false ): string
     {
         $categories = $bits_pkts_only ? self::CATEGORIES_BITS_PKTS : self::CATEGORIES;
-        return $categories[ $value ] ?? self::CATEGORY_DEFAULT;
+        return $categories[ $value ?? '' ] ?? self::CATEGORY_DEFAULT;
     }
 
     /**
@@ -1076,6 +1076,6 @@ abstract class Graph
      */
     public static function processParameterType( ?string $value = null ): string
     {
-        return self::TYPES[ $value ] ?? self::TYPE_DEFAULT;
+        return self::TYPES[ $value ?? '' ] ?? self::TYPE_DEFAULT;
     }
 }
