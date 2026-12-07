@@ -491,7 +491,7 @@ return [
 
                 '2fa_enabled'                => [
                     'config_key' => 'google2fa.enabled',
-                    'dotenv_key' => '2FA_ENABLED',
+                    'dotenv_key' => 'TWO_FACTOR_ENABLED',
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'Two-factor Authentication (2fa) Enabled',
@@ -502,7 +502,7 @@ return [
                 'ixpm_2fa_enforce_for_users' => [
 
                     'config_key' => 'google2fa.ixpm_2fa_enforce_for_users',
-                    'dotenv_key' => '2FA_ENFORCE_FOR_USERS',
+                    'dotenv_key' => 'TWO_FACTOR_ENFORCE_FOR_USERS',
                     'type'       => 'select',
                     'options'    => [ 'type' => 'array', 'list' => \IXP\Models\User::$PRIVILEGES_TEXT + [ 4 => 'Do not enforce for any user' ] ],
                     'name'       => "Enforce 2FA for Users >=",

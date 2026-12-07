@@ -1,10 +1,15 @@
 <?php
 
-$default = (bool) env('2FA_ENABLED', true) && env('2FA_ENFORCE_FOR_USERS', \IXP\Models\User::AUTH_CUSTUSER) ? 8 : 15;
+use IXP\Models\User;
+
+$is2faEnabled = (bool) env( 'TWO_FACTOR_ENABLED', env( '2FA_ENABLED', true ) );
+$is2FASiteWide = (int) env( 'TWO_FACTOR_ENFORCE_FOR_USERS', env( '2FA_ENFORCE_FOR_USERS', User::AUTH_CUSTUSER ) );
+
+$defaultMinLength = ($is2faEnabled && $is2FASiteWide) ? 8 : 15;
 
 return [
     // Minimum length is 8 characters.
-    'minimum_length'     => min( max( 8,  (int) env( 'PASSWORD_POLICY_MINIMUM_LENGTH', $default ) ), 72 ),
+    'minimum_length'     => min( max( 8,  (int) env( 'PASSWORD_POLICY_MINIMUM_LENGTH', $defaultMinLength ) ), 72 ),
 
     // Maximum length is 72 characters. No good reason to restrict it (or is there? let us know!)
     'maximum_length'     => 72,
