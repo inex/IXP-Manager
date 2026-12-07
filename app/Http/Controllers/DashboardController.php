@@ -149,11 +149,11 @@ class DashboardController extends Controller
     public function storeNocDetails( NocDetailsRequest $r ): RedirectResponse
     {
         $c = Auth::getUser()->customer;
-        $c->nocphone        =   $r->nocphone;
-        $c->noc24hphone     =   $r->noc24hphone;
-        $c->nocemail        =   $r->nocemail;
-        $c->nochours        =   $r->nochours;
-        $c->nocwww          =   $r->nocwww;
+        $c->nocphone        =   $r->validated( 'nocphone' );
+        $c->noc24hphone     =   $r->validated( 'noc24hphone' );
+        $c->nocemail        =   $r->validated( 'nocemail' );
+        $c->nochours        =   $r->validated( 'nochours' );
+        $c->nocwww          =   $r->validated( 'nocwww' );
         $c->lastupdatedby   =   Auth::id();
         $c->save();
 
@@ -177,16 +177,16 @@ class DashboardController extends Controller
         $cbd    = $c->companyBillingDetail;
         $ocbd   = clone $c->companyBillingDetail;
 
-        $cbd->billingContactName    =   $r->billingContactName;
-        $cbd->billingAddress1       =   $r->billingAddress1;
-        $cbd->billingAddress2       =   $r->billingAddress2;
-        $cbd->billingAddress3       =   $r->billingAddress3;
-        $cbd->billingTownCity       =   $r->billingTownCity;
-        $cbd->billingPostcode       =   $r->billingPostcode;
-        $cbd->billingCountry        =   $r->billingCountry;
-        $cbd->billingEmail          =   $r->billingEmail;
-        $cbd->billingTelephone      =   $r->billingTelephone;
-        $cbd->invoiceEmail          =   $r->invoiceEmail;
+        $cbd->billingContactName    =   $r->validated( 'billingContactName' );
+        $cbd->billingAddress1       =   $r->validated( 'billingAddress1' );
+        $cbd->billingAddress2       =   $r->validated( 'billingAddress2' );
+        $cbd->billingAddress3       =   $r->validated( 'billingAddress3' );
+        $cbd->billingTownCity       =   $r->validated( 'billingTownCity' );
+        $cbd->billingPostcode       =   $r->validated( 'billingPostcode' );
+        $cbd->billingCountry        =   $r->validated( 'billingCountry' );
+        $cbd->billingEmail          =   $r->validated( 'billingEmail' );
+        $cbd->billingTelephone      =   $r->validated( 'billingTelephone' );
+        $cbd->invoiceEmail          =   $r->validated( 'invoiceEmail' );
         $cbd->save();
 
         event( new CustomerBillingDetailsChangedEvent( $ocbd, $cbd ) );
