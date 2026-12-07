@@ -569,7 +569,7 @@ return [
                     'name'       => 'Password Policy: Minimum password length?',
                     'rules'      => ['nullable', 'integer', new ValidPasswordMinLength(), 'max:72', new NoIllegalChars],
                     'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
-                    'help'       => 'The minimum password length. When 2FA is enabled, the lower limit is 8 characters. When disabled, the lower limit is 15 characters. The setting cannot be higher than 72 as IXP Manager uses the bcrypt hashing algorithm.',
+                    'help'       => 'The minimum password length. When 2FA is enabled for all users, the lower limit is 8 characters. When disabled or only forced for some users the lower limit is 15 characters. The setting cannot be higher than 72 as IXP Manager uses the bcrypt hashing algorithm.',
                 ],
 
                 'password_policy_not_compromised' => [
