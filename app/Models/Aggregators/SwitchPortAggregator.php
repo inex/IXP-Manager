@@ -69,7 +69,7 @@ class SwitchPortAggregator extends Model
                 return $q->whereNotIn( 'sp.id', $excludedSpid );
             })
             ->where( 'sp.switchid', $switchid )
-            ->orderBy( 'id', 'ASC' )
+            ->orderBy( 'id', 'asc' )
             ->get()->keyBy( 'id' )->toArray();
     }
 

@@ -94,12 +94,12 @@ class RsFilterControllerTest extends DuskTestCase
             // Can't see other customers filters. CustomerPolicy::listRsFilters
             $browser->visit( '/rs-filtering/' . $differentUser->custid )
                 ->assertSee( '403' )
-                ->assertSee( "THIS ACTION IS UNAUTHORIZED" );
+                ->assertSee( "This action is unauthorized" );
 
             // Can't visit create for other users. CustomerPolicy::listRsFilters
             $browser->visit( '/rs-filter/create/' . $differentUser->custid )
                 ->assertSee( '403' )
-                ->assertSee( "THIS ACTION IS UNAUTHORIZED" );
+                ->assertSee( "This action is unauthorized" );
 
             // can manage own customers rs-filters
             $user = User::whereUsername( 'imcustadmin' )->firstOrFail();
@@ -410,11 +410,11 @@ class RsFilterControllerTest extends DuskTestCase
             // Can't see other customers filters. CustomerPolicy::listRsFilters
             $browser->visit( '/rs-filtering/' . $differentUser->custid )
                 ->assertSee( '403' )
-                ->assertSee( "THIS ACTION IS UNAUTHORIZED" );
+                ->assertSee( "This action is unauthorized" );
             // Can't visit create for other users. CustomerPolicy::listRsFilters
             $browser->visit( '/rs-filter/create/' . $differentUser->custid )
                 ->assertSee( '403' )
-                ->assertSee( "THIS ACTION IS UNAUTHORIZED" );
+                ->assertSee( "This action is unauthorized" );
 
             // read only access to own customers rs-filters
             $user = User::whereUsername( 'imcustuser' )->firstOrFail();
@@ -433,7 +433,7 @@ class RsFilterControllerTest extends DuskTestCase
             // Create an RS Filter for our customer. CustomerPolicy::createRsFilter
             $browser->visit( '/rs-filter/create/' . $customer->id )
                 ->assertSee( '403' )
-                ->assertSee( "THIS ACTION IS UNAUTHORIZED" )
+                ->assertSee( "This action is unauthorized" )
                 ->visit( "/rs-filtering/" . $customer->id );
 
             $rsFilter = $customer->routeServerFilters()->first();

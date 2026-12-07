@@ -141,6 +141,8 @@ class Latency extends Graph
             $this->wipe();
         }
 
+        // safe: validated against an allow-list above
+        /** @psalm-taint-escape input */
         $this->period = $value;
         return $this;
     }

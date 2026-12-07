@@ -38,12 +38,17 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
     public function testDirRootNotCreated(): void
     {
         Storage::fake();
+        Storage::assertMissing( 'files/ppp' );
 
         $this->artisan( 'upgrade:cleanup-expunged-patch-panel-files', [ '-v' => true ] )
-            ->expectsOutput( "Directory does not yet exist - files/ppp" );
+            ->expectsOutput( "Directory does not yet exist - files/ppp" )
+            ->assertOk()
+        ;
 
         $this->artisan( 'upgrade:cleanup-expunged-patch-panel-files' )
-            ->expectsOutput( "Directory does not yet exist - files/ppp") ;
+            ->expectsOutput( "Directory does not yet exist - files/ppp")
+            ->assertOk()
+        ;
     }
 
     public function testLevel1DirectoryWrongFormat(): void
@@ -52,10 +57,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put( 'files/ppp/a-directory/somefile', 'hello world' );
 
         $this->artisan( 'upgrade:cleanup-expunged-patch-panel-files', ['-v' => true] )
-            ->expectsOutput( "SKIP files/ppp/a-directory - doesn't match shard format" );
+            ->expectsOutput( "SKIP files/ppp/a-directory - doesn't match shard format" )
+            ->assertOk()
+        ;
 
         $this->artisan( 'upgrade:cleanup-expunged-patch-panel-files' )
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists( 'files/ppp/a-directory/somefile' );
     }
@@ -67,10 +76,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put('files/ppp/a/a-directory/somefile', 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', ['-v' => true] )
-            ->expectsOutput("SKIP files/ppp/a/a-directory - doesn't match shard format");
+            ->expectsOutput("SKIP files/ppp/a/a-directory - doesn't match shard format")
+            ->assertOk()
+        ;
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [] )
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists('files/ppp/a/a-directory/somefile');
     }
@@ -81,10 +94,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put('files/ppp/a/a/some-filename.txt', 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', ['-v' => true] )
-            ->expectsOutput("SKIP files/ppp/a/a/some-filename.txt - patch panel filenames are strictly 64 hex digits");
+            ->expectsOutput("SKIP files/ppp/a/a/some-filename.txt - patch panel filenames are strictly 64 hex digits")
+            ->assertOk()
+        ;
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files' )
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists('files/ppp/a/a/some-filename.txt');
 
@@ -96,10 +113,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put('files/ppp/a/2/4242424242424242424242424242424242424242424242424242424242424242', 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', ['-v' => true] )
-            ->expectsOutput("SKIP files/ppp/a/2/4242424242424242424242424242424242424242424242424242424242424242 - patch panel files directory sharding doesn't match filename");
+            ->expectsOutput("SKIP files/ppp/a/2/4242424242424242424242424242424242424242424242424242424242424242 - patch panel files directory sharding doesn't match filename")
+            ->assertOk()
+        ;
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files' )
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists('files/ppp/a/2/4242424242424242424242424242424242424242424242424242424242424242');
     }
@@ -110,14 +131,17 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put('files/ppp/4/a/4242424242424242424242424242424242424242424242424242424242424242', 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', ['-v' => true] )
-            ->expectsOutput("SKIP files/ppp/4/a/4242424242424242424242424242424242424242424242424242424242424242 - patch panel files directory sharding doesn't match filename");
+            ->expectsOutput("SKIP files/ppp/4/a/4242424242424242424242424242424242424242424242424242424242424242 - patch panel files directory sharding doesn't match filename")
+            ->assertOk()
+        ;
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files' )
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists('files/ppp/4/a/4242424242424242424242424242424242424242424242424242424242424242');
     }
-
 
     public function testIsPatchPanelPortFile(): void
     {
@@ -127,10 +151,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put("files/" . $ppFile->path(), 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [ '-v' => true ] )
-            ->expectsOutput("SKIP files/{$ppFile->path()} - is a patch panel port file");
+            ->expectsOutput("SKIP files/{$ppFile->path()} - is a patch panel port file")
+            ->assertOk()
+        ;
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files')
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists("files/" . $ppFile->path());
     }
@@ -143,10 +171,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put("files/" . $ppHistoryFile->path(), 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [ '-v' => true ] )
-            ->expectsOutput("SKIP files/{$ppHistoryFile->path()} - is a patch panel port history file");
+            ->expectsOutput("SKIP files/{$ppHistoryFile->path()} - is a patch panel port history file")
+            ->assertOk()
+        ;
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files')
-            ->doesntExpectOutput();
+            ->doesntExpectOutput()
+            ->assertOk()
+        ;
 
         Storage::assertExists("files/" . $ppHistoryFile->path());
     }
@@ -157,7 +189,9 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         Storage::put('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242', 'hello world');
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [] )
-            ->expectsOutput("Removed files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242");
+            ->expectsOutput("Removed files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242")
+            ->assertOk()
+        ;
 
         Storage::assertMissing('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242');
     }
@@ -170,7 +204,9 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [
             '--dry-run' => true
         ] )
-            ->expectsOutput("remove file: files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242");
+            ->expectsOutput("remove file: files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242")
+            ->assertOk()
+        ;
 
         Storage::assertExists('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242');
     }
@@ -196,11 +232,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
             ->andReturn(['files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242']);
 
         Storage::shouldReceive('delete')
+            ->once()
             ->with('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242')
             ->andReturn(false);
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [] )
-            ->expectsOutput("Failed to remove files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242");
+            ->expectsOutput("Failed to remove files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242")
+            ->assertOk()
+        ;
     }
 
     public function testMock_FileDeleteFailsViaException(): void
@@ -224,11 +263,14 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
             ->andReturn(['files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242']);
 
         Storage::shouldReceive('delete')
+            ->once()
             ->with('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242')
             ->andThrow(UnableToDeleteFile::atLocation('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242'));
 
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files', [] )
-            ->expectsOutput("Failed to remove files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242");
+            ->expectsOutput("Failed to remove files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242")
+            ->assertOk()
+        ;
     }
 
     public function testCleanup(): void
@@ -257,7 +299,9 @@ class CleanupExpungedPatchPanelFilesTest extends TestCase
         // Laravel asserts 'expectsOutput' data in the order it is called, and the order of output seems to vary from local
         // to Github Actions, so don't assert any particular order. Just assert what's deleted / still there.
         $this->artisan('upgrade:cleanup-expunged-patch-panel-files' )
-            ->expectsOutput();
+            ->expectsOutput()
+            ->assertOk()
+        ;
 
         Storage::assertMissing('files/ppp/3/0/30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58');
         Storage::assertMissing('files/ppp/4/2/4242424242424242424242424242424242424242424242424242424242424242');

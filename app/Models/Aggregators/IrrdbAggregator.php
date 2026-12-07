@@ -102,7 +102,7 @@ final class IrrdbAggregator
                 ->where( 'customer_id', $cust->id )
                 ->where('protocol', $protocol )
                 ->orderByRaw( 'INET' . ( $protocol === 6 ? '6' : '' ) . '_ATON( prefix ) ASC' )
-                ->orderBy( 'id', 'ASC' )
+                ->orderBy( 'id', 'asc' )
                 ->pluck('prefix')
                 ->toArray();
         });
@@ -136,8 +136,8 @@ final class IrrdbAggregator
             return IrrdbAsn::select('asn')
                 ->where( 'customer_id', $cust->id )
                 ->where('protocol', $protocol )
-                ->orderBy( 'asn', 'ASC' )
-                ->orderBy( 'id', 'ASC' )
+                ->orderBy( 'asn', 'asc' )
+                ->orderBy( 'id', 'asc' )
                 ->pluck('asn')
                 ->toArray();
         });

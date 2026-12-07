@@ -86,7 +86,7 @@ class Kernel extends HttpKernel
             StartSession::class,
             ShareErrorsFromSession::class,
             HandleFailedRememberMeIntegrityCheck::class,
-            Middleware\VerifyCsrfToken::class,
+            Middleware\PreventRequestForgery::class,
             SubstituteBindings::class,
             Middleware\ControllerEnabled::class,
         ],

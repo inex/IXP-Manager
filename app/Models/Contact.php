@@ -100,26 +100,37 @@ class Contact extends Model
 
     /**
      * Get the contact groups that are type role for the contact
+     *
      */
     public function contactRoles(): BelongsToMany
     {
+        // NOTE: this became whereType to work around https://github.com/vimeo/psalm/issues/16137
         return $this->belongsToMany(ContactGroup::class, 'contact_to_group', 'contact_id' )
-            ->where( 'type', ContactGroup::TYPE_ROLE )
-            ->orderBy( 'name' )->withTimestamps();
+            ->whereType( ContactGroup::TYPE_ROLE )
+            ->orderBy( 'name' )
+            ->withTimestamps()
+        ;
     }
 
     /**
      * Get the contact groups that are not type role for the contact
+     *
+     * @return BelongsToMany<ContactGroup, self>
      */
     public function contactGroups(): BelongsToMany
     {
+        // @todo: this is only whereNotIn to work around https://github.com/vimeo/psalm/issues/16137
+        // revert to where after it's fixed
         return $this->belongsToMany(ContactGroup::class, 'contact_to_group', 'contact_id' )
-            ->where( 'type', '!=', ContactGroup::TYPE_ROLE )
-            ->orderBy( 'name' )->withTimestamps();
+            ->whereNotIn( 'type', [ ContactGroup::TYPE_ROLE ] )
+            ->orderBy( 'name' )
+            ->withTimestamps();
     }
 
     /**
      * Get all the contact groups for the contact
+     *
+     * @return BelongsToMany<ContactGroup, self>
      */
     public function contactGroupsAll(): BelongsToMany
     {

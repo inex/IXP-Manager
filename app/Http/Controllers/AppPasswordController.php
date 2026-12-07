@@ -358,7 +358,7 @@ class AppPasswordController extends EloquentController
         
         $history = DB::table('app_passwords_last_logins')
             ->where('app_password_id', $id)
-            ->orderBy('last_seen_at', 'DESC')
+            ->orderBy('last_seen_at', 'desc')
             ->get()->toArray();
 
         return view('app-password.history', [

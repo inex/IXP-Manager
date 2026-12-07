@@ -748,6 +748,8 @@ abstract class Graph
             $this->wipe();
         }
 
+        // safe: validated against an allow-list above
+        /** @psalm-taint-escape input */
         $this->period = $value;
 
         if( $value === $this::PERIOD_CUSTOM ) {
@@ -844,6 +846,8 @@ abstract class Graph
             $this->wipe();
         }
 
+        // safe: validated against an allow-list above
+        /** @psalm-taint-escape input */
         $this->protocol = $value;
         return $this;
     }
@@ -910,6 +914,8 @@ abstract class Graph
             $this->wipe();
         }
 
+        // safe: validated against an allow-list above
+        /** @psalm-taint-escape input */
         $this->category = $category_value;
         return $this;
     }
@@ -942,6 +948,8 @@ abstract class Graph
             $this->wipe();
         }
 
+        // safe: validated against an allow-list above
+        /** @psalm-taint-escape input */
         $this->type = $type_value;
         return $this;
     }
