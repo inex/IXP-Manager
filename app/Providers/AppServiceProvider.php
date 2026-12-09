@@ -23,12 +23,8 @@
 
 namespace IXP\Providers;
 
-use Auth, Former;
-use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
+use Former;
 use Illuminate\Pagination\Paginator;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use IXP\Models\{
     DocstoreCustomerDirectory,
@@ -37,7 +33,6 @@ use IXP\Models\{
 use IXP\Observers\DocstoreCustomerDirectoryObserver;
 use IXP\Observers\DocstoreDirectoryObserver;
 use IXP\Utils\Former\Framework\TwitterBootstrap4;
-use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 /**
  * App Service Provider

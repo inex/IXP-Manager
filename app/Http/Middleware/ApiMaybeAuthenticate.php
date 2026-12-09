@@ -73,7 +73,7 @@ class ApiMaybeAuthenticate
             } else if( $r->apikey ) {
                 // use always because normal deferred functions only run when the status code < 400
                 defer(function() use ($r, &$logIdentifier) {
-                    Log::notice( 'DEPRECATED usage of API Key in GET parameter (' . $logIdentifier . '): ' . $r->path() . ' from ' . ixp_get_client_ip() );
+                    Log::notice( 'DEPRECATED usage of API Key in GET parameter (' . $logIdentifier . '): ' . $r->path() . ' from ' . $r->ip() );
                 })->always();
 
                 if ( config( 'ixp_api.allow_apikeys_get_parameter' ) ) {
@@ -122,7 +122,7 @@ class ApiMaybeAuthenticate
 
                 Auth::onceUsingId( $key->user_id );
 
-                $key->updateLastSeen();
+                $key->updateLastSeen( $r->ip() );
             }
 
         } else {

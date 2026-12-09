@@ -26,7 +26,7 @@ namespace IXP\Rules;
  */
 
 use Illuminate\Contracts\Validation\Rule;
-use IXP\Rules\Trait\ParsesCidr;
+use IXP\Utils\CidrParser;
 
 /**
  * Ipv6SubnetSize - NOTE! This rule is currently only used in conjunction with the IPv6Cidr rule
@@ -42,8 +42,6 @@ use IXP\Rules\Trait\ParsesCidr;
  */
 class Ipv6SubnetSize implements Rule
 {
-    use ParsesCidr;
-
     /**
      * Determine if the validation rule passes.
      *
@@ -55,7 +53,7 @@ class Ipv6SubnetSize implements Rule
     #[\Override]
     public function passes( $attribute, $value ): bool
     {
-        $parsed = $this->parseCidr( $value );
+        $parsed = app(CidrParser::class)->parse( $value );
         if ($parsed === null) {
             return false;
         }

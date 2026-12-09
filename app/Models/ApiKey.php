@@ -95,10 +95,10 @@ class ApiKey extends Model
     /**
      * Record last_seen_at and last_seen_from when API key is used for authentication
      */
-    public function updateLastSeen(): bool
+    public function updateLastSeen(string $ip): bool
     {
         $this->last_seen_at   = now();
-        $this->last_seen_from = ixp_get_client_ip();
+        $this->last_seen_from = $ip;
         return $this->save();
     }
 }

@@ -46,7 +46,7 @@ class ApiDeprecated
     public function handle( Request $r, Closure $next ): Response
     {
 
-        Log::notice( 'UNPREPENDED/DEPRECATED usage of API request ' . $r->path() . ' from ' . ixp_get_client_ip() );
+        Log::notice( 'UNPREPENDED/DEPRECATED usage of API request ' . $r->path() . ' from ' . $r->ip() );
 
         return $next( $r );
     }

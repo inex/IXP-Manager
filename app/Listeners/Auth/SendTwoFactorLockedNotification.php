@@ -46,6 +46,6 @@ final class SendTwoFactorLockedNotification
         }
 
         Mail::to( $e->user->email )->send( new TwoFactorLockedMailable( $referToCustAdmin ) );
-        Log::warning( "Two factor credential locked for {$e->user->username} (using client IP: " . ixp_get_client_ip() . ") due to too many failed attempts. Sending email notification." );
+        Log::warning( "Two factor credential locked for {$e->user->username} (using client IP: " . request()->ip() . ") due to too many failed attempts. Sending email notification." );
     }
 }

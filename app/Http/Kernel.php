@@ -22,38 +22,21 @@ namespace IXP\Http;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Illuminate\Auth\Middleware\{
-    AuthenticateWithBasicAuth,
-    Authorize,
-    EnsureEmailIsVerified
-};
-
+use Illuminate\Auth\Middleware\{AuthenticateWithBasicAuth, Authorize, EnsureEmailIsVerified};
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
-
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
-
-use Illuminate\Foundation\Http\Middleware\{
-    CheckForMaintenanceMode,
-    ConvertEmptyStringsToNull,
-    InvokeDeferredCallbacks,
-    ValidatePostSize,
-};
-
+use Illuminate\Foundation\Http\Middleware\{ConvertEmptyStringsToNull, InvokeDeferredCallbacks, ValidatePostSize,};
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Middleware\SetCacheHeaders;
-
-use Illuminate\Routing\Middleware\{
-    SubstituteBindings,
-    ThrottleRequests
-};
-
-use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Routing\Middleware\{SubstituteBindings, ThrottleRequests};
 use Illuminate\Session\Middleware\AuthenticateSession;
-
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-
-use IXP\Http\Middleware\{HandleFailedRememberMeIntegrityCheck, PreventRequestsDuringMaintenance, Authenticate};
-use Illuminate\Http\Middleware\TrustProxies;
+use IXP\Http\Middleware\{Authenticate,
+    HandleFailedRememberMeIntegrityCheck,
+    PreventRequestsDuringMaintenance,
+    TrustHosts,
+    TrustProxies};
 
 class Kernel extends HttpKernel
 {
@@ -66,6 +49,7 @@ class Kernel extends HttpKernel
      */
     protected $middleware = [
         TrustProxies::class,
+        TrustHosts::class,
         HandleCors::class,
         PreventRequestsDuringMaintenance::class,
         ValidatePostSize::class,

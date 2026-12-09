@@ -27,6 +27,7 @@ use Auth;
 
 use Illuminate\Http\RedirectResponse;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use IXP\Http\Controllers\Controller;
@@ -56,11 +57,12 @@ class SwitchCustomerController extends Controller
     /**
      * Allow a user to switch of customer
      *
+     * @param Request  $request
      * @param Customer $cust
      *
      * @return RedirectResponse
      */
-    public function switch( Customer $cust ): RedirectResponse
+    public function switch( Request $request, Customer $cust ): RedirectResponse
     {
         /** @var User $user */
         $user = Auth::getUser();
@@ -77,7 +79,7 @@ class SwitchCustomerController extends Controller
             return redirect()->to( "/" );
         }
 
-        $ip = $this->getIp();
+        $ip = $request->ip();
         $oldCustomer = $user->customer;
         DB::transaction( function () use ( $c2u, $user, $cust, $ip ) {
             $c2u->updateLastLoginInfo( $ip, 'SwitchCustomer' );

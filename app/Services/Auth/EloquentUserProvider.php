@@ -32,8 +32,6 @@ use Illuminate\Support\Str;
 
 use IXP\Models\UserRememberToken;
 
-use IXP\Utils\IpAddress;
-
 use Override;
 use Wolfcast\BrowserDetection;
 
@@ -96,10 +94,11 @@ class EloquentUserProvider implements IlluminateUserProvider
      * Add a new user remember token for a "remember me" session.
      *
      * @param Authenticatable $user
+     * @param string          $ip
      *
      * @return UserRememberToken
      */
-    public function addRememberToken( Authenticatable $user ): UserRememberToken
+    public function addRememberToken( Authenticatable $user, string $ip ): UserRememberToken
     {
         $browser = new BrowserDetection();
 
@@ -107,7 +106,7 @@ class EloquentUserProvider implements IlluminateUserProvider
             'user_id'   => $user->getAuthIdentifier(),
             'token'     => Str::random(60),
             'device'    => $browser->getPlatform() . " " . $browser->getPlatformVersion(true) . " / " . $browser->getName() . " " . $browser->getVersion() ,
-            'ip'        => IpAddress::getIp(),
+            'ip'        => $ip,
             'expires'   => now()->addMinutes( config('auth.guards.web.expire', 60) ),
         ]);
     }

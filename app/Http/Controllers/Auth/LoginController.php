@@ -152,7 +152,7 @@ class LoginController extends Controller
             // Too many failed password attempts? Refuse the login without checking the password.
             // Check then increment is weak against bursts of requests - this risk is accepted for the time being.
             if( $lockoutUntil = $this->lockedOutUntil( $state ) ) {
-                Log::warning( 'Login refused for user [' . $username . '] from IP [' . ixp_get_client_ip() . '] - logins are throttled until ' . $lockoutUntil->toDateTimeString() );
+                Log::warning( 'Login refused for user [' . $username . '] from IP [' . $request->ip() . '] - logins are throttled until ' . $lockoutUntil->toDateTimeString() );
                 $this->fireLockoutEvent( $request );
                 return $this->sendLockoutResponse( $request, $lockoutUntil );
             }
@@ -171,7 +171,7 @@ class LoginController extends Controller
             }
 
             // Increment failed password attempts. This may also throttle logins for a while.
-            $state = $this->incrementFailedPasswordCount( $username, $state );
+            $state = $this->incrementFailedPasswordCount( $request, $username, $state );
 
             // Check again to see if logins are throttled after this failed attempt, to provide immediate feedback.
             if( $lockoutUntil = $this->lockedOutUntil( $state ) ) {
@@ -476,7 +476,7 @@ class LoginController extends Controller
      *
      * Failures older than the expiry window no longer count: the count then starts again from one.
      */
-    private function incrementFailedPasswordCount( string $username, User|UnknownUserLoginAttempt|null $state ): User|UnknownUserLoginAttempt
+    private function incrementFailedPasswordCount( Request $request, string $username, User|UnknownUserLoginAttempt|null $state ): User|UnknownUserLoginAttempt
     {
         // Create the row for an unknown username outside of the transaction - concurrent first attempts are
         // settled by the unique index and the locking read below then always has a row to lock.
@@ -507,7 +507,7 @@ class LoginController extends Controller
         // The notification email to a real user is sent by the SendLoginsThrottledNotifications job, not here,
         // so that this request does the same work whether or not the username exists.
         if( $state->password_fail_count === PasswordLockoutPolicy::threshold() ) {
-            Log::warning( 'Throttled logins to [' . $username . '] (client IP: ' . ixp_get_client_ip() . ') due to failed login attempts.' );
+            Log::warning( 'Throttled logins to [' . $username . '] (client IP: ' . $request->ip() . ') due to failed login attempts.' );
         }
 
         return $state;

@@ -46,10 +46,10 @@ final class LoginSuccessful
         /** @var User $user */
         $user = $e->user;
 
-        Log::notice( 'Login successful for user "' . $user->username. '" from IP ' . ixp_get_client_ip() . '.' );
+        Log::notice( 'Login successful for user "' . $user->username. '" from IP ' . request()->ip() . '.' );
 
         if( !session()->exists( "switched_user_from" ) && ( $c2u = $user->currentCustomerToUser ) ) {
-            $ip = ixp_get_client_ip();
+            $ip = request()->ip();
             $via = Auth::viaRemember() ? 'RememberMe' : 'Login';
             $c2u->updateLastLoginInfo( $ip, $via );
 

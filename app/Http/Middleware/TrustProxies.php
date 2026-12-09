@@ -1,6 +1,6 @@
 <?php
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -25,31 +25,39 @@ declare(strict_types=1);
 namespace IXP\Http\Middleware;
 
 use Illuminate\Http\Middleware\TrustProxies as Middleware;
-use Illuminate\Http\Request;
+use IXP\Exceptions\Utils\TrustProxiesConfigurationException;
+use IXP\Utils\TrustProxiesConfig;
+use Override;
 
 /**
- * Middleware: TrustProxies
+ * TrustProxies extends Laravel's own middleware, but provides it's trusted proxies and headers from configuration.
+ * This allows your application to trust RFC7239 Forward headers, or X-Forwarded-* headers from known trusted proxies,
+ * so the received data can be used to rebuild the application URL, or obtain the client's IP faithfully.
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
  */
-class TrustProxies extends Middleware
+final class TrustProxies extends Middleware
 {
-    /**
-     * The trusted proxies for this application.
-     *
-     * @var array|string|null
-     */
-    protected $proxies;
+    public function __construct(
+        private readonly TrustProxiesConfig $config
+    ) {}
 
     /**
-     * The current proxy header mappings.
-     *
-     * @var int
+     * @throws TrustProxiesConfigurationException
      */
-    protected $headers = Request::HEADER_X_FORWARDED_FOR |
-    Request::HEADER_X_FORWARDED_HOST |
-    Request::HEADER_X_FORWARDED_PORT |
-    Request::HEADER_X_FORWARDED_PROTO |
-    Request::HEADER_X_FORWARDED_AWS_ELB;
+    #[Override]
+    public function headers(): int
+    {
+        return $this->config->headers();
+    }
+
+    /**
+     * @throws TrustProxiesConfigurationException
+     */
+    #[Override]
+    public function proxies(): array|string|null
+    {
+        return $this->config->proxies();
+    }
 }
