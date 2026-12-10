@@ -270,8 +270,6 @@ class LookingGlass extends Controller
      * @param string $protocol
      *
      * @return View|Response
-     *
-     * @throws
      */
     public function routeProtocol( string $handle, string $network, string $mask, string $protocol ): View|Response
     {
@@ -294,8 +292,6 @@ class LookingGlass extends Controller
      * @param string $table
      *
      * @return View|Response
-     *
-     * @throws
      */
     public function routeTable( string $handle, string $network, string $mask, string $table ): View|Response
     {
@@ -316,8 +312,6 @@ class LookingGlass extends Controller
      * @param string $protocol
      *
      * @return View|Response
-     *
-     * @throws
      */
     public function routeExport( string $handle, string $network, string $mask, string $protocol ): View|Response
     {
