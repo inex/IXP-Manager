@@ -54,6 +54,13 @@ class BirdsEye implements LookingGlassContract
     private $cacheEnabled = true;
 
     /**
+     * Error from the last failed API call (null if it succeeded)
+     *
+     * @var string|null
+     */
+    private ?string $lastError = null;
+
+    /**
      * Constructor
      * @param Router $r
      */
@@ -117,9 +124,48 @@ class BirdsEye implements LookingGlassContract
      */
     private function apiCall( string $cmd ): string
     {
-        $ret = @file_get_contents( $this->router()->api . '/' . $cmd . ( $this->cacheEnabled ? '' : '?use_cache=0' ) );
+        $this->lastError = null;
 
-        return $ret ?: "";
+        // Bird's Eye (Lumen) returns the abort() message, e.g. "Invalid protocol", as JSON
+        // only if we ask for JSON. ignore_errors lets us read the body of a non-2xx reply.
+        $context = stream_context_create( [ 'http' => [
+            'ignore_errors' => true,
+            'header'        => "Accept: application/json\r\n",
+        ] ] );
+
+        $ret = @file_get_contents( $this->router()->api . '/' . $cmd . ( $this->cacheEnabled ? '' : '?use_cache=0' ), false, $context );
+
+        if( $ret === false ) {
+            $this->lastError = 'No response from the looking glass API';
+            return "";
+        }
+
+        // $http_response_header is set by file_get_contents() for http(s) URLs
+        $status = 0;
+        if( isset( $http_response_header[0] ) && preg_match( '#^HTTP/\S+\s+(\d{3})#', $http_response_header[0], $m ) ) {
+            $status = (int)$m[1];
+        }
+
+        if( $status < 200 || $status > 299 ) {
+            $json    = json_decode( $ret, true );
+            $message = is_array( $json ) && isset( $json[ 'message' ] ) && is_string( $json[ 'message' ] ) ? $json[ 'message' ] : null;
+
+            $this->lastError = 'HTTP ' . $status . ( $message ? ': ' . $message : '' );
+            return "";
+        }
+
+        return $ret;
+    }
+
+    /**
+     * Get the error from the last failed API call, if any.
+     *
+     * @return string|null
+     */
+    #[\Override]
+    public function lastError(): ?string
+    {
+        return $this->lastError;
     }
 
     /**

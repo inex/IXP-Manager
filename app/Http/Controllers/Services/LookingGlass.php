@@ -276,8 +276,10 @@ class LookingGlass extends Controller
     public function routeProtocol( string $handle, string $network, string $mask, string $protocol ): View
     {
         return view('services/lg/route' )->with([
-            'content' => json_decode($this->lg()->protocolRoute($protocol, $network, (int) $mask), false, 512,
-                JSON_THROW_ON_ERROR),
+            // apiCall() returns "" on failure (e.g. 404 Invalid protocol). Use an empty object, because
+            // JSON_THROW_ON_ERROR gives a 500 and Foil strict mode throws on a null template variable.
+            'content' => json_decode( $this->lg()->protocolRoute( $protocol, $network, (int)$mask ), false ) ?? new \stdClass,
+            'error'   => $this->lg()->lastError() ?? '',
             'source'  => 'protocol',
             'name'    => $protocol,
             'lg'      => $this->lg(),
@@ -298,7 +300,8 @@ class LookingGlass extends Controller
     public function routeTable( string $handle, string $network, string $mask, string $table ): View
     {
         return view('services/lg/route')->with( [
-            'content' => json_decode( $this->lg()->protocolTable( $table, $network, (int)$mask ), false ),
+            'content' => json_decode( $this->lg()->protocolTable( $table, $network, (int)$mask ), false ) ?? new \stdClass,
+            'error'   => $this->lg()->lastError() ?? '',
             'source'  => 'table',
             'name'    => $table,
             'lg'      => $this->lg(),
@@ -319,7 +322,8 @@ class LookingGlass extends Controller
     public function routeExport( string $handle, string $network, string $mask, string $protocol ): View
     {
         return view('services/lg/route' )->with([
-            'content'   => json_decode( $this->lg()->exportRoute( $protocol, $network, (int)$mask ), false ),
+            'content'   => json_decode( $this->lg()->exportRoute( $protocol, $network, (int)$mask ), false ) ?? new \stdClass,
+            'error'     => $this->lg()->lastError() ?? '',
             'source'    => 'export',
             'name'      => $protocol,
             'lg'        => $this->lg(),
