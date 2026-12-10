@@ -173,6 +173,14 @@
           </table>
         <br><br>
         <?php endforeach; ?>
+    <?php elseif( $t->error ): ?>
+        <div class="alert alert-danger" role="alert">
+            The looking glass returned an error: <code><?= $t->ee( $t->error ) ?></code>
+        </div>
+    <?php else: ?>
+        <p>
+            No route details are available. The route does not exist in this table or protocol.
+        </p>
     <?php endif; ?>
 </div>
 <div class="modal-footer">

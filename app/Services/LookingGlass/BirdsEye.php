@@ -54,6 +54,20 @@ class BirdsEye implements LookingGlassContract
     private $cacheEnabled = true;
 
     /**
+     * Error from the last failed API call (null if it succeeded)
+     *
+     * @var string|null
+     */
+    private ?string $lastError = null;
+
+    /**
+     * HTTP status code of the last API call (null if there was no HTTP response)
+     *
+     * @var int|null
+     */
+    private ?int $lastStatus = null;
+
+    /**
      * Constructor
      * @param Router $r
      */
@@ -117,9 +131,65 @@ class BirdsEye implements LookingGlassContract
      */
     private function apiCall( string $cmd ): string
     {
-        $ret = @file_get_contents( $this->router()->api . '/' . $cmd . ( $this->cacheEnabled ? '' : '?use_cache=0' ) );
+        $this->lastError  = null;
+        $this->lastStatus = null;
 
-        return $ret ?: "";
+        // Bird's Eye (Lumen) returns the abort() message, e.g. "Invalid protocol", as JSON
+        // only if we ask for JSON. ignore_errors lets us read the body of a non-2xx reply.
+        $context = stream_context_create( [ 'http' => [
+            'ignore_errors' => true,
+            'header'        => "Accept: application/json\r\n",
+        ] ] );
+
+        $ret = @file_get_contents( $this->router()->api . '/' . $cmd . ( $this->cacheEnabled ? '' : '?use_cache=0' ), false, $context );
+
+        if( $ret === false ) {
+            $this->lastError = 'No response from the looking glass API';
+            return "";
+        }
+
+        // $http_response_header is set by file_get_contents() for http(s) URLs. If there were
+        // redirects, it holds a status line for each response: use the last one.
+        $status = 0;
+        foreach( $http_response_header ?? [] as $header ) {
+            if( preg_match( '#^HTTP/\S+\s+(\d{3})#', $header, $m ) ) {
+                $status = (int)$m[1];
+            }
+        }
+
+        $this->lastStatus = $status ?: null;
+
+        if( $status < 200 || $status > 299 ) {
+            $json    = json_decode( $ret, true );
+            $message = is_array( $json ) && isset( $json[ 'message' ] ) && is_string( $json[ 'message' ] ) ? $json[ 'message' ] : null;
+
+            $this->lastError = 'HTTP ' . $status . ( $message ? ': ' . $message : '' );
+            return "";
+        }
+
+        return $ret;
+    }
+
+    /**
+     * Get the error from the last failed API call, if any.
+     *
+     * @return string|null
+     */
+    #[\Override]
+    public function lastError(): ?string
+    {
+        return $this->lastError;
+    }
+
+    /**
+     * Get the HTTP status code of the last API call.
+     *
+     * @return int|null
+     */
+    #[\Override]
+    public function lastStatus(): ?int
+    {
+        return $this->lastStatus;
     }
 
     /**

@@ -269,20 +269,20 @@ class LookingGlass extends Controller
      * @param string $mask
      * @param string $protocol
      *
-     * @return View
-     *
-     * @throws
+     * @return View|Response
      */
-    public function routeProtocol( string $handle, string $network, string $mask, string $protocol ): View
+    public function routeProtocol( string $handle, string $network, string $mask, string $protocol ): View|Response
     {
-        return view('services/lg/route' )->with([
-            'content' => json_decode($this->lg()->protocolRoute($protocol, $network, (int) $mask), false, 512,
-                JSON_THROW_ON_ERROR),
+        return $this->routeResponse( view('services/lg/route' )->with([
+            // apiCall() returns "" on failure (e.g. 404 Invalid protocol). Use an empty object, because
+            // JSON_THROW_ON_ERROR gives a 500 and Foil strict mode throws on a null template variable.
+            'content' => json_decode( $this->lg()->protocolRoute( $protocol, $network, (int)$mask ), false ) ?? new \stdClass,
+            'error'   => $this->lg()->lastError() ?? '',
             'source'  => 'protocol',
             'name'    => $protocol,
             'lg'      => $this->lg(),
             'net'     => urldecode( $network.'/'.$mask ),
-        ]);
+        ]) );
     }
 
     /**
@@ -291,19 +291,18 @@ class LookingGlass extends Controller
      * @param string $mask
      * @param string $table
      *
-     * @return View
-     *
-     * @throws
+     * @return View|Response
      */
-    public function routeTable( string $handle, string $network, string $mask, string $table ): View
+    public function routeTable( string $handle, string $network, string $mask, string $table ): View|Response
     {
-        return view('services/lg/route')->with( [
-            'content' => json_decode( $this->lg()->protocolTable( $table, $network, (int)$mask ), false ),
+        return $this->routeResponse( view('services/lg/route')->with( [
+            'content' => json_decode( $this->lg()->protocolTable( $table, $network, (int)$mask ), false ) ?? new \stdClass,
+            'error'   => $this->lg()->lastError() ?? '',
             'source'  => 'table',
             'name'    => $table,
             'lg'      => $this->lg(),
             'net'     => urldecode($network . '/' . $mask),
-        ]);
+        ]) );
     }
 
     /**
@@ -312,19 +311,41 @@ class LookingGlass extends Controller
      * @param string $mask
      * @param string $protocol
      *
-     * @return View
-     *
-     * @throws
+     * @return View|Response
      */
-    public function routeExport( string $handle, string $network, string $mask, string $protocol ): View
+    public function routeExport( string $handle, string $network, string $mask, string $protocol ): View|Response
     {
-        return view('services/lg/route' )->with([
-            'content'   => json_decode( $this->lg()->exportRoute( $protocol, $network, (int)$mask ), false ),
+        return $this->routeResponse( view('services/lg/route' )->with([
+            'content'   => json_decode( $this->lg()->exportRoute( $protocol, $network, (int)$mask ), false ) ?? new \stdClass,
+            'error'     => $this->lg()->lastError() ?? '',
             'source'    => 'export',
             'name'      => $protocol,
             'lg'        => $this->lg(),
             'net'       => urldecode( $network . '/' . $mask ),
-        ]);
+        ]) );
+    }
+
+    /**
+     * Response for a route lookup (route details modal).
+     *
+     * If the looking glass API returned an error, a direct request gets the same HTTP status
+     * code as the API (or 502 if there was no HTTP response). An AJAX request always gets
+     * 200, because the jQuery callers in the looking glass do not show the HTML of an error
+     * response, and the view already shows the error.
+     *
+     * @param View $view
+     *
+     * @return View|Response
+     */
+    private function routeResponse( View $view ): View|Response
+    {
+        if( $this->lg()->lastError() === null || request()->ajax() ) {
+            return $view;
+        }
+
+        $status = $this->lg()->lastStatus();
+
+        return response( $view, $status !== null && $status >= 400 && $status <= 599 ? $status : 502 );
     }
 
     /**
