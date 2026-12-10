@@ -61,6 +61,13 @@ class BirdsEye implements LookingGlassContract
     private ?string $lastError = null;
 
     /**
+     * HTTP status code of the last API call (null if there was no HTTP response)
+     *
+     * @var int|null
+     */
+    private ?int $lastStatus = null;
+
+    /**
      * Constructor
      * @param Router $r
      */
@@ -124,7 +131,8 @@ class BirdsEye implements LookingGlassContract
      */
     private function apiCall( string $cmd ): string
     {
-        $this->lastError = null;
+        $this->lastError  = null;
+        $this->lastStatus = null;
 
         // Bird's Eye (Lumen) returns the abort() message, e.g. "Invalid protocol", as JSON
         // only if we ask for JSON. ignore_errors lets us read the body of a non-2xx reply.
@@ -140,11 +148,16 @@ class BirdsEye implements LookingGlassContract
             return "";
         }
 
-        // $http_response_header is set by file_get_contents() for http(s) URLs
+        // $http_response_header is set by file_get_contents() for http(s) URLs. If there were
+        // redirects, it holds a status line for each response: use the last one.
         $status = 0;
-        if( isset( $http_response_header[0] ) && preg_match( '#^HTTP/\S+\s+(\d{3})#', $http_response_header[0], $m ) ) {
-            $status = (int)$m[1];
+        foreach( $http_response_header ?? [] as $header ) {
+            if( preg_match( '#^HTTP/\S+\s+(\d{3})#', $header, $m ) ) {
+                $status = (int)$m[1];
+            }
         }
+
+        $this->lastStatus = $status ?: null;
 
         if( $status < 200 || $status > 299 ) {
             $json    = json_decode( $ret, true );
@@ -166,6 +179,17 @@ class BirdsEye implements LookingGlassContract
     public function lastError(): ?string
     {
         return $this->lastError;
+    }
+
+    /**
+     * Get the HTTP status code of the last API call.
+     *
+     * @return int|null
+     */
+    #[\Override]
+    public function lastStatus(): ?int
+    {
+        return $this->lastStatus;
     }
 
     /**
