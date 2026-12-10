@@ -97,6 +97,12 @@ class PeeringManagerController extends Controller
             return redirect( '' );
         }
 
+        if( empty( $peers[ "me" ] ) ) {
+            AlertContainer::push( 'The peering manager is only available to current, active, connected and '
+                . 'external members. Your account does not meet these criteria.', Alert::DANGER );
+            return redirect( '' );
+        }
+
         return view( 'peering-manager/index' )->with([
             'bilat'             => $peers[ "bilat" ],
             'vlans'             => $vlans,
