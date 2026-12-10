@@ -101,7 +101,7 @@ class MacAddressController extends EloquentController
     {
         $feParams = $this->feParams;
         return MacAddress::selectRaw( "m.mac,
-            ANY_VALUE(m.id) AS id,
+            MIN(m.id) AS id,
             m.virtualinterfaceid,
             m.created_at,
             m.updated_at,

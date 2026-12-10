@@ -153,7 +153,7 @@ class TrafficDailyPhysIntAggregator extends TrafficDailyPhysInt
         $period = Graph::processParameterPeriod( $period );
 
         return self::selectRaw(
-            "c.id AS cid, c.abbreviatedName AS cname, ANY_VALUE( s.name ) as switch,
+            "c.id AS cid, c.abbreviatedName AS cname, MIN( s.name ) as switch,
                         vi.id AS viid,
                         SUM( tdpi.{$period}_max_in ) AS max_in,
                         SUM( tdpi.{$period}_max_out ) AS max_out,
