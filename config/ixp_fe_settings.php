@@ -491,7 +491,7 @@ return [
 
                 '2fa_enabled'                => [
                     'config_key' => 'google2fa.enabled',
-                    'dotenv_key' => '2FA_ENABLED',
+                    'dotenv_key' => 'TWO_FACTOR_ENABLED',
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'Two-factor Authentication (2fa) Enabled',
@@ -502,7 +502,7 @@ return [
                 'ixpm_2fa_enforce_for_users' => [
 
                     'config_key' => 'google2fa.ixpm_2fa_enforce_for_users',
-                    'dotenv_key' => '2FA_ENFORCE_FOR_USERS',
+                    'dotenv_key' => 'TWO_FACTOR_ENFORCE_FOR_USERS',
                     'type'       => 'select',
                     'options'    => [ 'type' => 'array', 'list' => \IXP\Models\User::$PRIVILEGES_TEXT + [ 4 => 'Do not enforce for any user' ] ],
                     'name'       => "Enforce 2FA for Users >=",
@@ -569,7 +569,7 @@ return [
                     'name'       => 'Password Policy: Minimum password length?',
                     'rules'      => ['nullable', 'integer', new ValidPasswordMinLength(), 'max:72', new NoIllegalChars],
                     'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
-                    'help'       => 'The minimum password length. When 2FA is enabled, the lower limit is 8 characters. When disabled, the lower limit is 15 characters. The setting cannot be higher than 72 as IXP Manager uses the bcrypt hashing algorithm.',
+                    'help'       => 'The minimum password length. When 2FA is enabled for all users, the lower limit is 8 characters. When disabled or only forced for some users the lower limit is 15 characters. The setting cannot be higher than 72 as IXP Manager uses the bcrypt hashing algorithm.',
                 ],
 
                 'password_policy_not_compromised' => [

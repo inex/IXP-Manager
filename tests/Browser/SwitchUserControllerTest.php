@@ -164,8 +164,8 @@ class SwitchUserControllerTest extends DuskTestCase
      */
     public function testLoginAs2FA(): void
     {
-        $this->replaceEnvAttr( '2FA_ENFORCE_FOR_USERS="4"','2FA_ENFORCE_FOR_USERS="1"' );
-        $this->replaceEnvAttr( '2FA_ENABLED=false', '2FA_ENABLED=true' );
+        $this->replaceEnvAttr( 'TWO_FACTOR_ENFORCE_FOR_USERS="4"','TWO_FACTOR_ENFORCE_FOR_USERS="1"' );
+        $this->replaceEnvAttr( 'TWO_FACTOR_ENABLED=false', 'TWO_FACTOR_ENABLED=true' );
         $this->awaitArtisanEnvReload();
 
         $this->browse( function( Browser $browser ) {

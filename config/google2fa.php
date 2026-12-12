@@ -8,7 +8,7 @@ return [
      * Auth container binding
      */
 
-    'enabled' => (bool) env( '2FA_ENABLED', true ),
+    'enabled' => (bool) env('TWO_FACTOR_ENABLED', env( '2FA_ENABLED', true ) ),
 
     /*
      * Lifetime in minutes.
@@ -41,7 +41,7 @@ return [
     /*
      * One Time Password Window
      */
-    'window' => env( '2FA_WINDOW', 1 ),
+    'window' => (int) max(1, env( 'TWO_FACTOR_WINDOW', env( '2FA_WINDOW', 1 ) ) ),
 
     /*
      * Forbid user to reuse One Time Passwords.
@@ -90,6 +90,6 @@ return [
      * - all custadmins and superusers, set this to \IXP\Models\User::AUTH_CUSTADMIN (2);
      * - all users set this to \IXP\Models\User::AUTH_CUSTUSER (1 or less);
      */
-    'ixpm_2fa_enforce_for_users' => (int) env( '2FA_ENFORCE_FOR_USERS', \IXP\Models\User::AUTH_CUSTUSER ),
+    'ixpm_2fa_enforce_for_users' => (int) env( 'TWO_FACTOR_ENFORCE_FOR_USERS', env( '2FA_ENFORCE_FOR_USERS', \IXP\Models\User::AUTH_CUSTUSER ) ),
 
 ];

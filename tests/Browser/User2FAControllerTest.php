@@ -55,8 +55,8 @@ class User2FAControllerTest extends DuskTestCase
     {
         parent::setUp();
 
-        $this->replaceEnvAttr( '2FA_ENFORCE_FOR_USERS="1"', '2FA_ENFORCE_FOR_USERS="4"' );
-        $this->replaceEnvAttr( '2FA_ENABLED=false', '2FA_ENABLED=true' );
+        $this->replaceEnvAttr( 'TWO_FACTOR_ENFORCE_FOR_USERS="1"', 'TWO_FACTOR_ENFORCE_FOR_USERS="4"' );
+        $this->replaceEnvAttr( 'TWO_FACTOR_ENABLED=false', 'TWO_FACTOR_ENABLED=true' );
         // changing the environment causes the server to restart
         // Environment modified. Restarting server...
         $this->awaitArtisanEnvReload();
@@ -173,8 +173,8 @@ class User2FAControllerTest extends DuskTestCase
             $browser->visit('/logout')
                 ->waitForLocation('/login');
 
-            //$this->overrideEnv( ["2FA_ENFORCE_FOR_USERS" => 1] );
-            $this->replaceEnvAttr( '2FA_ENFORCE_FOR_USERS="4"','2FA_ENFORCE_FOR_USERS="1"' );
+            //$this->overrideEnv( ["TWO_FACTOR_ENFORCE_FOR_USERS" => 1] );
+            $this->replaceEnvAttr( 'TWO_FACTOR_ENFORCE_FOR_USERS="4"','TWO_FACTOR_ENFORCE_FOR_USERS="1"' );
             // changing the environment causes the server to restart
             // Environment modified. Restarting server...
             sleep(2);
@@ -404,8 +404,8 @@ class User2FAControllerTest extends DuskTestCase
                 'user_id' => $user->id,
             ]);
 
-            //$this->overrideEnv( ["2FA_ENFORCE_FOR_USERS" => 1] );
-            $this->replaceEnvAttr( '2FA_ENFORCE_FOR_USERS="4"','2FA_ENFORCE_FOR_USERS="1"' );
+            //$this->overrideEnv( ["TWO_FACTOR_ENFORCE_FOR_USERS" => 1] );
+            $this->replaceEnvAttr( 'TWO_FACTOR_ENFORCE_FOR_USERS="4"','TWO_FACTOR_ENFORCE_FOR_USERS="1"' );
             // changing the environment causes the server to restart
             // Environment modified. Restarting server...
             sleep(2);
