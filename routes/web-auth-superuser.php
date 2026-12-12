@@ -408,9 +408,11 @@ Route::post( 'admin/ixp-registration',  [ IxpRegistrationController::class, 'reg
 ///
 Route::get( 'admin/phpinfo', function() {
         if( config('app.debug') || !config( 'ixp_fe.frontend.disabled.phpinfo' ) ) {
+            ob_start();
             phpinfo();
+            return response( ob_get_clean() );
         } else {
-            echo "phpinfo() disabled. In your .env file, set IXP_FE_FRONTEND_DISABLED_PHPINFO to false to enable phpinfo() [or place the application in debug mode).";
+            return response( "phpinfo() disabled. In your .env file, set IXP_FE_FRONTEND_DISABLED_PHPINFO to false to enable phpinfo() (or place the application in debug mode)." );
         }
     } )->name('phpinfo' );
 
