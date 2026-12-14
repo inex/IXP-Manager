@@ -25,22 +25,16 @@ declare(strict_types=1);
 namespace IXP\Http\Middleware;
 
 use Closure;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
 use IXP\Models\User;
 use IXP\Services\Auth\Google2FAAuthenticator;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: Google 2FA
  *
  * Based on: https://github.com/antonioribeiro/google2fa-laravel/blob/master/src/Middleware.php
- *
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class Google2FA
 {
@@ -78,9 +72,9 @@ class Google2FA
      *
      * @param  Request  $r
      * @param  Closure  $next
-     * @return mixed
+     * @return Response
      */
-    public function handle( Request $r, Closure $next )
+    public function handle( Request $r, Closure $next ): Response
     {
         // if we're not logged in then move on:
         if( !Auth::check() ) {

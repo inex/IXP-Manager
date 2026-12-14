@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Middleware;
-
 /*
  * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,27 +20,25 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Closure, Log, Route;
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware;
+
+use Closure;
 use Illuminate\Http\Request;
-
-use IXP\Http\Controllers\Contact\ContactController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use IXP\Models\User;
-
-use IXP\Utils\View\Alert\{
-    Alert,
-    Container as AlertContainer
-};
+use IXP\Utils\View\Alert\{Alert, Container as AlertContainer};
+use IXP\Utils\Http\Controllers\Frontend\EloquentController;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: Manage Eloquent2Frontend filters, etc
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class Eloquent2Frontend
 {
@@ -53,21 +48,21 @@ class Eloquent2Frontend
      * @param   Request     $r
      * @param   Closure     $next
      *
-     * @return mixed
+     * @return Response
      */
-    public function handle( Request $r, Closure $next )
+    public function handle( Request $r, Closure $next ): Response
     {
         /** @var User $us */
         $us = Auth::user();
 
         // get the class and method that has been called:
+        /** @var class-string<EloquentController> $controller */
         [ $controller, $method ] = explode('@', Route::currentRouteAction() );
 
         // what's the user's privilege?
         $user_priv = Auth::check() ? $us->privs() : User::AUTH_PUBLIC;
 
         // first check - do we have the necessary privileges to access this?
-        /** @psalm-suppress InvalidPropertyFetch */
         if( $user_priv < $controller::$minimum_privilege ) {
             AlertContainer::push(  "You do not have the required privileges to access this function.", Alert::DANGER );
             Log::info( ( Auth::check() ? $us->username : 'Anonymous user' ) . " tried to access {$controller}@{$method} but does not have the required privileges" );

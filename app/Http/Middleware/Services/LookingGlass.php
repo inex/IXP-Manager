@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Http\Middleware\Services;
-
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -22,33 +19,29 @@ namespace IXP\Http\Middleware\Services;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
-use App, Auth, Closure, Route, Validator;
 
-use IXP\Utils\View\Alert\{
-    Alert,
-    Container as AlertContainer
-};
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware\Services;
+
+
+use Closure;
 use Illuminate\Http\Request;
-
-use IXP\Models\{
-    Router,
-    User
-};
-
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
 use IXP\Exceptions\Utils\RouterException;
-
+use IXP\Models\{Router, User};
 use IXP\Services\LookingGlass as LookingGlassService;
+use IXP\Utils\View\Alert\{Alert, Container as AlertContainer};
+use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Middleware: LokingGlass
+ * Middleware: LookingGlass
  *
  * @author     Barry O'Donovan  <barry@islandbridgenetworks.ie>
  * @author     Yann Robin       <yann@islandbridgenetworks.ie>
- * @category   LookingGlass
- * @package    IXP\Services\Middleware\LookingGlass
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class LookingGlass
 {
@@ -92,11 +85,12 @@ class LookingGlass
      * @param Request $r
      * @param Closure $next
      *
-     * @return mixed
+     * @return Response
      *
-     * @throws
+     * @throws \IXP\Exceptions\Services\LookingGlass\ConfigurationException
+     * @throws \Illuminate\Contracts\Container\BindingResolutionException
      */
-    public function handle( Request $r, Closure $next )
+    public function handle( Request $r, Closure $next ): Response
     {
         if( Route::currentRouteName() === 'lg::index' ) {
             return $next( $r );

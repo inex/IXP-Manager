@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Middleware;
-
 /*
  * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,63 +20,63 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Closure;
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware;
+
+use Closure;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
 use IXP\Models\CustomerToUser;
 use IXP\Models\User;
 use IXP\Utils\View\Alert\Alert;
 use IXP\Utils\View\Alert\Container as AlertContainer;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: Ensure authentication
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yannr Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class Authenticate
 {
-	/**
-	 * The Guard implementation.
-	 *
-	 * @var Guard
-	 */
-	protected $auth;
-
-	/**
-	 * Create a new filter instance.
-	 *
-	 * @param  Guard  $auth
+    /**
+     * The Guard implementation.
      *
-	 * @return void
-	 */
-	public function __construct( Guard $auth )
-	{
-		$this->auth = $auth;
-	}
+     * @var Guard
+     */
+    protected $auth;
 
-	/**
-	 * Handle an incoming request.
-	 *
-	 * @param   Request     $r
-	 * @param   Closure     $next
+    /**
+     * Create a new filter instance.
      *
-	 * @return mixed
-	 */
-	public function handle( Request $r, Closure $next )
-	{
-		if( $this->auth->guest() ) {
-			if( $r->ajax() ) {
-				return response('Unauthorized.', 401);
-			}
-			return redirect()->guest(route( "login@showForm" ) );
-		}
+     * @param  Guard  $auth
+     *
+     * @return void
+     */
+    public function __construct( Guard $auth )
+    {
+        $this->auth = $auth;
+    }
+
+    /**
+     * Handle an incoming request.
+     *
+     * @param   Request     $r
+     * @param   Closure     $next
+     *
+     * @return Response
+     */
+    public function handle( Request $r, Closure $next ): Response
+    {
+        if( $this->auth->guest() ) {
+            if( $r->ajax() ) {
+                return response('Unauthorized.', 401);
+            }
+            return redirect()->guest(route( "login@showForm" ) );
+        }
 
         /** @var User $us */
         $us = Auth::user();
@@ -103,6 +100,6 @@ class Authenticate
             return redirect()->guest( route( "login@showForm" ) );
         }
 
-		return $next( $r );
-	}
+        return $next( $r );
+    }
 }

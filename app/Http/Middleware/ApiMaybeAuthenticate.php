@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Middleware;
-
 /*
  * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,14 +20,18 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Closure;
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware;
+
+use Closure;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use IXP\Models\Aggregators\ApiKeyAggregator;
 use IXP\Models\ApiKey;
 use IXP\Models\User;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: ApiMaybeAuthenticate
@@ -40,30 +41,23 @@ use IXP\Models\User;
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class ApiMaybeAuthenticate
 {
-	/**
-	 * Authenticate if credentials present and valid
-	 *
-	 * API key can be passed in the header (preferred) or on the URL.
-	 *
-	 *     curl -X GET -H "X-IXP-Manager-API-Key: mySuperSecretApiKey" http://ixpv.dev/api/v4/test
-	 *     DEPRECATED wget http://ixpv.dev/api/v4/test?apikey=mySuperSecretApiKey
-	 *
-	 * @param   Request     $r
-	 * @param   Closure     $next
+    /**
+     * Authenticate if credentials present and valid
      *
-	 * @return mixed
+     * API key can be passed in the header.
      *
-     * @throws
-	 */
-	public function handle( Request $r, Closure $next )
-	{
+     *     curl -X GET -H "X-IXP-Manager-API-Key: mySuperSecretApiKey" http://ixpv.dev/api/v4/test
+     *
+     * @param   Request     $r
+     * @param   Closure     $next
+     *
+     * @return Response
+     */
+    public function handle( Request $r, Closure $next ): Response
+    {
         /** @var User $us */
         $us = Auth::user();
 
@@ -145,6 +139,6 @@ class ApiMaybeAuthenticate
             }
         }
 
-		return $next( $r );
-	}
+        return $next( $r );
+    }
 }

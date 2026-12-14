@@ -25,12 +25,12 @@ declare(strict_types=1);
 namespace IXP\Http\Middleware;
 
 use Closure;
-use IXP\Services\Auth\SessionGuard;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use IXP\Services\Auth\SessionGuard;
 use IXP\Utils\View\Alert\Alert;
 use IXP\Utils\View\Alert\Container as AlertContainer;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * This middleware is used to verify the integrity of a remember me cookie when the user has a logged in session.

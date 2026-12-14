@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Middleware\Services;
-
 /*
  * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -22,37 +19,36 @@ namespace IXP\Http\Middleware\Services;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
-use App, Closure;
 
+declare(strict_types=1);
+
+namespace IXP\Http\Middleware\Services;
+
+use Closure;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\App;
 use IXP\Services\Grapher as GrapherService;
 use IXP\Services\Grapher\Graph;
+use IXP\Services\Grapher\Graph\{CoreBundle as CoreBundleGraph,
+    Customer as CustomerGraph,
+    Infrastructure as InfrastructureGraph,
+    Latency as LatencyGraph,
+    Location as LocationGraph,
+    MultiP2p as MultiP2pGraph,
+    P2p as P2pGraph,
+    PhysicalInterface as PhysIntGraph,
+    Switcher as SwitchGraph,
+    Trunk as TrunkGraph,
+    VirtualInterface as VirtIntGraph,
+    Vlan as VlanGraph,
+    VlanInterface as VlanIntGraph,};
+use Symfony\Component\HttpFoundation\Response;
 
-use IXP\Services\Grapher\Graph\{
-    Infrastructure    as InfrastructureGraph,
-    Vlan              as VlanGraph,
-    Switcher          as SwitchGraph,
-    Location          as LocationGraph,
-    CoreBundle        as CoreBundleGraph,
-    Trunk             as TrunkGraph,
-    PhysicalInterface as PhysIntGraph,  // member physical port
-    VirtualInterface  as VirtIntGraph,  // member LAG
-    Customer          as CustomerGraph, // member agg over all physical ports
-    VlanInterface     as VlanIntGraph,  // member VLAN interface
-    MultiP2p          as MultiP2pGraph,
-    P2p               as P2pGraph,
-    Latency           as LatencyGraph,
-};
 /**
  * Middleware: Grapher
  *
  * @author     Barry O'Donovan  <barry@islandbridgenetworks.ie>
  * @author     Yann Robon       <yann@islandbridgenetworks.ie>
- * @category   Grapher
- * @package    IXP\Http\Middleware\Grapher
- * @copyright  Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class Grapher
 {
@@ -62,9 +58,9 @@ class Grapher
      * @param   Request     $r
      * @param   Closure     $next
      *
-     * @return mixed
+     * @return Response
      */
-    public function handle( Request $r, Closure $next )
+    public function handle( Request $r, Closure $next ): Response
     {
         // get the grapher service
         $grapher = App::make( GrapherService::class );
