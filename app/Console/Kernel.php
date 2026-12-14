@@ -100,8 +100,6 @@ class Kernel extends ConsoleKernel
         // Switch SNMP pool - https://docs.ixpmanager.org/latest/usage/switches/#automated-polling-snmp-updates
         $schedule->command( 'switch:snmp-poll' )->everyFiveMinutes()
             ->withoutOverlapping();
-
-        TaskLastRun::updateSchedulerCronJob();
     }
 
     /**

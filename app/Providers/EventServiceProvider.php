@@ -30,6 +30,7 @@ use Illuminate\Auth\Events\{
     Logout
 };
 
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 use IXP\Events\Auth\{
@@ -48,6 +49,7 @@ use IXP\Events\Layer2Address\{
 
 use IXP\Events\RipeAtlas\MeasurementComplete;
 
+use IXP\Listeners\Console\SchedulerLastRun;
 use IXP\Events\User\{
     UserAddedToCustomer,
     UserCreated
@@ -168,6 +170,9 @@ class EventServiceProvider extends ServiceProvider
             \IXP\Listeners\RipeAtlas\MeasurementComplete::class
         ],
 
+        CommandStarting::class => [
+            SchedulerLastRun::class
+        ]
     ];
 
     /**
