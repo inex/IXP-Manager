@@ -26,7 +26,8 @@ namespace IXP\Rules;
  */
 
 use Illuminate\Contracts\Validation\Rule;
-use IXP\Rules\Trait\ParsesCidr;
+use IXP\Utils\CidrParser;
+use Override;
 
 /**
  * IPv4Cidr
@@ -40,8 +41,6 @@ use IXP\Rules\Trait\ParsesCidr;
  */
 class IPv4Cidr implements Rule
 {
-    use ParsesCidr;
-
     /**
      * Determine if the validation rule passes.
      *
@@ -50,10 +49,10 @@ class IPv4Cidr implements Rule
      *
      * @return bool
      */
-    #[\Override]
+    #[Override]
     public function passes( $attribute, $value): bool
     {
-        $parsed = $this->parseCidr( $value );
+        $parsed = app(CidrParser::class)->parse( $value );
         if ($parsed === null) {
             return false;
         }
@@ -77,7 +76,7 @@ class IPv4Cidr implements Rule
      *
      * @psalm-return 'Invalid IPv4 address in CIDR format (e.g. 192.0.2.0/24).'
      */
-    #[\Override]
+    #[Override]
     public function message(): string
     {
         return 'Invalid IPv4 address in CIDR format (e.g. 192.0.2.0/24).';

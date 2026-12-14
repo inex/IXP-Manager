@@ -22,35 +22,6 @@
 
 declare(strict_types=1);
 
-namespace IXP\Rules\Trait;
+namespace IXP\Exceptions\Utils;
 
-trait ParsesCidr
-{
-    /**
-     * Extracts IP and mask from a CIDR string, or returns null if invalid
-     *
-     * @psalm-return array{0:string, 1:int}|null
-     */
-    protected function parseCidr( mixed $value ): ?array
-    {
-        if ( !is_string( $value ) ) {
-            return null;
-        }
-
-        if( !strpos( $value, '/' ) ) {
-            return null;
-        }
-
-        $parts = explode( '/', $value );
-
-        if( sizeof( $parts ) !== 2 ) {
-            return null;
-        }
-
-        if ( false === filter_var( $parts[1], FILTER_VALIDATE_INT ) ) {
-            return null;
-        }
-
-        return [ $parts[0], (int) $parts[1] ];
-    }
-}
+final class TrustProxiesConfigurationException extends \Exception {}

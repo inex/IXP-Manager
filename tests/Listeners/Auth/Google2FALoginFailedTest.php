@@ -47,7 +47,7 @@ class Google2FALoginFailedTest extends TestCase
 
         Log::shouldHaveReceived( 'warning' )
             ->once()
-            ->with( 'Invalid two factor credential for user [' . $user->username . '] from IP [' . ixp_get_client_ip() . ']' )
+            ->with( 'Invalid two factor credential for user [' . $user->username . '] from IP [127.0.0.1]' )
         ;
     }
 }

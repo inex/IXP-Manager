@@ -38,6 +38,6 @@ readonly final class Google2FALoginFailed
     {
         /** @var User $user */
         $user = $e->user;
-        Log::warning( 'Invalid two factor credential for user [' . $user->username . '] from IP [' . ixp_get_client_ip() . ']' );
+        Log::warning( 'Invalid two factor credential for user [' . $user->username . '] from IP [' . request()->ip() . ']' );
     }
 }

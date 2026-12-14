@@ -48,7 +48,7 @@ class SendTwoFactorLockedNotificationTest extends TestCase
         $this->app->terminate();
 
         Log::shouldHaveReceived( 'warning' )
-            ->with( "Two factor credential locked for {$user->username} (using client IP: " . ixp_get_client_ip() . ") due to too many failed attempts. Sending email notification." );
+            ->with( "Two factor credential locked for {$user->username} (using client IP: 127.0.0.1) due to too many failed attempts. Sending email notification." );
 
         Mail::assertSent(TwoFactorLockedMail::class, function( TwoFactorLockedMail $mail ) use ( $user ) {
             $mail->assertTo($user->email);
@@ -76,7 +76,7 @@ class SendTwoFactorLockedNotificationTest extends TestCase
         $this->app->terminate();
 
         Log::shouldHaveReceived( 'warning' )
-            ->with( "Two factor credential locked for {$user->username} (using client IP: " . ixp_get_client_ip() . ") due to too many failed attempts. Sending email notification." );
+            ->with( "Two factor credential locked for {$user->username} (using client IP: 127.0.0.1) due to too many failed attempts. Sending email notification." );
 
         Mail::assertSent(TwoFactorLockedMail::class, function( TwoFactorLockedMail $mail ) use ( $user ) {
             $mail->assertTo($user->email);
@@ -96,7 +96,7 @@ class SendTwoFactorLockedNotificationTest extends TestCase
         $this->app->terminate();
 
         Log::shouldHaveReceived( 'warning' )
-            ->with( "Two factor credential locked for {$user->username} (using client IP: " . ixp_get_client_ip() . ") due to too many failed attempts. Sending email notification." );
+            ->with( "Two factor credential locked for {$user->username} (using client IP: 127.0.0.1) due to too many failed attempts. Sending email notification." );
 
         Mail::assertSent(TwoFactorLockedMail::class, function( TwoFactorLockedMail $mail ) use ( $user ) {
             $mail->assertTo($user->email);

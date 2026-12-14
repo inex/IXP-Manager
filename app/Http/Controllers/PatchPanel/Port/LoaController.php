@@ -25,9 +25,7 @@ namespace IXP\Http\Controllers\PatchPanel\Port;
 
 use Auth, Log;
 
-use Illuminate\Http\{
-    Response,
-};
+use Illuminate\Http\{Request, Response};
 
 use Illuminate\View\View;
 
@@ -95,21 +93,22 @@ class LoaController extends Common
     /**
      * Allow to access to the Loa with the patch panel port ID and the LoA code
      *
+     * @param  Request          $request    Incoming HTTP Request
      * @param  PatchPanelPort   $ppp        The patch panel port
      * @param  string           $loaCode    LoA Code
      *
      * @return  View
      */
-    public function verify( PatchPanelPort $ppp, string $loaCode ): View
+    public function verify( Request $request, PatchPanelPort $ppp, string $loaCode ): View
     {
         if( $ppp->loa_code !== $loaCode ) {
-            Log::alert( "Failed PPP LoA verification for port {$ppp->id} from {$_SERVER['REMOTE_ADDR']} - invalid LoA code presented" );
+            Log::alert( "Failed PPP LoA verification for port {$ppp->id} from " . $request->ip() . " - invalid LoA code presented" );
         } else if( !$ppp->stateAwaitingXConnect() ) {
-            Log::alert( "PPP LoA verification denied for port {$ppp->id} from {$_SERVER['REMOTE_ADDR']} - port status is not AwaitingXConnect" );
+            Log::alert( "PPP LoA verification denied for port {$ppp->id} from " . $request->ip() . " - port status is not AwaitingXConnect" );
         }
         return view( 'patch-panel-port/verify-loa' )->with([
             'ppp'           => $ppp,
-            'loaCode'       => $loaCode
+            'loaCode'       => $loaCode,
         ]);
     }
 }
