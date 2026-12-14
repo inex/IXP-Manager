@@ -67,6 +67,42 @@ class WhoisControllerTest extends TestCase
         $this->assertEquals("ASN not found in store", $response->getContent());
     }
 
+    /**
+     * Validate incoming prefix to prevent unintended whois injection
+     */
+    public function testPrefixLookupPrefixInvalid(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+
+        $response = $this->get( '/api/v4/prefix-whois/begin%0A1.1.1.1%0A8.8.8.8%0Aend' );
+        $response->assertStatus( 400 );
+        $response->assertSee('Invalid prefix');
+    }
+
+    /**
+     * Validate incoming mask to prevent unintended whois injection
+     */
+    public function testPrefixLookupMaskInvalid(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+
+        $response = $this->get( '/api/v4/prefix-whois/1.1.1.1/abcd' );
+        $response->assertStatus( 400 );
+        $response->assertSee('Invalid prefix');
+    }
+
+    /**
+     * Validate incoming prefix and mask to prevent unintended whois injection
+     */
+    public function testPrefixLookupMaskOutOfRange(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+
+        $response = $this->get( '/api/v4/prefix-whois/1.1.1.1/128' );
+        $response->assertStatus( 400 );
+        $response->assertSee('Invalid mask');
+    }
+
     public function testPrefix(): void
     {
         $this->mock(WhoisResolver::class, function (MockInterface $mock) {
