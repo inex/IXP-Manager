@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Controllers\Api\V4;
-
 /*
  * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,6 +20,10 @@ namespace IXP\Http\Controllers\Api\V4;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+declare(strict_types=1);
+
+namespace IXP\Http\Controllers\Api\V4;
+
 use Cache;
 
 use IXP\Models\Asn;
@@ -39,10 +40,6 @@ use IXP\Utils\Whois\{
  *
  * @author     Barry O'Donovan  <barry@islandbridgenetworks.ie>
  * @author     Yann Robin       <yann@islandbridgenetworks.ie>
- * @category   APIv4
- * @package    IXP\Http\Controllers\Api\V4\Provisioner
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class WhoisController extends Controller
 {
@@ -80,9 +77,20 @@ class WhoisController extends Controller
      */
     public function prefix( #[WhoisHost('prefix')] Whois $whois, string $prefix, ?string $mask = null ): Response
     {
+        if( ( $prefix = filter_var( $prefix, FILTER_VALIDATE_IP ) ) === false ) {
+            abort( 400, 'Invalid prefix' );
+        }
+
+        if( $mask !== null ) {
+            $maskMax = filter_var( $prefix, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ? 32 : 128;
+            if( ( $mask = filter_var( $mask, FILTER_VALIDATE_INT, [ 'options' => [ 'min_range' => 0, 'max_range' => $maskMax ] ] ) ) === false ) {
+                abort( 400, 'Invalid mask' );
+            }
+        }
+
         // Don't append slash unless we're sending the mask also
         $response = Cache::remember( 'api-v4-whois-prefix-' . $prefix . '-' . $mask, config('ixp_api.whois.cache_ttl'),
-            fn() => $whois->whois( $prefix . ($mask ? "/$mask" : ""))
+            fn() => $whois->whois( $prefix . ( $mask === null ? "" : "/$mask" ) )
         );
 
         return response( $response, 200 )->header('Content-Type', 'text/plain');
