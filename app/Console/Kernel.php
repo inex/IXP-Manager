@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Console;
-
 /*
- * Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,12 +20,15 @@ namespace IXP\Console;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+declare(strict_types=1);
+
+namespace IXP\Console;
+
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use IXP\Jobs\SendApiKeyExpiryReminders;
 use IXP\Jobs\SendAppPasswordExpiryReminders;
 use IXP\Jobs\SendLoginsThrottledNotifications;
-use IXP\Models\TaskLastRun;
 use IXP\Models\UnknownUserLoginAttempt;
 
 class Kernel extends ConsoleKernel

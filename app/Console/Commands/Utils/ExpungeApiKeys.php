@@ -1,8 +1,4 @@
 <?php
-
-namespace IXP\Console\Commands\Utils;
-
-
 /*
  * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,6 +19,10 @@ namespace IXP\Console\Commands\Utils;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
+
+declare(strict_types=1);
+
+namespace IXP\Console\Commands\Utils;
 
 use IXP\Console\Commands\Command as IXPCommand;
 
