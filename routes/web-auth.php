@@ -96,7 +96,7 @@ Route::get(  'switch/configuration',       'Switches\SwitchController@configurat
 /// Authentication
 ///
 Route::group( [ 'prefix' => 'admin', 'namespace' => 'Auth' ], function() {
-    Route::get('switch-user/{c2u}',        'SwitchUserController@switch'       )->name( 'switch-user@switch'            );
+    Route::get('switch-user/{c2u}',        'SwitchUserController@switch'        )->name( 'switch-user@switch'            );
     Route::get('switch-user-back',         'SwitchUserController@switchBack'    )->name( 'switch-user@switchBack'        );
 });
 

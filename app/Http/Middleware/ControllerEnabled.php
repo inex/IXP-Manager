@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Middleware;
-
 /*
  * Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,25 +20,22 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Closure, Route;
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware;
+
+use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
-
-use IXP\Utils\View\Alert\{
-    Alert,
-    Container as AlertContainer
-};
+use IXP\Utils\View\Alert\{Alert, Container as AlertContainer};
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: Ensure the controller has not been disabled
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
- * @author     Yannr Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
+ * @author     Yann Robin <yann@islandbridgenetworks.ie>
  */
 class ControllerEnabled
 {
@@ -50,12 +44,12 @@ class ControllerEnabled
      *
      * @param   Request     $r
      * @param   Closure     $next
-     * @return mixed
+     * @return  Response
      */
-    public function handle( Request $r, Closure $next )
+    public function handle( Request $r, Closure $next ): Response
     {
-        // not everything belongs here:
-        if( !strpos( Route::currentRouteAction(), '@' ) ) {
+        // not everything belongs here (Closure routes)
+        if( Route::currentRouteAction() === null || !str_contains( Route::currentRouteAction(), '@' ) ) {
             return $next( $r );
         }
 
@@ -63,13 +57,13 @@ class ControllerEnabled
         [ $controller, $method ] = explode('@', Route::currentRouteAction() );
 
         // reformat controller name to exclude 'IXP\Http\Controllers' and then replace remaining '\' with -
-        if( strpos( $controller, 'IXP\\Http\\Controllers' ) === 0 ) {
+        if( str_starts_with( $controller, 'IXP\\Http\\Controllers' ) ) {
             $controller = substr( $controller, 21 );
-        } else if( strpos( $controller, '\\IXP\\Http\\Controllers' ) === 0 ) {
+        } else if( str_starts_with( $controller, '\\IXP\\Http\\Controllers' ) ) {
             $controller = substr( $controller, 22 );
         }
 
-        if( substr( $controller, -10 ) === 'Controller' ) {
+        if( str_ends_with( $controller, 'Controller' ) ) {
             $controller = substr( $controller, 0, -10 );
         }
 

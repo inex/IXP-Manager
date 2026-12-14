@@ -1,6 +1,4 @@
 <?php
-namespace IXP\Http\Middleware;
-
 /*
  * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -22,42 +20,33 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Closure;
+declare(strict_types=1);
 
-use Illuminate\Contracts\Auth\Guard;
+namespace IXP\Http\Middleware;
 
-use IXP\Providers\RouteServiceProvider;
-
+use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use IXP\Providers\RouteServiceProvider;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: RedirectIfAuthenticated
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class RedirectIfAuthenticated
 {
-	/**
-	 * The Guard implementation.
-	 *
-	 * @var Guard
-	 */
-	protected $auth;
-
     /**
      * Handle an incoming request.
      *
      * @param  Request  $request
      * @param  Closure  $next
      * @param  string|null  ...$guards
-     * @return mixed
+     * @return Response
      */
-    public function handle(Request $request, Closure $next, ...$guards)
+    public function handle(Request $request, Closure $next, ?string ...$guards): Response
     {
         $guards = empty($guards) ? [null] : $guards;
 

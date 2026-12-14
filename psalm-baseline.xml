@@ -933,25 +933,10 @@
       <code><![CDATA[!is_numeric( $id )]]></code>
     </TypeDoesNotContainType>
   </file>
-  <file src="app/Http/Middleware/ApiAuthenticate.php">
-    <MissingDocblockType>
-      <code><![CDATA[public function handle( Request $r, Closure $next )]]></code>
-    </MissingDocblockType>
-  </file>
-  <file src="app/Http/Middleware/ApiMaybeAuthenticate.php">
-    <MissingDocblockType>
-      <code><![CDATA[public function handle( Request $r, Closure $next )]]></code>
-    </MissingDocblockType>
-  </file>
   <file src="app/Http/Middleware/Services/Grapher.php">
     <NoEnvOutsideConfig>
       <code><![CDATA[env]]></code>
     </NoEnvOutsideConfig>
-  </file>
-  <file src="app/Http/Middleware/Services/LookingGlass.php">
-    <MissingDocblockType>
-      <code><![CDATA[public function handle( Request $r, Closure $next )]]></code>
-    </MissingDocblockType>
   </file>
   <file src="app/Http/Requests/CoreBundle/Store.php">
     <UndefinedThisPropertyFetch>

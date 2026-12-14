@@ -1,7 +1,4 @@
 <?php
-
-namespace IXP\Http\Middleware;
-
 /*
  * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
@@ -23,10 +20,14 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Closure;
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware;
+
+use Closure;
 use Illuminate\Http\Request;
-
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use IXP\Models\Aggregators\ApiKeyAggregator;
 use IXP\Models\ApiKey;
@@ -46,32 +47,29 @@ use IXP\Models\User;
  */
 class ApiAuthenticate
 {
-	/**
-	 * Authenticate protected APIv4 calls
-	 *
-	 * API key can be passed in the header (preferred) or on the URL (deprecated)
-	 *
-	 *     curl -X GET -H "X-IXP-Manager-API-Key: mySuperSecretApiKey" http://ixpv.dev/api/v4/test
-	 *     DEPRECATED: wget http://ixpv.dev/api/v4/test?apikey=mySuperSecretApiKey
-	 *
-	 * @param   Request     $r
-	 * @param   Closure     $next
+    /**
+     * Authenticate protected APIv4 calls
      *
-	 * @return mixed
+     * API key can be passed in the header.
      *
-     * @throws
+     *     curl -X GET -H "X-IXP-Manager-API-Key: mySuperSecretApiKey" http://ixpv.dev/api/v4/test
+     *
+     * @param   Request     $r
+     * @param   Closure     $next
+     *
+     * @return \Symfony\Component\HttpFoundation\Response
      */
-	public function handle( Request $r, Closure $next )
-	{
+    public function handle( Request $r, Closure $next ): \Symfony\Component\HttpFoundation\Response
+    {
         // are we already logged in?
-		if( !Auth::check() ) {
-			// find API key. Prefer header to URL:
-			$apikey = false;
+        if( !Auth::check() ) {
+            // find API key. Prefer header to URL:
+            $apikey = false;
             $logIdentifier = null;
             
-			if( $r->header('X-IXP-Manager-API-Key') ) {
-				$apikey = $r->header('X-IXP-Manager-API-Key');
-			} else if( $r->apikey ) {
+            if( $r->header('X-IXP-Manager-API-Key') ) {
+                $apikey = $r->header('X-IXP-Manager-API-Key');
+            } else if( $r->apikey ) {
                 // use always because normal deferred functions only run when the status code < 400
                 defer(function() use ($r, &$logIdentifier) {
                     Log::notice( 'DEPRECATED usage of API Key in GET parameter (' . $logIdentifier . '): ' . $r->path() . ' from ' . ixp_get_client_ip() );
@@ -80,11 +78,11 @@ class ApiAuthenticate
                 if ( config('ixp_api.allow_apikeys_get_parameter') ) {
                     $apikey = $r->apikey;
                 }
-			}
+            }
 
-			if( !$apikey ) {
-				return response('Unauthorized.', 401);
-	        }
+            if( !$apikey ) {
+                return response('Unauthorized.', 401);
+            }
 
             /** @var ApiKey $key */
 
@@ -93,7 +91,7 @@ class ApiAuthenticate
 
                 $key = ApiKeyAggregator::authenticate( $apikey );
 
-                if( !$key instanceof ApiKey ) {
+                if( $key instanceof Response ) {
                     // if it's not an ApiKey object, it's an error response
                     return $key;
                 }
@@ -129,7 +127,7 @@ class ApiAuthenticate
 
             $key->updateLastSeen();
 
-		} else {
+        } else {
             /** @var User $us */
             $us = Auth::user();
 
@@ -146,6 +144,6 @@ class ApiAuthenticate
             }
         }
 
-		return $next( $r );
-	}
+        return $next( $r );
+    }
 }

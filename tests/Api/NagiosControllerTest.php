@@ -437,7 +437,7 @@ class NagiosControllerTest extends TestCase
             ->assertViewIs('api.v4.nagios.birdseye-bgp-sessions.default')
             ->assertDontSeeText("ixp-manager-member-bgp-session-service")
             ->assertSeeText("parameter-member-bgp-session-service")
-        ;;
+        ;
     }
 
 }

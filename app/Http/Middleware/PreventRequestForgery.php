@@ -20,6 +20,8 @@
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+declare(strict_types=1);
+
 namespace IXP\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery as Middleware;
@@ -29,10 +31,6 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery as Middleware;
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class PreventRequestForgery extends Middleware
 {

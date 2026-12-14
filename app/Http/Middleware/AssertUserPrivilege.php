@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Http\Middleware;
-
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,10 +20,15 @@ namespace IXP\Http\Middleware;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Closure;
+declare(strict_types=1);
 
+namespace IXP\Http\Middleware;
+
+use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use IXP\Models\User;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Middleware: Assert an authenticated user is of a given privilege
@@ -34,10 +36,6 @@ use IXP\Models\User;
  * Check for IXP Manager token credentials with API access requests
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Middleware
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class AssertUserPrivilege
 {
@@ -48,9 +46,9 @@ class AssertUserPrivilege
      * @param Closure   $next
      * @param int       $privilege
      *
-     * @return mixed
+     * @return Response
      */
-    public function handle( Request $r, Closure $next, int $privilege )
+    public function handle( Request $r, Closure $next, int $privilege ): Response
     {
         /** @var User $us */
         $us = Auth::getUser();
