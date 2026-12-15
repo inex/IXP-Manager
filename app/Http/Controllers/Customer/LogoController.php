@@ -119,15 +119,16 @@ class LogoController extends Controller
 
         // remove old logo
         if( $oldLogo = $c->logo ) {
-            if( file_exists( public_path() . '/logos/' . $oldLogo->shardedPath() ) ) {
-                @unlink( public_path() . '/logos/' . $oldLogo->shardedPath() );
+            // only perform file delete if no other customer has this logo
+            if( Logo::whereStoredName($oldLogo->stored_name)->count() === 1 && file_exists( $oldLogo->fullPath() ) ) {
+                @unlink( $oldLogo->fullPath() );
             }
             $oldLogo->delete();
         }
 
         $logo = new Logo();
         $logo->original_name  = $file->getClientOriginalName();
-        $logo->stored_name    = sha1( $encodedImg->toString() ) . '.png';
+        $logo->stored_name    = sha1( $encodedImg->toString() ) . '-' . $c->id . '.png';
         $logo->uploaded_by    = $us->username;
         $logo->width          = $img->width();
         $logo->height         = $img->height();

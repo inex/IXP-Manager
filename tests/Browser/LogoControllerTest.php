@@ -101,7 +101,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertNotNull($someCustomer->logo->created_at);
             $this->assertNotNull($someCustomer->logo->updated_at);
             $this->assertTrue(file_exists($someCustomer->logo->fullPath()));
-            $this->assertEquals(sha1(file_get_contents($someCustomer->logo->fullPath())) . ".png", $someCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
+            $this->assertEquals(sha1_file($someCustomer->logo->fullPath()) . '-' . $someCustomer->id . ".png", $someCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
 
             $logo1Id = $someCustomer->logo->id;
 
@@ -156,7 +156,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertNotNull($someCustomer->logo->created_at);
             $this->assertNotNull($someCustomer->logo->updated_at);
             $this->assertTrue(file_exists($someCustomer->logo->fullPath()), "logo file exists");
-            $this->assertEquals(sha1(file_get_contents($someCustomer->logo->fullPath())) . ".png", $someCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
+            $this->assertEquals(sha1_file($someCustomer->logo->fullPath()) . '-' . $someCustomer->id . ".png", $someCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
 
             $browser->visit('customer-logo/manage/' . $someCustomer->id)
                 ->assertSee('Your Existing Logo')
@@ -285,7 +285,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertNotNull($myCustomer->logo->created_at);
             $this->assertNotNull($myCustomer->logo->updated_at);
             $this->assertTrue(file_exists($myCustomer->logo->fullPath()));
-            $this->assertEquals(sha1(file_get_contents($myCustomer->logo->fullPath())) . ".png", $myCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
+            $this->assertEquals(sha1_file($myCustomer->logo->fullPath()) . '-' . $myCustomer->id . ".png", $myCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
 
             $logo1Id = $myCustomer->logo->id;
 
@@ -333,7 +333,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertNotNull($myCustomer->logo->created_at);
             $this->assertNotNull($myCustomer->logo->updated_at);
             $this->assertTrue(file_exists($myCustomer->logo->fullPath()), "logo file exists");
-            $this->assertEquals(sha1(file_get_contents($myCustomer->logo->fullPath())) . ".png", $myCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
+            $this->assertEquals(sha1_file($myCustomer->logo->fullPath()) . '-' . $myCustomer->id . ".png", $myCustomer->logo->stored_name, "it is expected files are named after the sha1 of their contents");
 
             $browser->visit('customer-logo/manage/' . $myCustomer->id)
                 ->assertSee('Your Existing Logo')

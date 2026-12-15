@@ -31,12 +31,7 @@ use Illuminate\Database\Eloquent\{
     Collection as EloquentCollection,
 };
 
-use IXP\Models\{
-    CoreBundle,
-    Customer,
-    PeeringManager,
-    Vlan
-};
+use IXP\Models\{CoreBundle, Customer, Logo, PeeringManager, Vlan};
 use Illuminate\Support\Collection;
 
 /**
@@ -463,7 +458,7 @@ class CustomerAggregator extends Customer
 
             // Delete Customer Logo
             if( $logo = $cust->logo ) {
-                if( file_exists( $logo->fullPath() ) ) {
+                if( Logo::whereStoredName($logo->stored_name)->count() === 1 && file_exists( $logo->fullPath() ) ) {
                     @unlink( $logo->fullPath() );
                 }
                 $logo->delete();
