@@ -65,7 +65,7 @@ class LogoControllerTest extends DuskTestCase
             $someCustomer = $someUser->customer;
 
             // Check overview page which displays customers with logos - none currently
-            $browser->visit('customer-logo/logos/');
+            $browser->visit('admin/customer-logo/logos/');
             $this->assertCount(0, $browser->elements('#customer-logos-display img'));
 
             // Go to Manage page for someCustomer, and assert some basics that are on the page - text based on logo presence, and form settings
@@ -106,7 +106,7 @@ class LogoControllerTest extends DuskTestCase
             $logo1Id = $someCustomer->logo->id;
 
             // Overview page with customer logos now has one logo on it - the one we just uploaded
-            $browser->visit('customer-logo/logos/');
+            $browser->visit('admin/customer-logo/logos/');
             $this->assertCount(1, $browser->elements('#customer-logos-display img'));
             $this->assertEquals(
                 url('logos/' . $someCustomer->logo->shardedPath()),
@@ -186,7 +186,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertFalse(file_exists($someCustomer->logo->fullPath()));
 
             // No customers have logos on the overview page
-            $browser->visit('customer-logo/logos/');
+            $browser->visit('admin/customer-logo/logos/');
             $this->assertCount(0, $browser->elements('#customer-logos-display img'));
 
             $browser->visit('customer-logo/manage/' . $someCustomer->id)
