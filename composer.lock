@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "040904b25b2a8d417c21aa72b2f382db",
+    "content-hash": "e820beb47dfffee8bba7379a69ca1f51",
     "packages": [
         {
             "name": "anahkiasen/former",
@@ -3626,61 +3626,6 @@
             },
             "time": "2026-04-15T16:41:08+00:00",
             "published-time": "2026-04-15T16:41:52+00:00"
-        },
-        {
-            "name": "mmucklo/inflect",
-            "version": "v0.3.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/mmucklo/inflect.git",
-                "reference": "b665bcd3d4c23b6aa1990b6405ff96dd437689e9"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/mmucklo/inflect/zipball/b665bcd3d4c23b6aa1990b6405ff96dd437689e9",
-                "reference": "b665bcd3d4c23b6aa1990b6405ff96dd437689e9",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=5.3.17"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "3.7.*"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-0": {
-                    "Inflect": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Sho Kuwamoto",
-                    "email": "sho@kuwamoto.org"
-                },
-                {
-                    "name": "Matthew J. Mucklo",
-                    "email": "mmucklo@gmail.com"
-                }
-            ],
-            "description": "inflect - a memoizing inflector for php",
-            "keywords": [
-                "inflect",
-                "inflector",
-                "pluralize",
-                "singularize",
-                "urlify"
-            ],
-            "support": {
-                "issues": "https://github.com/mmucklo/inflect/issues",
-                "source": "https://github.com/mmucklo/inflect/tree/v0.3.0"
-            },
-            "time": "2015-05-16T04:16:08+00:00",
-            "published-time": "2015-05-16T04:17:35+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -8930,53 +8875,6 @@
             },
             "time": "2025-03-23T16:23:10+00:00",
             "published-time": "2025-03-23T14:12:52+00:00"
-        },
-        {
-            "name": "zendesk/zendesk_api_client_php",
-            "version": "v2.2.17",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/zendesk/zendesk_api_client_php.git",
-                "reference": "453c9777a0677b57f018c42d13c9c3cce043bf0f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/zendesk/zendesk_api_client_php/zipball/453c9777a0677b57f018c42d13c9c3cce043bf0f",
-                "reference": "453c9777a0677b57f018c42d13c9c3cce043bf0f",
-                "shasum": ""
-            },
-            "require": {
-                "guzzlehttp/guzzle": "^6.0 || ^7.0",
-                "guzzlehttp/psr7": "^1.7 || ^2.0",
-                "mmucklo/inflect": "0.3.*",
-                "php": ">=5.5.0"
-            },
-            "require-dev": {
-                "fzaninotto/faker": ">=1.5.0",
-                "phpmd/phpmd": "@stable",
-                "phpunit/phpunit": "4.5.*",
-                "psy/psysh": "@stable",
-                "squizlabs/php_codesniffer": "2.*"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-0": {
-                    "Zendesk\\API\\": "src/",
-                    "Zendesk\\Console\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "Apache-2.0"
-            ],
-            "description": "PHP Client for Zendesk REST API. See https://developer.zendesk.com/rest_api/docs/core/introduction .",
-            "homepage": "https://github.com/zendesk/zendesk_api_client_php",
-            "support": {
-                "issues": "https://github.com/zendesk/zendesk_api_client_php/issues",
-                "source": "https://github.com/zendesk/zendesk_api_client_php/tree/v2.2.17"
-            },
-            "time": "2023-07-11T04:06:41+00:00",
-            "published-time": "2023-07-11T04:07:26+00:00"
         }
     ],
     "packages-dev": [
