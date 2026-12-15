@@ -308,6 +308,20 @@ return [
     */
     'documentation' => [
         'base_url' => env('IXP_FE_DOCUMENTATION_BASE_URL', 'https://docs.ixpmanager.org/' . DOCUMENTATION_VERSION),
-    ]
+    ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Logo configuration
+    |--------------------------------------------------------------------------
+    |
+    */
+    'logos' => [
+        // Whether we should reject logos which don't have enough border transparency?
+        'require_border_transparency' => (bool) env('IXP_FE_LOGOS_REQUIRE_TRANSPARENCY', true),
+
+        // If the border transparency is below this threshold the image is rejected. Range: 0.00 - 1.00. 0.2 = 20%.
+        // We saw very few extra rejects when we reached 0.48, so aim lower to avoid false rejects.
+        'border_transparency_threshold' => (float) env('IXP_FE_LOGOS_TRANSPARENCY_THRESHOLD', 0.2),
+    ],
 ];

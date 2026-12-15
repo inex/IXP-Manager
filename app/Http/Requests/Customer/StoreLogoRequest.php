@@ -26,8 +26,10 @@ namespace IXP\Http\Requests\Customer;
 
 use Auth;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ConditionalRules;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\ImageFile;
+use IXP\Rules\TransparentBorder;
 
 /**
  * Customer Logo Store Request
@@ -35,7 +37,7 @@ use Illuminate\Validation\Rules\ImageFile;
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
  */
-class Logo extends FormRequest
+class StoreLogoRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -55,10 +57,12 @@ class Logo extends FormRequest
      *
      * @return string[]
      *
-     * @psalm-return array{logo: array{'required', ImageFile}, id: 'required|integer'}
+     * @psalm-return array{logo: array{'required', ImageFile, ConditionalRules}, id: 'required|integer'}
      */
     public function rules(): array
     {
+        $user = Auth::user();
+
         return [
             'logo'        => [
                 'required',
@@ -67,7 +71,9 @@ class Logo extends FormRequest
                     ->max(2 * 1024)
                     // limit max size since we're processing in memory
                     ->dimensions( Rule::dimensions()->maxWidth(4000)->maxHeight( 4000 ) ),
+                Rule::when( config( 'ixp_fe.logos.require_border_transparency' ) && !$user->isSuperUser(), new TransparentBorder( config( 'ixp_fe.logos.border_transparency_threshold' ) ) ),
             ],
+
             'id'          => 'required|integer',
         ];
     }

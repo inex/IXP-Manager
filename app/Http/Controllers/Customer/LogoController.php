@@ -35,7 +35,7 @@ use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Intervention\Image\ImageManager;
 use IXP\Http\Controllers\Controller;
 use IXP\Models\{Customer, Logo, User};
-use IXP\Http\Requests\Customer\Logo as LogoRequest;
+use IXP\Http\Requests\Customer\StoreLogoRequest as LogoRequest;
 use IXP\Utils\View\Alert\{
     Alert,
     Container as AlertContainer
