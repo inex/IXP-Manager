@@ -17,7 +17,7 @@
 <?php $this->section( 'content' ) ?>
     <div class="row">
         <div class="col-md-12">
-            <div class="row content-center">
+            <div id="customer-logos-display" class="row content-center">
                 <?php foreach( $t->customers as $cust ): ?>
                     <a class="mx-2 col-lg-3 col-sm-6 my-2 tw:bg-white rounded-t-lg border tw:border-gray-400 p-4 justify-center tw:shadow-md tw:hover:bg-grey-lighter text-center" href="<?= route( "logo@manage" , [ "id" => $cust->id ] ) ?>">
                         <div>

@@ -244,8 +244,6 @@ return [
 
         Webpatser\Countries\CountriesServiceProvider::class,
 
-        Intervention\Image\ImageServiceProvider::class,
-
         PragmaRX\Google2FALaravel\ServiceProvider::class,
 
         //Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider::class,
@@ -306,8 +304,6 @@ return [
         'Grapher'     => IXP\Support\Facades\Grapher::class,
         'RipeRestApi' => IXP\Support\Facades\RipeRestApi::class,
         
-        'Image'     => Intervention\Image\Facades\Image::class,
-
         'Former'    => Former\Facades\Former::class,
         'PDF'       => Barryvdh\DomPDF\Facade::class,
 

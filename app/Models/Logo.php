@@ -64,19 +64,6 @@ class Logo extends Model
     use Observable;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'original_name',
-        'stored_name',
-        'uploaded_by',
-        'width',
-        'height',
-    ];
-
-    /**
      * Get the customer that own the logo
      *
      * @return BelongsTo<Customer, self>
