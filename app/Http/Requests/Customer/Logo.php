@@ -62,7 +62,7 @@ class Logo extends FormRequest
         return [
             'logo'        => [
                 'required',
-                ImageFile::types(['png','jpg','jpeg','gif','webp'])
+                ImageFile::types(['png'])
                     // 2MB - not full POST size
                     ->max(2 * 1024)
                     // limit max size since we're processing in memory
