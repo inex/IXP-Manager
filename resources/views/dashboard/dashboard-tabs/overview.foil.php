@@ -41,7 +41,7 @@
                     <?php if( $logo = $t->c->logo ): ?>
                         <div class="col-sm-6">
                             This is your current logo.<br/>
-                            Please <a href="<?= route( 'logo@manage', [ 'id' => $t->c->id ] ) ?>">click here</a> to change it.
+                            Please <a href="<?= route( 'logo@manage') ?>">click here</a> to change it.
                         </div>
                         <div class="col-sm-6">
                             <img class="img-responsive" src="<?= url( 'logos/' . $logo->shardedPath() ) ?>" />
@@ -55,7 +55,7 @@
                                 <div class="col-sm-12">
                                     No logo uploaded which means it is not currently displayed on our public
                                     website.
-                                    Please <a href="<?= route( 'logo@manage', [ 'id' => $t->c->id ] ) ?>">click here</a>
+                                    Please <a href="<?= route( 'logo@manage' ) ?>">click here</a>
                                     to add one now.
                                 </div>
                             </div>
