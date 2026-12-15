@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Http\Controllers\Customer;
-
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,24 +20,22 @@ namespace IXP\Http\Controllers\Customer;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Redirect;
+declare(strict_types=1);
+
+namespace IXP\Http\Controllers\Customer;
 
 use Exception;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Http\{
-    RedirectResponse,
-};
-
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-
-use Intervention\Image\ImageManagerStatic as Image;
-
+use Intervention\Image\Exceptions\ImageDecoderException;
+use Intervention\Image\Format;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
+use Intervention\Image\ImageManager;
 use IXP\Http\Controllers\Controller;
-
 use IXP\Models\{Customer, Logo, User};
-
 use IXP\Http\Requests\Customer\Logo as LogoRequest;
-
 use IXP\Utils\View\Alert\{
     Alert,
     Container as AlertContainer
@@ -61,7 +56,7 @@ use IXP\Utils\View\Alert\{
 class LogoController extends Controller
 {
     /**
-     * Display all the customers' logos
+     * Display all the customers' logos`
      *
      * @return  View
      *
@@ -82,7 +77,7 @@ class LogoController extends Controller
      *
      * @return  View
      */
-    public function manage( ?int $id ): View
+    public function manage( ?int $id = null ): View
     {
         $c = $this->loadCustomer( $id );
 
@@ -104,36 +99,40 @@ class LogoController extends Controller
     {
         /** @var User $us */
         $us = Auth::getUser();
-        $c = $this->loadCustomer( $r->id );
+        $c = $this->loadCustomer( (int) $r->id );
 
         if( !$r->hasFile( 'logo' ) ) {
             abort(400);
         }
 
         $file   = $r->file('logo');
-        $img    = Image::make( $file->getPath() . '/' . $file->getFilename() );
+        try {
+            $img    = ImageManager::usingDriver(GdDriver::class)
+                ->decodePath( $file->getRealPath() );
+        } catch (ImageDecoderException $e) {
+            AlertContainer::push('The uploaded image could not be processed. Please check it.', 'error');
+            return redirect()->back();
+        }
 
-        $img->resize(null, 80, function ( $constraint ) {
-            $constraint->aspectRatio();
-        })->encode('png');
+        $img->scale(height: 80);
+        $encodedImg = $img->encodeUsingFormat(Format::PNG);
 
         // remove old logo
         if( $oldLogo = $c->logo ) {
-            if( file_exists( public_path() . '/logos/' . $oldLogo->shardedPath() ) ) {
-                @unlink( public_path() . '/logos/' . $oldLogo->shardedPath() );
+            // only perform file delete if no other customer has this logo
+            if( Logo::whereStoredName($oldLogo->stored_name)->count() === 1 && file_exists( $oldLogo->fullPath() ) ) {
+                @unlink( $oldLogo->fullPath() );
             }
             $oldLogo->delete();
         }
 
-        $logo = Logo::make( [
-            'original_name'     => $file->getClientOriginalName(),
-            'stored_name'       => sha1( $img->getEncoded() ) . '.png',
-            'uploaded_by'       => $us->username,
-            'width'             => $img->width(),
-            'height'            => $img->height(),
-        ] );
-
-        $logo->customer_id = $c->id;
+        $logo = new Logo();
+        $logo->original_name  = $file->getClientOriginalName();
+        $logo->stored_name    = sha1( $encodedImg->toString() ) . '-' . $c->id . '.png';
+        $logo->uploaded_by    = $us->username;
+        $logo->width          = $img->width();
+        $logo->height         = $img->height();
+        $logo->customer_id    = $c->id;
         $logo->save();
 
         $saveTo =  $logo->fullPath();
@@ -142,7 +141,7 @@ class LogoController extends Controller
             @mkdir( dirname( $saveTo ), 0755, true );
         }
 
-        $img->save( $saveTo );
+        $encodedImg->save( $saveTo );
 
         AlertContainer::push( "Logo uploaded.", Alert::SUCCESS );
         Log::info( sprintf( "Logo: file [%d|%s] uploaded by %s for the customer [%d|%s]", $logo->id, $logo->stored_name, $r->user()->username, $c->id, $c->name ) );
@@ -195,7 +194,7 @@ class LogoController extends Controller
         /** @var User $us */
         $us = Auth::getUser();
         if( $us->isSuperUser() ) {
-            return Customer::findOrFail( $id );
+            return Customer::findOrFail( $id ?? $us->custid );
         }
         return Customer::findOrFail( Auth::getUser()->custid );
     }

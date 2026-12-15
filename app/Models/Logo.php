@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Models;
-
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -22,6 +19,10 @@ namespace IXP\Models;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
+
+declare(strict_types=1);
+
+namespace IXP\Models;
 
 use Illuminate\Database\Eloquent\{
     Model,
@@ -62,19 +63,6 @@ use IXP\Traits\Observable;
 class Logo extends Model
 {
     use Observable;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'original_name',
-        'stored_name',
-        'uploaded_by',
-        'width',
-        'height',
-    ];
 
     /**
      * Get the customer that own the logo

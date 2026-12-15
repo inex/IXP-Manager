@@ -24,7 +24,7 @@
                         <h3>Your Existing Logo:</h3>
                     </div>
                     <div class="col-md-6 text-center col-sm-12">
-                        <img src="<?= url( 'logos/' . $t->logo->shardedPath() ) ?>" class="www80-padding img-responsive">
+                        <img id="existing-logo" src="<?= url( 'logos/' . $t->logo->shardedPath() ) ?>" class="www80-padding img-responsive">
                     </div>
                 </div>
             <?php endif; ?>
@@ -33,7 +33,7 @@
                 <?php if( $t->logo ): ?>
                     You have already provided a logo. If you would like to update it, please replace it below.
                 <?php else: ?>
-                    If you would like your logo displayed on our website, please <?= $t->logo ? "replace" : "upload" ?> your logo below.
+                    If you would like your logo displayed on our website, please upload your logo below.
                 <?php endif; ?>
             </p>
 
@@ -79,7 +79,7 @@
                     ?>
 
                     <?= Former::hidden( 'id' )
-                        ->value( $t->c->id ?? false )
+                        ->value( $t->c->id )
                     ?>
 
                     <?= Former::close() ?>

@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Http\Requests\Customer;
-
 /*
- * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,18 +20,20 @@ namespace IXP\Http\Requests\Customer;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+declare(strict_types=1);
+
+namespace IXP\Http\Requests\Customer;
+
 use Auth;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\ImageFile;
 
 /**
  * Customer Logo Store Request
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
  * @author     Yann Robin <yann@islandbridgenetworks.ie>
- * @category   IXP
- * @package    IXP\Http\Requests\Customer
- * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
- * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
 class Logo extends FormRequest
 {
@@ -56,12 +55,20 @@ class Logo extends FormRequest
      *
      * @return string[]
      *
-     * @psalm-return array{logo: 'required|file'}
+     * @psalm-return array{logo: array{'required', ImageFile}, id: 'required|integer'}
      */
     public function rules(): array
     {
         return [
-            'logo'        => 'required|file',
+            'logo'        => [
+                'required',
+                ImageFile::types(['png'])
+                    // 2MB - not full POST size
+                    ->max(2 * 1024)
+                    // limit max size since we're processing in memory
+                    ->dimensions( Rule::dimensions()->maxWidth(4000)->maxHeight( 4000 ) ),
+            ],
+            'id'          => 'required|integer',
         ];
     }
 }

@@ -258,7 +258,7 @@ Route::group( [ 'namespace' => 'Customer'  ], function() {
     });
 
     if( !config('ixp_fe.frontend.disabled.logo' ) ) {
-        Route::group( [ 'prefix' => 'customer-logo' ], function() {
+        Route::group( [ 'prefix' => 'admin/customer-logo' ], function() {
             Route::get( 'logos', 'LogoController@logos' )->name( "logo@logos" );
         } );
     }

@@ -108,6 +108,17 @@ final class Config implements Validator
             $backend->info( "Looking Glass UI is enabled." );
         }
 
+        if ( !config( 'ixp_fe.frontend.disabled.logo' ) ) {
+            if ( !extension_loaded( 'gd' ) ) {
+                $package = sprintf( "php%d.%d-gd", PHP_MAJOR_VERSION, PHP_MINOR_VERSION );
+                $backend->error( "GD extension is required for logo support." )
+                    ->addAdditionalInfoText( "On Ubuntu, you can install it with: sudo apt install " . $package )
+                ;
+            } else {
+                $backend->info( ucfirst( config('ixp_fe.lang.customer.one') ) . " logo support enabled. GD extension installed." );
+            }
+        }
+
         if ( config()->has( 'contact_group' ) ) {
             $backend->info("Contact groups file was found");
 
