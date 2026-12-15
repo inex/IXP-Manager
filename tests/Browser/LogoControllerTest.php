@@ -29,6 +29,7 @@ use Facebook\WebDriver\WebDriverBy;
 use IXP\Models\Logo;
 use IXP\Models\User;
 use Laravel\Dusk\Browser;
+use Override;
 use Tests\DuskTestCase;
 use Tests\Trait\ModifiesEnv;
 
@@ -36,11 +37,18 @@ class LogoControllerTest extends DuskTestCase
 {
     use ModifiesEnv;
 
+    const string LOGO1 = 'transparent-red-200x100.png';
+    const string LOGO2 = 'transparent-logo1-40x20.png';
+
+    const string OPAQUE_LOGO = 'opaque-red-200x100.png';
+
+    #[Override]
     public function setUp(): void
     {
         parent::setUp();
         $this->deleteEnvValue('IXP_FE_FRONTEND_DISABLED_LOGO');
         $this->overrideEnv(['IXP_FE_FRONTEND_DISABLED_LOGO' => 'false']);
+        $this->overrideEnv(['IXP_FE_LOGOS_REQUIRE_TRANSPARENCY' => 'true']);
         $this->awaitArtisanEnvReload();
     }
 
@@ -79,10 +87,10 @@ class LogoControllerTest extends DuskTestCase
             $this->assertNull($browser->element('#existing-logo'));
             $this->assertEquals((string) $someCustomer->id, $browser->element('input[name=id]')?->getAttribute('value'));
 
-            // Upload the first logo
+            // Upload the first logo. Admins aren't bound by transparent border rule.
             $fileInput = $browser->driver->findElement(WebDriverBy::id('logo'));
             $fileInput->setFileDetector(new LocalFileDetector());
-            $fileInput->sendKeys(base_path('data/ci/known-good/logos/red-200x100.png'))
+            $fileInput->sendKeys($this->getLogoPath(self::OPAQUE_LOGO))
                 ->submit();
 
             // User is redirected to customer overview page, see Logo uploaded message
@@ -96,7 +104,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertEquals('', $someCustomer->logo->type);
             $this->assertEquals(80, $someCustomer->logo->height);
             $this->assertEquals(160, $someCustomer->logo->width);
-            $this->assertEquals('red-200x100.png', $someCustomer->logo->original_name);
+            $this->assertEquals(self::OPAQUE_LOGO, $someCustomer->logo->original_name);
             $this->assertEquals('travis', $someCustomer->logo->uploaded_by);
             $this->assertNotNull($someCustomer->logo->created_at);
             $this->assertNotNull($someCustomer->logo->updated_at);
@@ -133,7 +141,7 @@ class LogoControllerTest extends DuskTestCase
             // Replace with the second logo
             $fileInput = $browser->driver->findElement(WebDriverBy::id('logo'));
             $fileInput->setFileDetector(new LocalFileDetector());
-            $fileInput->sendKeys(base_path('data/ci/known-good/logos/teal-40x20.png'))
+            $fileInput->sendKeys($this->getLogoPath(self::LOGO2))
                 ->submit();
 
             $browser->waitForRoute('customer@overview', ['cust' => $someCustomer->id])
@@ -151,7 +159,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertEquals('', $someCustomer->logo->type);
             $this->assertEquals(80, $someCustomer->logo->height);
             $this->assertEquals(160, $someCustomer->logo->width);
-            $this->assertEquals('teal-40x20.png', $someCustomer->logo->original_name);
+            $this->assertEquals(self::LOGO2, $someCustomer->logo->original_name);
             $this->assertEquals('travis', $someCustomer->logo->uploaded_by);
             $this->assertNotNull($someCustomer->logo->created_at);
             $this->assertNotNull($someCustomer->logo->updated_at);
@@ -213,7 +221,7 @@ class LogoControllerTest extends DuskTestCase
             // Upload logo
             $fileInput = $browser->driver->findElement(WebDriverBy::id('logo'));
             $fileInput->setFileDetector(new LocalFileDetector());
-            $fileInput->sendKeys(base_path('data/ci/known-good/logos/red-200x100.png'))
+            $fileInput->sendKeys($this->getLogoPath(self::LOGO1))
                 ->submit();
 
             // User is redirected to customer overview page, see Logo uploaded message
@@ -263,10 +271,21 @@ class LogoControllerTest extends DuskTestCase
             $this->assertNull($browser->element('#existing-logo'));
             $this->assertEquals((string) $myCustomer->id, $browser->element('input[name=id]')?->getAttribute('value'));
 
-            // Upload the first logo
+            // Attempt to upload opaque logo - denied
             $fileInput = $browser->driver->findElement(WebDriverBy::id('logo'));
             $fileInput->setFileDetector(new LocalFileDetector());
-            $fileInput->sendKeys(base_path('data/ci/known-good/logos/red-200x100.png'))
+            $fileInput->sendKeys($this->getLogoPath(self::OPAQUE_LOGO))
+                ->submit();
+
+            // User is redirected to customer overview page, see Logo uploaded message
+            $browser->waitForLocation( "/customer-logo/manage" )
+                ->assertSee('The logo must have a transparent background.')
+            ;
+
+            // Upload logo with border transparency
+            $fileInput = $browser->driver->findElement(WebDriverBy::id('logo'));
+            $fileInput->setFileDetector(new LocalFileDetector());
+            $fileInput->sendKeys($this->getLogoPath(self::LOGO1))
                 ->submit();
 
             // User is redirected to customer overview page, see Logo uploaded message
@@ -280,7 +299,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertEquals('', $myCustomer->logo->type);
             $this->assertEquals(80, $myCustomer->logo->height);
             $this->assertEquals(160, $myCustomer->logo->width);
-            $this->assertEquals('red-200x100.png', $myCustomer->logo->original_name);
+            $this->assertEquals(self::LOGO1, $myCustomer->logo->original_name);
             $this->assertEquals('hecustadmin', $myCustomer->logo->uploaded_by);
             $this->assertNotNull($myCustomer->logo->created_at);
             $this->assertNotNull($myCustomer->logo->updated_at);
@@ -310,7 +329,7 @@ class LogoControllerTest extends DuskTestCase
             // Replace with the second logo
             $fileInput = $browser->driver->findElement(WebDriverBy::id('logo'));
             $fileInput->setFileDetector(new LocalFileDetector());
-            $fileInput->sendKeys(base_path('data/ci/known-good/logos/teal-40x20.png'))
+            $fileInput->sendKeys($this->getLogoPath(self::LOGO2))
                 ->submit();
 
             $browser->waitForRoute( "dashboard@index" )
@@ -328,7 +347,7 @@ class LogoControllerTest extends DuskTestCase
             $this->assertEquals('', $myCustomer->logo->type);
             $this->assertEquals(80, $myCustomer->logo->height);
             $this->assertEquals(160, $myCustomer->logo->width);
-            $this->assertEquals('teal-40x20.png', $myCustomer->logo->original_name);
+            $this->assertEquals(self::LOGO2, $myCustomer->logo->original_name);
             $this->assertEquals('hecustadmin', $myCustomer->logo->uploaded_by);
             $this->assertNotNull($myCustomer->logo->created_at);
             $this->assertNotNull($myCustomer->logo->updated_at);
@@ -385,5 +404,13 @@ class LogoControllerTest extends DuskTestCase
                 ->assertSee('If you would like your logo displayed on our website, please upload your logo below.')
             ;
         } );
+    }
+
+    /**
+     * Gets the path of the logo file by it's filename
+     */
+    private function getLogoPath(string $fileName): string
+    {
+        return base_path( 'data/ci/known-good/logos/' . $fileName );
     }
 }
