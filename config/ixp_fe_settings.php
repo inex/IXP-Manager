@@ -871,7 +871,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'min:1', new NoIllegalChars],
                     'name'       => 'Default IPv4 Max Prefixes',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/route-servers/',
+                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#peering-details',
                     'help'       => 'Default IPv4 maximum prefix limit for router BGP sessions. IXP Manager uses this value
                                         if the VLAN interface and the member do not have a maximum prefix limit.',
                 ],
@@ -882,7 +882,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'min:1', new NoIllegalChars],
                     'name'       => 'Default IPv6 Max Prefixes',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/route-servers/',
+                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#peering-details',
                     'help'       => 'Default IPv6 maximum prefix limit for router BGP sessions. IXP Manager uses this value
                                         if the VLAN interface and the member do not have a maximum prefix limit.',
                 ],
