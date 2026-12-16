@@ -32,7 +32,7 @@ use Illuminate\Queue\SerializesModels;
 
 use IXP\Exceptions\Mailable as MailableException;
 
-use IXP\Http\Requests\PeeringManagerRequest;
+use IXP\Http\Requests\PeeringManager\PeeringEmailRequest;
 
 use IXP\Models\{
     Customer,
@@ -60,10 +60,10 @@ final class RequestPeeringManager extends Mailable
      * Create a new message instance.
      *
      * @param Customer              $peer
-     * @param PeeringManagerRequest $r
+     * @param PeeringEmailRequest $r
      *
      */
-    public function __construct(public readonly Customer $peer, PeeringManagerRequest $r )
+    public function __construct( public readonly Customer $peer, PeeringEmailRequest $r )
     {
         $this->prepareFromRequest( $r );
         $this->userMarkdown = $r->message;
@@ -72,10 +72,10 @@ final class RequestPeeringManager extends Mailable
     /**
      * Set up recipients and subject from a POST request.
      *
-     * @param PeeringManagerRequest $r
+     * @param PeeringEmailRequest $r
      * @return $this
      */
-    protected function prepareFromRequest( PeeringManagerRequest $r ): static
+    protected function prepareFromRequest( PeeringEmailRequest $r ): static
     {
         if( !$r->sendtome ) {
             // recipients

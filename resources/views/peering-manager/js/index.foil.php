@@ -74,7 +74,7 @@
             }
         });
 
-        $( '.peering-note' ).click( function( e ){
+        $( '.peering-note' ).click( function( e ) {
             e.preventDefault();
             peeringPopup( $( this ).attr( 'data-object-id' ), "note" );
         });

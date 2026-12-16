@@ -23,8 +23,23 @@ namespace IXP\Http\Controllers;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Former, Mail, Redirect;
 
+use Exception;
+use Former\Facades\Former;
+use Illuminate\Http\{
+    RedirectResponse,
+    JsonResponse
+};
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\View\View;
+use Illuminate\Http\Request;
+use IXP\Http\Requests\PeeringManager\{
+    MarkPeeringRequest,
+    PeeringEmailRequest
+};
 use IXP\Models\{
     Aggregators\CustomerAggregator,
     Customer,
@@ -32,29 +47,10 @@ use IXP\Models\{
     User,
     Vlan
 };
-
-use Exception;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Http\{
-    RedirectResponse,
-    JsonResponse
-};
-
-use Illuminate\View\View;
-
-use Illuminate\Http\{
-    Request
-};
-
-use IXP\Http\Requests\{
-    PeeringManagerRequest
-};
-
 use IXP\Utils\View\Alert\{
     Alert,
     Container as AlertContainer
 };
-
 use IXP\Mail\PeeringManager\RequestPeeringManager;
 
 /**
@@ -170,13 +166,11 @@ class PeeringManagerController extends Controller
     }
 
     /**
-     * @param PeeringManagerRequest $r
+     * @param PeeringEmailRequest $r
      *
      * @return JsonResponse
-     *
-     * @throws
      */
-    public function sendPeeringEmail( PeeringManagerRequest $r ) : JsonResponse
+    public function sendPeeringEmail( PeeringEmailRequest $r ) : JsonResponse
     {
         $peer       = Customer::findOrFail( $r->peerid );
         $mailable   = new RequestPeeringManager( $peer, $r );
@@ -251,19 +245,16 @@ class PeeringManagerController extends Controller
     /**
      * Mark the peering manager as "peered" or "rejected"
      *
-     * @param integer   $custid
-     * @param string    $status
+     * @param Customer              $peer
+     * @param MarkPeeringRequest    $request
      *
      * @return RedirectResponse
-     *
-     * @throws
      */
-    public function markPeering( int $custid, string $status ): RedirectResponse
+    public function markPeering( Customer $peer, MarkPeeringRequest $request ): RedirectResponse
     {
-        $peer   = Customer::findOrFail( $custid );
-        $pm     = $this->loadPeeringManager( Customer::find( Auth::getUser()->custid ), $peer );
+        $pm = $this->loadPeeringManager( Auth::getUser()->customer, $peer );
 
-        if( $status === "peered" ) {
+        if( $request->status === "peered" ) {
             $pm->peered = $pm->peered === 0 ? 1 : 0;
             if( $pm->peered && $pm->rejected ){
                 $pm->rejected = false;
@@ -277,13 +268,13 @@ class PeeringManagerController extends Controller
 
         $pm->save();
 
-        if( $status === "peered" ) {
+        if( $request->status === "peered" ) {
             AlertContainer::push( "Peered flag " . ( $pm->peered ? 'set' : 'cleared' ) . " for " . $peer->name . "." , Alert::SUCCESS );
         } else {
             AlertContainer::push( "Ignored / rejected flag " . ( $pm->rejected ? 'set' : 'cleared' ) . " for "  . $peer->name . "." , Alert::SUCCESS );
         }
 
-        return Redirect::to( route( "peering-manager@index"  ) );
+        return Redirect::to( route( "peering-manager@index" ) );
     }
 
     /**

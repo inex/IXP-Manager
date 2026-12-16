@@ -74,21 +74,29 @@
                                     <button id="dropdown-mark-peering-<?= $cid ?>" class="btn btn-sm <?= isset( $t->peers[ $cid ] ) && ( $t->peers[ $cid ][ "peered"] || $t->peers[ $cid ][ "rejected" ] ) ? "btn-info" : "btn-white" ?> dropdown-toggle" data-toggle="dropdown"></button>
 
                                     <div class="dropdown-menu" >
-                                        <a class="dropdown-item" id="mark-peered-<?= $cid ?>" href="<?= route( "peering-manager@mark-peering", [ "id" => $cid, "status" => "peered" ] ) ?>">
-                                            <?php if( isset( $t->peers[ $cid ] ) && $t->peers[ $cid ][ "peered" ] ): ?>
-                                                Unmark as Peered
-                                            <?php else: ?>
-                                                Move to Peered
-                                            <?php endif; ?>
-                                        </a>
+                                        <form id="form-mark-peered-<?= $cid ?>" method="POST" action="<?= route('peering-manager@mark-peering', [ 'peer' => $cid ] ) ?>">
+                                            <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                                            <input type="hidden" name="status" value="peered">
+                                            <button type="submit" class="dropdown-item" id="mark-peered-<?= $cid ?>">
+                                                <?php if( isset( $t->peers[ $cid ] ) && $t->peers[ $cid ][ "peered" ] ): ?>
+                                                    Unmark as Peered
+                                                <?php else: ?>
+                                                    Move to Peered
+                                                <?php endif; ?>
+                                            </button>
+                                        </form>
 
-                                        <a class="dropdown-item" id="mark-rejected-<?= $cid ?>" href="<?= route( "peering-manager@mark-peering", [ "id" => $cid, "status" => "rejected" ] ) ?>">
-                                            <?php if( isset( $t->peers[ $cid ] ) && $t->peers[ $cid ][ "rejected" ] ): ?>
-                                                Unmark as Rejected / Ignored
-                                            <?php else: ?>
-                                                Move to Rejected / Ignored
-                                            <?php endif; ?>
-                                        </a>
+                                        <form id="form-mark-rejected-<?= $cid ?>" method="POST" action="<?= route('peering-manager@mark-peering', [ 'peer' => $cid ] ) ?>">
+                                            <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                                            <input type="hidden" name="status" value="rejected">
+                                            <button type="submit" class="dropdown-item" id="mark-rejected-<?= $cid ?>">
+                                                <?php if( isset( $t->peers[ $cid ] ) && $t->peers[ $cid ][ "rejected" ] ): ?>
+                                                    Unmark as Rejected / Ignored
+                                                <?php else: ?>
+                                                    Move to Rejected / Ignored
+                                                <?php endif; ?>
+                                            </button>
+                                        </form>
                                     </div>
                                 </div>
                             </td>
