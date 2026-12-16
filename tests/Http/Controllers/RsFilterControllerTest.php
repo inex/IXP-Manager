@@ -237,7 +237,9 @@ class RsFilterControllerTest extends TestCase
 
         // Can create RsFilter for own customer
         $this->actingAs( $user )
-            ->get( 'rs-filter/toggle-enable/' . $rsf->id . '/0' )
+            ->post( 'rs-filter/toggle-enable/' . $rsf->id, [
+                'enable' => 1,
+            ] )
             ->assertStatus( 403 )
             ->assertSee( "This action is unauthorized" );
 
@@ -259,7 +261,9 @@ class RsFilterControllerTest extends TestCase
 
         // Can create RsFilter for own customer
         $this->actingAs( $user )
-            ->get( 'rs-filter/change-order/' . $rsf->id . '/0' )
+            ->post( 'rs-filter/change-order/' . $rsf->id, [
+                'up' => 1,
+            ] )
             ->assertStatus( 403 )
             ->assertSee( "This action is unauthorized" );
 

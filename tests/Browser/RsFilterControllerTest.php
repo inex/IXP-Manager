@@ -291,8 +291,8 @@ class RsFilterControllerTest extends DuskTestCase
         $this->assertEquals( 2, $before[ 1 ]->order_by );
 
         // Top and bottom elements are disabled
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-up-" . $before[ 0 ]->id )->getAttribute( "class" ) ) ) );
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-down-" . $before[ 1 ]->id )->getAttribute( "class" ) ) ) );
+        $this->assertNotNull( $browser->element( "#change-rsf-order-up-" . $before[ 0 ]->id )->getAttribute( 'disabled' ) );
+        $this->assertNotNull( $browser->element( "#change-rsf-order-down-" . $before[ 1 ]->id )->getAttribute( "disabled" ) );
 
         // Move RSF down. Essentially swap the two RSF's.
         $browser->click( "#change-rsf-order-down-" . $rsFilter->id )
@@ -306,8 +306,8 @@ class RsFilterControllerTest extends DuskTestCase
         $this->assertEquals( 1, $after[ 0 ]->order_by );
 
         // Top and bottom elements are disabled
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-up-" . $before[ 1 ]->id )->getAttribute( "class" ) ) ) );
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-down-" . $before[ 0 ]->id )->getAttribute( "class" ) ) ) );
+        $this->assertNotNull( $browser->element( "#change-rsf-order-up-" . $before[ 1 ]->id )->getAttribute( "disabled" ) );
+        $this->assertNotNull( $browser->element( "#change-rsf-order-down-" . $before[ 0 ]->id )->getAttribute( "disabled" ) );
 
         // Move RSF back up. Essentially swap the two RSF's.
         $browser->click( "#change-rsf-order-up-" . $rsFilter->id )
@@ -321,8 +321,8 @@ class RsFilterControllerTest extends DuskTestCase
         $this->assertEquals( 2, $after[ 1 ]->order_by );
 
         // Top and bottom elements are disabled
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-up-" . $before[ 0 ]->id )->getAttribute( "class" ) ) ) );
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-down-" . $before[ 1 ]->id )->getAttribute( "class" ) ) ) );
+        $this->assertNotNull( $browser->element( "#change-rsf-order-up-" . $before[ 0 ]->id )->getAttribute( "disabled" ) );
+        $this->assertNotNull( $browser->element( "#change-rsf-order-down-" . $before[ 1 ]->id )->getAttribute( "disabled" ) );
 
         $rsFilter->refresh();
         $this->assertEquals( 1, $rsFilter->enabled );

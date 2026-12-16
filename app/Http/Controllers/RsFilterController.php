@@ -34,9 +34,7 @@ use Illuminate\Http\{
     RedirectResponse
 };
 
-use IXP\Http\Requests\RouteServerFilter\{
-    Store
-};
+use IXP\Http\Requests\RouteServerFilter\{ChangeOrderRequest, Store, ToggleEnableRequest};
 
 use IXP\Models\{Aggregators\CustomerAggregator,
     Aggregators\RouteServerFilterAggregator,
@@ -301,19 +299,19 @@ class RsFilterController extends \Illuminate\Routing\Controller
      * Enable or disable a route server filter
      *
      * @param  RouteServerFilter    $rsf
-     * @param  int                  $enable
+     * @param  ToggleEnableRequest  $request
      *
      * @return RedirectResponse
      *
      * @throws AuthorizationException
      */
-    public function toggleEnable( RouteServerFilter $rsf, int $enable ): RedirectResponse
+    public function toggleEnable( RouteServerFilter $rsf, ToggleEnableRequest $request ): RedirectResponse
     {
         Gate::authorize( 'toggleEnable', $rsf );
 
-        $status = $enable ? 'enabled' : 'disabled';
+        $status = $request->enable ? 'enabled' : 'disabled';
 
-        $rsf->enabled = $enable;
+        $rsf->enabled = $request->enable;
         $rsf->save();
 
         Log::notice( Auth::getUser()->username . ' ' . $status . ' a route server filter with ID ' . $rsf->id );
@@ -325,18 +323,18 @@ class RsFilterController extends \Illuminate\Routing\Controller
      * Change the order by of a route server filter (up/down)
      *
      * @param  RouteServerFilter  $rsf
-     * @param  int  $up  If true move up if false move down
+     * @param  ChangeOrderRequest $request
      *
      * @return RedirectResponse
      *
      * @throws AuthorizationException
      */
-    public function changeOrderBy( RouteServerFilter $rsf,  int $up ): RedirectResponse
+    public function changeOrderBy( RouteServerFilter $rsf, ChangeOrderRequest $request ): RedirectResponse
     {
         Gate::authorize( 'changeOrder', $rsf );
 
         // Getting the list of all the route server filters for the customer
-        $listRsf = RouteServerFilter::where( "customer_id", $rsf->customer_id )
+        $listRsf = RouteServerFilter::query()->where( "customer_id", $rsf->customer_id )
             ->orderBy( 'order_by' )->get();
 
         // Getting the index of the requested route server filter within the list
@@ -345,8 +343,8 @@ class RsFilterController extends \Illuminate\Routing\Controller
         });
 
         // Adding +1 (moving up) or -1 (moving down) to the index of the route serve filter
-        $newIndex   = $up ? $index-1 : $index+1;
-        $upText     = $up ? 'up' : 'down';
+        $newIndex   = $request->up ? $index-1 : $index+1;
+        $upText     = $request->up ? 'up' : 'down';
 
         // Check if the new index exist in the list
         if( !$listRsf->get( $newIndex ) ) {
