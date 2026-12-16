@@ -166,7 +166,7 @@ Route::group( [ 'prefix' => 'peering-manager' ], function() {
 ///
 Route::group( [ 'namespace' => 'Irrdb', 'prefix' => 'irrdb' ], function() {
     Route::get(  'customer/{cust}/{type}/{protocol}',   'IrrdbController@list'            )->name( 'irrdb@list'            );
-    Route::get(  'update/{cust}/{type}/{protocol}',     'IrrdbController@update'          )->name( 'irrdb@update'          );
+    Route::post( 'update/{cust}/{type}/{protocol}',     'IrrdbController@update'          )->name( 'irrdb@update'          );
 });
 
 /////////////////////////////////////////////////////////////////////////////////////////////////

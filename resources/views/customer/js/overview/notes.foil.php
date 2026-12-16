@@ -129,7 +129,9 @@
                 let urlAction   = this.href;
                 let btn         = $(this);
 
-                $.ajax( urlAction )
+                $.ajax( urlAction, {
+                    type: 'POST',
+                } )
                 .done( function( data ) {
                     if( data ){
                         // Backend returns Watch / Unwatch, just use text
