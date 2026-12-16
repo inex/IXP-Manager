@@ -124,9 +124,10 @@
         <ul class="navbar-nav mt-lg-0">
             <li class="nav-item">
                 <?php if( Auth::check() ): ?>
-                    <a class="nav-link" href="<?= route( 'login@logout' ) ?>">
-                        Logout
-                    </a>
+                    <?= $t->insert('layouts/menus/nav/logout', [
+                            'id' => false,
+                            'class' => 'nav-link'
+                    ]) ?>
                 <?php else: ?>
                     <a class="nav-link <?= !request()->is( 'login' ) ?: 'active' ?>" href="<?= route( 'login@showForm' ) ?>">
                         Login

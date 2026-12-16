@@ -150,15 +150,17 @@
 
             <li class="nav-item">
                 <?php if( session()->exists( "switched_user_from" ) ): ?>
-                    <a id="nav-item-switch-user-back" class="nav-link" href="<?= route( 'switch-user@switchBack' ) ?>">
-                        Switch Back
-                    </a>
+                    <?= $t->insert('layouts/menus/nav/switch-back', [
+                            'id' => 'nav-item-switch-user-back',
+                            'class' => 'nav-link'
+                    ]) ?>
                 <?php else: ?>
-                    <a id="logout" class="nav-link" href="<?= route( 'login@logout' ) ?>">
-                        Logout
-                    </a>
+                    <?= $t->insert('layouts/menus/nav/logout', [
+                        'id' => 'logout',
+                        'class' => 'nav-link'
+                    ]) ?>
                 <?php endif; ?>
-            <li>
+            </li>
         </ul>
     </div>
 

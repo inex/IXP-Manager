@@ -129,7 +129,7 @@
                       </p>
                       <p>
                           <b>It looks like you're a super admin!</b>
-                          You can <a href="<?= route( 'irrdb@update', [ 'cust' => $t->customer->id, 'type' => $t->type, 'protocol' => $t->protocol, 'reset_cache' => 1 ] ) ?>">force a cache refresh by clicking here</a>.
+                          You can <button type="submit" form="irrdb-update-form" name="reset_cache" value="1" class="btn btn-link p-0 align-baseline">force a cache refresh by clicking here</button>.
                       </p>
                   <?php endif; ?>
               </div>

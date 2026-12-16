@@ -216,33 +216,32 @@
                         </h6>
 
                         <?php foreach( $customers as $cust ): ?>
-                            <a id="switch-cust-<?= $cust->id ?>" class="dropdown-item <?= Auth::getUser()->custid !== $cust->id ?: 'active cursor-default' ?>"
-                                <?= Auth::getUser()->custid !== $cust->id ?: "onclick='return false;'" ?>
-                               href="<?= Auth::getUser()->custid === $cust->id ? '#' : route( 'switch-customer@switch' , [ "cust" => $cust->id ]  ) ?>">
-                                <?= $this->ee( $cust->name ) ?>
-                            </a>
+                            <?= $t->insert( 'layouts/menus/nav/switch-customer', [ 'cust' => $cust ] ) ?>
                         <?php endforeach; ?>
                     <?php endif; ?>
 
                     <div class="dropdown-divider"></div>
 
-                    <a id="logout" class="dropdown-item" href="<?= route( 'login@logout' ) ?>">
-                        Logout
-                    </a>
+                    <?= $t->insert('layouts/menus/nav/logout', [
+                            'id' => 'logout',
+                            'class' => 'dropdown-item'
+                    ]) ?>
                 </ul>
             </li>
 
             <li class="nav-item">
                 <?php if( session()->exists( "switched_user_from" ) ): ?>
-                    <a id="nav-item-switch-user-back" class="nav-link" href="<?= route( 'switch-user@switchBack' ) ?>">
-                        Switch Back
-                    </a>
+                    <?= $t->insert('layouts/menus/nav/switch-back', [
+                            'id' => 'nav-item-switch-user-back',
+                            'class' => 'nav-link'
+                    ]) ?>
                 <?php else: ?>
-                    <a class="nav-link" href="<?= route( 'login@logout' ) ?>">
-                        Logout
-                    </a>
+                    <?= $t->insert('layouts/menus/nav/logout', [
+                            'id' => false,
+                            'class' => 'nav-link'
+                    ]) ?>
                 <?php endif; ?>
-            <li>
+            </li>
         </ul>
     </div>
 

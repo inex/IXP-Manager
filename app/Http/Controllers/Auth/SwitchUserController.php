@@ -86,7 +86,7 @@ class SwitchUserController extends Controller
         session()->put( 'switched_user_from', Auth::id() );
         session()->put( 'switched_c2u_to', $c2u->id );
         session()->put( 'switched_customer_from', $changeToUser->custid );
-        session()->put( 'redirect_after_switch_back', request()->headers->get('referer', "" ) );
+        session()->put( 'redirect_after_switch_back', $this->sameOriginOrRoot( request()->headers->get( 'referer' ) ) );
 
         // Temporary change the default customer for the user
         $changeToUser->custid = $c2u->customer_id;
@@ -139,10 +139,36 @@ class SwitchUserController extends Controller
         AlertContainer::push( "You are now logged in as {$switchBackToUser->username} " . "(" . Auth::getUser()->name . ") for the " . config( 'ixp_fe.lang.customer.one' ) . ' ' . $switchBackToUser->customer->name, Alert::SUCCESS );
 
         if( session()->exists( "redirect_after_switch_back" ) ) {
-            $redirect = session()->get( "redirect_after_switch_back" );
+            // checked again here: sessions started before the check was added may hold any URL
+            $redirect = $this->sameOriginOrRoot( session()->get( "redirect_after_switch_back" ) );
             session()->remove( "redirect_after_switch_back" );
         }
 
         return redirect( $redirect );
+    }
+
+    /**
+     * Only allow redirecting back to a page on this application.
+     *
+     * The prefix check includes the trailing slash so that a host like
+     * https://ixp.example.attacker.com cannot pass as https://ixp.example.
+     *
+     * @param mixed $url
+     *
+     * @return string $url if it is on this application, otherwise "/"
+     */
+    private function sameOriginOrRoot( mixed $url ): string
+    {
+        if( !is_string( $url ) ) {
+            return '/';
+        }
+
+        $base = url( '/' );
+
+        if( $url === $base || str_starts_with( $url, $base . '/' ) ) {
+            return $url;
+        }
+
+        return '/';
     }
 }
