@@ -555,24 +555,6 @@
       <code><![CDATA[$r->redirect2vi]]></code>
     </UndefinedMagicPropertyFetch>
   </file>
-  <file src="app/Http/Controllers/IpAddressController.php">
-    <ImplicitToStringCast>
-      <code><![CDATA[$ip]]></code>
-      <code><![CDATA[$ip]]></code>
-    </ImplicitToStringCast>
-    <MissingDocblockType>
-      <code><![CDATA[private static function generateSequentialAddresses( IPToolsNetwork $network, bool $decimal = false, bool $overflow = true ): array]]></code>
-      <code><![CDATA[public function delete( Request $r, int $id ): RedirectResponse]]></code>
-      <code><![CDATA[public function deleteByNetwork( DeleteByNetwork $r, Vlan $vlan ): View|RedirectResponse]]></code>
-      <code><![CDATA[public function store( Store $r ): RedirectResponse]]></code>
-    </MissingDocblockType>
-    <UndefinedMagicPropertyFetch>
-      <code><![CDATA[$network->getFirstIP()->version]]></code>
-      <code><![CDATA[$network->getFirstIP()->version]]></code>
-      <code><![CDATA[$network->getFirstIP()->version]]></code>
-      <code><![CDATA[$r->network]]></code>
-    </UndefinedMagicPropertyFetch>
-  </file>
   <file src="app/Http/Controllers/Irrdb/IrrdbConfigController.php">
     <InvalidReturnStatement>
       <code><![CDATA[$okay]]></code>

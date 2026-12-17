@@ -23,34 +23,21 @@ namespace IXP\Http\Controllers;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Redirect;
-
 use Illuminate\Database\Eloquent\Builder;
-
+use Illuminate\Http\{
+    RedirectResponse,
+    Request
+};
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\View\View;
+use IPTools\Network;
+use IXP\Http\Requests\IpAddress\{DeleteByNetworkRequest, DeleteByNetworkSearchRequest, Store};
 use IXP\Models\{
     Aggregators\IpAddressAggregator,
     IPv4Address,
     IPv6Address,
     Vlan
 };
-
-use Illuminate\Http\{
-    RedirectResponse,
-    Request
-};
-
-use Illuminate\View\View;
-
-use IPTools\{
-    Network,
-    Network as IPToolsNetwork
-};
-
-use IXP\Http\Requests\IpAddress\{
-    DeleteByNetwork,
-    Store
-};
-
 use IXP\Utils\View\Alert\{
     Alert,
     Container as AlertContainer
@@ -107,7 +94,7 @@ class IpAddressController extends Controller
             $vlan = Vlan::findOrFail( $vid );
         }
 
-        /** @var IPv4Address|IPv6Address $ipvxModel */
+        /** @var class-string<IPv4Address|IPv6Address> $ipvxModel */
         $ipvxModel = $this->processProtocol( $protocol, true );
 
         $ips = $ipvxModel::selectRaw( 'ip.id as id, 
@@ -160,8 +147,7 @@ class IpAddressController extends Controller
      * @param   Store      $r instance of the current HTTP request
      *
      * @return  RedirectResponse
-     *
-     * @throws
+     * @throws \Exception
      */
     public function store( Store $r ): RedirectResponse
     {
@@ -171,7 +157,7 @@ class IpAddressController extends Controller
         $decimal  = (bool)$r->input( 'decimal',  false );
         $overflow = (bool)$r->input( 'overflow', false );
 
-        if( $network->getFirstIP()->version === 'IPv6' ) {
+        if( $network->getFirstIP()->getVersion() === 'IPv6' ) {
             $sequentialAddrs = self::generateSequentialAddresses( $network, $decimal, $overflow );
             $model = IPv6Address::class;
         } else {
@@ -209,25 +195,23 @@ class IpAddressController extends Controller
     /**
      * Display the form to delete free IP addresses in a VLAN
      *
-     * @param DeleteByNetwork    $r Instance of the current HTTP request
+     * @param DeleteByNetworkSearchRequest  $r Instance of the current HTTP request
      * @param Vlan                          $vlan
      *
      * @return View|RedirectResponse
-     *
-     * @throws
      */
-    public function deleteByNetwork( DeleteByNetwork $r, Vlan $vlan ): View|RedirectResponse
+    public function deleteByNetworkSearch( DeleteByNetworkSearchRequest $r, Vlan $vlan ): View|RedirectResponse
     {
         $ips = [];
-        if( $r->network ) {
-            $network  = Network::parse( trim( htmlspecialchars( $r->network )  ) );
+        if( $r->isMethod( 'POST' ) ) {
+            $network  = Network::parse( trim( htmlspecialchars( $r->post('network') )  ) );
 
-            if( $network->getFirstIP()->version === 'IPv6' ) {
-                /** @var IPv6Address $model */
+            if( $network->getFirstIP()->getVersion() === 'IPv6' ) {
+                /** @var class-string<IPv6Address> $model */
                 $model = IPv6Address::class;
                 $sequentialAddrs = self::generateSequentialAddresses( $network, false, false );
             } else {
-                /** @var IPv4Address $model */
+                /** @var class-string<IPv4Address> $model */
                 $model = IPv4Address::class;
 
                 $sequentialAddrs = [];
@@ -239,20 +223,51 @@ class IpAddressController extends Controller
             $ips = $model::with( 'vlanInterface' )->doesntHave( 'vlanInterface' )
                 ->whereIn( 'address', $sequentialAddrs )
                 ->where( 'vlanid', $vlan->id )->get();
-
-            if( $r->input( 'doDelete', false ) === "1" ) {
-                $model::whereIn( 'id', $ips->pluck( 'id' ) )->delete();
-                AlertContainer::push( 'IP Addresses deleted.', Alert::SUCCESS );
-
-                return redirect( route( 'ip-address@list', [ 'protocol' => $network->getFirstIP()->version === 'IPv6' ? 6 : 4, 'vlanid' => $vlan->id ] ) );
-            }
         }
 
         return view( 'ip-address/delete-by-network' )->with([
             'vlan'                      => $vlan,
-            'network'                   => $r->network,
+            'network'                   => $r->post('network') ?? false,
             'ips'                       => $ips,
         ]);
+    }
+
+    /**
+     * Display the form to delete free IP addresses in a VLAN
+     *
+     * @param DeleteByNetworkRequest    $r Instance of the current HTTP request
+     * @param Vlan                      $vlan
+     *
+     * @return RedirectResponse
+     *
+     * @throws \IPTools\Exception\IpException
+     */
+    public function deleteByNetwork( DeleteByNetworkRequest $r, Vlan $vlan ): RedirectResponse
+    {
+        $network  = Network::parse( trim( htmlspecialchars( $r->post('network') )  ) );
+
+        if( $network->getFirstIP()->getVersion() === 'IPv6' ) {
+            /** @var class-string<IPv6Address> $model */
+            $model = IPv6Address::class;
+            $sequentialAddrs = self::generateSequentialAddresses( $network, false, false );
+        } else {
+            /** @var class-string<IPv4Address> $model */
+            $model = IPv4Address::class;
+
+            $sequentialAddrs = [];
+            foreach( $network as $ip ) {
+                $sequentialAddrs[] = (string)$ip;
+            }
+        }
+
+        $ips = $model::with( 'vlanInterface' )->doesntHave( 'vlanInterface' )
+            ->whereIn( 'address', $sequentialAddrs )
+            ->where( 'vlanid', $vlan->id )->get();
+
+        $model::whereIn( 'id', $ips->pluck( 'id' ) )->delete();
+        AlertContainer::push( 'IP Addresses deleted.', Alert::SUCCESS );
+
+        return redirect( route( 'ip-address@list', [ 'protocol' => $network->getFirstIP()->getVersion() === 'IPv6' ? 6 : 4, 'vlanid' => $vlan->id ] ) );
     }
 
     /**
@@ -262,12 +277,10 @@ class IpAddressController extends Controller
      * @param int $id
      *
      * @return RedirectResponse
-     *
-     * @throws
      */
     public function delete( Request $r, int $id ): RedirectResponse
     {
-        /** @var IPv4Address|IPv6Address $ipvxModel */
+        /** @var class-string<IPv4Address|IPv6Address> $ipvxModel */
         $ipvxModel  = $this->processProtocol( $r->protocol , true );
         $ip         = $ipvxModel::findOrFail( $id );
 
@@ -292,17 +305,17 @@ class IpAddressController extends Controller
      * `a-f` characters. **NB:** the full number of addresses will be generated which means
      * this would typically overflow the subnet bound (unless $nooverflow is set).
      *
-     * @param IPToolsNetwork $network
+     * @param Network        $network
      * @param bool           $decimal
      * @param bool           $overflow
      *
      * @return string[]
      *
-     * @throws
-     *
      * @psalm-return list<string>
+     *
+     * @throws \IPTools\Exception\IpException
      */
-    private static function generateSequentialAddresses( IPToolsNetwork $network, bool $decimal = false, bool $overflow = true ): array
+    private static function generateSequentialAddresses( Network $network, bool $decimal = false, bool $overflow = true ): array
     {
         $addresses = [];
 
@@ -317,7 +330,7 @@ class IpAddressController extends Controller
                     break;
                 }
 
-                if( !preg_match( '/^([0-9]+|)$/', substr( $ip, strrpos( $ip, ':' ) + 1 ) ) ) {
+                if( !preg_match( '/^([0-9]+|)$/', substr( (string) $ip, strrpos( (string) $ip, ':' ) + 1 ) ) ) {
                     $ip = $ip->next();
                     continue;
                 }

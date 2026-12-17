@@ -195,6 +195,22 @@ class IpAddressControllerTest extends DuskTestCase
                 $availableIpAddresses = $browser->elements('#table-ip tbody tr td:not(:empty)');
                 $this->assertTrue(count($availableIpAddresses) == 8);
 
+                // 7.a - delete button is disabled if input field is changed since form submit
+                $browser->assertPresent( 'a#delete:not(.disabled)' ) // currently not disabled
+                    ->assertAttribute( 'a#delete', 'aria-disabled', 'false' );
+
+                $browser->type( 'network', 'something' ) // changed input, becomes disabled
+                    ->assertPresent( 'a#delete.disabled' )
+                    ->assertAttribute( 'a#delete', 'aria-disabled', 'true' )
+                    ->script( "$( '#delete' ).trigger( 'click' );" ); // ->click() raises an error when it's disabled so use script
+                $browser->pause(500)
+                    ->assertDontSee('Do you really want to delete these IP addresses?');
+
+                $browser->type( 'network', $cat[ 'del2' ] ) // restore and check it's enabled again
+                    ->assertPresent( 'a#delete:not(.disabled)' )
+                    ->assertAttribute( 'a#delete', 'aria-disabled', 'false' );
+
+                /// carry out the mass delete:
                 $browser->click( 'a#delete' )
                     ->waitForText('Do you really want to delete these IP addresses?')
                     ->press( 'Delete' )
