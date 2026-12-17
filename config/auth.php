@@ -124,7 +124,7 @@ return [
             'provider'  => 'users',
             'email'     => 'auth.emails.password',
             'table'     => 'password_resets',
-            'expire'    => 10080, // 7 days
+            'expire'    => 720, // 12 hours
             'throttle' => 60,
         ],
     ],
