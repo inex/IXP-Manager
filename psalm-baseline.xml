@@ -775,10 +775,7 @@
       <code><![CDATA[public function bgpSummary(string $handle ): View]]></code>
       <code><![CDATA[public function bgpSummaryApi( string $handle ): Response]]></code>
       <code><![CDATA[public function index(): View]]></code>
-      <code><![CDATA[public function routeExport( string $handle, string $network, string $mask, string $protocol ): View]]></code>
-      <code><![CDATA[public function routeProtocol( string $handle, string $network, string $mask, string $protocol ): View]]></code>
       <code><![CDATA[public function routeSearch( string $handle ): View]]></code>
-      <code><![CDATA[public function routeTable( string $handle, string $network, string $mask, string $table ): View]]></code>
       <code><![CDATA[public function routesForExport( string $handle, string $protocol ): View]]></code>
       <code><![CDATA[public function routesForProtocol( string $handle, string $protocol ): RedirectResponse|View]]></code>
       <code><![CDATA[public function routesForTable( string $handle, string $table ): RedirectResponse|View]]></code>
