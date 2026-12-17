@@ -233,7 +233,7 @@ class IpAddressController extends Controller
     }
 
     /**
-     * Display the form to delete free IP addresses in a VLAN
+     * Delete the specified IP addresses
      *
      * @param DeleteByNetworkRequest    $r Instance of the current HTTP request
      * @param Vlan                      $vlan
