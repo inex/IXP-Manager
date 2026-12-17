@@ -416,6 +416,36 @@ class SettingsControllerTest extends TestCase
         $this->assertEquals('12', $updatedEnv[ $this->getEnvVarForId('rs_min_v6_subnet_size') ] );
     }
 
+    public function testRsDefaultMaxPrefixes(): void
+    {
+        foreach( [ 'v4' => '1000', 'v6' => '200' ] as $proto => $valid ) {
+            $field = 'rs_default_maxprefixes_' . $proto;
+            $label = 'rs default maxprefixes ' . $proto;
+
+            // Rejects invalid entry
+            $this->submitSettings( [ $field => 'invalid', ] )
+                ->assertRedirect()
+                ->assertSessionHasErrors( [
+                    $field => "The {$label} must be an integer.",
+                ] );
+
+            $this->submitSettings( [ $field => '0', ] )
+                ->assertRedirect()
+                ->assertSessionHasErrors( [
+                    $field => "The {$label} must be at least 1.",
+                ] );
+
+            // Accepts valid value
+            $this->submitSettings( [ $field => $valid, ] )
+                ->assertRedirect()
+                ->assertSessionHasNoErrors();
+
+            // Find result in the .env file
+            $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+            $this->assertEquals( $valid, $updatedEnv[ $this->getEnvVarForId( $field ) ] );
+        }
+    }
+
     public function testIrrdbUtilitySetting(): void
     {
         // Rejects invalid entry

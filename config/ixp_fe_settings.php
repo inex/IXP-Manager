@@ -865,6 +865,28 @@ return [
                     'help'       => 'Minimum IPv6 subnet size accepted by route servers. Should be no more specific than a /48.',
                 ],
 
+                'rs_default_maxprefixes_v4' => [
+                    'config_key' => 'ixp.default_maxprefixes.v4',
+                    'dotenv_key' => 'IXP_DEFAULT_MAXPREFIXES_V4',
+                    'type'       => 'text',
+                    'rules'      => ['nullable', 'integer', 'min:1', new NoIllegalChars],
+                    'name'       => 'Default IPv4 Max Prefixes',
+                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#peering-details',
+                    'help'       => 'Default IPv4 maximum prefix limit for router BGP sessions. IXP Manager uses this value
+                                        if the VLAN interface and the member do not have a maximum prefix limit.',
+                ],
+
+                'rs_default_maxprefixes_v6' => [
+                    'config_key' => 'ixp.default_maxprefixes.v6',
+                    'dotenv_key' => 'IXP_DEFAULT_MAXPREFIXES_V6',
+                    'type'       => 'text',
+                    'rules'      => ['nullable', 'integer', 'min:1', new NoIllegalChars],
+                    'name'       => 'Default IPv6 Max Prefixes',
+                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#peering-details',
+                    'help'       => 'Default IPv6 maximum prefix limit for router BGP sessions. IXP Manager uses this value
+                                        if the VLAN interface and the member do not have a maximum prefix limit.',
+                ],
+
                 'rs-filters-ttl' => [
                     // this via config() will give default value
                     'config_key' => 'ixp_fe.rs-filters.ttl',
