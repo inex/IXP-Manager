@@ -24,7 +24,7 @@ namespace IXP\Http\Controllers\Api\V4;
  */
 
 use GuzzleHttp\Client as GuzzleHttp;
-use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\{ResponseException, TransferException};
 
 /**
  * RipeAtlasController
@@ -61,8 +61,8 @@ class RipeAtlasController extends Controller
                 return [ 'error' => false, 'response' => $req->getBody()->getContents() ];
 
             }
-        } catch (RequestException $e) {
-            if( $e->hasResponse() ) {
+        } catch( TransferException $e ) {
+            if( $e instanceof ResponseException ) {
                 return [ 'error' => true, 'response' => (string)$e->getResponse()->getBody() ];
             }
 
@@ -96,8 +96,8 @@ class RipeAtlasController extends Controller
                 return [ 'error' => false, 'response' => $req->getBody()->getContents() ];
             }
 
-        } catch ( RequestException $e ) {
-            if( $e->hasResponse() ) {
+        } catch( TransferException $e ) {
+            if( $e instanceof ResponseException ) {
                 return [ 'error' => true, 'response' => (string)$e->getResponse()->getBody() ];
             }
 

@@ -85,19 +85,25 @@ class UploadStatsToDb extends GrapherCommand
                 $graph = $this->grapher()->customer( $cust )->setCategory( $category );
 
                 $td = new TrafficDaily;
-                $td->day = $today;
+                $td->day = $today->format('Y-m-d');
                 $td->category = $category;
                 $td->cust_id = $cust->id;
 
                 foreach( Graph::PERIOD_DESCS as $period => $name ) {
                     $stats = $graph->setPeriod($period)->statistics();
                     $lname = strtolower( $name );
-                    $fn = "{$lname}_avg_in";  $td->$fn = $stats->averageIn();
-                    $fn = "{$lname}_avg_out"; $td->$fn = $stats->averageOut();
-                    $fn = "{$lname}_max_in";  $td->$fn = $stats->maxIn();
-                    $fn = "{$lname}_max_out"; $td->$fn = $stats->maxOut();
-                    $fn = "{$lname}_tot_in";  $td->$fn = $stats->totalIn();
-                    $fn = "{$lname}_tot_out"; $td->$fn = $stats->totalOut();
+                    // Statistics returns floats; the columns are signed BIGINT. Averages are rounded and
+                    // the rest are already whole numbers, so the casts match what MySQL stored before.
+                    // FUTURE: totals are rate x period seconds (366 days for year, in bits for the bits
+                    // category). A year total exceeds PHP_INT_MAX / BIGINT (~9.2e18) once a single customer
+                    // averages ~292 Gbps for the year, at which point (int) gives garbage. As traffic grows,
+                    // move the *_tot_* columns to DECIMAL and write the float as a string instead of casting.
+                    $fn = "{$lname}_avg_in";  $td->$fn = (int)round( $stats->averageIn() );
+                    $fn = "{$lname}_avg_out"; $td->$fn = (int)round( $stats->averageOut() );
+                    $fn = "{$lname}_max_in";  $td->$fn = (int)$stats->maxIn();
+                    $fn = "{$lname}_max_out"; $td->$fn = (int)$stats->maxOut();
+                    $fn = "{$lname}_tot_in";  $td->$fn = (int)$stats->totalIn();
+                    $fn = "{$lname}_tot_out"; $td->$fn = (int)$stats->totalOut();
                 }
 
                 $td->save();

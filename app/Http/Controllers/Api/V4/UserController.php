@@ -77,6 +77,8 @@ class UserController extends Controller
             if( $template === null ) {
                 $template = $r->template;
             }
+            // safe: reduced to [a-z0-9-] so it cannot leave api/v4/user/formatted/, and must exist (checked below)
+            /** @psalm-taint-escape include */
             $tmpl = sprintf( 'api/v4/user/formatted/%s', preg_replace( '/[^a-z0-9\-]/', '', strtolower( $template ) ) );
         }
 

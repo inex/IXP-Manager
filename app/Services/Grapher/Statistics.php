@@ -38,81 +38,58 @@ class Statistics
 {
     /**
      * Total packets/bits in
-     *
-     * @var float
      */
-    private $totalIn;
+    private float $totalIn;
 
     /**
      * Total packets/bits out
-     *
-     * @var float
      */
-    private $totalOut;
+    private float $totalOut;
 
     /**
      * Current packets/bits in
-     *
-     * @var float
      */
-    private $curIn;
+    private float $curIn;
 
     /**
      * Current packets/bits out
-     *
-     * @var float
      */
-    private $curOut;
+    private float $curOut;
 
     /**
      * Average packets/bits in
-     *
-     * @var float
      */
-    private $averageIn;
+    private float $averageIn;
 
     /**
      * Average packets/bits out
-     *
-     * @var float
      */
-    private $averageOut;
+    private float $averageOut;
 
     /**
      * Max packets/bits in
-     *
-     * @var float
      */
-    private $maxIn;
+    private float $maxIn;
 
     /**
      * When max packets/bits in occurred
-     *
-     * @var ?Carbon
      */
-    private $maxInAt;
+    private ?Carbon $maxInAt;
 
     /**
      * Max packets/bits out
-     *
-     * @var float
      */
-    private $maxOut;
+    private float $maxOut;
 
     /**
      * When max packets/bits out occurred
-     *
-     * @var ?Carbon
      */
-    private $maxOutAt;
+    private ?Carbon $maxOutAt;
 
     /**
      * Graph under consideration
-     *
-     * @var Graph
      */
-    private $graph;
-
+    private Graph $graph;
 
     /**
      * Constructor
@@ -345,8 +322,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function totalIn(): float
     {
@@ -355,8 +330,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function totalOut(): float
     {
@@ -365,8 +338,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function curIn(): float
     {
@@ -375,8 +346,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function curOut(): float
     {
@@ -385,8 +354,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function averageIn(): float
     {
@@ -395,8 +362,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function averageOut(): float
     {
@@ -405,8 +370,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function maxIn(): float
     {
@@ -415,8 +378,6 @@ class Statistics
 
     /**
      * Get statistics value
-     *
-     * @return float
      */
     public function maxOut(): float
     {
