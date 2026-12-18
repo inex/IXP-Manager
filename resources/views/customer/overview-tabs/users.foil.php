@@ -75,10 +75,9 @@
                             <i class="fa fa-trash"></i>
                         </a>
 
-                        <a class="btn btn-white <?= $user->disabled || Auth::id() === $c2u->user_id ? "disabled" : "" ?>"
-                           href="<?= route( "switch-user@switch" , [ "c2u" => $c2u->id ] ) ?>" rel="tooltip" title="Log in as this user...">
+                        <button form="form-switch-user-<?= $c2u->id ?>" type="submit" class="btn btn-white" <?= $user->disabled || Auth::id() === $c2u->user_id ? "disabled" : "" ?> title="Log in as this user...">
                             <i class="fa fa-user"></i>
-                        </a>
+                        </button>
 
                         <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
                         <ul class="dropdown-menu dropdown-menu-right">
@@ -102,6 +101,10 @@
                             <?php endif; ?>
                         </ul>
                     </div>
+
+                    <form id="form-switch-user-<?= $c2u->id ?>" method="POST" action="<?= route( "switch-user@switch" , [ "c2u" => $c2u->id ] ) ?>">
+                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                    </form>
                 </td>
             </tr>
         <?php endforeach; ?>

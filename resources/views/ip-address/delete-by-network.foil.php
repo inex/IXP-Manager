@@ -29,6 +29,7 @@
                         <?= Former::text( 'network' )
                             ->label("Network")
                             ->id( 'network' )
+                            ->data_original( $t->ee( $t->network, "attr" ) )
                             ->placeholder( '2a01:db8::/124 | 192.0.2.0/28' )
                             ->blockHelp( 'Enter a subnet is CIDR format.' )
                         ?>
@@ -76,28 +77,16 @@
                             </thead>
 
                             <tbody>
-                                  <?php $count = 1; ?>
-                                  <tr>
-                                      <?php foreach( $t->ips as $ip ): ?>
-
-                                          <td>
-                                              <?= $t->ee( $ip->address ) ?>
-                                          </td>
-
-                                          <?php if( $count++ % 3 == 0 ) { echo "</tr><tr>"; } ?>
-
-                                      <?php
-                                  endforeach;
-
-                                  if( !$count % 3 == 0 ) {
-                                      while( $count % 3 == 0 ) {
-                                          echo '<td></td>';
-                                          $count++;
-                                      }
-                                      echo "</tr>";
-                                  }
-
-                                  ?>
+                                <?php foreach( $t->ips->chunk( 3 ) as $row ): ?>
+                                    <tr>
+                                        <?php foreach( $row as $ip ): ?>
+                                            <td>
+                                                <?= $t->ee( $ip->address ) ?>
+                                            </td>
+                                        <?php endforeach; ?>
+                                        <?= str_repeat( '<td></td>', 3 - count( $row ) ) ?>
+                                    </tr>
+                                <?php endforeach; ?>
                             </tbody>
 
                         </table>

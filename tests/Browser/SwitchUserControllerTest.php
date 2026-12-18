@@ -61,11 +61,11 @@ class SwitchUserControllerTest extends DuskTestCase
                 ->waitForText("Users")
                 ->click( "#d2f-more-options-" . $custUser->id )
                 ->click( '#d2f-option-login-as-' . $custUser->id )
-                ->assertPathIs( "/dashboard" )
+                ->waitForLocation( "/dashboard" )
                 ->assertSee("Switch Back")
                 ->assertSee("You are now logged in as " . $custUser->username . " (" . $custUser->name . ") for the ".config('ixp_fe.lang.customer.one')." " . $custUser->customer->name)
                 ->click("#nav-item-switch-user-back")
-                ->waitForText("Users")
+                ->waitForLocation( "/user/list" )
                 ->assertRouteIs("user@list");
 
             // 2. Attempt to login as disabled user? denied
@@ -74,7 +74,7 @@ class SwitchUserControllerTest extends DuskTestCase
 
             $browser->click( "#d2f-more-options-" . $custUser->id )
                 ->click( '#d2f-option-login-as-' . $custUser->id )
-                ->assertPathIs( "/admin/dashboard" )
+                ->waitForLocation( "/admin/dashboard" )
                 ->assertSee("You cannot login as this user");
 
             $custUser->disabled = 0;
@@ -87,11 +87,11 @@ class SwitchUserControllerTest extends DuskTestCase
                 ->waitForText("Users")
                 ->click( "#d2f-more-options-" . $custAdmin->id )
                 ->click( '#d2f-option-login-as-' . $custAdmin->id )
-                ->assertPathIs( "/dashboard" )
+                ->waitForLocation( "/dashboard" )
                 ->assertSee("Switch Back")
                 ->assertSee("You are now logged in as " . $custAdmin->username . " (" . $custAdmin->name . ") for the ".config('ixp_fe.lang.customer.one')." " . $custAdmin->customer->name)
                 ->click("#nav-item-switch-user-back")
-                ->waitForText("Users")
+                ->waitForLocation( "/user/list" )
                 ->assertRouteIs("user@list");
 
             // Add superuser from non-existing user
@@ -117,7 +117,7 @@ class SwitchUserControllerTest extends DuskTestCase
                 ->waitForText("Users")
                 ->click( "#d2f-more-options-" . $testSuperUser->id )
                 ->click( '#d2f-option-login-as-' . $testSuperUser->id )
-                ->assertPathIs( "/admin/dashboard" )
+                ->waitForLocation( "/admin/dashboard" )
                 ->assertSee("Switch Back")
                 ->assertSee("You are now logged in as " . $testSuperUser->username . " (" . $testSuperUser->name . ") for the ".config('ixp_fe.lang.customer.one')." " . $testSuperUser->customer->name);
 
@@ -127,24 +127,37 @@ class SwitchUserControllerTest extends DuskTestCase
                 ->click( "#d2f-more-options-" . $custUser->id )
                 ->waitForText("Login as");
 
-            // Frontend has link disabled
-            $class = $browser->element( '#d2f-option-login-as-' . $custUser->id)->getAttribute( 'class' );
-            $this->assertTrue(in_array("disabled", explode(" ", $class)), "a href class contains disabled class") ;
+            // Frontend has button disabled
+            $this->assertNotNull( $browser->element( '#d2f-option-login-as-' . $custUser->id )->getAttribute( 'disabled' ), "login-as button is disabled" );
 
-            // and backend rejects
-            $browser->visit( "/admin/switch-user/" . $custUser->customerToUser()->first()->id)
-                ->assertPathIs( "/admin/dashboard" )
+            // and backend rejects, even if the button is re-enabled client side
+            $browser->script( "document.getElementById( 'd2f-option-login-as-" . $custUser->id . "' ).disabled = false;" );
+
+            $browser->click( '#d2f-option-login-as-' . $custUser->id )
+                ->waitForLocation( "/admin/dashboard" )
                 ->assertSee( "Switch Back" )
                 ->assertSee( "You are already logged in as another user. If you want to login as someone else, switch back first." );
 
-            $browser->click("#nav-item-switch-user-back")
-                ->assertRouteIs("user@list");
+            $browser->click( "#nav-item-switch-user-back" )
+                ->waitForLocation( "/user/list" )
+                ->assertRouteIs( "user@list" );
 
-            // 6. Error visiting switch-back-user when not logged in as another user
+            // 6. Error doing switch-back-user when not logged in as another user. The Switch Back
+            // button is only rendered while switched, so add one to the page as the menu would
             $travis = User::whereUsername( "travis" )->get()->first();
 
-            $browser->visit( "/admin/switch-user-back")
-                ->assertPathIs( "/admin/dashboard" )
+            $browser->assertMissing( "#nav-item-switch-user-back" );
+
+            $browser->script( sprintf(
+                "const f = document.createElement( 'form' ); f.method = 'POST'; f.action = %s;"
+                . " f.innerHTML = '<input type=\"hidden\" name=\"_token\"><button type=\"submit\" id=\"nav-item-switch-user-back\">Switch Back</button>';"
+                . " f.querySelector( 'input' ).value = document.querySelector( 'meta[name=csrf-token]' ).content;"
+                . " document.body.appendChild( f );",
+                json_encode( route( 'switch-user@switchBack' ) )
+            ) );
+
+            $browser->click( "#nav-item-switch-user-back" )
+                ->waitForLocation( "/admin/dashboard" )
                 ->assertSee( "You are not currently logged in as another user. You are logged in as: " . $travis->username . "( " . $travis->name . ")" );
 
             // cleanup tests
@@ -212,11 +225,12 @@ class SwitchUserControllerTest extends DuskTestCase
                 ->waitForText("Users")
                 ->click( "#d2f-more-options-" . $testSuperUser->id )
                 ->click( '#d2f-option-login-as-' . $testSuperUser->id )
-                ->assertPathIs( "/admin/dashboard" )
+                ->waitForLocation( "/admin/dashboard" )
                 ->assertSee("Switch Back")
                 ->assertSee("You are now logged in as " . $testSuperUser->username . " (" . $testSuperUser->name . ") for the ".config('ixp_fe.lang.customer.one')." " . $testSuperUser->customer->name);
 
             $browser->click("#nav-item-switch-user-back")
+                ->waitForLocation( "/user/list" )
                 ->assertRouteIs("user@list");
 
             // cleanup tests - delete user, remove 2fa from travis user
@@ -273,7 +287,7 @@ class SwitchUserControllerTest extends DuskTestCase
                 ->waitForText( "Users" )
                 ->click( "#d2f-more-options-" . $testSuperUser->id )
                 ->click( '#d2f-option-login-as-' . $testSuperUser->id )
-                ->assertPathIs( "/admin/dashboard" )
+                ->waitForLocation( "/admin/dashboard" )
                 ->assertSee( "Switch Back" )
                 ->assertSee( "You are now logged in as " . $testSuperUser->username . " (" . $testSuperUser->name . ") for the " . config( 'ixp_fe.lang.customer.one' ) . " " . $testSuperUser->customer->name );
         } );

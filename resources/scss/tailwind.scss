@@ -346,6 +346,11 @@ a:hover{
     @apply tw:no-underline tw:text-blue-dark;
 }
 
+/* buttons styled as nav links (POST forms in the navbar) should look like the a rule above */
+button.nav-link{
+    @apply tw:font-bold tw:border-0 tw:bg-transparent;
+}
+
 /****************************************************************************************
  **** table
  ****************************************************************************************/

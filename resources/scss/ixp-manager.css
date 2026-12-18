@@ -8,7 +8,9 @@
 /************************************* NAV BAR *************************************/
 /***********************************************************************************/
 
-#navbarSupportedContent a {
+#navbarSupportedContent a,
+#navbarSupportedContent button.nav-link,
+#navbarSupportedContent .dropdown-item {
     font-size: 15px;
 }
 
@@ -56,7 +58,9 @@ COL-LG
 
 /* Large devices (desktops, 992px and up) */
 @media (min-width: 992px) {
-    #navbarSupportedContent a{
+    #navbarSupportedContent a,
+    #navbarSupportedContent button.nav-link,
+    #navbarSupportedContent .dropdown-item {
         font-size: 14px;
     }
 
@@ -178,7 +182,6 @@ COL-XL
     }
 
     .dataTable .dropdown-item:focus, .dropdown-item:hover{
-        width: auto;
         color: #16181b;
         text-decoration: none;
         background-color: #f8f9fa;

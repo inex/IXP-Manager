@@ -96,12 +96,12 @@ Route::get(  'switch/configuration',       'Switches\SwitchController@configurat
 /// Authentication
 ///
 Route::group( [ 'prefix' => 'admin', 'namespace' => 'Auth' ], function() {
-    Route::get('switch-user/{c2u}',        'SwitchUserController@switch'        )->name( 'switch-user@switch'            );
-    Route::get('switch-user-back',         'SwitchUserController@switchBack'    )->name( 'switch-user@switchBack'        );
+    Route::post('switch-user/{c2u}',        'SwitchUserController@switch'        )->name( 'switch-user@switch'            );
+    Route::post('switch-user-back',         'SwitchUserController@switchBack'    )->name( 'switch-user@switchBack'        );
 });
 
 Route::group( [ 'namespace' => 'Auth' ], function() {
-    Route::get('switch-customer/{cust}',   'SwitchCustomerController@switch'    )->name( 'switch-customer@switch'        );
+    Route::post('switch-customer/{cust}',  'SwitchCustomerController@switch'    )->name( 'switch-customer@switch'        );
 });
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -153,7 +153,7 @@ Route::group( [ 'namespace' => 'User', 'prefix' => 'user' ], function() {
 ///
 Route::group( [ 'prefix' => 'peering-manager' ], function() {
     Route::get(  '',                            'PeeringManagerController@index'            )->name( 'peering-manager@index'                );
-    Route::get(  '{id}/mark-peering/{status}',  'PeeringManagerController@markPeering'      )->name( 'peering-manager@mark-peering'         );
+    Route::post( '{peer}/mark-peering',         'PeeringManagerController@markPeering'      )->name( 'peering-manager@mark-peering'         );
     Route::post( 'form',                        'PeeringManagerController@formEmailFrag'    )->name( 'peering-manager@form-email-frag'      );
     Route::post( 'send-peering-email',          'PeeringManagerController@sendPeeringEmail' )->name( 'peering-manager@send-peering-email'   );
     Route::post( 'notes',                       'PeeringManagerController@peeringNotes'     )->name( 'peering-manager@notes'                );
@@ -166,7 +166,7 @@ Route::group( [ 'prefix' => 'peering-manager' ], function() {
 ///
 Route::group( [ 'namespace' => 'Irrdb', 'prefix' => 'irrdb' ], function() {
     Route::get(  'customer/{cust}/{type}/{protocol}',   'IrrdbController@list'            )->name( 'irrdb@list'            );
-    Route::get(  'update/{cust}/{type}/{protocol}',     'IrrdbController@update'          )->name( 'irrdb@update'          );
+    Route::post( 'update/{cust}/{type}/{protocol}',     'IrrdbController@update'          )->name( 'irrdb@update'          );
 });
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
@@ -198,7 +198,7 @@ if( config( 'google2fa.enabled' ) ) {
 if( !config( 'ixp_fe.frontend.disabled.docstore_customer' ) ) {
     Route::group( [ 'namespace' => 'DocstoreCustomer', 'prefix' => 'docstorec' ], function() {
         Route::get( '{cust}/patch-panel-port-files',        'DirectoryController@listPatchPanelPortFiles'           )->name( 'docstore-c-dir@list-patch-panel-port-file'         );
-        Route::get( '{cust}/patch-panel-port-history-files','DirectoryController@listPatchPanelPortHistoryFiles'    )->name('docstore-c-dir@list-patch-panel-port-history-file' );
+        Route::get( '{cust}/patch-panel-port-history-files','DirectoryController@listPatchPanelPortHistoryFiles'    )->name('docstore-c-dir@list-patch-panel-port-history-file'  );
         Route::get( '{cust}/{dir?}',                        'DirectoryController@list'                              )->name( 'docstore-c-dir@list'                               );
 
         Route::get(    '{cust}/file/download/{file}',   'FileController@download'    )->name( 'docstore-c-file@download'    );
@@ -216,15 +216,15 @@ if( !config( 'ixp_fe.frontend.disabled.rs-filters') ) {
     Route::get( 'rs-filtering/{cust}', 'RsFilterController@list' )->name( 'rs-filter@list' );
 
     Route::group( [ 'prefix' => 'rs-filter' ], function() {
-        Route::get('create/{cust}',                  'RsFilterController@create'            )->name("rs-filter@create"             );
-        Route::get('edit/{rsf}',                     'RsFilterController@edit'           )->name("rs-filter@edit"            );
-        Route::get('view/{rsf}',                     'RsFilterController@view'           )->name("rs-filter@view"            );
-        Route::get('toggle-enable/{rsf}/{enable}',   'RsFilterController@toggleEnable'   )->name("rs-filter@toggle-enable"   );
-        Route::get('change-order/{rsf}/{up}',        'RsFilterController@changeOrderBy'  )->name("rs-filter@change-order"    );
+        Route::get( 'create/{cust}',                 'RsFilterController@create'         )->name("rs-filter@create"          );
+        Route::get ('edit/{rsf}',                    'RsFilterController@edit'           )->name("rs-filter@edit"            );
+        Route::get( 'view/{rsf}',                    'RsFilterController@view'           )->name("rs-filter@view"            );
+
+        Route::post( 'toggle-enable/{rsf}',          'RsFilterController@toggleEnable'   )->name("rs-filter@toggle-enable"   );
+        Route::post( 'change-order/{rsf}',           'RsFilterController@changeOrderBy'  )->name("rs-filter@change-order"    );
 
         Route::post('revert/{cust}',                 'RsFilterController@revert'         )->name("rs-filter@revert"          );
         Route::post('commit/{cust}',                 'RsFilterController@commit'         )->name("rs-filter@commit"          );
-
 
         Route::post('store',                        'RsFilterController@store'          )->name("rs-filter@store"           );
         Route::put('update/{rsf}',                  'RsFilterController@update'         )->name("rs-filter@update"          );

@@ -291,8 +291,9 @@ class RsFilterControllerTest extends DuskTestCase
         $this->assertEquals( 2, $before[ 1 ]->order_by );
 
         // Top and bottom elements are disabled
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-up-" . $before[ 0 ]->id )->getAttribute( "class" ) ) ) );
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-down-" . $before[ 1 ]->id )->getAttribute( "class" ) ) ) );
+        $browser
+            ->assertAttribute('#change-rsf-order-up-' . $before[ 0 ]->id, 'disabled', 'true')
+            ->assertAttribute('#change-rsf-order-down-' . $before[ 1 ]->id, 'disabled', 'true');
 
         // Move RSF down. Essentially swap the two RSF's.
         $browser->click( "#change-rsf-order-down-" . $rsFilter->id )
@@ -305,9 +306,10 @@ class RsFilterControllerTest extends DuskTestCase
         $this->assertEquals( $before[ 1 ]->id, $after[ 0 ]->id );
         $this->assertEquals( 1, $after[ 0 ]->order_by );
 
-        // Top and bottom elements are disabled
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-up-" . $before[ 1 ]->id )->getAttribute( "class" ) ) ) );
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-down-" . $before[ 0 ]->id )->getAttribute( "class" ) ) ) );
+        // Top and bottom elements are disabled (and they swapped position)
+        $browser
+            ->assertAttribute('#change-rsf-order-up-' . $before[ 1 ]->id, 'disabled', 'true')
+            ->assertAttribute('#change-rsf-order-down-' . $before[ 0 ]->id, 'disabled', 'true');
 
         // Move RSF back up. Essentially swap the two RSF's.
         $browser->click( "#change-rsf-order-up-" . $rsFilter->id )
@@ -320,9 +322,10 @@ class RsFilterControllerTest extends DuskTestCase
         $this->assertEquals( $before[ 1 ]->id, $after[ 1 ]->id );
         $this->assertEquals( 2, $after[ 1 ]->order_by );
 
-        // Top and bottom elements are disabled
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-up-" . $before[ 0 ]->id )->getAttribute( "class" ) ) ) );
-        $this->assertTrue( in_array( "disabled", explode( " ", $browser->element( "#change-rsf-order-down-" . $before[ 1 ]->id )->getAttribute( "class" ) ) ) );
+        // Top and bottom elements are disabled - and they swapped back
+        $browser
+            ->assertAttribute('#change-rsf-order-up-' . $before[ 0 ]->id, 'disabled', 'true')
+            ->assertAttribute('#change-rsf-order-down-' . $before[ 1 ]->id, 'disabled', 'true');
 
         $rsFilter->refresh();
         $this->assertEquals( 1, $rsFilter->enabled );
@@ -348,22 +351,16 @@ class RsFilterControllerTest extends DuskTestCase
 
     private function assertStagedMatchesProduction(Customer $customer): void
     {
-        $listStaged = RouteServerFilter::whereCustomerId($customer->id)->get();
-        $listProd = RouteServerFilterProd::whereCustomerId($customer->id)->get();
-        $this->assertCount(count($listStaged), $listProd);
+        $keys = [ 'customer_id', 'peer_id', 'vlan_id', 'received_prefix', 'advertised_prefix',
+            'protocol', 'action_advertise', 'action_receive', 'enabled', 'order_by' ];
 
-        for ($i = 0; $i < count($listProd); $i++) {
-            $this->assertEquals($listStaged[$i]->customer_id, $listProd[$i]->customer_id);
-            $this->assertEquals($listStaged[$i]->peer_id, $listProd[$i]->peer_id);
-            $this->assertEquals($listStaged[$i]->vlan_id, $listProd[$i]->vlan_id);
-            $this->assertEquals($listStaged[$i]->received_prefix, $listProd[$i]->received_prefix);
-            $this->assertEquals($listStaged[$i]->advertised_prefix, $listProd[$i]->advertised_prefix);
-            $this->assertEquals($listStaged[$i]->protocol, $listProd[$i]->protocol);
-            $this->assertEquals($listStaged[$i]->action_advertise, $listProd[$i]->action_advertise);
-            $this->assertEquals($listStaged[$i]->action_receive, $listProd[$i]->action_receive);
-            $this->assertEquals($listStaged[$i]->enabled, $listProd[$i]->enabled);
-            $this->assertEquals($listStaged[$i]->order_by, $listProd[$i]->order_by);
-        }
+        $project = fn( $query ) => $query->where( 'customer_id', $customer->id )
+            ->orderBy( 'order_by' )
+            ->get()
+            ->map( fn( $row ) => $row->only( $keys ) )
+            ->all();
+
+        $this->assertEquals( $project( RouteServerFilter::query() ), $project( RouteServerFilterProd::query() ) );
     }
 
     /**

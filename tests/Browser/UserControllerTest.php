@@ -220,9 +220,9 @@ class UserControllerTest extends DuskTestCase
                 ->assertInputValue( 'email', 'test-user@example.com' )
                 ->assertNotChecked( 'disabled' )
                 ->assertInputValue( 'authorisedMobile', '12125551011' )
-                ->assertSelected( 'privs_' . $c2u->id, User::AUTH_CUSTADMIN )
+                ->assertSelected( 'privs_' . $c2u->id, (string) User::AUTH_CUSTADMIN )
                 ->assertSee( 'Imagine' )
-                ->assertSelected( 'privs_' . $c2u2->id, User::AUTH_CUSTADMIN )
+                ->assertSelected( 'privs_' . $c2u2->id, (string) User::AUTH_CUSTADMIN )
                 ->press( 'Save Changes' )
                 ->waitForLocation( '/user/list' )
                 ->assertSee( 'User updated' )
@@ -382,7 +382,7 @@ class UserControllerTest extends DuskTestCase
 
             $browser->waitForText( 'Username', 2000 )
                 ->assertInputValue( 'email', 'test-user2@example.com' )
-                ->assertSelected( 'custid', 5 )
+                ->assertSelected( 'custid', (string) 5 )
                 ->type( 'name', 'Test User 2' )
                 ->type( 'username', 'testuser2' )
                 ->select( 'privs', User::AUTH_CUSTUSER )
@@ -585,7 +585,7 @@ class UserControllerTest extends DuskTestCase
                 ->assertInputValue( 'email', 'test-user11@example.com' )
                 ->assertChecked( 'disabled' )
                 ->assertInputValue( 'authorisedMobile', '12125551000' )
-                ->assertSelected( 'privs', User::AUTH_CUSTUSER )
+                ->assertSelected( 'privs', (string) User::AUTH_CUSTUSER )
                 ->press( 'Save Changes' )
                 ->waitForLocation( '/user/list' )
                 ->assertSee( 'User updated' )
@@ -661,7 +661,7 @@ class UserControllerTest extends DuskTestCase
                 ->assertInputValue( 'username', 'imcustadmin' )
                 ->assertInputValue( 'email', 'imagine-custadmin@example.com' )
                 ->assertChecked( 'disabled' )
-                ->assertSelected( 'privs', User::AUTH_CUSTADMIN )
+                ->assertSelected( 'privs', (string) User::AUTH_CUSTADMIN )
                 ->assertDisabled( 'username' )
                 ->assertDisabled( 'email' )
                 ->press( 'Save Changes' )
@@ -743,7 +743,7 @@ class UserControllerTest extends DuskTestCase
                 ->click( '.btn-primary' )
                 ->waitForText( 'Privilege' );
 
-            $browser->assertSelectMissingOption( "#privs", User::AUTH_SUPERUSER );
+            $browser->assertSelectMissingOption( "#privs", (string) User::AUTH_SUPERUSER );
 
             // 2. customer overview -> non internal customer -> add existing user from tab -> no super option
 
@@ -762,7 +762,7 @@ class UserControllerTest extends DuskTestCase
                 ->click( '.btn-primary' )
                 ->waitForText( 'Privilege' );
 
-            $browser->assertSelectHasOption( "#privs", User::AUTH_SUPERUSER );
+            $browser->assertSelectHasOption( "#privs", (string) User::AUTH_SUPERUSER );
 
             // 4. customer overview -> internal customer -> add existing user from tab -> super option
 
@@ -773,7 +773,7 @@ class UserControllerTest extends DuskTestCase
                 ->waitForText( 'The following user(s) have been found' );
 
 
-            $browser->assertSelectHasOption( "#privs", User::AUTH_SUPERUSER );
+            $browser->assertSelectHasOption( "#privs", (string) User::AUTH_SUPERUSER );
 
 
             // 5. lhs users menu option -> add -> non existing user as super user set on non-internal -> error
@@ -841,7 +841,7 @@ class UserControllerTest extends DuskTestCase
             $browser->visit( 'user/list' )
                 ->click( "#btn-edit-3" )
                 ->waitForText( 'Users / Edit' )
-                ->assertSelectMissingOption( "#privs_3", User::AUTH_SUPERUSER );
+                ->assertSelectMissingOption( "#privs_3", (string) User::AUTH_SUPERUSER );
 
             // 10. lhs users menu option -> edit -> internal -> super option (for originally non super user)
             $browser->visit( 'user/edit/2' )
@@ -852,14 +852,14 @@ class UserControllerTest extends DuskTestCase
 
             $c2u = CustomerToUser::where( 'user_id', 5 )->where( 'customer_id', 1 )->first();
 
-            $browser->assertSelectHasOption( "#privs_" . $c2u->id, User::AUTH_SUPERUSER );
+            $browser->assertSelectHasOption( "#privs_" . $c2u->id, (string) User::AUTH_SUPERUSER );
 
             // 10. customer admin -> add non existing user -> no super option
             $browser->visit( 'user/list' )
                 ->click( "#d2f-more-options-2" )
                 ->click( '#d2f-option-login-as-2' );
 
-            $browser->assertPathIs( "/dashboard" );
+            $browser->waitForLocation( "/dashboard" );
 
             // 11. customer admin -> add existing user -> no super option*/
             $browser->visit( 'user/list' )
@@ -869,7 +869,7 @@ class UserControllerTest extends DuskTestCase
                 ->press( 'Create' )
                 ->waitForText( "travis" );
 
-            $browser->assertSelectMissingOption( "#privs", User::AUTH_SUPERUSER );
+            $browser->assertSelectMissingOption( "#privs", (string) User::AUTH_SUPERUSER );
 
 
             // 12. customer admin -> edit user -> no super option
@@ -877,17 +877,17 @@ class UserControllerTest extends DuskTestCase
                 ->click( "#btn-edit-3" )
                 ->waitForText( "Users / Edit" );
 
-            $browser->assertSelectMissingOption( "#privs", User::AUTH_SUPERUSER );
+            $browser->assertSelectMissingOption( "#privs", (string) User::AUTH_SUPERUSER );
 
 
             // Deleting created users for the tests
-            $browser->visit( '/admin/switch-user-back' );
+            $browser->click( '#nav-item-switch-user-back' );
+            $browser->waitForLocation('/user/list');
 
             $addedUser = User::whereEmail( 'test13@example.com' )->first();
             $addedUser2 = User::whereEmail( 'heanet-custadmin@example.com' )->first();
 
-            $browser->visit( '/user/list' )
-                ->click( "#btn-delete-" . $addedUser->id )
+            $browser->click( "#btn-delete-" . $addedUser->id )
                 ->waitForText( 'Are you sure you want to delete this user' )
                 ->press( "Delete" )
                 ->waitForText( 'User deleted' );

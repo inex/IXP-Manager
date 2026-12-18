@@ -31,10 +31,14 @@
               <?php endif; ?>
           </div>
 
-          <a class="btn btn-primary" href="<?= route( "irrdb@update", [ "cust" => $t->customer->id, "type" => $t->type, "protocol" => $t->protocol ] ) ?>">
+          <button type="submit" form="irrdb-update-form" class="btn btn-primary">
               Update <?= $t->type === "asn" ? 'ASNs' : 'Prefixes' ?>
-          </a>
+          </button>
       </div>
+
+      <form id="irrdb-update-form" method="POST" action="<?= route( "irrdb@update", [ "cust" => $t->customer->id, "type" => $t->type, "protocol" => $t->protocol ] ) ?>">
+          <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+      </form>
 <?php $this->append() ?>
 
 <?php $this->section('content') ?>
@@ -125,7 +129,7 @@
                       </p>
                       <p>
                           <b>It looks like you're a super admin!</b>
-                          You can <a href="<?= route( 'irrdb@update', [ 'cust' => $t->customer->id, 'type' => $t->type, 'protocol' => $t->protocol, 'reset_cache' => 1 ] ) ?>">force a cache refresh by clicking here</a>.
+                          You can <button type="submit" form="irrdb-update-form" name="reset_cache" value="1" class="btn btn-link p-0 align-baseline">force a cache refresh by clicking here</button>.
                       </p>
                   <?php endif; ?>
               </div>

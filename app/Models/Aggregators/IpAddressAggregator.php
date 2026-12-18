@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Models\Aggregators;
-
 /*
- * Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -23,11 +20,15 @@ namespace IXP\Models\Aggregators;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Exception;
+declare(strict_types=1);
+
+namespace IXP\Models\Aggregators;
+
 use Illuminate\Support\Facades\DB;
 use IXP\Models\IPv4Address;
 use IXP\Models\IPv6Address;
 use IXP\Models\Vlan;
+use Throwable;
 
 final class IpAddressAggregator
 {
@@ -41,16 +42,15 @@ final class IpAddressAggregator
      *
      * @param array $addresses
      * @param Vlan $vlan
-     * @param IPv4Address|IPv6Address $model
+     * @param class-string<IPv4Address|IPv6Address> $model
      * @param bool $skip If the address already exists, then skip over it (default). Otherwise, do not add any addresses.
      *
      * @return array[]
      *
-     * @throws
-     *
      * @psalm-param IPv4Address::class|IPv6Address::class $model
      *
-     * @psalm-return array{preexisting: list<non-empty-mixed>, new: list<mixed>}
+     * @psalm-return array{preexisting: list<mixed>, new: list<mixed>}
+     * @throws Throwable
      */
     public static function bulkAdd( array $addresses, Vlan $vlan, string $model, bool $skip = true ): array
     {
@@ -84,7 +84,7 @@ final class IpAddressAggregator
                 DB::commit();
             }
 
-        } catch ( Exception $e ) {
+        } catch ( Throwable $e ) {
             DB::rollBack();
             throw $e;
         }

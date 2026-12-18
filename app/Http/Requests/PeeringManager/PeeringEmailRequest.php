@@ -1,6 +1,6 @@
 <?php
 
-namespace IXP\Http\Requests;
+namespace IXP\Http\Requests\PeeringManager;
 
 /*
  * Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee.
@@ -36,7 +36,7 @@ use Illuminate\Foundation\Http\FormRequest;
  * @copyright  Copyright (C) 2009 - 2021 Internet Neutral Exchange Association Company Limited By Guarantee
  * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  */
-class PeeringManagerRequest extends FormRequest
+class PeeringEmailRequest extends FormRequest
 {
 
     /**

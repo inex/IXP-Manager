@@ -155,9 +155,12 @@
                                                 Login history
                                             </a>
                                             <?php if( $u['c2uid'] ): ?>
-                                                <a id="d2f-option-login-as-<?= $u[ 'id' ] ?>" class="dropdown-item <?= $u[ 'disabled' ] || $authId  === $u['id'] || session()->exists('switched_user_from') ? "disabled" : "" ?>" href="<?= route( "switch-user@switch", [ "c2u" => $u['c2uid'] ] ) ?>">
-                                                    Login as
-                                                </a>
+                                                <form method="POST" action="<?= route( "switch-user@switch", [ "c2u" => $u['c2uid'] ] ) ?>">
+                                                    <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                                                    <button type="submit" id="d2f-option-login-as-<?= $u[ 'id' ] ?>" class="dropdown-item" <?= $u[ 'disabled' ] || $authId  === $u['id'] || session()->exists('switched_user_from') ? "disabled" : "" ?>>
+                                                        Login as
+                                                    </button>
+                                                </form>
                                             <?php endif; ?>
 
                                             <?php if( $u['u2fa_enabled'] ): ?>

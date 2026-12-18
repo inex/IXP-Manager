@@ -189,20 +189,29 @@
                                             <a class="btn btn-white" id="edit-rsf-<?= $rsf->id ?>" href="<?= route( 'rs-filter@edit' , [ 'rsf' =>  $rsf->id ] ) ?>" title="Edit">
                                                 <i class="fa fa-pencil"></i>
                                             </a>
-                                            <a class="btn btn-white" id="toggle-rsf-<?= $rsf->id ?>" href="<?= route( "rs-filter@toggle-enable", [ "rsf" => $rsf->id, "enable" => $rsf->enabled ? 0 : 1 ] ) ?>" title="<?= $rsf->enabled ? "Disable" : "Enable" ?>">
+                                            <button type="submit" form="form-toggle-enabled-<?= $rsf->id ?>" class="btn btn-white" id="toggle-rsf-<?= $rsf->id ?>" title="<?= $rsf->enabled ? "Disable" : "Enable" ?>">
                                                 <i class="fa <?= $rsf->enabled ? "fa-times-circle" : "fa-check-circle" ?>"></i>
-                                            </a>
+                                            </button>
                                             <a class="btn btn-white delete-rsf" id="delete-rsf-<?= $rsf->id ?>" data-object-id="<?=  $rsf->id ?>"  href="<?= route( 'rs-filter@delete' , [ 'rsf' => $rsf->id ]  )  ?>" title="Delete">
                                                 <i class="fa fa-trash"></i>
                                             </a>
-                                            <a class="btn btn-white <?= $t->rsFilters->first()->id !== $rsf->id ?: "disabled" ?>" id="change-rsf-order-up-<?= $rsf->id ?>" href="<?= route( "rs-filter@change-order", [ "rsf" => $rsf->id, "up" => 1 ] ) ?>">
+                                            <button type="submit" name="up" value="1" form="form-change-order-<?= $rsf->id ?>" class="btn btn-white" id="change-rsf-order-up-<?= $rsf->id ?>" title="Move Up" <?= $t->rsFilters->first()->id !== $rsf->id ?: "disabled" ?>>
                                                 <i class="fa fa-arrow-up"></i>
-                                            </a>
-                                            <a class="btn btn-white <?= $t->rsFilters->last()->id !== $rsf->id ?: "disabled"  ?>" id="change-rsf-order-down-<?= $rsf->id ?>" href="<?= route( "rs-filter@change-order", [ "rsf" => $rsf->id , "up" => 0 ] ) ?>">
+                                            </button>
+                                            <button type="submit" name="up" value="0" form="form-change-order-<?= $rsf->id ?>" class="btn btn-white" id="change-rsf-order-down-<?= $rsf->id ?>" title="Move Down" <?= $t->rsFilters->last()->id !== $rsf->id ?: "disabled" ?>>
                                                 <i class="fa fa-arrow-down"></i>
-                                            </a>
+                                            </button>
                                         <?php endif; ?>
                                     </div>
+
+                                    <form method="POST" id="form-toggle-enabled-<?= $rsf->id ?>" action="<?= route( "rs-filter@toggle-enable", [ "rsf" => $rsf->id ] ) ?>">
+                                        <input type="hidden" name="_token" value="<?= csrf_token() ?>" />
+                                        <input type="hidden" name="enable" value="<?= $rsf->enabled ? 0 : 1 ?>">
+                                    </form>
+
+                                    <form method="POST" id="form-change-order-<?= $rsf->id ?>" action="<?= route( "rs-filter@change-order", [ "rsf" => $rsf->id ] ) ?>">
+                                        <input type="hidden" name="_token" value="<?= csrf_token() ?>" />
+                                    </form>
                                 </td>
                             </tr>
                         <?php endforeach;?>

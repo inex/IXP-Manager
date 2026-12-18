@@ -84,7 +84,7 @@ class IrrdbControllerTest extends TestCase
         $this->assertFalse(\Cache::get('updated-irrdb-asn-4-' . $this->customer->id, false));
 
         $this->actingAs($this->user);
-        $response = $this->get('irrdb/update/' . $this->customer->id . '/asn/4');
+        $response = $this->post('irrdb/update/' . $this->customer->id . '/asn/4');
         $response->assertStatus(302);
         $response->assertRedirectToRoute('irrdb@list', [ 'cust' => $this->customer->id, 'type' => 'asn', 'protocol' => 4 ] );
 
@@ -106,7 +106,7 @@ class IrrdbControllerTest extends TestCase
         \Cache::put('updated-irrdb-asn-4-' . $this->customer->id, []);
 
         $this->actingAs($this->user);
-        $response = $this->get('irrdb/update/' . $this->customer->id . '/asn/4');
+        $response = $this->post('irrdb/update/' . $this->customer->id . '/asn/4');
         $response->assertStatus(302);
         $response->assertRedirectToRoute('irrdb@list', [ 'cust' => $this->customer->id, 'type' => 'asn', 'protocol' => 4 ] );
 
@@ -126,7 +126,7 @@ class IrrdbControllerTest extends TestCase
         \Cache::put('updated-irrdb-asn-4-' . $this->customer->id, []);
 
         $this->actingAs($this->user);
-        $response = $this->get('irrdb/update/' . $this->customer->id . '/asn/4?reset_cache=1');
+        $response = $this->post('irrdb/update/' . $this->customer->id . '/asn/4?reset_cache=1');
         $response->assertStatus(302);
         $response->assertRedirectToRoute('irrdb@list', [ 'cust' => $this->customer->id, 'type' => 'asn', 'protocol' => 4 ] );
 
@@ -151,7 +151,7 @@ class IrrdbControllerTest extends TestCase
         \Cache::put('updated-irrdb-asn-4-' . $this->customer->id, []);
 
         $this->actingAs($this->user);
-        $response = $this->get('irrdb/update/' . $this->customer->id . '/asn/4?reset_cache=1');
+        $response = $this->post('irrdb/update/' . $this->customer->id . '/asn/4?reset_cache=1');
         $response->assertStatus(302);
         $response->assertRedirectToRoute('irrdb@list', [ 'cust' => $this->customer->id, 'type' => 'asn', 'protocol' => 4 ] );
 
