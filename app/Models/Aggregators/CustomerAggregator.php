@@ -99,7 +99,7 @@ use Illuminate\Support\Collection;
  * @property-read EloquentCollection<int, \IXP\Models\IrrdbPrefix> $irrdbPrefixes
  * @property-read int|null $irrdb_prefixes_count
  * @property-read \IXP\Models\IrrdbUpdateLog|null $irrdbUpdateLog
- * @property-read \IXP\Models\Logo|null $logo
+ * @property-read Logo|null $logo
  * @property-read EloquentCollection<int, \IXP\Models\PatchPanelPortHistory> $patchPanelPortHistories
  * @property-read int|null $patch_panel_port_histories_count
  * @property-read EloquentCollection<int, \IXP\Models\PatchPanelPort> $patchPanelPorts

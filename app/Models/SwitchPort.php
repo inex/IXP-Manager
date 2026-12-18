@@ -533,7 +533,7 @@ class SwitchPort extends Model
 
         } catch( \Exception $e ){}
 
-        $this->lastSnmpPoll = now();
+        $this->lastSnmpPoll = now()->toDateTimeString();
 
         if( !$nosave ) {
             $this->save();

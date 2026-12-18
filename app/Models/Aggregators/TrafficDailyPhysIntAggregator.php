@@ -1,9 +1,6 @@
 <?php
-
-namespace IXP\Models\Aggregators;
-
 /*
- * Copyright (C) 2009 - 2020 Internet Neutral Exchange Association Company Limited By Guarantee.
+ * Copyright (C) 2009 - 2026 Internet Neutral Exchange Association Company Limited By Guarantee.
  * All Rights Reserved.
  *
  * This file is part of IXP Manager.
@@ -22,6 +19,10 @@ namespace IXP\Models\Aggregators;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
 */
+
+declare(strict_types=1);
+
+namespace IXP\Models\Aggregators;
 
 use Illuminate\Database\Eloquent\{
     Builder,

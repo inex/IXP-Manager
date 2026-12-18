@@ -25,7 +25,8 @@ namespace IXP\Services\RipeAtlas;
 
 use GuzzleHttp\{
     Client as GuzzleHttp,
-    Exception\RequestException
+    Exception\ResponseException,
+    Exception\TransferException
 };
 use Illuminate\Support\Facades\Log;
 use IXP\Models\Customer;
@@ -68,8 +69,8 @@ class ApiCall
             if( $req->getStatusCode() === 404 ) {
                 return [ 'error' => true, 'response' => "Probe Atlas API request not found for {$name}/ASN{$asn}" ];
             }
-        } catch (RequestException $e) {
-            if( $e->hasResponse() ) {
+        } catch( TransferException $e ) {
+            if( $e instanceof ResponseException ) {
                 return [ 'error' => true, 'response' => json_decode((string) $e->getResponse()->getBody(), true, 512,
                     JSON_THROW_ON_ERROR)
                 ];
@@ -157,8 +158,8 @@ class ApiCall
                 ];
             }
 
-        } catch (RequestException $e) {
-            if( $e->hasResponse() ) {
+        } catch( TransferException $e ) {
+            if( $e instanceof ResponseException ) {
                 return [ 'error' => true, 'response' => json_decode((string) $e->getResponse()->getBody(), false, 512,
                     JSON_THROW_ON_ERROR)
                 ];
@@ -192,8 +193,8 @@ class ApiCall
             if( $req->getStatusCode() === 404 ) {
                 return [ 'error' => true, 'response' => "Ripe Atlas API request not found" ];
             }
-        } catch (RequestException $e) {
-            if( $e->hasResponse() ) {
+        } catch( TransferException $e ) {
+            if( $e instanceof ResponseException ) {
                 return [ 'error' => true, 'response' => json_decode((string) $e->getResponse()->getBody(), false, 512,
                     JSON_THROW_ON_ERROR)
                 ];

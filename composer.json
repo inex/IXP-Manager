@@ -38,8 +38,7 @@
         "s1lentium/iptools": "^1.2",
         "socialiteproviders/manager": "^4.8",
         "webpatser/laravel-countries": "^1.5.4",
-        "wolfcast/browser-detection": "^2.9.5",
-        "zendesk/zendesk_api_client_php": "^2.2.10"
+        "wolfcast/browser-detection": "^2.9.5"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.5.1",

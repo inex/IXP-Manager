@@ -179,7 +179,7 @@ class PhysicalInterfaceDiagnosticSuite extends DiagnosticSuite
 
             $this->pi->switchPort->snmpUpdate( $this->snmpClient($this->pi) );
 
-            if( $before !== $this->pi->switchPort->lastSnmpPoll->format('Y-m-d H:i:s') ) {
+            if( $before !== $this->pi->switchPort->lastSnmpPoll ) {
                 $this->stale = false;
                 return new DiagnosticResult(
                     name: $mainName . " Yes, refreshed successfully now",

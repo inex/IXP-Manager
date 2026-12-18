@@ -11,17 +11,9 @@
     </MissingDocblockType>
   </file>
   <file src="app/Console/Commands/Grapher/UploadPhysIntStatsToDb.php">
-    <ImplicitToStringCast>
-      <code><![CDATA[$today]]></code>
-    </ImplicitToStringCast>
     <MissingDocblockType>
       <code><![CDATA[public function handle(): int]]></code>
     </MissingDocblockType>
-  </file>
-  <file src="app/Console/Commands/Grapher/UploadStatsToDb.php">
-    <ImplicitToStringCast>
-      <code><![CDATA[$today]]></code>
-    </ImplicitToStringCast>
   </file>
   <file src="app/Console/Commands/InManrs.php">
     <InvalidPropertyAssignmentValue>
@@ -1181,9 +1173,6 @@
     </MissingDocblockType>
   </file>
   <file src="app/Models/SwitchPort.php">
-    <ImplicitToStringCast>
-      <code><![CDATA[now()]]></code>
-    </ImplicitToStringCast>
     <MissingDocblockType>
       <code><![CDATA[public function snmpUpdate( SNMP $host, bool $logger = false, bool $nosave = false ): static]]></code>
     </MissingDocblockType>

@@ -82,7 +82,7 @@ class PeeringMatrixController extends Controller
         ];
 
         if( $r->vlan  !== null ) {
-            if(  $vlan = Vlan::find( $r->vlan ) ) {
+            if( $vlan = Vlan::find( $r->vlan ) ) {
                 $vl = $vlan->id;
                 $r->session()->put( "peering-matrix-vlan", $vl );
             } else {
@@ -102,9 +102,9 @@ class PeeringMatrixController extends Controller
             $vl = $vl->id;
         }
 
-        if( $r->proto  !== null ) {
+        if( $r->proto !== null ) {
             if( array_key_exists( $r->proto , $protos ) ) {
-                $proto = $r->proto;
+                $proto = (int)$r->proto;
                 $r->session()->put( "peering-matrix-proto", $proto );
             } else {
                 $r->session()->remove( "peering-matrix-proto" );
