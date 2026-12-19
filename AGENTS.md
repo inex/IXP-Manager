@@ -1,3 +1,54 @@
+# IXP Manager: project context
+
+IXP Manager runs Internet Exchange Points at more than 250 IXPs around the world. While on face value, it has a small number of users, they operate critical infrastructure connecting around 16,000 networks of which nearly 9,000 are unique. The edge peering capacity of these networks is 579 Tbps over 23,000 ports, so a bug can affect real networks. Be slow and deliberate: being correct matters more than being fast.
+
+## Open source: everything is public
+
+IXP Manager is GPL v2 open source. Code, commit messages, pull requests, issues and the documentation are all public. Write everything as if anyone could read it, because anyone can.
+
+- Never include secrets, credentials, tokens, real customer or IXP data, internal hostnames or IP addresses, or internal INEX details. The only exceptions are the published CI test fixtures and the Vagrant sample development environment.
+- Use documentation address ranges for examples: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`, ASNs `64496`–`64511`, `65536–65551` (and `4200000000–4294967294` if 32-bit ASNs are required), and  and the `example.com` domain.
+- Changes reach `main` only through pull requests reviewed by a core developer. Development follows INEX's ISO 27001 Secure Application Development Policy (<https://docs.ixpmanager.org/latest/dev/policy/>). Use secure coding practice: least privilege, default deny, and validation and sanitisation of input and output. AI-generated code gets the same review and testing as any other code.
+
+## History
+
+The codebase has been through several eras: standalone PHP scripts, then Zend Framework 1, then a gradual move to Laravel. That move first kept Doctrine ORM 2 and adopted Foil templates, because Blade had fewer features at the time. Doctrine has since been replaced by Eloquent. Many current patterns are leftovers from those eras, not deliberate choices. Examples include legacy table and column names, the `EloquentController` CRUD base class, Foil views, Former forms and Aggregator classes. Do not treat a pattern as a convention just because it is common in the code.
+
+## Direction
+
+We are moving toward a standard Laravel application gradually, with no big-bang rewrites.
+
+- Write new code in standard Laravel style.
+- When editing an existing file, match that file's style. Do not refactor beyond what the task needs (unless explicitly requested).
+- Keep changes small, reviewable and covered by tests.
+- Preserve external contracts: API response shapes, Artisan command signatures and route names are used by IXP operators' own tooling.
+- Planned: migrating all Foil (`*.foil.php`) views to Blade. Don't put new effort into Foil-specific patterns.
+
+Schema changes to existing tables are significant: they ship as migrations in a release, and every installation has to run them. Large or niche functionality that isn't core to running an IXP may belong in a separate Laravel package instead (<https://docs.ixpmanager.org/latest/dev/introduction/>).
+
+## Documentation
+
+The public documentation at <https://docs.ixpmanager.org/> is built from the `inex/ixp-manager-docs-md` repository (MkDocs Material, versioned with `mike`). Developers usually clone it next to this repository. A feature or behaviour change is not finished until the docs are updated:
+
+- Update or add the page under `docs/`, and add any new page to the `nav` in `mkdocs.yml`.
+- It is no longer necessary to state the release the change appears in, as the documentation is versioned, but it is often useful to note the release.
+- Document every new `.env` option in the docs, and add it with a comment to `.env.example` in this repository.
+- Contributing guide: <https://docs.ixpmanager.org/latest/dev/docs/>. Never deploy the docs site (`mike deploy`) yourself; maintainers publish it.
+
+Developer reference pages that are useful context: CI and testing (`dev/ci.md`), Frontend CRUD (`dev/frontend-crud.md`), Forms (`dev/forms.md`), Helpers (`dev/helpders.md`) and the release procedure (`dev/release-procedure.md`).
+
+## Testing
+
+Tests need a MySQL database configured as in `.env.ci`. `Tests\TestCase` migrates it and seeds the known-good fixture in `data/ci/ci_test_db_data.sql`. Generated configuration is compared with the files in `data/ci/known-good/`.
+
+- Exclude browser tests: `./vendor/bin/phpunit --filter '/^((?!Tests\\Browser).)*$/'`. Narrow further with a path or `--filter`. These are run by the developers pre-release.
+- Dusk browser tests need `php artisan serve` and chromedriver running. They are run before releases.
+- Static analysis: `./vendor/bin/psalm --use-baseline=psalm-baseline.xml`.
+- When a migration changes the schema, the CI fixture may need regenerating (see "Updating sample data" in `dev/ci.md`).
+- Task tests: the tests under `tests/Tasks` are critical and must pass.
+
+Path-scoped conventions live in `.ai/rules/` (see the Boost guidelines below).
+
 <laravel-boost-guidelines>
 === foundation rules ===
 
