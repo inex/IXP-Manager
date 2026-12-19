@@ -7,7 +7,7 @@ IXP Manager runs Internet Exchange Points at more than 250 IXPs around the world
 IXP Manager is GPL v2 open source. Code, commit messages, pull requests, issues and the documentation are all public. Write everything as if anyone could read it, because anyone can.
 
 - Never include secrets, credentials, tokens, real customer or IXP data, internal hostnames or IP addresses, or internal INEX details. The only exceptions are the published CI test fixtures and the Vagrant sample development environment.
-- Use documentation address ranges for examples: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`, ASNs `64496`–`64511`, `65536–65551` (and `4200000000–4294967294` if 32-bit ASNs are required), and  and the `example.com` domain.
+- Use documentation address ranges for examples: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`, ASNs `64496`–`64511`, `65536–65551` (and `4200000000–4294967294` if 32-bit ASNs are required), and the `example.com` domain.
 - Changes reach `main` only through pull requests reviewed by a core developer. Development follows INEX's ISO 27001 Secure Application Development Policy (<https://docs.ixpmanager.org/latest/dev/policy/>). Use secure coding practice: least privilege, default deny, and validation and sanitisation of input and output. AI-generated code gets the same review and testing as any other code.
 
 ## History
@@ -41,7 +41,9 @@ Developer reference pages that are useful context: CI and testing (`dev/ci.md`),
 
 Tests need a MySQL database configured as in `.env.ci`. `Tests\TestCase` migrates it and seeds the known-good fixture in `data/ci/ci_test_db_data.sql`. Generated configuration is compared with the files in `data/ci/known-good/`.
 
-- Exclude browser tests: `./vendor/bin/phpunit --filter '/^((?!Tests\\Browser).)*$/'`. Narrow further with a path or `--filter`. These are run by the developers pre-release.
+**Tests wipe the database, and some rewrite `.env`.** They only run when `.env` is a copy of `.env.ci`; otherwise `tests/CreatesApplication.php` refuses to start. Never copy `.env.ci` over a developer's `.env` yourself: ask them to back theirs up and swap it.
+
+- Exclude browser tests: `./vendor/bin/phpunit --filter '/^((?!Tests\\Browser).)*$/'`. Narrow further with a path or `--filter`. 
 - Dusk browser tests need `php artisan serve` and chromedriver running. They are run before releases.
 - Static analysis: `./vendor/bin/psalm --use-baseline=psalm-baseline.xml`.
 - When a migration changes the schema, the CI fixture may need regenerating (see "Updating sample data" in `dev/ci.md`).
