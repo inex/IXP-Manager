@@ -21,7 +21,7 @@
 
 LOCK TABLES `api_keys` WRITE;
 /*!40000 ALTER TABLE `api_keys` DISABLE KEYS */;
-INSERT INTO `api_keys` (`id`, `user_id`, `token_identifier`, `token_hash`, `api_key`, `expires`, `allowed_ips`, `last_seen_at`, `last_seen_from`, `description`, `created_at`, `updated_at`) VALUES (1,1,'iqLw1OF50aPU','e97b4fa0d8f7a8b44780d9187deb8c19cf1e928d3a55f15d039dfefb7bbd572a',NULL,'2099-06-25 15:55:40','','2017-05-19 09:48:49','127.0.0.1',NULL,'2014-01-06 13:43:19',NULL),(3,2,'GcMPPjWig7w2','eb092954796de9e99f1a2db84651545be23f91628e754dfa846cbe6c7e67e250',NULL,'2027-06-25 15:55:40','','2017-05-19 09:48:49','127.0.0.1',NULL,'2014-01-06 13:43:19',NULL),(4,3,'v7zO4TmaX3Ft','9e6fb1c8821d9a66adbebce97e5bd3769ee26423d3cb3c373a37f9a8992516db',NULL,'2027-06-25 15:55:40','','2017-05-19 09:48:49','127.0.0.1',NULL,'2014-01-06 13:43:19',NULL);
+INSERT INTO `api_keys` (`id`, `user_id`, `token_identifier`, `token_hash`, `api_key`, `expires`, `allowed_ips`, `last_seen_at`, `last_seen_from`, `description`, `created_at`, `updated_at`) VALUES (1,1,'iqLw1OF50aPU','e97b4fa0d8f7a8b44780d9187deb8c19cf1e928d3a55f15d039dfefb7bbd572a',NULL,'2099-06-25 15:55:40','','2017-05-19 09:48:49','127.0.0.1',NULL,'2014-01-06 13:43:19',NULL),(3,2,'GcMPPjWig7w2','eb092954796de9e99f1a2db84651545be23f91628e754dfa846cbe6c7e67e250',NULL,'2099-06-25 15:55:40','','2017-05-19 09:48:49','127.0.0.1',NULL,'2014-01-06 13:43:19',NULL),(4,3,'v7zO4TmaX3Ft','9e6fb1c8821d9a66adbebce97e5bd3769ee26423d3cb3c373a37f9a8992516db',NULL,'2099-06-25 15:55:40','','2017-05-19 09:48:49','127.0.0.1',NULL,'2014-01-06 13:43:19',NULL);
 /*!40000 ALTER TABLE `api_keys` ENABLE KEYS */;
 UNLOCK TABLES;
 
