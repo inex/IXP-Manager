@@ -1,12 +1,24 @@
 {
     "agents": [
-        "junie"
+        "junie",
+        "claude_code"
     ],
+    "cloud": false,
     "guidelines": true,
-    "herd_mcp": true,
     "mcp": true,
+    "nightwatch": false,
+    "packages": [
+        "psalm/plugin-laravel"
+    ],
     "sail": false,
     "skills": [
-        "tailwindcss-development"
+        "infer-conventions",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "configuring-horizon",
+        "socialite-development",
+        "telescope-debugging",
+        "tailwindcss-development",
+        "psalm-security-analysis"
     ]
 }
