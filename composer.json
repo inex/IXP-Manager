@@ -43,7 +43,7 @@
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^3.5.1",
         "fakerphp/faker": "^1.23",
-        "laravel/boost": "^2.1",
+        "laravel/boost": "^2.11",
         "laravel/dusk": "^8.0",
         "mockery/mockery": "^1.6",
         "phpunit/phpunit": "^12.5",
