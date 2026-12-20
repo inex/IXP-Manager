@@ -1,0 +1,67 @@
+---
+name: writing-tests
+description: "Add or update IXP Manager tests so they fit the existing suite. Use whenever you change application code that has or needs tests, add a feature or fix a bug, write any test, or review a pull request that adds or changes tests. Covers finding the existing test class, choosing the kind of test, the conventions (Tests\\TestCase, testThing(): void, seeded CI data, no factories), making sure the test actually runs, and a review checklist. Takes precedence over Boost's generic testing-best-practices skill where they differ."
+---
+
+# Writing tests for IXP Manager
+
+New tests must fit into the existing suite. A test that sits apart from it is hard to maintain, and if it is in a directory `phpunit.xml` doesn't list, it never runs at all. Read `.ai/rules/tests.md` too.
+
+## 1. Find the existing tests
+
+Before writing anything, find the tests that already cover the code you are changing:
+
+- The test path mirrors `app/`, e.g. `app/Http/Controllers/Switches/SwitchController.php` → `tests/Http/Controllers/...`. Look in the matching directory first.
+- Search `tests/` for the class name, the route name or URL, and the Artisan command signature. API controllers are usually tested in `tests/Api`, and UI flows in `tests/Browser`.
+- Read the test class you find: its helpers, `setUp()`, traits and naming.
+
+When behaviour changes, **update the existing tests** that describe it. When adding behaviour, **add test methods to the existing class**. Only create a new test class when no class covers that code. Put it in the matching directory, and copy its structure from a sibling test.
+
+## 2. Choose the kind of test
+
+| You changed | Test it with |
+|:--|:--|
+| A controller or API endpoint | An HTTP test: `actingAs()` with a seeded user, then response assertions. Cover each privilege level that matters (superuser, customer admin, customer user, logged out). |
+| Generated output: router or MRTG configuration, IX-F and other API exports | Compare the output with the file in `data/ci/known-good/`. Update the known-good file only when the output is meant to change, and say so to the user. |
+| A Task, Job, Listener, Rule, Policy or Service | A test in the matching `tests/` directory, following the existing tests there. |
+| A UI create, edit or delete flow | The Dusk test for that controller in `tests/Browser`, using the page objects in `tests/Browser/Pages`. |
+
+## 3. Follow the conventions
+
+- Extend `Tests\TestCase`. It migrates the `ixp_ci` database, seeds the CI fixture and wraps each test in a transaction. Don't add database traits.
+- Name tests `public function testWhatItChecks(): void`. No Pest, `#[Test]` attributes or `/** @test */`.
+- Use the seeded data. Get users with `$this->getSuperUser()`, `$this->getCustAdminUser()` and `$this->getCustUser()`, and API keys with `self::API_KEY_SUPERUSER` and its siblings. There are no model factories: if you need an extra record, create it with `Model::create()` inside the test. If many tests need new shared data, the CI fixture may need updating (see the `update-ci-fixture` skill); ask the user first.
+- For different settings, use `Tests\Trait\ModifiesEnv` (`overrideEnv()` before `parent::setUp()`), or `config()->set()` where the code reads config at request time. Reuse the other traits in `tests/Trait`.
+- Use Laravel's fakes (`Mail::fake()`, `Http::fake()`, `Storage::fake()`, `Process::fake()`) for external effects, and `partialMock()` only where the existing tests do.
+- Use documentation address ranges and ASNs, and `example.com`, for any new test values. The repository is public.
+- Start the file with the GPL licence header copied from a sibling test.
+
+A typical HTTP test method:
+
+```php
+public function testCustUserCannotListCustomers(): void
+{
+    $this->actingAs( $this->getCustUser() )
+        ->get( route( 'customer@list' ) )
+        ->assertStatus( 403 );
+}
+```
+
+## 4. Make sure it runs
+
+1. Run the test class: `./vendor/bin/phpunit tests/Path/To/ThingTest.php`.
+2. For a new class, confirm PHPUnit actually finds it: `./vendor/bin/phpunit --list-tests | grep ThingTest`. No output means its directory isn't in a `phpunit.xml` test suite; move it into one that is.
+3. Run the full suite before finishing: `./vendor/bin/phpunit`. The `tests/Tasks` tests are critical and must pass.
+
+## Reviewing tests in a pull request
+
+Check each test the change adds or modifies:
+
+- [ ] It is in the existing test class for the code under test, or in a new class in the matching directory only because none existed.
+- [ ] Existing tests were updated where behaviour changed, rather than parallel tests added alongside them.
+- [ ] It runs: its directory is listed in `phpunit.xml`, and it appears in `--list-tests`. Nothing is in `tests/Feature` or `tests/Unit`.
+- [ ] It extends `Tests\TestCase`, uses `testThing(): void` naming, and uses no factories, Pest or new database traits.
+- [ ] It uses the seeded users, API keys and data, and the existing traits and helpers, rather than re-implementing them.
+- [ ] It tests behaviour at the right level (HTTP, known-good comparison or Dusk), with meaningful assertions, not just `assertStatus( 200 )` on a page that always loads.
+- [ ] Known-good files changed only where the output was meant to change.
+- [ ] No real data, secrets or internal details, and the GPL header is present.
