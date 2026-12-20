@@ -1,0 +1,17 @@
+# Changes to these files need a review from the IXP Manager owners.
+#
+# AI agent configuration: AI coding agents read and run these when a branch is checked out, so a
+# change to them can steer an agent or run code on a developer's machine. CI configuration and
+# dependency manifests (which can define scripts) are included for the same reason. See
+# https://docs.ixpmanager.org/latest/dev/ai/#reviewing-third-party-pull-requests
+#
+# This only takes effect when branch protection requires review from code owners.
+
+/AGENTS.md          @inex/owners
+/.ai/               @inex/owners
+/.claude/           @inex/owners
+/.mcp.json          @inex/owners
+/boost.json         @inex/owners
+/.github/           @inex/owners
+/composer.json      @inex/owners
+/package.json       @inex/owners
