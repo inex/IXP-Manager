@@ -19,6 +19,8 @@
         "socialite-development",
         "telescope-debugging",
         "tailwindcss-development",
-        "psalm-security-analysis"
+        "psalm-security-analysis",
+        "update-ci-fixture",
+        "writing-tests"
     ]
 }

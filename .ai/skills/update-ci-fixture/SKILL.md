@@ -48,15 +48,15 @@ Take the connection details (host, user, password) from `.env.ci` and use them i
 
 7. **Dump the data.** Use a `mysqldump` matching the MySQL 8.0 server; the existing file's header records the version used last time:
    ```sh
-   mysqldump --ignore-table=ixp_ci.migrations --no-create-info --complete-insert --no-create-db --skip-triggers <mysql-args> ixp_ci > data/ci/ci_test_db_data.sql
+   mysqldump --ignore-table=ixp_ci.migrations --no-create-info --complete-insert --no-create-db --skip-triggers --no-tablespaces <mysql-args> ixp_ci > data/ci/ci_test_db_data.sql
    ```
 
 ## Verify
 
 1. Review `git diff data/ci/ci_test_db_data.sql`. Apart from the dump header, every change should be explained by the new migrations or by rows you added deliberately. Look into any unexplained churn before going further.
-2. Run the test suite without browser tests. Tests only run when `.env` is a copy of `.env.ci`. If it isn't, ask the user to back up their `.env` and swap it; never do this yourself. The `tests/Tasks` tests are critical and must pass:
+2. Run the test suite. It runs against `ixp_ci` through `.env.testing`, never the developer's `.env`. Dusk tests are skipped unless `.env` is a copy of `.env.ci`. The `tests/Tasks` tests are critical and must pass:
    ```sh
-   ./vendor/bin/phpunit --filter '/^((?!Tests\\Browser).)*$/'
+   ./vendor/bin/phpunit
    ```
 3. If generated configuration changed on purpose, the files in `data/ci/known-good/` may also need updating. That is a separate decision for the user, not part of this procedure.
 
