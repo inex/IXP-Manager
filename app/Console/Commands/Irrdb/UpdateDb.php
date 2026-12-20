@@ -156,7 +156,7 @@ abstract class UpdateDb extends Command
         }
 
         $recipient = config( 'mail.alerts_recipient.address' );
-        if( !is_string($recipient) ) {
+        if( !$recipient ) {
             $this->warn( "Alert email not sent as IDENTITY_ALERTS_EMAIL .env option not set." );
             return;
         }
