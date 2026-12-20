@@ -65,6 +65,15 @@ trait CreatesApplication
 
         $app->make( Kernel::class )->bootstrap();
 
+        // Tests refresh (wipe) the database, so refuse to run in anything but the CI test environment
+        // (.env.testing, created from .env.ci by tests/bootstrap.php). This runs before RefreshDatabase.
+        if( !env( 'IXP_PHPUNIT_RUNNING', false ) ) {
+            throw new \RuntimeException(
+                'Refusing to run tests outside the CI test environment. Run them through phpunit with phpunit.xml. '
+                . 'See https://docs.ixpmanager.org/latest/dev/ci/'
+            );
+        }
+
         Hash::setRounds( 4 );
 
         return $app;

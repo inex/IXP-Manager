@@ -82,6 +82,16 @@ abstract class DuskTestCase extends BaseTestCase
     #[BeforeClass]
     public static function prepare(): void
     {
+        // The browser talks to `artisan serve`, which reads .env, and Dusk tests truncate the database
+        // and rewrite .env. Only run when .env is a copy of .env.ci; otherwise skip, so a plain phpunit
+        // run never touches a developer's environment.
+        $envFile = __DIR__ . '/../.env';
+        $env     = is_readable( $envFile ) ? \Dotenv\Dotenv::parse( (string) file_get_contents( $envFile ) ) : [];
+
+        if( ( $env[ 'IXP_PHPUNIT_RUNNING' ] ?? '' ) !== 'true' ) {
+            static::markTestSkipped( 'Dusk tests need .env to be a copy of .env.ci. Back up your .env, then copy .env.ci to .env.' );
+        }
+
         self::$leftDirtyDatabase = true;
 
         static::startChromeDriver([
