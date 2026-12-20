@@ -18,15 +18,34 @@ need contributors to follow so that we can accept them.
 ## Making Changes
 
 * Create a topic branch from where you want to base your work.
-  * This is usually the master branch.
+  * This is usually the `main` branch.
   * Only target release branches if you are certain your fix must be on that
     branch.
-  * To quickly create a topic branch based on master; `git checkout -b
-    fix/master/my_contribution master`. Please avoid working directly on the
-    `master` branch.
+  * To quickly create a topic branch based on main; `git checkout -b
+    fix/main/my_contribution main`. Please avoid working directly on the
+    `main` branch.
 * Make commits of logical units.
 * Check for unnecessary whitespace with `git diff --check` before committing.
 * Make sure your commit messages reference issue numbers where appropriate.
+* Add or update tests in the existing test classes for the code you changed,
+  following [Writing Tests](https://docs.ixpmanager.org/latest/dev/ci/#writing-tests).
+  Tests that don't fit the existing suite will need to be changed.
+
+## AI-Assisted Contributions
+
+AI-assisted contributions are welcome from experienced developers. IXP Manager
+is critical infrastructure, so if you use AI tools you must have a clear history
+of PHP or other software development on your GitHub profile, or tell us about
+your experience in the pull request. You must also have reviewed and understood
+every change, and be able to stand over it. Please say which AI tools you used
+in your pull request. We will close pull requests that we believe don't meet
+these conditions without detailed review.
+
+If you're not a developer but have an idea, please open a
+[feature request](https://github.com/inex/IXP-Manager/issues/new?template=feature_request.md)
+instead; we'd love to hear it. See
+[AI-Assisted Development](https://docs.ixpmanager.org/latest/dev/ai/#ai-assisted-contributions)
+for the full policy.
 
 
 ## Submitting Changes
@@ -39,6 +58,7 @@ need contributors to follow so that we can accept them.
 # Additional Resources
 
 * [Contributor License Agreement](https://docs.ixpmanager.org/latest/dev/cla/)
+* [AI-Assisted Development](https://docs.ixpmanager.org/latest/dev/ai/)
 * [General GitHub documentation](http://help.github.com/)
 * [GitHub pull request documentation](http://help.github.com/send-pull-requests/)
 * [IXP Manager Mailing List](https://www.inex.ie/mailman/listinfo/ixpmanager)
