@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          backupGlobals="false"
-         bootstrap="vendor/autoload.php"
+         bootstrap="tests/bootstrap.php"
          colors="true"
          processIsolation="false"
          stopOnFailure="false"
@@ -38,6 +38,11 @@
     <const name="APPLICATION_VERDATE" value="9999999999"/>
     <const name="DOCUMENTATION_VERSION" value="999.9"/>
     <const name="APPLICATION_STARTTIME" value="0"/>
+    <!-- Tests run in the CI environment, never a developer's .env: with APP_ENV=testing, Laravel loads
+         .env.testing, which tests/bootstrap.php recreates from .env.ci at the start of every run. -->
+    <env name="APP_ENV" value="testing" force="true"/>
+    <!-- Tests refresh (wipe) the database: always use the dedicated CI database, as a second guard. -->
+    <env name="DB_DATABASE" value="ixp_ci" force="true"/>
   </php>
   <source>
     <include>

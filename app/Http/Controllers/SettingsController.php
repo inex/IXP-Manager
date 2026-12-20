@@ -106,7 +106,7 @@ class SettingsController extends Controller
             'settings'     => $this->fe_settings,
             'rules'        => [], //$this->gatherRules(),
             'readOnly'     => $readOnly,
-            'lastModified' => date( 'Y-m-d H:i:s T', filemtime( base_path( '.env' ) ) ),
+            'lastModified' => date( 'Y-m-d H:i:s T', filemtime( $this->dotEnvPath() ) ),
         ] );
     }
 
@@ -117,11 +117,11 @@ class SettingsController extends Controller
      */
     private function checkIfDotEnvIsCompatible(): void
     {
-        if( !file_exists( base_path( '.env' ) ) ) {
+        if( !file_exists( $this->dotEnvPath() ) ) {
             throw new Exception( "The .env file is missing. Please create it and try again." );
         }
 
-        if( !( $env = file_get_contents( base_path( '.env' ) ) ) ) {
+        if( !( $env = file_get_contents( $this->dotEnvPath() ) ) ) {
             throw new Exception( "The .env file is empty. Please add some settings and try again." );
         }
 
@@ -129,11 +129,20 @@ class SettingsController extends Controller
     }
 
     /**
+     * The environment file Laravel loaded: .env in normal use, or .env.{APP_ENV} where one is
+     * selected (e.g. .env.testing under phpunit).
+     */
+    private function dotEnvPath(): string
+    {
+        return app()->environmentFilePath();
+    }
+
+    /**
      * Check whether the .env settings can be changed through the UI.
      */
     private function isDotEnvWritable(): bool
     {
-        return is_writable( base_path( '.env' ) );
+        return is_writable( $this->dotEnvPath() );
     }
     
     /**
@@ -142,11 +151,11 @@ class SettingsController extends Controller
      */
     private function loadDotEnv(): DotEnvContainer
     {
-        if( !file_exists( base_path( '.env' ) ) ) {
+        if( !file_exists( $this->dotEnvPath() ) ) {
             throw new Exception( "The .env file is missing. Please create it and try again." );
         }
 
-        if( !( $env = file_get_contents( base_path( '.env' ) ) ) ) {
+        if( !( $env = file_get_contents( $this->dotEnvPath() ) ) ) {
             throw new Exception( "The .env file is empty. Please add some settings and try again." );
         }
 
@@ -159,15 +168,15 @@ class SettingsController extends Controller
      */
     private function saveDotEnv( string $dotEnv ): void
     {
-        if( !file_exists( base_path( '.env' ) ) ) {
+        if( !file_exists( $this->dotEnvPath() ) ) {
             throw new Exception( "The .env file is missing. Please create it and try again." );
         }
 
-        if( !is_writable( base_path( '.env' ) ) ) {
+        if( !is_writable( $this->dotEnvPath() ) ) {
             throw new Exception( "The .env file cannot be written to. Please check the file permissions and try again." );
         }
 
-        if( !( file_put_contents( base_path( '.env' ), $dotEnv ) ) ) {
+        if( !( file_put_contents( $this->dotEnvPath(), $dotEnv ) ) ) {
             throw new Exception( "Could not write to the .env file. Please check the file permissions and try again." );
         }
     }

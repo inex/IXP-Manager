@@ -4,6 +4,8 @@
 /.env*.local
 /.env.by-vagrant.*
 /.env.sage
+/.env.testing
+/CLAUDE.local.md
 /.project
 /.buildpath
 /.settings/
@@ -36,6 +38,7 @@ composer.phar
 /storage/grapher/
 /storage/files/*
 /storage/tmp/*
+/storage/framework/testing/
 
 /tests/Browser/ExampleTest.php
 

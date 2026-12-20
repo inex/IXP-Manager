@@ -19,7 +19,18 @@ jobs:
         mysql-version: '8.0'
     - name: Print PHP version
       run: echo ${{ steps.setup-php.outputs.php-version }}
-    - run: mysql -u root -h 127.0.0.1 -e 'CREATE DATABASE ixp_ci; CREATE USER IF NOT EXISTS ixp_ci@localhost IDENTIFIED BY "ixp_ci"; GRANT ALL ON ixp_ci.* TO ixp_ci@localhost;'
+    # root is used only to create the database and the unprivileged ixp_ci user (see .env.ci) that
+    # the tests run as. A trigger migration needs log_bin_trust_function_creators with binary logging.
+    - name: Create the CI test database and user
+      run: |
+        mysql -u root -h 127.0.0.1 -e '
+          CREATE DATABASE ixp_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+          CREATE USER IF NOT EXISTS "ixp_ci"@"localhost" IDENTIFIED BY "ixp_ci";
+          CREATE USER IF NOT EXISTS "ixp_ci"@"127.0.0.1" IDENTIFIED BY "ixp_ci";
+          GRANT ALL ON ixp_ci.* TO "ixp_ci"@"localhost";
+          GRANT ALL ON ixp_ci.* TO "ixp_ci"@"127.0.0.1";
+          SET GLOBAL log_bin_trust_function_creators = 1;
+        '
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.ci', '.env');"
     - name: Install bgpq3 + bgpq4

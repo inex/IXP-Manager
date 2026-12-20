@@ -93,11 +93,19 @@ trait ModifiesEnv
     }
 
     /**
-     * Return the location for the .env file
+     * Return the location of the env file to modify.
+     *
+     * Dusk tests modify .env, as that is what the `artisan serve` process under test reads. All other
+     * tests run with APP_ENV=testing (see phpunit.xml) and so modify .env.testing, which the test
+     * application reads and tests/bootstrap.php recreates from .env.ci on every run.
      */
     protected function getEnvFileLocation(): string
     {
-        return __DIR__ . "/../../.env";
+        if( array_key_exists( DuskTestCase::class, class_parents( static::class ) ) ) {
+            return __DIR__ . "/../../.env";
+        }
+
+        return __DIR__ . "/../../.env.testing";
     }
 
     /**

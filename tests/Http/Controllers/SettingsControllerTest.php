@@ -72,14 +72,14 @@ class SettingsControllerTest extends TestCase
      */
     public function testChangesNone(): void
     {
-        $originalEnvFile = file_get_contents( base_path( '.env' ) );
+        $originalEnvFile = file_get_contents( app()->environmentFilePath() );
 
         $this->submitSettings()
             ->assertRedirect()
             ->assertSessionHasNoErrors()
         ;
 
-        $after = file_get_contents( base_path( '.env' ) );
+        $after = file_get_contents( app()->environmentFilePath() );
         $this->assertEquals( $originalEnvFile, $after );
     }
 
@@ -105,7 +105,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('operator@ixp.local', $updatedEnv[ $this->getEnvVarForId('email') ] );
     }
 
@@ -128,7 +128,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('http://ixpcorp.local', $updatedEnv[ $this->getEnvVarForId('corporate_url') ] );
     }
 
@@ -151,7 +151,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('http://ixpcorp.local', $updatedEnv[ $this->getEnvVarForId('url') ] );
     }
 
@@ -174,7 +174,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('alerts@ixp.local', $updatedEnv[ $this->getEnvVarForId('alerts_recipient_address') ] );
     }
 
@@ -195,7 +195,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('support@ixp.local', $updatedEnv[ $this->getEnvVarForId('support_email') ] );
     }
 
@@ -216,7 +216,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('billing@ixp.local', $updatedEnv[ $this->getEnvVarForId('billing_email') ] );
     }
 
@@ -239,7 +239,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('BE', $updatedEnv[ $this->getEnvVarForId('location_country') ] );
     }
 
@@ -292,7 +292,7 @@ class SettingsControllerTest extends TestCase
             ->assertRedirect()
             ->assertSessionHasNoErrors();
 
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals($setting, $updatedEnv[ $this->getEnvVarForId('ixpm_2fa_enforce_for_users') ] );
     }
 
@@ -329,7 +329,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('http://app.ixp.local/redirect', $updatedEnv[ $this->getEnvVarForId('peeringdb_oauth_redirect') ] );
     }
 
@@ -350,7 +350,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals($setting, $updatedEnv[ $this->getEnvVarForId('default_graph_period') ] );
     }
 
@@ -381,7 +381,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('12', $updatedEnv[ $this->getEnvVarForId('rs_min_v4_subnet_size') ] );
     }
 
@@ -412,7 +412,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('12', $updatedEnv[ $this->getEnvVarForId('rs_min_v6_subnet_size') ] );
     }
 
@@ -441,7 +441,7 @@ class SettingsControllerTest extends TestCase
                 ->assertSessionHasNoErrors();
 
             // Find result in the .env file
-            $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+            $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
             $this->assertEquals( $valid, $updatedEnv[ $this->getEnvVarForId( $field ) ] );
         }
     }
@@ -462,7 +462,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals($setting, $updatedEnv[ $this->getEnvVarForId('irrdb_utility') ] );
     }
 
@@ -481,7 +481,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('bgpq3', $updatedEnv[ $this->getEnvVarForId('bgpq3_path') ] );
     }
 
@@ -500,7 +500,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('bgpq4', $updatedEnv[ $this->getEnvVarForId('bgpq4_path') ] );
     }
 
@@ -528,7 +528,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('15', $updatedEnv[ $this->getEnvVarForId('password_policy_minimum_length') ] );
     }
 
@@ -542,7 +542,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('8', $updatedEnv[ $this->getEnvVarForId('password_policy_minimum_length') ] );
     }
 
@@ -571,7 +571,7 @@ class SettingsControllerTest extends TestCase
             ->assertSessionHasNoErrors();
 
         // Find result in the .env file
-        $updatedEnv = Dotenv::parse(file_get_contents(base_path('.env')));
+        $updatedEnv = Dotenv::parse(file_get_contents(app()->environmentFilePath()));
         $this->assertEquals('8', $updatedEnv[ $this->getEnvVarForId('password_policy_minimum_length') ] );
     }
 
