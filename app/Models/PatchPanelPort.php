@@ -716,9 +716,7 @@ class PatchPanelPort extends Model
             $file->update( [ 'patch_panel_port_id' => $dest->id ] );
         }
 
-        if( !( $history = $this->archive() )  ) {
-            return false;
-        }
+        $history = $this->archive();
 
         // wipe source switch port as it is a unique constraint in the db
         $spid = $this->switch_port_id;
