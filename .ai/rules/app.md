@@ -10,3 +10,8 @@ This is critical infrastructure with legacy layers, moving gradually toward a st
 
 ## GPL licence header on PHP files
 Every PHP file starts with the IXP Manager GPL v2.0 copyright comment block (current year range). Copy it from a sibling file.
+
+## Strict types
+If used, the strict types declaration should be put under the GPL licence header.
+
+New files must use strict types. Old files should not be upgraded to strict types automatically, unless the file has test coverage over each of its entry-points.
