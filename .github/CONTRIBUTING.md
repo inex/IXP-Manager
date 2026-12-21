@@ -38,19 +38,38 @@ is critical infrastructure, so if you use AI tools you must have a clear history
 of PHP or other software development on your GitHub profile, or tell us about
 your experience in the pull request. You must also have reviewed and understood
 every change, and be able to stand over it. Please say which AI tools you used
-in your pull request. We will close pull requests that we believe don't meet
-these conditions without detailed review.
+in your pull request.
 
-If you're not a developer but have an idea, please open a
-[feature request](https://github.com/inex/IXP-Manager/issues/new?template=feature_request.md)
-instead; we'd love to hear it. See
+## Why We Close AI-Generated Pull Requests
+
+AI is a useful development tool, but it's only a tool and not a replacement for
+experienced developer skills. While AI tooling will get lots of things right,
+LLMs write code without the real-world context of how IXP Manager is used, and
+often miss bigger picture issues, particularly architectural considerations. In
+practice, this means that raw AI output needs a substantial degree of review,
+usually much more than code written by experienced developers. This takes actual
+developer time, and lots of it.
+
+So, if we believe a PR is predominantly AI-generated without experienced review,
+we're likely to close the pull request with little or no comment. It's not that
+we're not interested in the feature; it's because such contributions push the
+responsibility of both review and long-term maintenance onto the IXP Manager
+development team, and accepting them has a real cost. We want a product which is
+sustainable to develop and manage in the longer term.
+
+See
 [AI-Assisted Development](https://docs.ixpmanager.org/latest/dev/ai/#ai-assisted-contributions)
 for the full policy.
 
+## Not a Developer? Open a Feature Request
+
+If you're not a developer but have an idea, please open a
+[feature request](https://github.com/inex/IXP-Manager/issues/new?template=feature_request.md)
+instead; we'd love to hear it.
 
 ## Submitting Changes
 
-* Sign the [Contributor License Agreement](https://docs.ixpmanager.org/latest/dev/cla/) (`gpg --clearsign inex-cla.txt`) and email it to ''operations (at) inex (dot) ie''.
+* Sign the [Contributor License Agreement](https://docs.ixpmanager.org/latest/dev/cla/) (`gpg --clearsign inex-cla.txt`) and email it to `operations (at) inex (dot) ie`.
 * Push your changes to a topic branch in your fork of the repository.
 * Submit a pull request to the repository in the inex organisation.
 * Submit a parallel pull request [with new/updated documentation](https://docs.ixpmanager.org/latest/dev/docs/)
