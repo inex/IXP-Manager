@@ -55,6 +55,24 @@ interface LookingGlass
     public function router(): Router;
 
     /**
+     * Get the error from the last failed API call, if any.
+     *
+     * E.g. "HTTP 404: Invalid protocol". Null if the last API call succeeded.
+     *
+     * @return string|null
+     */
+    public function lastError(): ?string;
+
+    /**
+     * Get the HTTP status code of the last API call.
+     *
+     * Null if there was no HTTP response (e.g. connection failed).
+     *
+     * @return int|null
+     */
+    public function lastStatus(): ?int;
+
+    /**
      * Get BGP Summary information as JSON
      *
      * Response must use equivalent structure as Bird's Eye:
