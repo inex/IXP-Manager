@@ -26,7 +26,6 @@
         "erusev/parsedown": "^1.7",
         "intervention/image": "^4.0",
         "laravel/framework": "^13.0",
-        "laravel/horizon": "^5.7",
         "laravel/telescope": "^5.0",
         "laravel/tinker": "^3.0",
         "laravel/ui": "^4.0",
@@ -94,8 +93,7 @@
             "@php artisan ide-helper:generate",
             "@php artisan ide-helper:meta --filename=.phpstorm.meta.php/laravel.meta.php",
             "@php artisan ide-helper:models -RW",
-            "@php artisan telescope:publish",
-            "@php artisan horizon:install"
+            "@php artisan telescope:publish"
         ]
     },
     "config": {
