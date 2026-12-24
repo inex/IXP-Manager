@@ -217,6 +217,7 @@ return [
         IXP\Providers\EventServiceProvider::class,
         IXP\Providers\TelescopeServiceProvider::class,
         IXP\Providers\RouteServiceProvider::class,
+        IXP\Providers\ProvisioningRouteServiceProvider::class,
 
         IXP\Providers\GrapherServiceProvider::class,
         IXP\Providers\LookingGlassServiceProvider::class,
