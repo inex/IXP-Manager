@@ -34,7 +34,10 @@ use Facebook\WebDriver\Remote\{
     DesiredCapabilities,
     RemoteWebDriver,
 };
+use Dotenv\Dotenv;
+use Laravel\Dusk\OperatingSystem;
 use PHPUnit\Framework\Attributes\BeforeClass;
+use Tests\Trait\ServesApplication;
 
 /**
  * DuskTestCase
@@ -43,7 +46,7 @@ use PHPUnit\Framework\Attributes\BeforeClass;
  * truncates all tables after each test, and then re-seeding with the CiTestDataSeeder.
  *
  * DatabaseTruncation is used over RefreshDatabase as in these tests Laravel is run by
- * the artisan serve command and is not managed by the test suite directly. Hence we are
+ * the artisan serve command, in a separate process (see ServesApplication). Hence we are
  * not in a position to wrap calls in a database transaction.
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
@@ -70,6 +73,7 @@ abstract class DuskTestCase extends BaseTestCase
 
     use CreatesApplication;
     use DatabaseTruncation;
+    use ServesApplication;
 
     protected $seed = true;
     protected $seeder = CiTestDataSeeder::class;
@@ -82,15 +86,16 @@ abstract class DuskTestCase extends BaseTestCase
     #[BeforeClass]
     public static function prepare(): void
     {
-        // The browser talks to `artisan serve`, which reads .env, and Dusk tests truncate the database
-        // and rewrite .env. Only run when .env is a copy of .env.ci; otherwise skip, so a plain phpunit
-        // run never touches a developer's environment.
-        $envFile = __DIR__ . '/../.env';
-        $env     = is_readable( $envFile ) ? \Dotenv\Dotenv::parse( (string) file_get_contents( $envFile ) ) : [];
-
-        if( ( $env[ 'IXP_PHPUNIT_RUNNING' ] ?? '' ) !== 'true' ) {
-            static::markTestSkipped( 'Dusk tests need .env to be a copy of .env.ci. Back up your .env, then copy .env.ci to .env.' );
+        if( !self::isChromeDriverInstalled() ) {
+            static::markTestSkipped( 'Dusk tests need ChromeDriver. Install it with: php artisan dusk:chrome-driver --detect' );
         }
+
+        // The browser talks to a server which the tests start in the testing environment. Like all other
+        // tests, it uses .env.testing (which tests/bootstrap.php creates from .env.ci), never .env.
+        $envFile = dirname( __DIR__ ) . '/.env.testing';
+        $env     = Dotenv::parse( (string) file_get_contents( $envFile ) );
+
+        static::startApplicationServer( (string) $env[ 'APP_URL' ], $envFile );
 
         self::$leftDirtyDatabase = true;
 
@@ -119,5 +124,15 @@ abstract class DuskTestCase extends BaseTestCase
                 ChromeOptions::CAPABILITY, $options
             )
         );
+    }
+
+    /**
+     * Is the ChromeDriver binary for this machine in the place `artisan dusk:chrome-driver` installs it?
+     */
+    private static function isChromeDriverInstalled(): bool
+    {
+        $suffix = OperatingSystem::onWindows() ? '.exe' : '';
+
+        return is_file( dirname( __DIR__ ) . '/vendor/laravel/dusk/bin/chromedriver-' . OperatingSystem::id() . $suffix );
     }
 }

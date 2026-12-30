@@ -69,8 +69,8 @@ When you change code, update or add tests in the existing test class for that co
 
 Run tests with `./vendor/bin/phpunit` (`php artisan test` is not available), narrowing with a path or `--filter`. A developer's `.env` is never used or changed: `phpunit.xml` forces `APP_ENV=testing`, and `tests/bootstrap.php` recreates the gitignored `.env.testing` from `.env.ci` on every run. Tests wipe the `ixp_ci` database.
 
-- Dusk browser tests need `php artisan serve`, chromedriver and `.env` to be a copy of `.env.ci`, because the served app reads `.env`. Otherwise they are skipped. Never copy `.env.ci` over a developer's `.env` yourself: ask them to back theirs up and swap it. Dusk tests are run before releases.
-- Tests that need different settings use `Tests\Trait\ModifiesEnv`, which edits and then restores the active env file (`.env.testing`, or `.env` for Dusk).
+- Dusk browser tests only run when asked for: by path (`./vendor/bin/phpunit tests/Browser/VlanControllerTest.php`) or with `--testsuite 'Dusk / Browser Test Suite'`. They also use `.env.testing`, and start their own web server on port 8000 and ChromeDriver (install it with `php artisan dusk:chrome-driver --detect`), so nothing needs to be running first and port 8000 must be free. Never run them at the same time as other tests: they share the database and `.env.testing`. All Dusk tests are run before releases.
+- Tests that need different settings use `Tests\Trait\ModifiesEnv`, which edits and then restores `.env.testing`.
 - Static analysis: `./vendor/bin/psalm --use-baseline=psalm-baseline.xml`.
 - When a migration changes the schema, the CI fixture may need regenerating (see "Updating sample data" in `dev/ci.md`).
 - Task tests: the tests under `tests/Tasks` are critical and must pass.

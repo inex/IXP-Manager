@@ -76,7 +76,7 @@ class SettingsControllerTest extends DuskTestCase
             // Modify env to avoid the password validation rule, then save the new one for before/after etc
             $this->replaceEnvAttr("PASSWORD_POLICY_MINIMUM_LENGTH=8", 'PASSWORD_POLICY_MINIMUM_LENGTH=15');
             $this->awaitArtisanEnvReload();
-            $this->test_env = file_get_contents( __DIR__ . '/../../.env' );
+            $this->test_env = file_get_contents( $this->getEnvFileLocation() );
 
             $browser->visit( route( 'settings@index' ) )
                 ->assertSee( 'IXP Manager Settings' )
@@ -94,7 +94,7 @@ class SettingsControllerTest extends DuskTestCase
             
             // ensure a save with no changes yields no changes in the .env file
 
-            $this->assertEquals( trim($this->test_env), trim(file_get_contents( __DIR__ . '/../../.env' )));
+            $this->assertEquals( trim($this->test_env), trim(file_get_contents( $this->getEnvFileLocation() )));
             
             // change some values to check validation
             $browser->press( 'Route Servers' )
@@ -107,7 +107,7 @@ class SettingsControllerTest extends DuskTestCase
                 ->assertSee( 'The rs rpki rtr1 port must be an integer' );
             
             // ensure still no changes
-            $this->assertEquals( trim($this->test_env), trim(file_get_contents( __DIR__ . '/../../.env' )));
+            $this->assertEquals( trim($this->test_env), trim(file_get_contents( $this->getEnvFileLocation() )));
             
             // change some values to check validation
             $browser->press( 'Route Servers' )
@@ -118,7 +118,7 @@ class SettingsControllerTest extends DuskTestCase
             $browser->press( 'Save Changes' )
                 ->waitForText( 'Settings have been successfully updated' );
             
-            $nenv = file_get_contents( __DIR__ . '/../../.env' );
+            $nenv = file_get_contents( $this->getEnvFileLocation() );
             
             // now we have a change
             $this->assertNotEquals( $this->test_env, $nenv );
@@ -140,7 +140,7 @@ class SettingsControllerTest extends DuskTestCase
             $browser->press( 'Save Changes' )
                 ->waitForText( 'Settings have been successfully updated' );
 
-            $nenv = file_get_contents( __DIR__ . '/../../.env' );
+            $nenv = file_get_contents( $this->getEnvFileLocation() );
             $this->assertStringNotContainsString( 'IXP_RPKI_RTR1_PORT', $nenv );
 
             // the env var is empty, it'll go back to the configured default
@@ -160,7 +160,7 @@ class SettingsControllerTest extends DuskTestCase
             $browser->press( 'Save Changes' )
                 ->waitForText( 'Settings have been successfully updated' );
 
-            $nenv = file_get_contents( __DIR__ . '/../../.env' );
+            $nenv = file_get_contents( $this->getEnvFileLocation() );
             $this->assertStringContainsString( 'IXP_FE_FRONTEND_DISABLED_APP_PASSWORD=true', $nenv );
 
             $browser->check('app-passwords')
@@ -168,13 +168,13 @@ class SettingsControllerTest extends DuskTestCase
             $browser->press( 'Save Changes' )
                 ->waitForText( 'Settings have been successfully updated' );
 
-            $nenv = file_get_contents( __DIR__ . '/../../.env' );
+            $nenv = file_get_contents( $this->getEnvFileLocation() );
             $this->assertStringContainsString( 'IXP_FE_FRONTEND_DISABLED_APP_PASSWORD=false', $nenv );
 
             // Test not-writable warning, and that form submit is disabled
-            $originalMode = fileperms( __DIR__ . '/../../.env' ) & 0777;
+            $originalMode = fileperms( $this->getEnvFileLocation() ) & 0777;
 
-            chmod(__DIR__ . '/../../.env', $originalMode & ~0222); # remove readable bit from permissions
+            chmod($this->getEnvFileLocation(), $originalMode & ~0222); # remove readable bit from permissions
             sleep(1);
 
             $browser->visit( route( 'settings@index' ) )
@@ -182,7 +182,7 @@ class SettingsControllerTest extends DuskTestCase
 
             $this->assertEquals("true", $browser->element("#envForm #updateButton")->getAttribute("disabled"), "expect form to be disabled when .env is not writable");
 
-            chmod(__DIR__ . '/../../.env', $originalMode); # restore original permissions, whatever they were
+            chmod($this->getEnvFileLocation(), $originalMode); # restore original permissions, whatever they were
 
             $browser->visit( route( 'settings@index' ) )
                 ->assertDontSee( 'Server has no write permissions for .env file. Changes disabled.' );
