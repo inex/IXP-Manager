@@ -128,7 +128,7 @@
                         <td id="<?= $t->ee( $router->handle, "attr" ) ?>-last-reboot"></td>
                     </tr>
                 <?php endforeach;?>
-            <tbody>
+            </tbody>
         </table>
     <?php endif; ?>
 <?php $this->append() ?>

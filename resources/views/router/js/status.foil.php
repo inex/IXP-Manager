@@ -3,7 +3,7 @@
     const lgEnabled = <?= $t->lgEnabled ? 'true' : 'false' ?>;
 
     let table = $('#router-list').on( 'init.dt', function () {
-        let handles   = [ "<?= implode( '", "', $t->routersWithApi ) ?>" ];
+        let handles   = <?= \Illuminate\Support\Js::encode( $t->routersWithApi ) ?>;
         let versions  = { 'bird': {} };
 
         $('#fetched-total').text( handles.length );
@@ -20,7 +20,6 @@
                 "timeout": 60000
             })
                 .done(function (data) {
-                    console.log(data);
                     $('#' + handle + '-version').text( data.status.version );
                     $('#' + handle + '-api-version').text( data.api.version );
                     $('#' + handle + '-last-updated').text( moment( data.status.last_reconfig ).format( "YYYY-MM-DD HH:mm:ss" ) );
@@ -85,7 +84,7 @@
                         let vdiv = $("#daemon-stats");
 
                         for( let v in versions.bird ) {
-                            vdiv.append( `<span class="badge badge-secondary">${v}:&nbsp;&nbsp;${versions.bird[v]}</span>&nbsp;&nbsp;` );
+                            vdiv.append( $( '<span class="badge badge-secondary">' ).text( `${v}:\u00a0\u00a0${versions.bird[v]}` ), '&nbsp;&nbsp;' );
                         }
 
                         vdiv.show();

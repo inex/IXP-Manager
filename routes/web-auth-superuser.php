@@ -139,7 +139,6 @@ Route::group( [ 'prefix' => 'admin/router' ], function() {
     Route::get(     'create',           'RouterController@create'   )->name( 'router@create' );
     Route::get(     'edit/{router}',    'RouterController@edit'     )->name( 'router@edit'   );
     Route::get(     'view/{router}',    'RouterController@view'     )->name( 'router@view'   );
-    Route::get(     'gen-config/{id}',  'RouterController@genConfig');
     Route::delete(  'delete/{router}',  'RouterController@delete'   )->name( 'router@delete'  );
     Route::post(    'pause/{router}',   'RouterController@pause'    )->name( 'router@pause'   );
     Route::post(    'resume/{router}',  'RouterController@resume'   )->name( 'router@resume'  );
