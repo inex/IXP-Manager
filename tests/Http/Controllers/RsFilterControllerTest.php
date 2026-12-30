@@ -26,6 +26,7 @@ namespace Tests\Http\Controllers;
 
 use IXP\Models\RouteServerFilter;
 use IXP\Models\User;
+use IXP\Models\VlanInterface;
 use IXP\Policies\CustomerPolicy;
 use IXP\Policies\RouteServerFilterPolicy;
 use Tests\Policies\RouteServerFilterPolicyTest;
@@ -290,5 +291,81 @@ class RsFilterControllerTest extends TestCase
             ->assertSee( "This action is unauthorized" );
 
         $rsf->delete();
+    }
+
+    /**
+     * "All" has to be chosen: it is not the same as saying nothing.
+     */
+    public function testNeverAppliesToMoreThanWasChosen(): void
+    {
+        $this->actingAs( $user = $this->getCustAdminUser() );
+        $rsf  = $this->createFilter( $user->custid );
+        $was  = $rsf->getAttributes();
+        $form = [ 'custid' => $user->custid, 'peer_id' => '3', 'vlan_id' => '0', 'protocol' => '4', 'action_advertise' => 'NO_ADVERTISE', 'action_receive' => 'AS_IS',
+            'advertised_prefix' => '192.0.2.0/24', 'received_prefix' => '198.51.100.0/24' ];
+
+        foreach( [ 'peer_id', 'vlan_id', 'advertised_prefix', 'received_prefix' ] as $field ) {
+            foreach( [ array_diff_key( $form, [ $field => true ] ), [ ...$form, $field => '' ] ] as $incomplete ) {
+                $this->post( route( 'rs-filter@store' ), $incomplete )->assertSessionHasErrors( $field );
+                $this->put( route( 'rs-filter@update', $rsf ), $incomplete )->assertSessionHasErrors( $field );
+            }
+        }
+
+        // and doesn't choose it for them when the form is shown again
+        foreach( [ route( 'rs-filter@create', $user->custid ), route( 'rs-filter@edit', $rsf ) ] as $url ) {
+            $this->from( $url )->put( route( 'rs-filter@update', $rsf ), [ ...$form, 'peer_id' => '', 'vlan_id' => '' ] )->assertRedirect( $url );
+            $page = $this->get( $url )->assertOk()->getContent();
+            foreach( [ 'Peer', 'Lan' ] as $name ) {
+                $this->assertMatchesRegularExpression( '/<option value="" disabled="disabled" selected="selected">Choose a ' . $name . '</', $page );
+            }
+        }
+
+        $this->assertSame( $was, $rsf->refresh()->getAttributes() );
+        $this->assertSame( 1, RouteServerFilter::whereCustomerId( $user->custid )->count() );
+    }
+
+    /**
+     * A prefix is only of one protocol, and those received depend on the peer. The form disables what doesn't apply, so it isn't sent.
+     */
+    public function testPrefixesThatDoNotApplyAreRemoved(): void
+    {
+        $this->actingAs( $user = $this->getCustAdminUser() );
+        $form = [ 'vlan_id' => '0', 'action_advertise' => 'NO_ADVERTISE', 'action_receive' => 'AS_IS' ];
+
+        $rsf = $this->createFilter( $user->custid );
+        $this->put( route( 'rs-filter@update', $rsf ), [ ...$form, 'peer_id' => '3', 'protocol' => '' ] )->assertSessionHasNoErrors();
+        $rsf->refresh();
+        $this->assertSame( [ null, null, null ], [ $rsf->protocol, $rsf->advertised_prefix, $rsf->received_prefix ] );
+        $rsf->delete();
+
+        $rsf = $this->createFilter( $user->custid );
+        $this->put( route( 'rs-filter@update', $rsf ), [ ...$form, 'peer_id' => '0', 'protocol' => '4', 'advertised_prefix' => '192.0.2.0/24' ] )->assertSessionHasNoErrors();
+        $rsf->refresh();
+        $this->assertSame( [ null, '192.0.2.0/24', null ], [ $rsf->peer_id, $rsf->advertised_prefix, $rsf->received_prefix ] );
+    }
+
+    /**
+     * A peer may have left the route servers, or the LAN, since the filter was made.
+     */
+    public function testEditShowsAPeerAndLanThatAreNoLongerAvailable(): void
+    {
+        $this->actingAs( $user = $this->getCustAdminUser() );
+        $rsf = $this->createFilter( $user->custid );
+        VlanInterface::whereHas( 'virtualInterface', fn( $q ) => $q->where( 'custid', 3 ) )->update( [ 'rsclient' => false ] );
+        VlanInterface::where( 'vlanid', 1 )->update( [ 'rsclient' => false ] );
+        $rsf->update( [ 'vlan_id' => 1 ] );
+
+        $page = $this->get( route( 'rs-filter@edit', $rsf ) )->assertOk()->getContent();
+        $this->assertMatchesRegularExpression( '/<option value="3" selected="selected">PCH DNS</', $page );
+        $this->assertMatchesRegularExpression( '/<option value="1" selected="selected">Peering LAN 1</', $page );
+    }
+
+    private function createFilter( int $customer ): RouteServerFilter
+    {
+        $rsf = RouteServerFilter::make( [ 'peer_id' => 3, 'protocol' => 4, 'advertised_prefix' => '192.0.2.0/24', 'received_prefix' => '198.51.100.0/24',
+            'action_advertise' => 'NO_ADVERTISE', 'action_receive' => 'AS_IS', 'enabled' => true, 'order_by' => 1, 'live' => '' ] );
+        $rsf->customer_id = $customer;
+        $rsf->save();
+        return $rsf->refresh();
     }
 }
