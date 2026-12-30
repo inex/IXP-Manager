@@ -312,7 +312,7 @@ class PortController extends Controller
 
         $ppp->update([
             'customer_id'           => $r->customer_id,
-            'notes'                 => clean( $r->notes ),
+            'notes'                 => (string)$r->notes,
             'assigned_at'           => $assigned_at,
             'connected_at'          => $connected_at,
             'cease_requested_at'    => $cease_requested_at,
@@ -321,10 +321,10 @@ class PortController extends Controller
             'chargeable'            => $r->chargeable,
             'colo_circuit_ref'      => $r->colo_circuit_ref,
             'ticket_ref'            => $r->ticket_ref,
-            'private_notes'         => clean( $r->private_notes ),
+            'private_notes'         => (string)$r->private_notes,
             'owned_by'              => $r->owned_by,
             'loa_code'              => $loa_code,
-            'description'           => clean( $r->description ),
+            'description'           => (string)$r->description,
             'colo_billing_ref'      => $r->colo_billing_ref,
         ]);
 
@@ -410,8 +410,8 @@ class PortController extends Controller
     {
         $ppp->update(
             [
-                'notes'         => clean( $r->notes ),
-                'private_notes' => clean( $r->private_notes ),
+                'notes'         => (string)$r->notes,
+                'private_notes' => (string)$r->private_notes,
             ]
         );
 
@@ -422,7 +422,7 @@ class PortController extends Controller
         }
 
         if( $r->colo_circuit_ref ) {
-            $ppp->update( [ 'colo_circuit_ref' =>  clean( $r->colo_circuit_ref ) ] );
+            $ppp->update( [ 'colo_circuit_ref' => $r->colo_circuit_ref ] );
         }
 
         return response()->json( [ 'success' => true ] );

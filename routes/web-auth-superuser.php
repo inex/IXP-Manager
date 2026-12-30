@@ -102,7 +102,7 @@ Route::group( [ 'namespace' => 'PatchPanel\Port', 'prefix' => 'admin/patch-panel
     Route::get(     'edit/{ppp}',                       'PortController@edit'                   )->name('patch-panel-port@edit'                     );
     Route::get(     'edit/{ppp}/allocate',              'PortController@editAllocate'           )->name('patch-panel-port@edit-allocate'            );
     Route::get(     'edit/{ppp}/prewired',              'PortController@editPrewired'           )->name('patch-panel-port@edit-prewired'            );
-    Route::get(     'change-status/{ppp}/{status}',     'PortController@changeStatus'           )->name('patch-panel-port@change-status'            );
+    Route::post(    'change-status/{ppp}/{status}',     'PortController@changeStatus'           )->name('patch-panel-port@change-status'            );
     Route::get(     'move-form/{ppp}',                  'DangerActionsController@moveForm'      )->name('patch-panel-port@move-form'                );
     Route::put(     'move/{ppp}',                       'DangerActionsController@move'          )->name('patch-panel-port@move'                     );
     Route::put(     'split/{ppp}',                      'DangerActionsController@split'         )->name('patch-panel-port@split'                    );

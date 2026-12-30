@@ -52,6 +52,11 @@
         popup( $( this ).attr( 'data-object-id' ), 'set-ceased', $( this ).attr( 'href' ), false );
     });
 
+    $( '.btn-change-status' ).click( function(e){
+        e.preventDefault();
+        changeStatus( $( this ).attr( 'href' ) );
+    });
+
     $( '.btn-upload-file' ).click( function(e){
         e.preventDefault();
         uploadPopup( $( this ).attr( 'href' ) );
@@ -128,7 +133,7 @@
                     }
                 },
                 submit: {
-                    label: 'Delete',
+                    label: 'Split',
                     className: 'btn-danger',
                     callback: function () {
                         $('#form-delete').submit();
@@ -140,6 +145,23 @@
 
     //////////////////////////////////////////////////////////////////////////////////////
     // functions:
+
+    /**
+     * Change the state of a patch panel port. This must be a POST request with a CSRF token, not a link.
+     */
+    function changeStatus( url ) {
+        $( '<form>', {
+            method: 'POST',
+            action: url
+        })
+            .append( $( '<input>', {
+                type: 'hidden',
+                name: '_token',
+                value: '<?= csrf_token() ?>'
+            }) )
+            .appendTo( 'body' )
+            .submit();
+    }
 
     /**
      * Adds a prefix when a user goes to add/edit notes (typically name and date).
@@ -207,7 +229,7 @@
         }
 
         if( action === 'set-connected' ) {
-            $('#notes-modal-body-colo-ref' ).val( ppp.coloRef );
+            $('#notes-modal-body-colo-ref' ).val( ppp.colo_circuit_ref );
             note_modal_body_div_colo_ref.addClass( 'd-flex' ).show();
         }
 
@@ -315,7 +337,11 @@
             type: 'POST'
         })
             .done( function( data ) {
-                document.location.href = url;
+                if( action === 'edit-notes' ) {
+                    document.location.href = url;
+                } else {
+                    changeStatus( url );
+                }
             })
             .fail( function(){
                 alert( 'Could not update notes. API / AJAX / network error' );

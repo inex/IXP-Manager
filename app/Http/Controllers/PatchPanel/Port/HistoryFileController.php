@@ -97,7 +97,7 @@ class HistoryFileController extends Controller
         $ppp = $file->patchPanelPortHistory->patchPanelPort;
         Log::notice( sprintf( "History file [%d|%s] deleted by %s for the patch panel port [%d|%s] history %d", $file->id, $file->name, $r->user()->username, $ppp->id, $ppp->name(), $file->patchPanelPortHistory->id ) );
 
-        return redirect( route( 'patch-panel-port@view', [ 'ppp' => $file->patchPanelPortHistory->patch_panel_port_id ] ) . '#ppp-' . $file->patch_panel_port_history_id );
+        return redirect( route( 'patch-panel-port@view', [ 'ppp' => $file->patchPanelPortHistory->patch_panel_port_id ] ) . '#ppp-history-' . $file->patch_panel_port_history_id );
     }
 
     /**

@@ -28,11 +28,14 @@ use Illuminate\Support\Carbon;
 use IXP\Models\Cabinet;
 use IXP\Models\PatchPanel;
 use IXP\Models\PatchPanelPort;
+use IXP\Models\PatchPanelPortHistory;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
+use Tests\Trait\CreatesPatchPanels;
 
 class PatchPanelControllerTest extends DuskTestCase
 {
+    use CreatesPatchPanels;
 
     /**
      * Test Patch Panel create/list/edit, and that patch panel cannot be deactivated when a port is in use
@@ -198,5 +201,173 @@ class PatchPanelControllerTest extends DuskTestCase
                 ->assertDontSee( "[Inactive]" )
             ;
         } );
+    }
+
+    /**
+     * Test that the location notes are saved as entered when adding and editing, and not changed by saving again
+     *
+     * @throws \Throwable
+     */
+    public function testLocationNotes(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $notes = "Row A & B, \"left\" of <rack 2>\n> it's *here*";
+
+            $browser->visit( route( 'patch-panel@create' ) )
+                ->type( 'colo_reference', 'COLO-1' )
+                ->type( 'name', 'PP Notes' )
+                ->select( 'cabinet_id', 1 )
+                ->select( 'mounted_at', PatchPanel::MOUNTED_AT_FRONT )
+                ->type( 'u_position', '2' )
+                ->select( 'cable_type', PatchPanel::CABLE_TYPE_SMF )
+                ->select( 'connector_type', PatchPanel::CONNECTOR_TYPE_LC )
+                ->type( 'numberOfPorts', '4' )
+                ->type( 'port_prefix', 'F' )
+                ->press( 'Today' )
+                ->type( 'location_notes', $notes )
+                ->press( 'Create' )
+                ->waitForText( 'Patch Panel Port - PP Notes' );
+
+            $pp = PatchPanel::whereName( 'PP Notes' )->sole();
+            $this->assertSame( $notes, str_replace( "\r\n", "\n", $pp->location_notes ) );
+            $saved = $pp->getAttributes();
+
+            $browser->visit( route( 'patch-panel@edit', $pp ) )
+                ->assertInputValue( 'location_notes', $notes )
+                ->press( 'Save Changes' )
+                ->waitForText( 'Patch Panel Port - PP Notes' );
+            $this->assertSame(
+                array_diff_key( $saved, [ 'updated_at' => true ] ),
+                array_diff_key( $pp->refresh()->getAttributes(), [ 'updated_at' => true ] )
+            );
+
+            $browser->visit( route( 'patch-panel@edit', $pp ) )
+                ->clear( 'location_notes' )
+                ->press( 'Save Changes' )
+                ->waitForText( 'Patch Panel Port - PP Notes' );
+            $this->assertSame( '', $pp->refresh()->location_notes );
+        } );
+    }
+
+    /**
+     * Test the actions that change all of a patch panel's unused ports at once
+     *
+     * @throws \Throwable
+     */
+    public function testChangeUnusedPorts(): void
+    {
+        $pp = $this->createPatchPanel( 5 );
+        $this->port( $pp, 5 )->update( [ 'state' => PatchPanelPort::STATE_CONNECTED, 'customer_id' => 5 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $pp ): void {
+            $states = fn(): array => $pp->patchPanelPorts()->orderBy( 'number' )->pluck( 'state' )->all();
+
+            $this->chooseUnusedPortsAction( $browser, 'Set duplex', 'Duplex' );
+            $browser->waitForText( '2 unused port pair(s) set as duplex.' );
+            $this->assertSame( $this->port( $pp, 1 )->id, $this->port( $pp, 2 )->duplex_master_id );
+            $this->assertSame( $this->port( $pp, 3 )->id, $this->port( $pp, 4 )->duplex_master_id );
+
+            $this->chooseUnusedPortsAction( $browser, 'Set duplex', 'Simplex' );
+            $browser->waitForText( '2 unused port pair(s) set as simplex.' );
+            $this->assertSame( 0, $pp->patchPanelPorts()->whereNotNull( 'duplex_master_id' )->count() );
+
+            // port 5 is in use, so must never change
+            $this->chooseUnusedPortsAction( $browser, 'Set status', 'Reserved' );
+            $browser->waitForText( '4 unused port(s) set to Reserved.' );
+            $this->assertSame( [ ...array_fill( 0, 4, PatchPanelPort::STATE_RESERVED ), PatchPanelPort::STATE_CONNECTED ], $states() );
+
+            $this->port( $pp, 1 )->update( [ 'state' => PatchPanelPort::STATE_AVAILABLE ] );
+            $this->chooseUnusedPortsAction( $browser, 'Set unreserved ports', 'Other' );
+            $browser->waitForText( '1 unused unreserved port(s) set to Other.' );
+            $this->assertSame( [ PatchPanelPort::STATE_OTHER, ...array_fill( 0, 3, PatchPanelPort::STATE_RESERVED ), PatchPanelPort::STATE_CONNECTED ], $states() );
+
+            $this->chooseUnusedPortsAction( $browser, 'Set reserved ports', 'Available' );
+            $browser->waitForText( '3 unused reserved port(s) set to Available.' );
+            $this->assertSame( [ PatchPanelPort::STATE_OTHER, ...array_fill( 0, 3, PatchPanelPort::STATE_AVAILABLE ), PatchPanelPort::STATE_CONNECTED ], $states() );
+        } );
+    }
+
+    /**
+     * Test deactivating, reactivating and expunging a patch panel from the list
+     *
+     * @throws \Throwable
+     */
+    public function testDeactivateAndExpunge(): void
+    {
+        $pp   = $this->createPatchPanel();
+        $port = $this->port( $pp, 1 );
+        $port->update( [ 'state' => PatchPanelPort::STATE_CONNECTED, 'customer_id' => 5 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $pp, $port ): void {
+            // refused while a port is in use
+            $this->changeActiveStatus( $browser, 'patch-panel@list', "#list-deactivate-{$pp->id}", 'Deactivate' );
+            $browser->waitForText( 'To make a patch panel inactive, all ports must be available for use.' );
+            $this->assertTrue( (bool) $pp->refresh()->active );
+
+            // cease the port, which leaves it with a history
+            $port->archive();
+            $port->reset();
+
+            $this->changeActiveStatus( $browser, 'patch-panel@list', "#list-deactivate-{$pp->id}", 'Deactivate' );
+            $browser->waitForText( 'The patch panel has been marked as inactive' );
+            $this->assertFalse( (bool) $pp->refresh()->active );
+
+            $this->changeActiveStatus( $browser, 'patch-panel@list-inactive', "#list-reactivate-{$pp->id}", 'Reactivate' );
+            $browser->waitForText( 'The patch panel has been marked as active' );
+            $this->assertTrue( (bool) $pp->refresh()->active );
+
+            // only inactive patch panels can be expunged
+            $browser->visit( route( 'patch-panel@expunge', $pp ) )
+                ->assertSee( "{$pp->name} is active and cannot be expunged." );
+            $pp->update( [ 'active' => false ] );
+
+            $browser->visit( route( 'patch-panel@list-inactive' ) )
+                ->waitFor( '#patch-panel-list' );
+            $this->openActionMenu( $browser );
+            $browser->click( "#list-expunge-{$pp->id}" )
+                ->waitForText( 'The patch panel you are going to delete has:' )
+                ->assertSee( '6 ports.' )
+                ->assertSee( '1 historical records.' )
+                ->press( 'Expunge' )
+                ->waitForText( 'The patch panel has been expunged.' );
+
+            $this->assertModelMissing( $pp );
+            $this->assertDatabaseEmpty( PatchPanelPort::class );
+            $this->assertDatabaseEmpty( PatchPanelPortHistory::class );
+        } );
+    }
+
+    /**
+     * Open the Action menu of the only patch panel in the list
+     */
+    private function openActionMenu( Browser $browser ): void
+    {
+        $browser->click( '#patch-panel-list tbody .dropdown-toggle' )
+            ->waitFor( '#patch-panel-list .dropdown-menu.show' );
+    }
+
+    /**
+     * Choose Action > Change unused ports > $submenu > $action in the list of patch panels
+     */
+    private function chooseUnusedPortsAction( Browser $browser, string $submenu, string $action ): void
+    {
+        $browser->visit( route( 'patch-panel@list' ) )
+            ->waitFor( '#patch-panel-list' );
+        $this->openActionMenu( $browser );
+
+        $browser->clickAtXPath( "//a[normalize-space()='Change unused ports']" )
+            ->clickAtXPath( "//a[normalize-space()='{$submenu}']" )
+            ->clickAtXPath( "//a[normalize-space()='{$submenu}']/following-sibling::ul/a[normalize-space()='{$action}']" );
+    }
+
+    private function changeActiveStatus( Browser $browser, string $listRoute, string $menuItem, string $button ): void
+    {
+        $browser->visit( route( $listRoute ) )
+            ->waitFor( '#patch-panel-list' );
+        $this->openActionMenu( $browser );
+
+        $browser->click( $menuItem );
+        $this->waitForModal( $browser, '.bootbox' );
+        $browser->press( $button );
     }
 }

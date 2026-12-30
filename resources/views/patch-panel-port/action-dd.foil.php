@@ -31,21 +31,21 @@
 
             <?php if( $ppp->state === PatchPanelPort::STATE_PREWIRED ): ?>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
+                <a class="dropdown-item btn-change-status" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
                     Unset Prewired
                 </a>
             <?php endif; ?>
 
             <?php if( $ppp->state === PatchPanelPort::STATE_AVAILABLE ): ?>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) ?>">
+                <a class="dropdown-item btn-change-status" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) ?>">
                     Mark as Reserved
                 </a>
             <?php endif; ?>
 
             <?php if( $ppp->state === PatchPanelPort::STATE_RESERVED ): ?>
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
+                <a class="dropdown-item btn-change-status" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
                     Unreserve
                 </a>
             <?php endif; ?>
