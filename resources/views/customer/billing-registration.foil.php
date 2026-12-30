@@ -143,7 +143,7 @@
 
                     </div>
 
-                    <?php if( !( $t->resellerMode() && $t->c->reseller ) ): ?>
+                    <?php if( $t->isBilledByIXP( $t->c ) ): ?>
                         <div class="col-lg-6 col-md-12 full-member-details">
                             <h3>Billing Details</h3>
                             <hr class="tw:mb-6">

@@ -335,7 +335,7 @@ class CustomerController extends Controller
         $crd = $cust->companyRegisteredDetail;
 
         $dataBillingDetail = [];
-        if( !( $cust->reseller && $this->resellerMode() ) ){
+        if( !$cust->isBilledByReseller() ){
             $dataBillingDetail = [
                 'billingContactName'        => $r->old( 'billingContactName',     $cbd->billingContactName ),
                 'billingFrequency'          => $r->old( 'billingFrequency',       $cbd->billingFrequency ),
@@ -404,7 +404,7 @@ class CustomerController extends Controller
 
         $crd->update( $r->all() );
 
-        if( !( $cust->reseller && $this->resellerMode() ) ) {
+        if( !$cust->isBilledByReseller() ) {
             // resolve name clash before saving
             $cbd->update( array_merge( $r->all(), [ 'notes' => $r->billingNotes ] ) );
         }

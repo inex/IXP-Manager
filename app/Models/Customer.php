@@ -722,6 +722,14 @@ class Customer extends Model
     }
 
     /**
+     * Is the customer billed by its reseller, rather than by the IXP?
+     */
+    public function isBilledByReseller(): bool
+    {
+        return config( 'ixp.reseller.enabled' ) && config( 'ixp.reseller.no_billing' ) && $this->reseller !== null;
+    }
+
+    /**
      * Returns true if the customer has left
      *
      * @return bool
