@@ -24,8 +24,9 @@ declare(strict_types=1);
 
 namespace Tests\DocstoreCustomer\Controllers;
 
-use IXP\Models\{Customer, DocstoreCustomerDirectory};
+use IXP\Models\{Customer, DocstoreCustomerDirectory, DocstoreCustomerFile, User};
 
+use Storage;
 use Tests\TestCase;
 
 /**
@@ -49,6 +50,15 @@ class DirectoryControllerTest extends TestCase
         'folderDescription2'    => 'This is the folder 3-1',
         'parentDirId2'          => 1,
     ];
+
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // temporary storage, not the installation's own
+        Storage::fake( 'docstore_customers' );
+    }
 
     private function insertDocstoreCustomerDirectoryFixture1(): DocstoreCustomerDirectory
     {
@@ -530,5 +540,27 @@ class DirectoryControllerTest extends TestCase
             ->delete( route( 'docstore-c-dir@delete-for-customer', [ 'cust' => $cust ] ) )
             ->assertRedirectToRoute( 'docstore-c-dir@customers' );
         $this->assertDatabaseMissing( 'docstore_customer_directories', [ 'name' => $dir->name,     'description' => $dir->description,     'parent_dir_id' => $dir->parent_dir_id, ] );
+    }
+
+    /**
+     * The directories one class of user can see are remembered, and must follow changes to the files in them, and
+     * not include what another class can see.
+     */
+    public function testHierarchyIsSeparateForEachUserClassAndFollowsChangesToFiles(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+        $cust = Customer::findOrFail( 5 );
+        $ids  = fn( int $priv ): array => array_column( DocstoreCustomerDirectory::getHierarchyForCustomerAndUserClass( $cust, $priv, false )[ '' ] ?? [], 'id' );
+
+        $this->assertSame( [ 1, 3 ], $ids( User::AUTH_SUPERUSER ) );
+        $this->assertSame( [], $ids( User::AUTH_CUSTUSER ) );
+
+        $file = DocstoreCustomerFile::findOrFail( 1 );
+        $file->update( [ 'min_privs' => User::AUTH_CUSTUSER ] );
+        $this->assertSame( [ 1 ], $ids( User::AUTH_CUSTUSER ) );
+
+        $file->delete();
+        $this->assertSame( [], $ids( User::AUTH_CUSTUSER ) );
+        $this->assertSame( [ 1, 3 ], $ids( User::AUTH_SUPERUSER ) );
     }
 }

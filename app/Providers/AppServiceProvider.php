@@ -28,10 +28,14 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use IXP\Models\{
     DocstoreCustomerDirectory,
-    DocstoreDirectory
+    DocstoreCustomerFile,
+    DocstoreDirectory,
+    DocstoreFile
 };
 use IXP\Observers\DocstoreCustomerDirectoryObserver;
+use IXP\Observers\DocstoreCustomerFileObserver;
 use IXP\Observers\DocstoreDirectoryObserver;
+use IXP\Observers\DocstoreFileObserver;
 use IXP\Utils\Former\Framework\TwitterBootstrap4;
 
 /**
@@ -68,6 +72,9 @@ class AppServiceProvider extends ServiceProvider
         DocstoreDirectory::observe( DocstoreDirectoryObserver::class );
         // observer for docstore customer directory
         DocstoreCustomerDirectory::observe( DocstoreCustomerDirectoryObserver::class );
+        // observers for the files in them
+        DocstoreFile::observe( DocstoreFileObserver::class );
+        DocstoreCustomerFile::observe( DocstoreCustomerFileObserver::class );
 
         Paginator::useBootstrap();
     }

@@ -198,6 +198,8 @@ class DocstoreDirectory extends Model
      */
     public static function getHierarchyForUserClass( int $priv = User::AUTH_SUPERUSER )
     {
+        self::$dirs = []; // may still have those of another user class
+
         return Cache::remember( self::CACHE_KEY_FOR_USER_CLASS_HIERARCHY . $priv, 86400, function() use ( $priv ) {
             self::where('parent_dir_id', null )->orderBy('name' )->get()->each( function( $sd ) use ( $priv ) {
                 if( self::recurseForHierarchyForUserClass( $sd, $priv ) ) {
@@ -208,10 +210,8 @@ class DocstoreDirectory extends Model
             if( self::$dirs === [] ) {
                 // nothing for this user class in subdirectories. Should they see the document store at all?
                 // Yes, they should, if it itself contains files they should be able to see:
-                $rootDirVisible = self::where('parent_dir_id', null )
-                    ->whereHas( 'files', function( Builder $query ) use ( $priv ) {
-                        $query->where( 'min_privs', '<=', $priv );
-                    } )->get()->isNotEmpty();
+                $rootDirVisible = DocstoreFile::where( 'docstore_directory_id', null )
+                    ->where( 'min_privs', '<=', $priv )->exists();
 
                 if( $rootDirVisible ) {
                     self::$dirs[]  = [ 'id' => null, 'name' => 'Root Directory' ];
@@ -255,6 +255,22 @@ class DocstoreDirectory extends Model
                 $query->where( 'min_privs', '<=', $priv );
             } )
             ->get()->isNotEmpty();
+    }
+
+    /**
+     * Is this directory the given one, or anywhere inside it?
+     */
+    public function isWithin( self $dir ): bool
+    {
+        $seen = [];
+        for( $d = $this; $d && !in_array( $d->id, $seen, true ); $d = $d->parentDirectory ) {
+            if( $d->id === $dir->id ) {
+                return true;
+            }
+            $seen[] = $d->id;
+        }
+
+        return false;
     }
 
     /**

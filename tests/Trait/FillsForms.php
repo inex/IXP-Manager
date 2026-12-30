@@ -124,7 +124,7 @@ trait FillsForms
 
     private function elementType( Browser $browser, string $name ): string
     {
-        $type = $browser->script( "const e = document.querySelector( '[name=\"{$name}\"]:not( [type=\"hidden\"] )' );"
+        $type = $browser->script( "const e = document.querySelector( ':is( input, select, textarea )[name=\"{$name}\"]:not( [type=\"hidden\"] )' );"
             . "return e && ( e.tagName === 'INPUT' ? e.type : e.tagName.toLowerCase() );" )[ 0 ];
 
         return $type ?? throw new InvalidArgumentException( "There is no form element named {$name} on this page" );
@@ -132,6 +132,6 @@ trait FillsForms
 
     private function elementProperty( Browser $browser, string $name, string $property ): mixed
     {
-        return $browser->script( "return document.querySelector( '[name=\"{$name}\"]:not( [type=\"hidden\"] )' ).{$property};" )[ 0 ];
+        return $browser->script( "return document.querySelector( ':is( input, select, textarea )[name=\"{$name}\"]:not( [type=\"hidden\"] )' ).{$property};" )[ 0 ];
     }
 }

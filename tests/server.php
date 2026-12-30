@@ -23,6 +23,9 @@
 
 declare(strict_types=1);
 
+use Illuminate\Foundation\Bootstrap\RegisterProviders;
+use Tests\TestingStorageServiceProvider;
+
 /*
  * Router script for the web server the Dusk tests run (see Tests\Trait\ServesApplication).
  *
@@ -31,5 +34,10 @@ declare(strict_types=1);
  * still needed. Ignore the header, so that the tests notice a form or AJAX request that has lost its token.
  */
 unset( $_SERVER[ 'HTTP_SEC_FETCH_SITE' ] );
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+// keep uploaded documents out of the installation's real storage
+RegisterProviders::merge( [ TestingStorageServiceProvider::class ] );
 
 return require __DIR__ . '/../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php';
