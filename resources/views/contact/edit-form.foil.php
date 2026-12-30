@@ -15,8 +15,9 @@
         ?>
         <?php
             $checkedRoles = [];
-            if( old( 'roles' ) !== null ) {
-                $checkedRoles = array_values( old( 'roles' ) );
+            if( old() ) {
+                // none are submitted if they were all unticked
+                $checkedRoles = array_values( old( 'roles' ) ?? [] );
             } else {
                 $checkedRoles = array_keys( $t->data[ 'params' ][ 'groupsForContact' ] );
             }
@@ -167,7 +168,7 @@
                         $cancel_url = route('contact@list' );
                 } else {
                     $custid = null;
-                    if( isset( $t->data[ 'params'][ 'object'] ) && $t->data[ 'params'][ 'object'] instanceof \IXP\Models\ContactGroup ) {
+                    if( isset( $t->data[ 'params'][ 'object'] ) && $t->data[ 'params'][ 'object'] instanceof \IXP\Models\Contact ) {
                         $custid = $t->data[ 'params'][ 'object']->custid;
                     } else if( session()->get( 'contact_post_store_redirect_cid', null ) !== null ) {
                         $custid = session()->get( 'contact_post_store_redirect_cid' );

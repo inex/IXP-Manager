@@ -24,6 +24,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Bootstrap\RegisterProviders;
+use Tests\TestingConfigServiceProvider;
 use Tests\TestingStorageServiceProvider;
 
 /*
@@ -37,7 +38,7 @@ unset( $_SERVER[ 'HTTP_SEC_FETCH_SITE' ] );
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-// keep uploaded documents out of the installation's real storage
-RegisterProviders::merge( [ TestingStorageServiceProvider::class ] );
+// keep uploaded documents out of the installation's real storage, and use the configuration a test asks for
+RegisterProviders::merge( [ TestingStorageServiceProvider::class, TestingConfigServiceProvider::class ] );
 
 return require __DIR__ . '/../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php';

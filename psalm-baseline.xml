@@ -298,7 +298,6 @@
       <code><![CDATA[config('contact_group.types.ROLE')]]></code>
       <code><![CDATA[config('contact_group.types.ROLE')]]></code>
       <code><![CDATA[config('contact_group.types.ROLE')]]></code>
-      <code><![CDATA[config('contact_group.types.ROLE')]]></code>
     </TypeDoesNotContainType>
   </file>
   <file src="app/Http/Controllers/Contact/ContactGroupController.php">

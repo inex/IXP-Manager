@@ -25,7 +25,9 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 use IXP\Models\Contact;
+use IXP\Models\ContactGroup;
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
 use Laravel\Dusk\Browser;
 use Throwable;
 
@@ -41,6 +43,8 @@ use Throwable;
  */
 class ContactControllerTest extends DuskTestCase
 {
+    use FillsForms;
+
     /**
      * Contact tests, list (see defaults), add, edit with+without changes, delete (as SUPERADMIN)
      * test add, edit with+without changes, delete (as CUSTADMIN)
@@ -384,4 +388,99 @@ class ContactControllerTest extends DuskTestCase
         } );
     }
 
+    public function testRolesAndGroups(): void
+    {
+        $tea  = $this->configureGroups();
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $tea ): void {
+            $contact = Contact::findOrFail( 2 );
+            $contact->forceFill( [ 'phone' => null, 'mobile' => null, 'notes' => null ] )->save(); // the form stores null if empty
+            $row     = $this->rowWithoutTimestamp( $contact );
+
+            // tick some
+            $this->edit( $browser, $contact );
+            $this->assertTicked( $browser, [] );
+            $browser->check( '#role_1' )->check( '#role_3' )->check( "#role_{$tea->id}" );
+            $this->save( $browser );
+            $this->assertGroups( [ 1, 3, $tea->id ], $contact );
+
+            // save it without changes
+            $this->edit( $browser, $contact );
+            $this->assertTicked( $browser, [ 1, 3, $tea->id ] );
+            $this->save( $browser );
+            $this->assertGroups( [ 1, 3, $tea->id ], $contact );
+
+            // untick them all, which is kept if something else is refused
+            $this->edit( $browser, $contact );
+            $browser->uncheck( '#role_1' )->uncheck( '#role_3' )->uncheck( "#role_{$tea->id}" )
+                ->type( 'email', 'not-an-email' )
+                ->press( 'Save Changes' )
+                ->waitForText( 'The email must be a valid email address.' );
+            $this->assertTicked( $browser, [] );
+            $this->assertGroups( [ 1, 3, $tea->id ], $contact );
+            $browser->type( 'email', $contact->email );
+            $this->save( $browser );
+            $this->assertGroups( [], $contact );
+
+            // nothing else about the contact changed, but for who updated it
+            $this->assertSame( [ ...$row, 'lastupdatedby' => 1 ], $this->rowWithoutTimestamp( $contact->refresh() ) );
+        } );
+    }
+
+    public function testCustomerAdminsOnlySeeRoles(): void
+    {
+        $tea = $this->configureGroups();
+        $contact = Contact::findOrFail( 2 );
+        $contact->contactGroupsAll()->sync( [ 1, $tea->id ] );
+
+        $this->browseAs( 'imcustadmin', function( Browser $browser ) use ( $tea, $contact ): void {
+            $this->edit( $browser, $contact );
+            $browser->assertMissing( "#role_{$tea->id}" );
+            $this->assertTicked( $browser, [ 1 ] );
+            $browser->uncheck( '#role_1' )->check( '#role_2' );
+            $this->save( $browser );
+            $this->assertGroups( [ 2, $tea->id ], $contact );
+        } );
+    }
+
+    public function testCancelReturnsToTheCustomer(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            foreach( [ '#cont-list-edit-2', '#contacts-add-btn' ] as $button ) {
+                $browser->visit( '/admin/customer/overview/5/contacts' )
+                    ->waitFor( $button )
+                    ->click( $button )
+                    ->waitForText( 'Cancel' )
+                    ->clickLink( 'Cancel' )
+                    ->waitForLocation( '/admin/customer/overview/5/contacts' );
+            }
+        } );
+    }
+
+    private function configureGroups(): ContactGroup
+    {
+        $this->overrideServerConfig( [ 'contact_group.types' => [ 'ROLE' => 'Role', 'LIKES' => 'Likes' ] ] );
+        return ContactGroup::create( [ 'name' => 'Tea', 'description' => 'Tea', 'type' => 'LIKES', 'active' => true, 'limited_to' => 0 ] );
+    }
+
+    private function edit( Browser $browser, Contact $contact ): void
+    {
+        $browser->visit( "/contact/edit/{$contact->id}" );
+    }
+
+    private function save( Browser $browser ): void
+    {
+        $browser->press( 'Save Changes' )
+            ->waitForText( 'Contact updated.' );
+    }
+
+    private function assertTicked( Browser $browser, array $groups ): void
+    {
+        $this->assertSame( $groups, $browser->script( "return Array.from( document.querySelectorAll( 'input[name=\"roles[]\"]:checked' ), e => Number( e.value ) );" )[ 0 ] );
+    }
+
+    private function assertGroups( array $groups, Contact $contact ): void
+    {
+        $this->assertSame( $groups, $contact->contactGroupsAll()->pluck( 'contact_group.id' )->sort()->values()->all() );
+    }
 }

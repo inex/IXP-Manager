@@ -35,6 +35,7 @@ use Facebook\WebDriver\Remote\{
     RemoteWebDriver,
 };
 use Dotenv\Dotenv;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use IXP\Models\User;
 use Laravel\Dusk\Browser;
@@ -132,6 +133,19 @@ abstract class DuskTestCase extends BaseTestCase
                 ChromeOptions::CAPABILITY, $options
             )
         );
+    }
+
+    /**
+     * Change configuration that is in files rather than in .env, for the web server, until the end of the test.
+     *
+     * @param array<string, mixed> $config e.g. [ 'contact_group.types' => [ 'ROLE' => 'Role' ] ]
+     */
+    protected function overrideServerConfig( array $config ): void
+    {
+        File::ensureDirectoryExists( dirname( TestingConfigServiceProvider::file() ) );
+        File::put( TestingConfigServiceProvider::file(), json_encode( $config, JSON_THROW_ON_ERROR ) );
+
+        $this->beforeApplicationDestroyed( fn() => File::delete( TestingConfigServiceProvider::file() ) );
     }
 
     /**
