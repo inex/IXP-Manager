@@ -119,6 +119,7 @@ class Layer2AddressController extends EloquentController
                 case User::AUTH_CUSTUSER || User::AUTH_CUSTADMIN:
                     switch( Route::current()->getName() ) {
                         case 'layer2-address@forVlanInterface':
+                        case 'layer2-address@forCustomerVlanInterface':
                             break;
                         default:
                             $this->unauthorized();
@@ -190,7 +191,7 @@ class Layer2AddressController extends EloquentController
     }
 
     /**
-     * Display all the layer2addresses for a VlanInterface
+     * Display all the layer2addresses for a VlanInterface to a superuser
      *
      * @param   VlanInterface $vli VlanInterface the VlanInterface
      *
@@ -203,6 +204,28 @@ class Layer2AddressController extends EloquentController
 
         if( $us->isSuperUser() ) {
             return view( 'layer2-address/vlan-interface' )->with( [ 'vli' => $vli ] );
+        }
+
+        // customers used to share this URL
+        return redirect()->route( 'layer2-address@forCustomerVlanInterface', $vli );
+    }
+
+    /**
+     * Let customers manage the layer2addresses of their own VlanInterface
+     *
+     * This is not under admin/ as IXPs may restrict that to their own addresses.
+     *
+     * @param   VlanInterface $vli VlanInterface the VlanInterface
+     *
+     * @return  View|RedirectResponse
+     */
+    public function forCustomerVlanInterface( VlanInterface $vli ): View|RedirectResponse
+    {
+        /** @var User $us */
+        $us = Auth::getUser();
+
+        if( $us->isSuperUser() ) {
+            return redirect()->route( 'layer2-address@forVlanInterface', $vli );
         }
 
         if( config( 'ixp_fe.layer2-addresses.customer_can_edit' ) && $us->custid === $vli->virtualInterface->customer->id ) {
