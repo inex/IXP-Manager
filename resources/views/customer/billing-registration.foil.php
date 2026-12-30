@@ -65,6 +65,7 @@
                             ->fromQuery( $t->jurisdictions, fn( $row ) => $t->ee( $row->jurisdiction ) )
                             ->placeholder( 'Choose a jurisdiction' )
                             ->addClass( 'chzn-select-tag' )
+                            ->forceValue( $t->ee( $t->jurisdiction ) ) // escaped, to match the values of the options
                             ->blockHelp( '' );
                         ?>
 

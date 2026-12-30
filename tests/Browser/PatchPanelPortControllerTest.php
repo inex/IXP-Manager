@@ -79,6 +79,8 @@ class PatchPanelPortControllerTest extends DuskTestCase
             $this->visitPorts( $browser, $pp->id );
             $this->chooseAction( $browser, $ppp, 'Allocate' );
             $browser->waitForLocation( route( 'patch-panel-port@edit-allocate', $ppp ) )
+                ->assertSelected( 'state', PatchPanelPort::STATE_AWAITING_XCONNECT )
+                ->assertSelected( 'owned_by', PatchPanelPort::OWNED_CUST )
                 ->select( 'customer_id', self::CUSTOMER_ID );
             $this->waitForOption( $browser, 'switch', self::SWITCH_ID );
             $browser->select( 'switch', self::SWITCH_ID );
@@ -374,6 +376,28 @@ class PatchPanelPortControllerTest extends DuskTestCase
             $this->assertSame( PatchPanelPort::OWNED_CUST, $ppp->owned_by );
             $this->assertEquals( 0, $ppp->getAttributes()[ 'internal_use' ] );
             $this->assertSame( $others, $this->otherPorts( $ppp ), 'Other ports must not change' );
+        } );
+    }
+
+    /**
+     * Saving a new port without changes does not record an owner, state or anything else that was not chosen.
+     */
+    public function testEditNewPortWithoutChanges(): void
+    {
+        $pp  = $this->createPatchPanel();
+        $ppp = $this->port( $pp, 1 );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $pp, $ppp ): void {
+            $before = $ppp->getAttributes();
+
+            $browser->visit( route( 'patch-panel-port@edit', $ppp ) );
+            $this->assertSame( [ '', '', '', '' ], array_map( fn( string $id ): string => (string)$browser->value( $id ),
+                [ '#owned_by', '#switch', '#switch_port_id', '#customer_id' ] ) );
+            $this->saveEditForm( $browser, $pp->id );
+
+            // empty text is stored as '' or null, which mean the same
+            $normalise = fn( array $row ): array => array_map( fn( mixed $v ): mixed => $v ?? '', $this->withoutTimestamps( $row ) );
+            $this->assertSame( $normalise( $before ), $normalise( $ppp->refresh()->getAttributes() ) );
         } );
     }
 

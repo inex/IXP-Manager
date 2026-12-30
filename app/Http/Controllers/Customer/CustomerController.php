@@ -357,10 +357,12 @@ class CustomerController extends Controller
             ];
         }
 
+        $jurisdiction = $r->old( 'jurisdiction', $crd->jurisdiction );
+
         $dataRegistrationDetail = [
             'registeredName'            => $r->old( 'registeredName',             $crd->registeredName ),
             'companyNumber'             => $r->old( 'companyNumber',              $crd->companyNumber ),
-            'jurisdiction'              => $r->old( 'jurisdiction',               $crd->jurisdiction ),
+            'jurisdiction'              => $jurisdiction,
             'address1'                  => $r->old( 'address1',                   $crd->address1 ),
             'address2'                  => $r->old( 'address2',                   $crd->address2 ),
             'address3'                  => $r->old( 'address3',                   $crd->address3 ) ,
@@ -374,8 +376,11 @@ class CustomerController extends Controller
 
         return view( 'customer/billing-registration' )->with([
             'c'                             => $cust,
-            'jurisdictions'                 => CompanyRegisteredDetail::select( 'jurisdiction' )
-                ->where( 'jurisdiction', '!=', '' )->distinct()->get()->toArray(),
+            'jurisdiction'                  => (string)$jurisdiction, // Foil treats null as undefined
+            // including the one just entered, which is not in the database if the form was refused
+            'jurisdictions'                 => CompanyRegisteredDetail::where( 'jurisdiction', '!=', '' )
+                ->distinct()->pluck( 'jurisdiction' )->push( $jurisdiction )->filter()->unique()
+                ->map( fn( string $j ): array => [ 'jurisdiction' => $j ] )->values()->all(),
             'countries'                     => Countries::getList('name' )
         ]);
     }

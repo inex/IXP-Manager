@@ -64,4 +64,28 @@ class StoreTest extends TestCase
         $request = $this->resolveFormRequest(Store::class, 'customer@store', [], $data, $this->getSuperUser());
         $this->assertSame( 'short', $request->validated()[ 'shortname' ] );
     }
+
+    /**
+     * Every field of the form is validated under the name that the form uses.
+     */
+    public function testRejectsInvalidDateLeftAndMd5Support(): void
+    {
+        $data = [
+            'name' => 'Test Customer',
+            'type' => (string) Customer::TYPE_ASSOCIATE,
+            'shortname' => 'short',
+            'datejoin' => '2025-01-01',
+            'dateleave' => 'not a date',
+            'status' => (string) Customer::STATUS_NORMAL,
+            'MD5Support' => 'SOMETIMES',
+            'abbreviatedName' => 'Test',
+        ];
+
+        try {
+            $this->resolveFormRequest(Store::class, 'customer@store', [], $data, $this->getSuperUser());
+            $this->fail( 'Invalid data was accepted' );
+        } catch( ValidationException $e ) {
+            $this->assertSame( [ 'dateleave', 'MD5Support' ], array_keys( $e->errors() ) );
+        }
+    }
 }

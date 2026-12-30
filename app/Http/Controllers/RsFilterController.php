@@ -152,11 +152,12 @@ class RsFilterController extends \Illuminate\Routing\Controller
         $peer       = $r->old( 'peer_id' );
 
         Former::populate( [
-            'peer_id'               => $peer        ?? "Null",
-            'vlan_id'               => $vlanid      ?? "Null",
-            'protocol'              => $protocol    ?? "Null",
-            'action_advertise'      => $r->old( 'action_advertise',   "Null"  ),
-            'action_receive'        => $r->old( 'action_receive',     "Null"  ),
+            // null in the database, but '0' (or '' for the protocol) in the form, is 'All'
+            'peer_id'               => $peer        ?? '0',
+            'vlan_id'               => $vlanid      ?? '0',
+            'protocol'              => $protocol    ?? '',
+            'action_advertise'      => $r->old( 'action_advertise',   array_key_first( RouteServerFilter::$ADVERTISE_ACTION_TEXT ) ),
+            'action_receive'        => $r->old( 'action_receive',     array_key_first( RouteServerFilter::$RECEIVE_ACTION_TEXT ) ),
             'received_prefix'       => $r->old( 'received_prefix',     "*"     ),
             'advertised_prefix'     => $r->old( 'advertised_prefix',     "*"     ),
         ] );
@@ -233,14 +234,15 @@ class RsFilterController extends \Illuminate\Routing\Controller
     {
         Gate::authorize( 'update', $rsf );
 
-        $vlanid     = $r->old( 'vlan_id',     (string)$rsf->vlan_id  ?? null );
+        $vlanid     = $r->old( 'vlan_id',     $rsf->vlan_id ? (string)$rsf->vlan_id : null );
         $protocol   = $r->old( 'protocol',    $rsf->protocol ?? null );
-        $peerid     = $r->old( 'peer_id',     (string)$rsf->peer_id  ?? null );
+        $peerid     = $r->old( 'peer_id',     $rsf->peer_id ? (string)$rsf->peer_id : null );
 
         Former::populate( [
-            'vlan_id'               => $vlanid      ?? "null",
-            'protocol'              => $protocol    ?? "null",
-            'peer_id'               => $peerid      ?? 'null',
+            // null in the database, but '0' (or '' for the protocol) in the form, is 'All'
+            'vlan_id'               => $vlanid      ?? '0',
+            'protocol'              => $protocol    ?? '',
+            'peer_id'               => $peerid      ?? '0',
             'received_prefix_val'   => $r->old( 'received_prefix',           $rsf->received_prefix ),
             'advertised_prefix_val' => $r->old( 'advertised_prefix',         $rsf->advertised_prefix ),
             'action_advertise'      => $r->old( 'action_advertise',   $rsf->action_advertise ?? 'Null' ),

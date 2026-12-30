@@ -62,6 +62,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Former::framework( TwitterBootstrap4::class );
+        // our versions of Former's form elements, where we have one, replace its own
+        $this->app->make( 'former.dispatcher' )->addRepository( 'IXP\\Utils\\Former\\Fields\\' );
         // observer for docstore directory
         DocstoreDirectory::observe( DocstoreDirectoryObserver::class );
         // observer for docstore customer directory

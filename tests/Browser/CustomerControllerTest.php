@@ -25,19 +25,29 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 use IXP\Models\{
-    Customer
+    CompanyBillingDetail,
+    CompanyRegisteredDetail,
+    Contact,
+    Customer,
+    RouteServerFilter,
+    User,
+    VirtualInterface
 };
 
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
+use Tests\Trait\ModifiesEnv;
 use Laravel\Dusk\Browser;
 
 /**
- * Test CustomerController 'create' flow for a Associate member, and a Full member.
- *
- * Only these routines, came up during a bug fix. Come back and do edit, billing-registration, etc
+ * Test creating (associate and full members), editing and deleting customers, and their billing and
+ * registration details.
  */
 class CustomerControllerTest extends DuskTestCase
 {
+    use FillsForms;
+    use ModifiesEnv;
+
     /**
      * Changing member type removes NOC + peering details section, and alters required fields.
      */
@@ -254,6 +264,25 @@ class CustomerControllerTest extends DuskTestCase
             $this->assertEquals("https://member.local", $customer->corpwww);
             $this->assertEquals(Customer::STATUS_NORMAL, $customer->status);
             $this->assertEquals("member", $customer->abbreviatedName);
+            $this->assertRowMatches( [
+                'datejoin'            => '2026-12-25',
+                'dateleave'           => '',
+                'autsys'              => 1234,
+                'maxprefixes'         => 101,
+                'maxprefixesv6'       => 202,
+                'peeringemail'        => 'peering@member.local',
+                'peeringmacro'        => 'AS-PEER',
+                'peeringmacrov6'      => 'AS-PEERV6',
+                'peeringpolicy'       => Customer::PEERING_POLICY_OPEN,
+                'irrdb'               => 1,
+                'activepeeringmatrix' => true,
+                'peeringdb_oauth'     => true,
+                'nocphone'            => '089 011 0123',
+                'noc24hphone'         => '089 011 0999',
+                'nocemail'            => 'noc@member.local',
+                'nochours'            => Customer::NOC_HOURS_8x5,
+                'nocwww'              => 'https://noc.member.local',
+            ], $customer );
 
             $billingDetail = $customer->companyBillingDetail;
             $this->assertNull($billingDetail->billingContactName);
@@ -290,5 +319,392 @@ class CustomerControllerTest extends DuskTestCase
             $this->assertNotNull($registrationDetail->created_at);
             $this->assertNotNull($registrationDetail->updated_at);
         } );
+    }
+
+    /**
+     * Every field of the edit form is saved as entered, shown again as saved, and can be changed or cleared.
+     */
+    public function testEdit(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $customer = Customer::findOrFail( 2 );
+            $others   = $this->rows( Customer::class, 2 );
+            $details  = [ $this->rows( CompanyBillingDetail::class ), $this->rows( CompanyRegisteredDetail::class ) ];
+
+            // 1. change every field
+            $fields = [
+                'name'                => 'Acme & Sons "Net" <1>',
+                'type'                => Customer::TYPE_PROBONO,
+                'shortname'           => 'acme1',
+                'corpwww'             => 'https://www.example.com/?a=1&b=2',
+                'datejoin'            => '2020-02-03',
+                'dateleave'           => '2025-04-05',
+                'status'              => Customer::STATUS_SUSPENDED,
+                'MD5Support'          => Customer::MD5_SUPPORT_MANDATORY,
+                'abbreviatedName'     => "Acme's & <1>",
+                'autsys'              => 64496,
+                'maxprefixes'         => 11,
+                'maxprefixesv6'       => 12,
+                'peeringemail'        => 'peering+1@example.com',
+                'peeringmacro'        => 'AS64496:AS-ACME',
+                'peeringmacrov6'      => 'AS-ACME-V6',
+                'peeringpolicy'       => Customer::PEERING_POLICY_SELECTIVE,
+                'irrdb'               => 3,
+                'activepeeringmatrix' => false,
+                'nocphone'            => '+353 1 123 4567',
+                'noc24hphone'         => '+353 1 765 4321',
+                'nocemail'            => 'noc+1@example.com',
+                'nochours'            => Customer::NOC_HOURS_12x7,
+                'nocwww'              => 'https://noc.example.com/?a=1&b=2',
+            ];
+            $browser->visit( route( 'customer@edit', $customer ) );
+            $this->fillForm( $browser, $fields );
+            $this->saveCustomer( $browser );
+            $this->assertRowMatches( $fields, $customer );
+            $this->assertSame( 1, $customer->lastupdatedby );
+
+            // 2. the form shows what was saved, and saving it without changes changes nothing
+            $saved = $this->rowWithoutTimestamp( $customer );
+            $browser->visit( route( 'customer@edit', $customer ) );
+            $this->assertFormShows( $browser, $fields );
+            $this->saveCustomer( $browser );
+            $this->assertSame( $saved, $this->rowWithoutTimestamp( $customer->refresh() ) );
+
+            // 3. clear everything optional, change the dropdowns, and tick the box that was not ticked
+            $changes = [
+                'type'                => Customer::TYPE_FULL,
+                'corpwww'             => '',
+                'dateleave'           => '',
+                'status'              => Customer::STATUS_NORMAL,
+                'MD5Support'          => Customer::MD5_SUPPORT_NO,
+                'maxprefixes'         => '',
+                'maxprefixesv6'       => '',
+                'peeringmacro'        => '',
+                'peeringmacrov6'      => '',
+                'peeringpolicy'       => Customer::PEERING_POLICY_CLOSED,
+                'irrdb'               => 13,
+                'activepeeringmatrix' => true,
+                'nocphone'            => '',
+                'noc24hphone'         => '',
+                'nochours'            => Customer::NOC_HOURS_24x7,
+                'nocwww'              => '',
+            ];
+            $browser->visit( route( 'customer@edit', $customer ) );
+            $this->fillForm( $browser, $changes );
+            $this->saveCustomer( $browser );
+            $this->assertRowMatches( [ ...$fields, ...$changes ], $customer );
+
+            // 4. nothing else has changed
+            $this->assertSame( $others, $this->rows( Customer::class, 2 ) );
+            $this->assertSame( $details, [ $this->rows( CompanyBillingDetail::class ), $this->rows( CompanyRegisteredDetail::class ) ] );
+        } );
+    }
+
+    /**
+     * A form that is refused shows why, keeps what was entered, and saves nothing.
+     */
+    public function testEditValidation(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $before = $this->rows( Customer::class );
+            $fields = [
+                'name'                => 'Not to be saved',
+                'shortname'           => 'imagine', // in use by customer 5
+                'dateleave'           => '2025-04-05',
+                'MD5Support'          => Customer::MD5_SUPPORT_PREFERRED,
+                'peeringmacro'        => 'NOT-A-MACRO',
+                'irrdb'               => 3,
+                'activepeeringmatrix' => false,
+                'nocphone'            => 'phone',
+            ];
+
+            $browser->visit( route( 'customer@edit', 2 ) );
+            $this->fillForm( $browser, $fields );
+            $browser->press( 'Save Changes' )
+                ->waitForText( 'The shortname has already been taken' )
+                ->assertSee( 'The peeringmacro format is invalid' )
+                ->assertSee( 'The nocphone format is invalid' );
+
+            $this->assertFormShows( $browser, $fields );
+            $this->assertSame( $before, $this->rows( Customer::class ) );
+        } );
+    }
+
+    /**
+     * The options which exist only with reseller mode or PeeringDB OAuth enabled.
+     */
+    public function testEditResellerAndPeeringDb(): void
+    {
+        $this->overrideEnv( [ 'IXP_RESELLER_ENABLED' => 'true', 'AUTH_PEERINGDB_ENABLED' => 'true' ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $reseller = Customer::findOrFail( 3 );
+            $resold   = Customer::findOrFail( 2 );
+
+            // make customer 3 a reseller, and stop its users logging in with PeeringDB
+            $fields = [ 'isReseller' => true, 'peeringdb_oauth' => false ];
+            $browser->visit( route( 'customer@edit', $reseller ) )
+                ->assertMissing( '#reseller-area' );
+            $this->fillForm( $browser, $fields );
+            $this->saveCustomer( $browser );
+            $this->assertRowMatches( $fields, $reseller );
+
+            $saved = $this->rowWithoutTimestamp( $reseller );
+            $browser->visit( route( 'customer@edit', $reseller ) );
+            $this->assertFormShows( $browser, [ ...$fields, 'isResold' => false ] );
+            $this->saveCustomer( $browser );
+            $this->assertSame( $saved, $this->rowWithoutTimestamp( $reseller->refresh() ) );
+
+            // make customer 2 one of its resold customers. A customer cannot be both.
+            $browser->visit( route( 'customer@edit', $resold ) )
+                ->check( 'isReseller' )
+                ->check( 'isResold' )
+                ->waitFor( '#reseller-area' )
+                ->assertNotChecked( 'isReseller' )
+                ->press( 'Save Changes' )
+                ->waitForText( 'Please choose a reseller' );
+            $this->assertNull( $resold->refresh()->reseller );
+            $browser->select( 'reseller', $reseller->id );
+            $this->saveCustomer( $browser );
+            $this->assertRowMatches( [ 'reseller' => $reseller->id, 'isReseller' => false ], $resold );
+
+            $saved = $this->rowWithoutTimestamp( $resold );
+            $browser->visit( route( 'customer@edit', $resold ) )
+                ->waitFor( '#reseller-area' );
+            $this->assertFormShows( $browser, [ 'isResold' => true, 'reseller' => $reseller->id, 'isReseller' => false, 'peeringdb_oauth' => true ] );
+            $this->saveCustomer( $browser );
+            $this->assertSame( $saved, $this->rowWithoutTimestamp( $resold->refresh() ) );
+
+            // the reseller cannot stop being one while it has resold customers
+            $browser->visit( route( 'customer@edit', $reseller ) );
+            $this->fillForm( $browser, [ 'isReseller' => false ] );
+            $browser->press( 'Save Changes' )
+                ->waitForText( 'You can not change the reseller state because this customer still has resold customers.' );
+            $this->assertRowMatches( [ 'isReseller' => true ], $reseller );
+
+            // undo both
+            $browser->visit( route( 'customer@edit', $resold ) );
+            $this->fillForm( $browser, [ 'isResold' => false ] );
+            $browser->waitUntilMissing( '#reseller-area' );
+            $this->saveCustomer( $browser );
+            $this->assertNull( $resold->refresh()->reseller );
+
+            $browser->visit( route( 'customer@edit', $reseller ) );
+            $this->fillForm( $browser, [ 'isReseller' => false, 'peeringdb_oauth' => true ] );
+            $this->saveCustomer( $browser );
+            $this->assertRowMatches( [ 'isReseller' => false, 'peeringdb_oauth' => true ], $reseller );
+        } );
+    }
+
+    /**
+     * Every field of the billing and registration details is saved as entered, shown again, and can be cleared.
+     */
+    public function testBillingAndRegistrationDetails(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $customer     = Customer::findOrFail( 2 );
+            $billing      = $customer->companyBillingDetail;
+            $registration = $customer->companyRegisteredDetail;
+            $others       = fn(): array => [
+                $this->rows( CompanyBillingDetail::class, $billing->id ),
+                $this->rows( CompanyRegisteredDetail::class, $registration->id ),
+                $this->rows( Customer::class ),
+            ];
+            $before = $others();
+
+            $registrationFields = [
+                'registeredName' => 'Acme & Sons "Networks" Ltd',
+                'companyNumber'  => 'IE-123',
+                'address1'       => "1 O'Connell St & Co",
+                'address2'       => 'Floor <2>',
+                'address3'       => 'Unit "3"',
+                'townCity'       => 'Dublin',
+                'postcode'       => 'D01 AB12',
+                'country'        => 'IE',
+                'notes'          => "Registration **notes** & <more>\n> it's quoted",
+            ];
+            $billingFields = [
+                'billingContactName'    => "Pat O'Example",
+                'billingAddress1'       => '5 Billing Rd & Co',
+                'billingAddress2'       => 'Floor <6>',
+                'billingAddress3'       => 'Unit "7"',
+                'billingTownCity'       => 'London',
+                'billingPostcode'       => 'AB1 2CD',
+                'billingCountry'        => 'GB',
+                'billingEmail'          => 'billing+1@example.com',
+                'billingTelephone'      => '+44 20 1234 5678',
+                'billingFrequency'      => CompanyBillingDetail::BILLING_FREQUENCY_QUARTERLY,
+                'purchaseOrderRequired' => true,
+                'purchaseOrderNumber'   => 'PO "1" & 2',
+                'invoiceMethod'         => CompanyBillingDetail::INVOICE_METHOD_POST,
+                'invoiceEmail'          => 'invoices@example.com, accounts@example.com',
+                'vatRate'               => '23% & up',
+                'vatNumber'             => 'IE1234567X',
+            ];
+            $billingNotes = "Billing **notes** & <more>\n> it's quoted";
+            $url          = route( 'customer@billing-registration', $customer );
+
+            // 1. fill in every field. The jurisdiction can be typed, as well as chosen.
+            $browser->visit( $url );
+            $this->fillForm( $browser, [ ...$registrationFields, ...$billingFields, 'billingNotes' => $billingNotes ] );
+            $this->typeJurisdiction( $browser, 'Ireland & "North"' );
+            $registrationFields[ 'jurisdiction' ] = 'Ireland & "North"';
+            $this->saveBilling( $browser, $customer );
+
+            $this->assertRowMatches( $registrationFields, $registration );
+            $this->assertRowMatches( [ ...$billingFields, 'notes' => $billingNotes ], $billing );
+
+            // 2. the form shows what was saved, and saving it without changes changes nothing
+            $saved = [ $this->rowWithoutTimestamp( $billing ), $this->rowWithoutTimestamp( $registration ) ];
+            $browser->visit( $url );
+            $this->assertFormShows( $browser, [ ...$registrationFields, ...$billingFields, 'billingNotes' => $billingNotes ] );
+            $this->saveBilling( $browser, $customer );
+            $this->assertSame( $saved, [
+                $this->rowWithoutTimestamp( $billing->refresh() ), $this->rowWithoutTimestamp( $registration->refresh() )
+            ] );
+
+            // 3. clear all the text, change the dropdowns, and untick the box
+            $dropdowns           = [ 'country' => 'FR' ];
+            $billingDropdowns    = [
+                'billingCountry'        => 'DE',
+                'billingFrequency'      => CompanyBillingDetail::BILLING_FREQUENCY_ANNUALLY,
+                'purchaseOrderRequired' => false,
+                'invoiceMethod'         => CompanyBillingDetail::INVOICE_METHOD_EMAIL,
+            ];
+            $registrationChanges = [ ...array_fill_keys( array_keys( $registrationFields ), '' ), ...$dropdowns, 'jurisdiction' => 'Ireland & "North"' ];
+            $billingChanges      = [ ...array_fill_keys( array_keys( $billingFields ), '' ), ...$billingDropdowns ];
+
+            $browser->visit( $url );
+            $this->fillForm( $browser, [ ...$registrationChanges, ...$billingChanges, 'billingNotes' => '' ] );
+            $this->saveBilling( $browser, $customer );
+            $this->assertRowMatches( $registrationChanges, $registration );
+            $this->assertRowMatches( [ ...$billingChanges, 'notes' => '' ], $billing );
+
+            // 4. nothing else has changed
+            $this->assertSame( $before, $others() );
+        } );
+    }
+
+    /**
+     * The registered address can be copied to the billing address, and a refused form saves nothing.
+     */
+    public function testBillingCopyAddressAndValidation(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $rows   = fn(): array => [ $this->rows( CompanyBillingDetail::class ), $this->rows( CompanyRegisteredDetail::class ) ];
+            $before = $rows();
+
+            $browser->visit( route( 'customer@billing-registration', 2 ) );
+            $this->fillForm( $browser, [
+                'address1' => '1 Example St', 'address2' => 'Two', 'address3' => 'Three',
+                'townCity' => 'Dublin', 'postcode' => 'D01', 'country' => 'IE',
+            ] );
+            $browser->click( '#copy-address' );
+            $copied = [
+                'billingAddress1' => '1 Example St', 'billingAddress2' => 'Two', 'billingAddress3' => 'Three',
+                'billingTownCity' => 'Dublin', 'billingPostcode' => 'D01', 'billingCountry' => 'IE',
+            ];
+            $this->assertFormShows( $browser, $copied );
+
+            $this->typeJurisdiction( $browser, "Côte d'Ivoire" );
+            $this->fillForm( $browser, [ 'billingEmail' => 'not-an-email', 'billingTelephone' => 'phone', 'purchaseOrderRequired' => true ] );
+            $browser->press( 'Save Changes' )
+                ->waitForText( 'The billing email must be a valid email address' )
+                ->assertSee( 'The billing telephone format is invalid' );
+            $this->assertFormShows( $browser, [ ...$copied, 'jurisdiction' => "Côte d'Ivoire", 'billingEmail' => 'not-an-email', 'purchaseOrderRequired' => true ] );
+            $this->assertSame( $before, $rows() );
+        } );
+    }
+
+    /**
+     * Dropdowns with nothing chosen stay that way. They must not take the value of their first option.
+     */
+    public function testNothingChosenIsKept(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $customer = Customer::findOrFail( 2 );
+            CompanyRegisteredDetail::findOrFail( 3 )->update( [ 'jurisdiction' => 'Ireland' ] );
+
+            $empty = [ 'MD5Support' => '', 'peeringpolicy' => '', 'irrdb' => '', 'nochours' => '' ];
+            $customer->update( array_map( fn(): null => null, $empty ) );
+            $browser->visit( route( 'customer@edit', $customer ) );
+            $this->assertFormShows( $browser, $empty );
+
+            $registration = [ 'jurisdiction' => '', 'country' => '' ];
+            $billing      = [ 'billingCountry' => '', 'billingFrequency' => '', 'invoiceMethod' => '' ];
+            $customer->companyRegisteredDetail->update( array_map( fn(): null => null, $registration ) );
+            $customer->companyBillingDetail->update( array_map( fn(): null => null, $billing ) );
+            $browser->visit( route( 'customer@billing-registration', $customer ) );
+            $this->assertFormShows( $browser, [ ...$registration, ...$billing ] );
+            $this->saveBilling( $browser, $customer );
+            $this->assertRowMatches( $registration, $customer->companyRegisteredDetail );
+            $this->assertRowMatches( $billing, $customer->companyBillingDetail );
+        } );
+    }
+
+    /**
+     * Deleting a customer needs two confirmations, and deletes only what belongs to it.
+     */
+    public function testDelete(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $customer = Customer::findOrFail( 2 );
+            $counts   = fn(): array => [
+                'interfaces' => VirtualInterface::where( 'custid', '!=', 2 )->count(),
+                'contacts'   => Contact::where( 'custid', '!=', 2 )->count(),
+                'users'      => User::where( 'custid', '!=', 2 )->count(),
+                'filters'    => RouteServerFilter::where( 'customer_id', '!=', 2 )->count(),
+            ];
+            $others   = [ $this->rows( Customer::class, 2 ), $counts() ];
+            $details  = [ $customer->companyBillingDetail, $customer->companyRegisteredDetail ];
+
+            $browser->visit( route( 'customer@overview', $customer ) )
+                ->visit( route( 'customer@delete-recap', $customer ) )
+                ->assertSee( 'Delete Customer: HEAnet' )
+                ->assertSee( '2 connection(s)' )
+                ->click( '#delete-customer' );
+            $this->waitForModal( $browser, '#notes-modal' );
+            $browser->click( '#notes-modal-btn-cancel' )
+                ->waitUntilMissing( '#notes-modal' );
+            $this->assertModelExists( $customer );
+
+            $browser->click( '#delete-customer' );
+            $this->waitForModal( $browser, '#notes-modal' );
+            $browser->click( '#notes-modal-btn-confirm' )
+                ->waitForLocation( route( 'customer@list' ) )
+                ->waitForText( 'deleted.' );
+
+            $this->assertModelMissing( $customer );
+            $this->assertModelMissing( $details[ 0 ] );
+            $this->assertModelMissing( $details[ 1 ] );
+            $this->assertSame( 0, VirtualInterface::whereCustid( 2 )->count() );
+            $this->assertSame( 0, Contact::whereCustid( 2 )->count() );
+            $this->assertSame( 0, User::whereCustid( 2 )->count() );
+            $this->assertSame( 0, RouteServerFilter::whereCustomerId( 2 )->count() );
+            $this->assertSame( $others, [ $this->rows( Customer::class ), $counts() ] );
+        } );
+    }
+
+    /**
+     * Enter a jurisdiction which is not in the dropdown yet
+     */
+    private function typeJurisdiction( Browser $browser, string $jurisdiction ): void
+    {
+        $browser->click( '#select2-jurisdiction-container' )
+            ->waitFor( '.select2-search__field' )
+            ->type( '.select2-search__field', $jurisdiction )
+            ->keys( '.select2-search__field', '{enter}' );
+    }
+
+    private function saveCustomer( Browser $browser ): void
+    {
+        $browser->press( 'Save Changes' )
+            ->waitForText( 'Customer updated' );
+    }
+
+    private function saveBilling( Browser $browser, Customer $customer ): void
+    {
+        $browser->press( 'Save Changes' )
+            ->waitForLocation( route( 'customer@overview', [ 'cust' => $customer, 'tab' => 'details' ] ) );
     }
 }

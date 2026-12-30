@@ -30,10 +30,12 @@ use IXP\Models\RouteServerFilterProd;
 use IXP\Models\User;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
 use Tests\Trait\ModifiesEnv;
 
 class RsFilterControllerTest extends DuskTestCase
 {
+    use FillsForms;
     use ModifiesEnv;
 
     #[\Override]
@@ -445,6 +447,34 @@ class RsFilterControllerTest extends DuskTestCase
                 ->waitForLocation( "/rs-filtering/" . $customer->id )
                 ->assertSee( "Route Server Filtering" );
 
+        } );
+    }
+
+    /**
+     * "All" is the default for the peer, LAN and protocol. It is stored as null, and is kept when a filter is edited.
+     */
+    public function testAllPeersLansAndProtocols(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $all    = [ 'peer_id' => '0', 'vlan_id' => '0', 'protocol' => '' ];
+            $as_is  = [ 'action_advertise' => 'AS_IS', 'action_receive' => 'AS_IS' ];
+            $before = $this->rows( RouteServerFilter::class );
+
+            $browser->visit( '/rs-filter/create/5' );
+            $this->assertFormShows( $browser, [ ...$all, ...$as_is ] );
+            $browser->press( 'Create' )
+                ->waitForText( 'Route Server Filter created' );
+
+            $filter = RouteServerFilter::orderByDesc( 'id' )->first();
+            $this->assertRowMatches( [ 'customer_id' => 5, 'peer_id' => '', 'vlan_id' => '', 'protocol' => '', ...$as_is ], $filter );
+            $saved = $this->rowWithoutTimestamp( $filter );
+
+            $browser->visit( "/rs-filter/edit/{$filter->id}" );
+            $this->assertFormShows( $browser, [ ...$all, ...$as_is ] );
+            $browser->press( 'Save Changes' )
+                ->waitForText( 'Route Server Filter updated' );
+            $this->assertSame( $saved, $this->rowWithoutTimestamp( $filter->refresh() ) );
+            $this->assertSame( $before, $this->rows( RouteServerFilter::class, $filter->id ) );
         } );
     }
 }

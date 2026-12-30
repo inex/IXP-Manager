@@ -287,8 +287,7 @@ $this->layout( 'layouts/ixpv4' );
             <?= Former::date( 'assigned_at' )
                 ->label( 'Assigned At' )
                 ->append( '<button class="btn-white btn btn-today" data-parent-id="assigned_at" type="button">Today</button>' )
-                ->blockHelp( 'help text' )
-                ->value( date( 'Y-m-d' ) );
+                ->blockHelp( 'help text' );
             ?>
 
             <?= Former::date( 'connected_at' )
@@ -336,6 +335,7 @@ $this->layout( 'layouts/ixpv4' );
         <?= Former::select( 'owned_by' )
             ->label( 'Owned By' )
             ->options( PatchPanelPort::$OWNED_BY )
+            ->placeholder( 'Choose who ordered it' )
             ->addClass( 'chzn-select' )
             ->blockHelp( 'Indicates who ordered the cross connect / who the contracting entity is.' );
         ?>

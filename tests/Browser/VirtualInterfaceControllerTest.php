@@ -107,6 +107,7 @@ class VirtualInterfaceControllerTest extends DuskTestCase
                 ->select( 'switchportid','28'    )
                 ->select( 'status',     '4'     )
                 ->select( 'speed',      '1000'  )
+                ->assertSelected( 'duplex', 'full' )
                 ->select( 'duplex',     'full'  )
                 ->check( 'rsclient'     )
                 ->check( 'irrdbfilter'  )
