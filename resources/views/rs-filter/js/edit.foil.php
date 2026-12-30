@@ -1,8 +1,3 @@
-<?php
-
-use Illuminate\Support\Js;
-
-?>
 <script type="module">
     /////////////////////////////////////////////////////////////////////////////////////
     // we'll need these handles to html elements in a few places:
@@ -10,12 +5,24 @@ use Illuminate\Support\Js;
     const dd_vlan                   = $( "#vlan_id" );
     const dd_protocol               = $( "#protocol" );
 
+    // the chosen prefixes, to show them again whenever their inputs are recreated
+    const prefixes = <?= \Illuminate\Support\Js::encode( $t->prefixes ) ?>;
+
     //////////////////////////////////////////////////////////////////////////////////////
     // action bindings:
     dd_vlan.change( () => { setCustomer(); } );
-    dd_peer.change( () => { setReceivedPrefixes(); setAdvertisePrefixes(); } );
+    dd_peer.change( () => {
+        // these are the prefixes of the peer
+        prefixes.received = '*';
+        setReceivedPrefixes();
+    } );
+
+    $( '#area_advertised_prefix' ).on( 'change', '#advertised_prefix', function() { prefixes.advertised = $( this ).val(); } );
+    $( '#area_received_prefix' ).on( 'change', '#received_prefix', function() { prefixes.received = $( this ).val(); } );
 
     dd_protocol.change(function() {
+        // a prefix is of one protocol
+        prefixes.advertised = prefixes.received = '*';
         setAdvertisePrefixes();
         setCustomer();
         disablePrefixesInput( $(this).val() );
@@ -63,6 +70,8 @@ use Illuminate\Support\Js;
             dd_peer.trigger('change.select2');
             if( $(`#peer_id option[value='${selectedPeer}']`).length > 0 ){
                 dd_peer.val( selectedPeer ).trigger( 'change.select2' );
+            } else {
+                prefixes.received = '*';
             }
             setReceivedPrefixes();
         });
@@ -75,8 +84,7 @@ use Illuminate\Support\Js;
         // if the protocol is not set to 'all'
         // if we have a peer selected and it is not 'all peers'
         if( dd_protocol.val() !== '' && dd_peer.val() !== null && dd_peer.val() !== '0' && dd_peer.val() !== ''  ) {
-            let old = <?= Js::from( old( 'received_prefix', '' ) ) ?>;
-            getPrefixes( dd_peer.val(), 'received', old );
+            getPrefixes( dd_peer.val(), 'received' );
         } else {
             // otherwise create the prefix as input text and disable it
             $( '#area_received_prefix' ).html( `<input class="form-control action_prefixes" id="received_prefix" type="text" name="received_prefix" value="*">` )
@@ -92,8 +100,7 @@ use Illuminate\Support\Js;
     function setAdvertisePrefixes() {
         // if protocol is not 'all', get the prefixes
         if( dd_protocol.val() !== '' ) {
-            let old = <?= Js::from( old( 'advertised_prefix', '' ) ) ?>;
-            getPrefixes( <?= $this->c->id ?>, 'advertised', old );
+            getPrefixes( <?= $this->c->id ?>, 'advertised' );
         } else {
             // if protocol is 'all', create the prefix as input text and disable it
             $( '#area_advertised_prefix' ).html( `<input class="form-control action_prefixes" id="advertised_prefix" type="text" name="advertised_prefix" value="*">` )
@@ -109,9 +116,8 @@ use Illuminate\Support\Js;
      *
      * @var int     custid          customer id
      * @var string  input_select    which prefix should we get ? (advertised/received)
-     * @var string  old             the old value if the form is not valid
      */
-    function getPrefixes( custid, input_select, old ) {
+    function getPrefixes( custid, input_select ) {
         let url = "<?= route( 'irrdb-prefix@by-customer-and-protocol' )?>";
         $.ajax( url , {
             data: {
@@ -125,7 +131,8 @@ use Illuminate\Support\Js;
             // data.prefixes.length when we didn't get any result from the request
             // in those case create input text for the dedicated prefix input
             if( data.prefixes === false || data.prefixes.length === 0 ) {
-                $( `#area_${input_select}_prefix` ).html( `<input class="form-control" id="${input_select}_prefix" type="text" name="${input_select}_prefix" value="*">` )
+                $( `#area_${input_select}_prefix` ).html( `<input class="form-control" id="${input_select}_prefix" type="text" name="${input_select}_prefix">` );
+                $( `#${input_select}_prefix` ).val( prefixes[ input_select ] );
             } else {
                 // create and populate the dedicated prefix dropdown
                 let select = `<select class="chzn-select form-control" id="${input_select}_prefix" name="${input_select}_prefix">
@@ -138,13 +145,13 @@ use Illuminate\Support\Js;
 
                 select += `</select>`;
                 $( `#area_${input_select}_prefix` ).html( select );
-                $( `#${input_select}_prefix` ).select2({ width: '100%'});
 
-                if( old !== '' ) {
-                    $( `#${input_select}_prefix` ).val( old ).trigger( 'change.select2' );
-                }else if( $( `#${input_select}_prefix_val` ).val() ){
-                    $( `#${input_select}_prefix` ).val( $( `#${input_select}_prefix_val` ).val() ).trigger( 'change.select2' );
+                // the chosen prefix may no longer be in the list
+                if( prefixes[ input_select ] !== '*' && !data.prefixes.some( p => p.prefix === prefixes[ input_select ] ) ) {
+                    $( `#${input_select}_prefix` ).append( new Option( prefixes[ input_select ] ) );
                 }
+
+                $( `#${input_select}_prefix` ).val( prefixes[ input_select ] ).select2({ width: '100%'});
             }
         })
         .fail( function() {
