@@ -54,7 +54,7 @@ Take the connection details (host, user, password) from `.env.ci` and use them i
 ## Verify
 
 1. Review `git diff data/ci/ci_test_db_data.sql`. Apart from the dump header, every change should be explained by the new migrations or by rows you added deliberately. Look into any unexplained churn before going further.
-2. Run the test suite. It runs against `ixp_ci` through `.env.testing`, never the developer's `.env`. Dusk tests are skipped unless `.env` is a copy of `.env.ci`. The `tests/Tasks` tests are critical and must pass:
+2. Run the test suite. It runs against `ixp_ci` through `.env.testing`, never the developer's `.env`. It leaves out the Dusk tests (see `AGENTS.md`). The `tests/Tasks` tests are critical and must pass:
    ```sh
    ./vendor/bin/phpunit
    ```

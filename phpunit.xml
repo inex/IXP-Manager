@@ -8,7 +8,10 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
          cacheDirectory=".phpunit.cache"
          backupStaticProperties="false"
+         defaultTestSuite="Docstore Test Suite,IXP Manager Test Suite"
 >
+  <!-- The Dusk / browser tests are slower and need ChromeDriver, so they only run when asked for: by path,
+       or with the 'testsuite' option. See defaultTestSuite above. -->
   <testsuites>
     <testsuite name="Dusk / Browser Test Suite">
       <directory suffix="Test.php">./tests/Browser</directory>
