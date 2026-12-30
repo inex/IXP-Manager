@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 use IXP\Models\Customer;
+use IXP\Models\IrrdbPrefix;
 use IXP\Models\RouteServerFilter;
 use IXP\Models\RouteServerFilterProd;
 use IXP\Models\User;
@@ -35,6 +36,14 @@ use Tests\Trait\ModifiesEnv;
 
 class RsFilterControllerTest extends DuskTestCase
 {
+    /** The customer of these tests. There is a list of its prefixes to choose from. */
+    private const int CUSTOMER_ID = 5;
+
+    /** A peer with a list of prefixes to choose from, and one with too many to list, so they are typed in */
+    private const int PEER_WITH_LIST = 2;
+
+    private const int PEER_WITHOUT_LIST = 3;
+
     use FillsForms;
     use ModifiesEnv;
 
@@ -277,9 +286,11 @@ class RsFilterControllerTest extends DuskTestCase
         // Create another RSF
         $browser->visit( "/rs-filter/create/" . $customer->id )
             ->assertSee( 'Create Route Server Filter' )
-            ->select( "peer_id", "PCH DNS" )
             ->select( "protocol", "4" )
             ->select( "vlan_id", "1" )
+            ->waitFor( "#peer_id option[value='3']" )
+            ->select( "peer_id", "3" )
+            ->waitFor( "input#received_prefix:enabled" )
             ->select( "action_advertise", "PREPEND_THRICE" )
             ->select( "action_receive", "PREPEND_THRICE" )
             ->press( 'Create' )
@@ -383,9 +394,11 @@ class RsFilterControllerTest extends DuskTestCase
             // Create another RSF
             $browser->visit( "/rs-filter/create/" . $customer->id )
                 ->assertSee( 'Create Route Server Filter' )
-                ->select( "peer_id", "PCH DNS" )
                 ->select( "protocol", "4" )
                 ->select( "vlan_id", "1" )
+                ->waitFor( "#peer_id option[value='3']" )
+                ->select( "peer_id", "3" )
+                ->waitFor( "input#received_prefix:enabled" )
                 ->select( "action_advertise", "PREPEND_THRICE" )
                 ->select( "action_receive", "PREPEND_THRICE" )
                 ->press( 'Create' )
@@ -476,5 +489,190 @@ class RsFilterControllerTest extends DuskTestCase
             $this->assertSame( $saved, $this->rowWithoutTimestamp( $filter->refresh() ) );
             $this->assertSame( $before, $this->rows( RouteServerFilter::class, $filter->id ) );
         } );
+    }
+
+    /**
+     * These filters are used in the route server configuration, so must never apply to more than is shown.
+     */
+    public function testPrefixesAreKept(): void
+    {
+        $this->browseAs( 'imcustadmin', function( Browser $browser ): void {
+            $prefixes = $this->prefixes( self::CUSTOMER_ID );
+
+            $browser->visit( '/rs-filter/create/' . self::CUSTOMER_ID );
+            $this->choose( $browser, '4', self::PEER_WITHOUT_LIST );
+            $browser->waitFor( 'select#advertised_prefix' )
+                ->select( 'advertised_prefix', $prefixes[ 0 ] )
+                ->select( 'action_advertise', 'NO_ADVERTISE' )
+                ->select( 'action_receive', 'PREPEND_ONCE' );
+
+            // what was typed in is still there if it is refused
+            $browser->type( 'input#received_prefix', '192.0.2.0/33' )
+                ->press( 'Create' )
+                ->waitForText( 'Invalid IPv4 address in CIDR format' )
+                ->waitFor( 'input#received_prefix' )
+                ->waitFor( 'select#advertised_prefix' )
+                ->assertInputValue( 'received_prefix', '192.0.2.0/33' )
+                ->assertSelected( 'advertised_prefix', $prefixes[ 0 ] )
+                ->assertSelected( 'peer_id', (string)self::PEER_WITHOUT_LIST )
+                ->type( 'input#received_prefix', '192.0.2.0/24' )
+                ->press( 'Create' )
+                ->waitForText( 'Route Server Filter created' );
+
+            $filter = RouteServerFilter::orderByDesc( 'id' )->firstOrFail();
+            $values = [ 'customer_id' => self::CUSTOMER_ID, 'peer_id' => self::PEER_WITHOUT_LIST, 'vlan_id' => '', 'protocol' => '4', 'enabled' => '1',
+                'advertised_prefix' => $prefixes[ 0 ], 'received_prefix' => '192.0.2.0/24', 'action_advertise' => 'NO_ADVERTISE', 'action_receive' => 'PREPEND_ONCE' ];
+            $this->assertRowMatches( $values, $filter );
+            $saved = $this->rowWithoutTimestamp( $filter );
+
+            // save it without changes
+            $this->edit( $browser, $filter );
+            $browser->assertInputValue( 'received_prefix', '192.0.2.0/24' )
+                ->assertSelected( 'advertised_prefix', $prefixes[ 0 ] );
+            $this->save( $browser );
+            $this->assertSame( $saved, $this->rowWithoutTimestamp( $filter->refresh() ) );
+
+            // another LAN doesn't change them
+            $this->edit( $browser, $filter );
+            $browser->select( 'vlan_id', '1' )
+                ->waitUntil( "document.querySelector( '#peer_id' ).value === '" . self::PEER_WITHOUT_LIST . "'" )
+                ->pause( 500 )
+                ->assertInputValue( 'received_prefix', '192.0.2.0/24' )
+                ->assertSelected( 'advertised_prefix', $prefixes[ 0 ] );
+            $this->save( $browser );
+            $this->assertEquals( [ ...$saved, 'vlan_id' => 1 ], $this->rowWithoutTimestamp( $filter->refresh() ) );
+
+            // a prefix that is no longer in the list is kept too
+            $filter->update( [ 'advertised_prefix' => '198.51.100.0/24' ] );
+            $this->edit( $browser, $filter );
+            $browser->assertSelected( 'advertised_prefix', '198.51.100.0/24' );
+            $this->save( $browser );
+            $this->assertSame( '198.51.100.0/24', $filter->refresh()->advertised_prefix );
+        } );
+    }
+
+    public function testChangingThePeerOrProtocol(): void
+    {
+        $filter = $this->filter();
+
+        $this->browseAs( 'imcustadmin', function( Browser $browser ) use ( $filter ): void {
+            $saved    = $this->rowWithoutTimestamp( $filter->refresh() );
+            $tooSmall = $this->prefixes( self::PEER_WITH_LIST, '=', '/26' )[ 0 ];
+            $received = $this->prefixes( self::PEER_WITH_LIST )[ 0 ];
+
+            // what we receive depends on the peer, but not what we advertise
+            $this->edit( $browser, $filter );
+            $browser->select( 'peer_id', (string)self::PEER_WITH_LIST )
+                ->waitFor( 'select#received_prefix' )
+                ->assertSelected( 'received_prefix', '*' )
+                ->assertSelected( 'advertised_prefix', $saved[ 'advertised_prefix' ] )
+                ->select( 'received_prefix', $tooSmall )
+                ->press( 'Save Changes' )
+                ->waitForText( 'Invalid subnet, must be minimum 24' )
+                ->waitFor( 'select#received_prefix' )
+                ->assertSelected( 'received_prefix', $tooSmall )
+                ->select( 'received_prefix', $received );
+            $this->save( $browser );
+            $saved = [ ...$saved, 'peer_id' => self::PEER_WITH_LIST, 'received_prefix' => $received ];
+            $this->assertEquals( $saved, $this->rowWithoutTimestamp( $filter->refresh() ) );
+
+            $this->edit( $browser, $filter );
+            $browser->assertSelected( 'received_prefix', $received )
+                ->select( 'peer_id', '0' )
+                ->waitFor( 'input#received_prefix:disabled' )
+                ->assertInputValue( 'received_prefix', '*' )
+                ->assertSelected( 'advertised_prefix', $saved[ 'advertised_prefix' ] );
+            $this->save( $browser );
+            $saved = [ ...$saved, 'peer_id' => null, 'received_prefix' => null ];
+            $this->assertEquals( $saved, $this->rowWithoutTimestamp( $filter->refresh() ) );
+
+            // a prefix is only of one protocol
+            $this->edit( $browser, $filter );
+            $browser->select( 'protocol', '' )
+                ->waitFor( 'input#advertised_prefix:disabled' )
+                ->assertInputValue( 'advertised_prefix', '*' );
+            $this->save( $browser );
+            $this->assertEquals( [ ...$saved, 'protocol' => null, 'advertised_prefix' => null ], $this->rowWithoutTimestamp( $filter->refresh() ) );
+        } );
+    }
+
+    /**
+     * The list of peers is loaded again for each of these, and they may be changed before that is done.
+     */
+    public function testThePeerIsKept(): void
+    {
+        $filter = $this->filter();
+
+        $this->browseAs( 'imcustadmin', function( Browser $browser ) use ( $filter ): void {
+            $saved = $this->rowWithoutTimestamp( $filter->refresh() );
+
+            $this->edit( $browser, $filter );
+            $browser->script( "
+                window.done = 0;
+                $( document ).ajaxStop( () => window.done++ );
+                $( '#vlan_id' ).val( '1' ).change();
+                $( '#vlan_id' ).val( '0' ).change();
+                $( '#vlan_id' ).val( '1' ).change();
+            " );
+            $browser->waitUntil( 'window.done > 0 && $.active === 0' )
+                ->assertSelected( 'peer_id', (string)self::PEER_WITHOUT_LIST )
+                ->assertInputValue( 'received_prefix', '192.0.2.0/24' );
+            $this->save( $browser );
+            $this->assertEquals( [ ...$saved, 'vlan_id' => 1 ], $this->rowWithoutTimestamp( $filter->refresh() ) );
+        } );
+    }
+
+    public function testDisableAndEnable(): void
+    {
+        $filter = $this->filter();
+
+        $this->browseAs( 'imcustadmin', function( Browser $browser ) use ( $filter ): void {
+            $saved = $this->rowWithoutTimestamp( $filter->refresh() );
+
+            $browser->visit( '/rs-filtering/' . self::CUSTOMER_ID );
+            foreach( [ 'disabled' => 0, 'enabled' => 1 ] as $status => $enabled ) {
+                $browser->waitForReload( fn( Browser $browser ) => $browser->click( "#toggle-rsf-{$filter->id}" ) )
+                    ->waitForText( "Route server filter {$status}." );
+                $this->assertEquals( [ ...$saved, 'enabled' => $enabled ], $this->rowWithoutTimestamp( $filter->refresh() ) );
+            }
+        } );
+    }
+
+    private function filter(): RouteServerFilter
+    {
+        $filter = RouteServerFilter::make( [
+            'peer_id' => self::PEER_WITHOUT_LIST, 'protocol' => 4, 'received_prefix' => '192.0.2.0/24', 'advertised_prefix' => $this->prefixes( self::CUSTOMER_ID )[ 0 ],
+            'action_advertise' => 'NO_ADVERTISE', 'action_receive' => 'PREPEND_ONCE', 'enabled' => true, 'order_by' => 1,
+        ] );
+        $filter->customer_id = self::CUSTOMER_ID;
+        $filter->save();
+        return $filter;
+    }
+
+    private function prefixes( int $customer, string $operator = '<=', string $size = '/24' ): array
+    {
+        return IrrdbPrefix::where( [ 'customer_id' => $customer, 'protocol' => 4 ] )
+            ->whereRaw( "RIGHT( prefix, 3 ) {$operator} ?", [ $size ] )
+            ->pluck( 'prefix' )->all();
+    }
+
+    private function choose( Browser $browser, string $protocol, int $peer ): void
+    {
+        $browser->select( 'protocol', $protocol )
+            ->waitFor( "#peer_id option[value='{$peer}']" )
+            ->select( 'peer_id', (string)$peer );
+    }
+
+    private function edit( Browser $browser, RouteServerFilter $filter ): void
+    {
+        $browser->visit( "/rs-filter/edit/{$filter->id}" )
+            ->waitFor( '#advertised_prefix' )
+            ->waitFor( '#received_prefix' );
+    }
+
+    private function save( Browser $browser ): void
+    {
+        $browser->press( 'Save Changes' )
+            ->waitForText( 'Route Server Filter updated' );
     }
 }

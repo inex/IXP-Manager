@@ -709,23 +709,6 @@
     </UndefinedMagicPropertyFetch>
   </file>
   <file src="app/Http/Controllers/RsFilterController.php">
-    <ModelMakeDiscouraged>
-      <code><![CDATA[RouteServerFilter::make( array_merge( $r->except( [ 'enabled', 'order_by' ] ),
-            [
-                'enabled'       => true,
-                'order_by'      => RouteServerFilter::where( 'customer_id', $cust->id )
-                        ->get()->max( 'order_by' ) +1,
-            ]
-        ))]]></code>
-    </ModelMakeDiscouraged>
-    <RedundantCondition>
-      <code><![CDATA[(string)$rsf->peer_id]]></code>
-      <code><![CDATA[(string)$rsf->vlan_id]]></code>
-    </RedundantCondition>
-    <TypeDoesNotContainNull>
-      <code><![CDATA[null]]></code>
-      <code><![CDATA[null]]></code>
-    </TypeDoesNotContainNull>
     <UndefinedMagicPropertyFetch>
       <code><![CDATA[$r->custid]]></code>
     </UndefinedMagicPropertyFetch>

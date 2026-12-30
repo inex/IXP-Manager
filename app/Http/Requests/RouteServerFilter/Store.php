@@ -49,67 +49,97 @@ use IXP\Rules\{
 class Store extends FormRequest
 {
     /**
+     * The fields of the form that are stored.
+     */
+    public const array FIELDS = [ 'peer_id', 'vlan_id', 'protocol', 'advertised_prefix', 'received_prefix', 'action_advertise', 'action_receive' ];
+
+    /**
      * Prepare the data for validation.
+     *
+     * A prefix is of one protocol, and the prefixes we receive depend on the peer. The form disables the prefixes that
+     * do not apply, so they are not submitted. Set them, as otherwise what was stored before would be kept.
      *
      * @return void
      */
     #[\Override]
     protected function prepareForValidation(): void
     {
-        // If all vlans or all peers are selected (value === 0) then reset to null to avoid conflict in DB
-        $vlanid =  $this->vlan_id === '0' ? null : $this->vlan_id;
-        $peerid =  $this->peer_id === '0' ? null : $this->peer_id;
-        $this->merge([ 'vlan_id' => $vlanid, 'peer_id' => $peerid ]);
+        if( !$this->protocol ) {
+            $this->merge( [ 'advertised_prefix' => '*', 'received_prefix' => '*' ] );
+        } elseif( $this->peer_id === '0' ) {
+            $this->merge( [ 'received_prefix' => '*' ] );
+        }
     }
-
 
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return ((IPv4Cidr|IPv6Cidr|Ipv4SubnetSize|Ipv6SubnetSize|\Closure|string)[]|string)[]
+     * 'All' is '0' for the peer and the LAN, and '*' for the prefixes. It must be chosen: these filters are used in the
+     * route server configuration, so must never apply to more than was asked for because something is missing.
      *
-     * @psalm-return array{peer_id: list{'nullable', 'integer', \Closure(mixed, mixed, mixed):mixed}, vlan_id: list{'nullable', 'integer', \Closure(mixed, mixed, mixed):mixed}, advertised_prefix: list{'nullable', 'max:43', 'string'|IPv4Cidr|IPv6Cidr, ''|Ipv4SubnetSize|Ipv6SubnetSize}, received_prefix: list{'nullable', 'max:43', 'string'|IPv4Cidr|IPv6Cidr, ''|Ipv4SubnetSize|Ipv6SubnetSize}, protocol: string, action_advertise: string, action_receive: string}
+     * @return array
      */
     public function rules(): array
     {
-        if( $this->received_prefix !== '*'){
-            $ipvCheckRec       = $this->protocol === '4' ? new IPv4Cidr()          : new IPv6Cidr();
-            $subnetCheckRec    = $this->protocol === '4' ? new Ipv4SubnetSize()    : new Ipv6SubnetSize();
-        } else {
-            $this->merge(['received_prefix' => null]);
-            $ipvCheckRec        = "string";
-            $subnetCheckRec     = "";
-        }
-
-        if( $this->advertised_prefix !== '*'){
-            $ipvCheckAdv       = $this->protocol === '4' ? new IPv4Cidr()          : new IPv6Cidr();
-            $subnetCheckAdv    = $this->protocol === '4' ? new Ipv4SubnetSize()    : new Ipv6SubnetSize();
-        } else {
-            $this->merge(['advertised_prefix' => null]);
-            $ipvCheckAdv = "string";
-            $subnetCheckAdv = "";
-        }
-        
         return [
-            'peer_id' => [ 'nullable', 'integer',
+            'peer_id' => [ 'required', 'integer',
                 function( $attribute, $value, $fail ) {
-                    if( !Customer::find( $value ) ) {
+                    if( (string)$value !== '0' && !Customer::find( $value ) ) {
                         return $fail( 'Customer is invalid / does not exist.' );
                     }
                 }
             ],
-            'vlan_id' => [ 'nullable', 'integer',
+            'vlan_id' => [ 'required', 'integer',
                 function( $attribute, $value, $fail ) {
-                    if( !Vlan::find( $value ) ) {
+                    if( (string)$value !== '0' && !Vlan::find( $value ) ) {
                         return $fail( 'Vlan is invalid / does not exist.' );
                     }
                 }
             ],
-            'advertised_prefix'     => [ 'nullable', 'max:43', $ipvCheckAdv, $subnetCheckAdv ],
-            'received_prefix'       => [ 'nullable', 'max:43', $ipvCheckRec, $subnetCheckRec ],
+            'advertised_prefix'     => $this->prefixRules( $this->advertised_prefix ),
+            'received_prefix'       => $this->prefixRules( $this->received_prefix ),
             'protocol'              => 'nullable|integer|in:' . implode( ',', array_keys( Router::$PROTOCOLS ) ),
             'action_advertise'      => 'nullable|string|max:250|in:' . implode( ',', array_keys( RouteServerFilter::$ADVERTISE_ACTION_TEXT ) ),
             'action_receive'        => 'nullable|string|max:250|in:' . implode( ',', array_keys( RouteServerFilter::$RECEIVE_ACTION_TEXT ) ),
         ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    #[\Override]
+    public function attributes(): array
+    {
+        return [ 'peer_id' => 'peer', 'vlan_id' => 'LAN' ];
+    }
+
+    /**
+     * 'All' is stored as null.
+     *
+     * @return void
+     */
+    #[\Override]
+    protected function passedValidation(): void
+    {
+        foreach( [ 'peer_id' => '0', 'vlan_id' => '0', 'advertised_prefix' => '*', 'received_prefix' => '*' ] as $field => $all ) {
+            if( (string)$this->input( $field ) === $all ) {
+                $this->merge( [ $field => null ] );
+            }
+        }
+    }
+
+    /**
+     * @return array
+     */
+    private function prefixRules( mixed $prefix ): array
+    {
+        if( $prefix === '*' ) {
+            return [ 'required', 'string' ];
+        }
+
+        return [ 'required', 'string', 'max:43', ...( (string)$this->protocol === '4'
+            ? [ new IPv4Cidr(), new Ipv4SubnetSize() ]
+            : [ new IPv6Cidr(), new Ipv6SubnetSize() ]
+        ) ];
     }
 }
