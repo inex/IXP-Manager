@@ -9,7 +9,7 @@ The usernames linked to your account are:
 
 @foreach( $users as $user )
 
-* {{ $user->username }} (for *{{ $user->customer->name }}*)
+* {{ $user->username }}@if( $user->customer ) (for *{{ $user->customer->name }}*)@endif
 
 @endforeach
 

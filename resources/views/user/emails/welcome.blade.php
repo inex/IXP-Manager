@@ -51,7 +51,7 @@ To set your password, please use following link:
     Reset password
 @endcomponent
 
-This link is valid for {{ config('auth.passwords.users.expire') / 60 }} hours. If it expires, [request another here]({{ route('reset-password@reset') }}).
+This link is valid for {{ config('auth.passwords.users.expire') / 60 }} hours. If it expires, [request another here]({{ route('forgot-password@show-form') }}).
 
 
 

@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace IXP\Http\Controllers\Auth;
 
-use Former\Facades\Former;
+use Illuminate\Contracts\Auth\PasswordBroker;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\{RedirectResponse, Request};
 use Illuminate\Support\Facades\Hash;
@@ -91,16 +91,11 @@ class ResetPasswordController extends Controller
      */
     public function showResetForm( Request $request, PasswordPolicyExplainer $policyExplainer, #[\SensitiveParameter] ?string $token = null ): View
     {
-        Former::populate( [
-            'username'      => request()->old( 'username',  $request->username    ),
-            'token'         => request()->old( 'token',     $token                ),
-        ] );
-
         $messages = $policyExplainer->explainDefault();
 
         return view('auth/reset-password')->with( [
-            'token'     => $token,
-            'username'  => $request->username,
+            'token'     => $request->old( 'token',    $token              ) ?? '',
+            'username'  => $request->old( 'username', $request->username  ) ?? '',
             'policy'    => $messages,
         ] );
     }
@@ -148,8 +143,11 @@ class ResetPasswordController extends Controller
         $user->password = Hash::make( $password );
         $user->save();
 
+        // Log out all remembered sessions, as changing it on the profile page does
+        $user->userRememberTokens()->delete();
+
         event( new PasswordResetEvent( $user ) );
-        $this->redirectTo = route("login@showForm", [ 'username' => $user->username ] );
+        $this->redirectTo = route( "login@showForm" );
     }
 
     /**
@@ -162,8 +160,9 @@ class ResetPasswordController extends Controller
      */
     protected function sendResetFailedResponse( Request $request, string $response ): RedirectResponse
     {
-        AlertContainer::push( trans( $response ) , Alert::DANGER );
-        return redirect()->back()->withInput( $request->only('username' ) );
+        // Don't say if it was the username that was wrong, as that would disclose which usernames exist
+        AlertContainer::push( trans( PasswordBroker::INVALID_TOKEN ) , Alert::DANGER );
+        return redirect()->back()->withInput( $request->only( 'username', 'token' ) );
     }
 
     /**
@@ -176,6 +175,6 @@ class ResetPasswordController extends Controller
     protected function sendResetResponse( Request $request, string $response ): RedirectResponse
     {
         AlertContainer::push( trans( $response ) , Alert::SUCCESS );
-        return redirect( $this->redirectPath() );
+        return redirect( $this->redirectPath() )->withInput( $request->only( 'username' ) );
     }
 }
