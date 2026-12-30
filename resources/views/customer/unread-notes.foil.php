@@ -6,11 +6,12 @@
 
 <?php $this->section( 'page-header-postamble' ) ?>
     <?php if( count( $t->notes ) ): ?>
-        <div class="btn-group btn-group-sm" role="group">
-            <a class="btn btn-white" href="<?= route('customerNotes@readAll') ?>">
+        <form method="POST" action="<?= route( 'customerNotes@readAll' ) ?>">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn-sm btn-white">
                 Mark All As Read
-            </a>
-        </div>
+            </button>
+        </form>
     <?php endif;?>
 <?php $this->append() ?>
 
@@ -32,7 +33,6 @@
                     </div>
                 </div>
             </div>
-            <?= $t->alerts() ?>
             <?php if( count( $t->notes ) ): ?>
                 <table class="table table-striped table-responsive-ixp" id="list-table-notes" width="100%">
                     <thead class="thead-dark">
@@ -69,7 +69,7 @@
 <?php $this->section( 'scripts' ) ?>
     <script type="module">
         $(document).ready( function() {
-            $('.table-responsive-ixp').datatable( {
+            $('.table-responsive-ixp').dataTable( {
                 stateSave: true,
                 stateDuration : DATATABLE_STATE_DURATION,
                 responsive: true,

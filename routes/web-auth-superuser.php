@@ -265,7 +265,7 @@ Route::group( [ 'namespace' => 'Customer'  ], function() {
     }
 
     Route::group( [ 'prefix' => 'admin/customer-note' ], function() {
-        Route::get(    'read-all',                          'CustomerNotesController@readAll'                )->name( 'customerNotes@readAll');
+        Route::post(   'read-all',                          'CustomerNotesController@readAll'                )->name( 'customerNotes@readAll');
         Route::get(    'unread-notes',                      'CustomerNotesController@unreadNotes'            )->name( "customerNotes@unreadNotes" );
     });
 });

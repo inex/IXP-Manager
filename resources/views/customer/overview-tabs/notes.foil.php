@@ -98,7 +98,9 @@
 <?php if( !$t->notes->count() ): ?>
     <p class="mt-4" id="co-notes-no-notes-msg">
         There are no notes for this customer.
-        <a class="btn btn-white ml-2" href="#" id="co-notes-add-link">Create one...</a>
+        <?php if( $t->isSuperUser ): ?>
+            <a class="btn btn-white ml-2" href="#" id="co-notes-add-link">Create one...</a>
+        <?php endif; ?>
     </p>
 <?php endif; ?>
 

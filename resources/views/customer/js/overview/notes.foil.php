@@ -146,7 +146,7 @@
         <?php endif; ?>
 
         // send ping request if we access the Notes tab via the URL
-        <?php if( url()->full() === route('customer@overview', ['cust' => $t->c->id, 'tab' => 'notes' ] ) ): ?>
+        <?php if( $t->tab === 'notes' ): ?>
             ping();
         <?php endif; ?>
 
@@ -221,8 +221,11 @@
         .done( function() {
             window.location.href = "<?= route( 'customer@overview', [ 'cust' => $t->c->id, 'tab' => 'notes' ] ) ?>";
         })
-        .fail( function() {
-            bootbox.alert( "Error! Could not save your note." );
+        .fail( function( xhr ) {
+            // the server says what is wrong if the note is not valid
+            const reason = xhr.status === 422 ? ' ' + $( '<div>' ).text( xhr.responseJSON.message ).html() : '';
+            $( "#co-notes-fadd" ).removeAttr( "disabled" );
+            bootbox.alert( "Error! Could not save your note." + reason );
         })
     }
 

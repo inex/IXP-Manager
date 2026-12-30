@@ -27,24 +27,32 @@ namespace Tests\Browser;
 use IXP\Models\{
     CompanyBillingDetail,
     CompanyRegisteredDetail,
+    ConsoleServer,
+    ConsoleServerConnection,
     Contact,
     Customer,
+    CustomerNote,
+    PatchPanelPort,
+    PatchPanelPortHistory,
     RouteServerFilter,
     User,
-    VirtualInterface
+    VirtualInterface,
+    Vlan
 };
 
 use Tests\DuskTestCase;
+use Tests\Trait\CreatesPatchPanels;
 use Tests\Trait\FillsForms;
 use Tests\Trait\ModifiesEnv;
 use Laravel\Dusk\Browser;
 
 /**
- * Test creating (associate and full members), editing and deleting customers, and their billing and
- * registration details.
+ * Test creating (associate and full members), editing and deleting customers, their billing and registration
+ * details, and the tabs of the overview page and dashboard.
  */
 class CustomerControllerTest extends DuskTestCase
 {
+    use CreatesPatchPanels;
     use FillsForms;
     use ModifiesEnv;
 
@@ -695,6 +703,129 @@ class CustomerControllerTest extends DuskTestCase
             ->type( '.select2-search__field', $jurisdiction )
             ->keys( '.select2-search__field', '{enter}' );
     }
+    /**
+     * Every tab opens when clicked, and by its own URL, and shows the customer's data.
+     */
+    public function testOverviewTabs(): void
+    {
+        $this->overrideEnv( [ 'IXP_RESELLER_ENABLED' => 'true' ] );
+        $tabs = [ ...$this->createTabData(),
+            'private-vlans'             => Vlan::findOrFail( 1 )->name,
+            'users'                     => 'imcustadmin',
+            'contacts'                  => 'Tab Contact',
+            'logins'                    => 'imcustuser',
+            'peers'                     => 'Potential Peers',
+            'console-server-connections' => 'Tab console',
+        ];
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $tabs ): void {
+            $this->assertTabsOpen( $browser, route( 'customer@overview', 5 ), $tabs );
+            $browser->click( '.card-header-tabs a[href="#cross-connects"]' )
+                ->waitForTextIn( '#cross-connects', 'COLO-HISTORY' );
+        } );
+    }
+
+    public function testDashboardTabs(): void
+    {
+        $this->overrideEnv( [ 'IXP_RESELLER_ENABLED' => 'true' ] );
+        $tabs = $this->createTabData();
+        $tabs[ 'details' ] = 'NOC Details';
+
+        $this->browseAs( 'imcustadmin', function( Browser $browser ) use ( $tabs ): void {
+            $this->assertTabsOpen( $browser, url( '/dashboard' ), $tabs );
+            $browser->assertSourceMissing( 'COLO-HISTORY' ); // only for superusers
+        } );
+    }
+
+    /**
+     * Give customer 5 something to show on each tab.
+     *
+     * @return array<string, string> tab => text it shows, for the tabs that customers see too
+     */
+    private function createTabData(): array
+    {
+        $customer             = Customer::findOrFail( 5 );
+        $customer->isReseller = true;
+        $customer->save();
+
+        $resold           = Customer::findOrFail( 2 );
+        $resold->reseller = 5;
+        $resold->save();
+
+        $vlan          = Vlan::findOrFail( 1 );
+        $vlan->private = true;
+        $vlan->save();
+
+        $note              = new CustomerNote;
+        $note->customer_id = 5;
+        $note->title       = 'Tab note';
+        $note->note        = 'A note';
+        $note->private     = false;
+        $note->save();
+
+        $contact         = new Contact;
+        $contact->custid = 5;
+        $contact->name   = 'Tab Contact';
+        $contact->email  = 'contact@example.com';
+        $contact->save();
+
+        $console            = new ConsoleServerConnection;
+        $console->custid    = 5;
+        $console->description = 'Tab console';
+        $console->port      = '1';
+        $console->console_server_id = ConsoleServer::create( [
+            'name' => 'cs1', 'hostname' => 'cs1.example.com', 'vendor_id' => 1, 'cabinet_id' => 1, 'active' => true,
+        ] )->id;
+        $console->save();
+
+        $ppp = $this->port( $this->createPatchPanel(), 1 );
+        $ppp->update( [ 'state' => PatchPanelPort::STATE_CONNECTED, 'customer_id' => 5, 'colo_circuit_ref' => 'COLO-CURRENT' ] );
+        PatchPanelPortHistory::create( [
+            'patch_panel_port_id' => $ppp->id,
+            'cust_id'             => 5,
+            'number'              => $ppp->number,
+            'state'               => PatchPanelPort::STATE_CEASED,
+            'colo_circuit_ref'    => 'COLO-HISTORY',
+        ] );
+
+        return [
+            'overview'         => $customer->abbreviatedName,
+            'details'          => 'Registration Details',
+            'resold-customers' => $resold->name,
+            'ports'            => 'Peering',
+            'notes'            => 'Tab note',
+            'cross-connects'   => 'COLO-CURRENT',
+        ];
+    }
+
+    /**
+     * @param array<string, string> $tabs tab => text it shows
+     */
+    private function assertTabsOpen( Browser $browser, string $url, array $tabs ): void
+    {
+        $open = "return [ ...document.querySelectorAll( '.card-header-tabs' )[ 0 ].closest( '.card' )"
+            . ".querySelectorAll( ':scope > .card-body > .tab-content > .tab-pane.show' ) ].map( e => e.id );";
+
+        $browser->visit( $url );
+        $this->assertSame( [ 'overview' ], $browser->script( $open )[ 0 ] );
+
+        foreach( $tabs as $tab => $text ) {
+            $link = ".card-header-tabs a[href=\"#{$tab}\"]";
+
+            $browser->click( $link )
+                ->waitFor( "#{$tab}.show" )
+                ->waitForTextIn( "#{$tab}", $text );
+            $this->assertSame( [ $tab ], $browser->script( $open )[ 0 ], "Click on tab {$tab}" );
+        }
+
+        foreach( $tabs as $tab => $text ) {
+            $browser->visit( "{$url}/{$tab}" );
+            $this->assertSame( [ $tab ], $browser->script( $open )[ 0 ], "URL of tab {$tab}" );
+            $browser->assertPresent( ".card-header-tabs a.active[href=\"#{$tab}\"]" )
+                ->waitForTextIn( "#{$tab}", $text );
+        }
+    }
+
 
     private function saveCustomer( Browser $browser ): void
     {
