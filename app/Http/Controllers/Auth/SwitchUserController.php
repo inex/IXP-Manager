@@ -31,7 +31,6 @@ use Illuminate\Http\RedirectResponse;
 use IXP\Http\Controllers\Controller;
 
 use IXP\Models\{
-    Customer,
     CustomerToUser,
     User
 };
@@ -118,13 +117,14 @@ class SwitchUserController extends Controller
             return redirect()->to( "/" );
         }
 
-        // Get the previous default customer for the user
-        if( $c2u = CustomerToUser::find( session()->get( "switched_c2u_to" ) ) ) {
-            $switchedTo = $c2u->user;
+        /** @var User $switchedTo */
+        $switchedTo = Auth::getUser();
 
-            if( !( $cust = Customer::find( session()->get( "switched_customer_from" ) ) ) ) {
-                $cust = $c2u->customer;
-            }
+        // Get the previous default customer for the user. They may have been unlinked from either since.
+        $cust = $switchedTo->customers()->find( session()->get( "switched_customer_from" ) )
+            ?? CustomerToUser::find( session()->get( "switched_c2u_to" ) )?->customer;
+
+        if( $cust ) {
             $switchedTo->custid = $cust->id;
             $switchedTo->save();
         }
@@ -135,7 +135,7 @@ class SwitchUserController extends Controller
         session()->remove( "switched_c2u_to" );
         session()->remove( "switched_customer_from" );
 
-        Log::notice( $switchBackToUser->username . '(' . $switchBackToUser->name . ') switched back from user ' . $switchedTo->username . '(' . $switchedTo->name . ')' . ' for the customer ' . $cust->name  );
+        Log::notice( $switchBackToUser->username . '(' . $switchBackToUser->name . ') switched back from user ' . $switchedTo->username . '(' . $switchedTo->name . ')' . ' for the customer ' . ( $cust->name ?? '[none]' )  );
         AlertContainer::push( "You are now logged in as {$switchBackToUser->username} " . "(" . Auth::getUser()->name . ") for the " . config( 'ixp_fe.lang.customer.one' ) . ' ' . $switchBackToUser->customer->name, Alert::SUCCESS );
 
         if( session()->exists( "redirect_after_switch_back" ) ) {

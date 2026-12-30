@@ -82,10 +82,13 @@ class SwitchCustomerController extends Controller
         $ip = $request->ip();
         $oldCustomer = $user->customer;
         DB::transaction( function () use ( $c2u, $user, $cust, $ip ) {
-            $c2u->updateLastLoginInfo( $ip, 'SwitchCustomer' );
+            // As with logins, don't record what a superuser does while logged in as this user
+            if( !session()->exists( 'switched_user_from' ) ) {
+                $c2u->updateLastLoginInfo( $ip, 'SwitchCustomer' );
 
-            if( config( "ixp_fe.login_history.enabled" ) ) {
-                UserLoginHistory::recordLogin( $c2u, $ip, 'SwitchCustomer' );
+                if( config( "ixp_fe.login_history.enabled" ) ) {
+                    UserLoginHistory::recordLogin( $c2u, $ip, 'SwitchCustomer' );
+                }
             }
 
             $user->custid = $cust->id;
