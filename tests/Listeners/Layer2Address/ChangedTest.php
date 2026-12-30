@@ -144,4 +144,15 @@ class ChangedTest extends TestCase
                 ;
         });
     }
+
+    public function testSubjectNamesTheCustomerWhoseAddressChanged(): void
+    {
+        $vlanInterface = $this->getCustAdminUser()->customer->vlanInterfaces()->first();
+        $customer      = $vlanInterface->virtualInterface->customer->getFormattedName();
+
+        foreach( [ $this->getCustAdminUser(), $this->getSuperUser() ] as $user ) {
+            new ChangedMail( new Deleted( '00005e005301', $vlanInterface, $user ) )
+                ->assertHasSubject( config( 'identity.name' ) . ' :: Layer2 / MAC Address Changed for ' . $customer );
+        }
+    }
 }

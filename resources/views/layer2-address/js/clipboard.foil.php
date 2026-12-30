@@ -51,6 +51,14 @@
     }
 
     /**
+     * change the values themselves, as styling them would not change what is copied
+     */
+    function applyCase() {
+        const upper = mac_input.hasClass( 'upperCase' );
+        mac_input.val( ( i, mac ) => upper ? mac.toUpperCase() : mac.toLowerCase() );
+    }
+
+    /**
      * on click, show a popup of the mac address with different formats
      */
     $( '.btn-view-l2a' ).click( function( e ) {
@@ -61,6 +69,7 @@
         $( "#macComma" ).val( formatMac( mac, ':', 2 ) );
         $( "#macDot"   ).val( formatMac( mac, '.', 4 ) );
         $( "#macDash"  ).val( formatMac( mac, '-', 2 ) );
+        applyCase();
         $( '#notes-modal' ).modal( 'show' );
     });
 
@@ -76,5 +85,6 @@
             mac_input.removeClass( 'lowerCase' ).addClass( 'upperCase' );
             case_btn.html( '<i class="fa fa-text-height"></i> Lowercase' );
         }
+        applyCase();
     })
 </script>
