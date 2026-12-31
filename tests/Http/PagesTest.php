@@ -26,7 +26,11 @@ namespace Tests\Http;
 
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Route as RouteFacade;
+use IXP\Models\Customer;
 use IXP\Models\PatchPanelPort;
+use IXP\Services\Diagnostics\DiagnosticResult;
+use IXP\Services\Diagnostics\DiagnosticResultSet;
+use IXP\Services\Diagnostics\Suites\CustomerDiagnosticSuite;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Http\Pages\PagesTestCase;
 
@@ -64,6 +68,28 @@ class PagesTest extends PagesTestCase
 
         // template code that was not compiled
         $this->assertDoesNotMatchRegularExpression( '/\{!!|!!\}|\{\{|\B@(if|elseif|else|endif|foreach|endforeach|include|section|endsection)\b/', $content );
+    }
+
+    /**
+     * The diagnostics of a customer, which are of switches that the tests do not have.
+     */
+    public function testDiagnosticsRender(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+        $customer = Customer::findOrFail( 5 );
+
+        $set = new DiagnosticResultSet( new CustomerDiagnosticSuite( $customer ) );
+        $set->add( [
+            new DiagnosticResult( name: 'First <x-raw>', result: DiagnosticResult::TYPE_WARN, narrative: 'Text <x-raw>', infoBadge: '<span class="badge">Live</span>' ),
+            new DiagnosticResult( name: 'Second', result: DiagnosticResult::TYPE_GOOD, narrativeHtml: '<pre>Output</pre>' ),
+        ] );
+        $set->addSubset( new DiagnosticResultSet( new CustomerDiagnosticSuite( $customer ), new DiagnosticResult( name: 'Of the subset', result: DiagnosticResult::TYPE_FATAL ) ) );
+
+        $page = $this->view( 'diagnostics/newresults', [ 'customer' => $customer, 'resultSets' => [ $set ], 'enabledTypes' => [ DiagnosticResult::TYPE_WARN ] ] );
+
+        $page->assertSeeInOrder( [ 'First <x-raw>', 'Text <x-raw>', 'Second', 'Of the subset' ] )
+            ->assertSeeHtml( [ '<span class="badge">Live</span>', '<pre>Output</pre>' ] )
+            ->assertDontSee( [ '<x-raw>', '&lt;span', '&lt;pre' ], false );
     }
 
     /**

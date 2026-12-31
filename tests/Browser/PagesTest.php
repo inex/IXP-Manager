@@ -225,6 +225,36 @@ class PagesTest extends DuskTestCase
     }
 
     /**
+     * The buttons show and hide results by their type, and the details of a result open when it is clicked.
+     */
+    public function testDiagnosticsResults(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/diagnostics/irrdb/5' );
+
+            $types   = fn( string $filter ): array => $browser->script( "return [ ...new Set( [ ...document.querySelectorAll( '.result-line' ) ].filter( e => {$filter} ).map( e => e.dataset.status ) ) ];" )[ 0 ];
+            $visible = 'e.getClientRects().length > 0';
+            $all     = $types( 'true' );
+            $this->assertNotEmpty( $all );
+
+            foreach( $all as $type ) {
+                $button = ".result-toggle[data-status='{$type}']";
+                $before = in_array( $type, $types( $visible ), true );
+                $browser->click( $button );
+                $this->assertSame( !$before, in_array( $type, $types( $visible ), true ) );
+                if( $before ) {
+                    $browser->click( $button );
+                }
+            }
+
+            $this->assertEqualsCanonicalizing( $all, $types( $visible ) );
+            $browser->assertMissing( '.result-more' )
+                ->click( 'details.result-line summary' )
+                ->waitFor( '.result-more' );
+        } );
+    }
+
+    /**
      * The pages that this user can see. Generated configuration and JSON are not pages.
      *
      * @return list<string>

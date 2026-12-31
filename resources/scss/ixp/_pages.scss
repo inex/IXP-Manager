@@ -147,8 +147,43 @@
     }
 }
 
-/*** Validation ***/
-.severity-disabled { opacity: .4; }
+/*** Diagnostics and validation: sets of results ***/
+.severity-disabled { opacity: .35; }
+
+.result-set {
+    margin-bottom: 1.75rem;
+
+    h2, h3 { padding-bottom: .4rem; border-bottom: 1px solid var(--bs-border-color); font-size: 1.05rem; font-weight: 600; }
+    h3 { font-size: 1rem; }
+
+    .result-set { margin: 1.25rem 0 0 1.25rem; }
+}
+
+.result-line {
+    padding: .3rem 0;
+    border-bottom: 1px solid var(--bs-gray-200);
+
+    summary { cursor: pointer; }
+}
+
+.result-type { min-width: 6rem; margin-right: .6rem; text-transform: capitalize; }
+
+.result-more {
+    padding: .35rem 0 .35rem 6.6rem;
+    color: var(--bs-secondary-color);
+    font-size: .9em;
+    overflow-wrap: anywhere;
+
+    pre { margin: 0; white-space: pre-wrap; }
+
+    @include media-breakpoint-down(md) { padding-left: 1rem; }
+}
+
+.validation-content-container {
+    min-width: 0;
+
+    .result-more { padding-left: 0; }
+}
 
 /***** Tab Panels START *****/
 .tabNavMenu{
@@ -213,27 +248,3 @@
     color: rgb(96 111 123);
 }
 /***** Tab Panels END *******/
-
-/*** Diagnostics Result Page Start ***/
-.info-line {
-    position: relative;
-    height: fit-content !important;
-}
-.info-content {
-    position: relative;
-    overflow: hidden;
-    width: calc(100% - 6.5rem);
-    line-height: 1.2rem;
-    height: 1.2rem;
-    border: 1px solid transparent;
-    font-size: .9rem;
-    transition: height .25s;
-}
-.info-content .info-extra-content {
-    font-size: .75rem;
-    position: relative;
-}
-.info-content .info-extra-content pre {
-    margin: 0;
-}
-/**** Diagnostics Result Page End ****/

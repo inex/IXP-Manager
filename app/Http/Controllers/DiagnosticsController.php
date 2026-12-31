@@ -44,58 +44,17 @@ use IXP\Services\Diagnostics\DiagnosticResult;
  */
 class DiagnosticsController extends Controller
 {
-    public array $badgeTypes;
-
-    public function __construct() {
-        $this->badgeTypes = [
-            DiagnosticResult::TYPE_FATAL   => 'tw:border-red-600 tw:bg-red-600',
-            DiagnosticResult::TYPE_ERROR   => 'tw:border-red-400 tw:bg-red-400',
-            DiagnosticResult::TYPE_WARN    => 'tw:border-amber-400 tw:bg-amber-400',
-            DiagnosticResult::TYPE_INFO    => 'tw:border-teal-400 tw:bg-teal-400',
-            DiagnosticResult::TYPE_UNKNOWN => 'tw:border-gray-600 tw:bg-gray-800',
-            DiagnosticResult::TYPE_DEBUG   => 'tw:border-gray-300 tw:bg-gray-300',
-            DiagnosticResult::TYPE_TRACE   => 'tw:border-gray-400 tw:bg-gray-400',
-            DiagnosticResult::TYPE_GOOD    => 'tw:border-lime-500 tw:bg-lime-500',
-        ];
-    }
-
     /**
-     * @return string[]
-     *
-     * @psalm-return array<string>
+     * The types of result that are shown when the page is opened. The buttons at its top show and hide each type.
      */
-    private function generateBadges(): array {
-        $badges = [];
-        $enabledBadges = [
-            DiagnosticResult::TYPE_FATAL,
-            DiagnosticResult::TYPE_ERROR,
-            DiagnosticResult::TYPE_WARN,
-            DiagnosticResult::TYPE_INFO,
-            DiagnosticResult::TYPE_UNKNOWN,
-            //DiagnosticResult::TYPE_DEBUG,
-            //DiagnosticResult::TYPE_TRACE,
-            DiagnosticResult::TYPE_GOOD,
-        ];
-
-        foreach(DiagnosticResult::$RESULT_TYPES_TEXT as $result => $text) {
-
-            $plainResult = new DiagnosticResult(
-                name: '',
-                result: $result,
-                narrative: '',
-            );
-            $enable = ' tw:opacity-40';
-            if(in_array($result, $enabledBadges)) {
-                $enable = '';
-            }
-
-            $badgeExtension = '<span data-target="'.$text.'" data-status="'.$result.'" class="badgeButton '.$enable.' hover:tw:opacity-80 tw:cursor-pointer ';
-
-            $badges[$text] = str_replace('<span class="',$badgeExtension,$plainResult->badge());
-        }
-
-        return $badges;
-    }
+    private const array ENABLED_TYPES = [
+        DiagnosticResult::TYPE_FATAL,
+        DiagnosticResult::TYPE_ERROR,
+        DiagnosticResult::TYPE_WARN,
+        DiagnosticResult::TYPE_INFO,
+        DiagnosticResult::TYPE_UNKNOWN,
+        DiagnosticResult::TYPE_GOOD,
+    ];
 
     /**
      * Run the diagnostics suite
@@ -140,10 +99,8 @@ class DiagnosticsController extends Controller
         }
 
 
-        // former view: diagnostics.results (still works)
         return view( 'diagnostics.newresults')->with([
-            "badgeTypes" => $this->badgeTypes,
-            "badges" => $this->generateBadges(),
+            "enabledTypes" => self::ENABLED_TYPES,
             "customer" => $customer,
             "resultSets"  => $resultSets,
         ]);
@@ -162,9 +119,8 @@ class DiagnosticsController extends Controller
 
         $resultSets[] = $diagnostics->getCustomerIrrdbDiagnostics($customer);
 
-        return view( 'diagnostics.results')->with([
-            "badgeTypes" => $this->badgeTypes,
-            "badges" => $this->generateBadges(),
+        return view( 'diagnostics.newresults')->with([
+            "enabledTypes" => self::ENABLED_TYPES,
             "customer" => $customer,
             "resultSets"  => $resultSets,
         ]);
