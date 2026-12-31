@@ -1,34 +1,33 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-    $cb = $t->cb;/** @var \IXP\Models\CoreBundle $cb */
+@extends( 'layouts/ixpv4' )
+
+@php
     $isSuperUser = Auth::check() && Auth::getUser()->isSuperUser();
-?>
+@endphp
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    <?= $t->ee( $cb->graph_title ) ?>
-    (<?= IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ?>)
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    {{ $cb->graph_title }}
+    ({{ IXP\Services\Grapher\Graph::resolveCategory( $category ) }})
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand">
                     Core Bundle:
                 </a>
                 <div>
-                    <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="<?= route( "statistics@core-bundle", [ "cb" => $cb->id ] ) ?>" method="GET">
+                    <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="{{ route( "statistics@core-bundle", [ "cb" => $cb->id ] ) }}" method="GET">
                         <ul class="navbar-nav">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
                                     <select id="form-select-corebundleid" name="cbid" class="form-control" >
-                                        <?php foreach( $t->cbs as $cbl ): ?>
-                                            <option value="<?= $cbl->id ?>" <?= $cb->id !== $cbl->id ?: 'selected="selected"' ?>>
-                                                <?= $t->ee( $cbl->graph_title ) ?>
+                                        @foreach( $cbs as $cbl )
+                                            <option value="{{ $cbl->id }}" {!! $cb->id !== $cbl->id ?: 'selected="selected"' !!}>
+                                                {{ $cbl->graph_title }}
                                             </option>
-                                        <?php endforeach; ?>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -37,16 +36,16 @@
                 </div>
 
                 <div class="pull-right tw:text-gray-600">
-                    <?= $cb->typeText() ?>,
-                    <?= $t->ee( $cb->switchSideX( $t->graph->side() === 'a' )->name )  ?> -
-                    <?= $t->ee( $cb->switchSideX( $t->graph->side() !== 'a' )->name )  ?>,
+                    {{ $cb->typeText() }},
+                    {{ $cb->switchSideX( $graph->side() === 'a' )->name }} -
+                    {{ $cb->switchSideX( $graph->side() !== 'a' )->name }},
 
-                    <?php if( $nb = $cb->coreLinks()->count() ): ?>
-                        <?= $nb ?> x <?= $t->scaleBits( $cb->speedPi() * 1000000, 0 ) ?>
-                        = <?= $t->scaleBits( $nb * $cb->speedPi() * 1000000, 0 )  ?>
-                    <?php else: ?>
-                        <?= $t->scaleBits( $cb->speedPi() * 1000000, 0 ) ?>
-                    <?php endif ?>
+                    @if( $nb = $cb->coreLinks()->count() )
+                        {{ $nb }} x {{ ViewHelper::scaleBits( $cb->speedPi() * 1000000, 0 ) }}
+                        = {{ ViewHelper::scaleBits( $nb * $cb->speedPi() * 1000000, 0 ) }}
+                    @else
+                        {{ ViewHelper::scaleBits( $cb->speedPi() * 1000000, 0 ) }}
+                    @endif
                 </div>
             </nav>
 
@@ -56,14 +55,14 @@
                 </a>
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
                     <ul class="navbar-nav">
-                        <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="<?= route( "statistics@core-bundle", [ "cb" => $cb->id ] ) ?>" method="GET">
+                        <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="{{ route( "statistics@core-bundle", [ "cb" => $cb->id ] ) }}" method="GET">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
                                     <label for="category" class="col-sm-4 col-lg-4">Side:</label>
                                     <select id="form-select-side" name="category" class="form-control">
-                                        <?php foreach( [ 'a' => 'A', 'b' => 'B' ] as $svalue => $sname ): ?>
-                                            <option value="<?= $svalue ?>" <?php if( $t->graph->side() === $svalue ): ?> selected <?php endif; ?> ><?= $sname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( [ 'a' => 'A', 'b' => 'B' ] as $svalue => $sname )
+                                            <option value="{{ $svalue }}" {{ ( $graph->side() === $svalue ) ? ' selected ' : '' }} >{{ $sname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -72,42 +71,42 @@
                                 <div class="nav-link d-flex ">
                                     <label for="category" class="col-sm-4 col-lg-4">Type:</label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( $t->categories as $cvalue => $cname ): ?>
-                                            <option value="<?= $cvalue ?>" <?php if( $t->category === $cvalue ): ?> selected <?php endif; ?> ><?= $cname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( $categories as $cvalue => $cname )
+                                            <option value="{{ $cvalue }}" {{ ( $category === $cvalue ) ? ' selected ' : '' }} >{{ $cname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
                         </form>
                     </ul>
                 </div>
-                <?php if( Auth::check() && $isSuperUser ): ?>
+                @if( Auth::check() && $isSuperUser )
                     <button type="button" class="btn btn-white pull-right" data-toggle="modal" data-target="#grapher-backend-info-modal">
                         Backend Info
                     </button>
-                <?php endif; ?>
+                @endif
             </nav>
 
             <div class="row">
-                <?php foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname ): ?>
+                @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname )
                     <div class="col-sm-12 col-lg-6 tw:mb-8">
                         <div class="card">
                             <div class="card-header d-flex">
                                 <h3 class="mr-auto">
-                                  <?= $pname ?>
+                                  {{ $pname }}
                                 </h3>
                             </div>
                             <div class="card-body">
-                                <?= $t->graph->setPeriod( $pvalue )->renderer()->boxLegacy() ?>
+                                {!! $graph->setPeriod( $pvalue )->renderer()->boxLegacy() !!}
                             </div>
                         </div>
                     </div>
-                <?php endforeach; ?>
+                @endforeach
             </div>
         </div>
     </div>
 
-    <?php if( Auth::check() && $isSuperUser ): ?>
+    @if( Auth::check() && $isSuperUser )
         <div class="modal" tabindex="-1" role="dialog" id="grapher-backend-info-modal">
             <div class="modal-dialog modal-xl" role="document">
                 <div class="modal-content">
@@ -118,18 +117,18 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <?php foreach( $t->graph::PERIOD_DESCS as $pvalue => $pname ): ?>
-                            <h6><?= $pname ?></h6>
+                        @foreach( $graph::PERIOD_DESCS as $pvalue => $pname )
+                            <h6>{{ $pname }}</h6>
                             <ul>
                                 <li>
-                                    Backend: <?= $t->graph->setPeriod( $pvalue )->backend()->name() ?> <code><?= get_class( $t->graph->backend() ) ?></code>
+                                    Backend: {{ $graph->setPeriod( $pvalue )->backend()->name() }} <code>{{ get_class( $graph->backend() ) }}</code>
                                 </li>
                                 <li>
-                                    Data File Path: <code><?= $t->graph->dataPath() ?></code>
+                                    Data File Path: <code>{{ $graph->dataPath() }}</code>
                                 </li>
                             </ul>
-                        <?php endforeach; ?>
-                        <pre><?= print_r( $t->graph->toc() ) ?></pre>
+                        @endforeach
+                        <pre>{{ print_r( $graph->toc() ) }}</pre>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -137,7 +136,7 @@
                 </div>
             </div>
         </div>
-    <?php endif; ?>
+    @endif
 
     <div class="tw:bg-blue-100 tw:border-l-4 tw:border-blue-500 tw:text-blue-700 p-4 alert-dismissible mb-4 tw:mt-16" role="alert">
         <div class="d-flex align-items-center">
@@ -150,11 +149,11 @@
         </div>
     </div>
 
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
-        let base_route     = "<?= url( '' ) ?>/statistics/core-bundle";
+        let base_route     = "{!! url( '' ) !!}/statistics/core-bundle";
         let sel_corebundle = $("#form-select-corebundleid");
         let sel_category   = $("#form-select-category");
         let sel_side       = $("#form-select-side");
@@ -169,4 +168,4 @@
 
     </script>
 
-<?php $this->append() ?>
+@endsection

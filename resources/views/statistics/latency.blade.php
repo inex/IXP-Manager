@@ -1,41 +1,39 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-    $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    <?php if( Auth::check() && $isSuperUser ): ?>
-        <a href="<?= route( 'customer@overview', [ 'cust' => $t->c->id ] ) ?>" >
-            <?= $t->ee( $t->c->getFormattedName() ) ?>
+@php
+    $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
+@endphp
+
+@section( 'page-header-preamble' )
+    @if( Auth::check() && $isSuperUser )
+        <a href="{{ route( 'customer@overview', [ 'cust' => $c->id ] ) }}" >
+            {{ $c->getFormattedName() }}
         </a>
        /
-        <a href="<?= route( 'statistics@member', [ 'cust' => $t->c->id ] ) ?>" >
+        <a href="{{ route( 'statistics@member', [ 'cust' => $c->id ] ) }}" >
             Statistics
         </a>
         /
         Latency Graphs
 
-    <?php else: ?>
+    @else
         Latency Graphs
-    <?php endif; ?>
-<?php $this->append() ?>
+    @endif
+@endsection
 
+@section( 'page-header-postamble' )
+    @if( Auth::check() && !$isSuperUser )
+        <a class="btn btn-white" href="{{ route( 'statistics@member', [ 'cust' => $c->id ] ) }}">All Ports</a>
+    @endif
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
-    <?php if( Auth::check() && !$isSuperUser ): ?>
-        <a class="btn btn-white" href="<?= route( 'statistics@member', [ 'cust' => $t->c->id ] ) ?>">All Ports</a>
-    <?php endif; ?>
-<?php $this->append() ?>
-
-
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
-        <?= $t->alerts() ?>
+        {!! AlertContainer::html() !!}
         <div class="col-md-12">
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand">
-                  Latency Graphs for <?= $t->ee( $t->vli->vlan->name ) ?> on <?= $t->ee( $t->ip ) ?>
+                  Latency Graphs for {{ $vli->vlan->name }} on {{ $ip }}
                 </a>
 
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,32 +42,32 @@
 
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
                     <ul class="navbar-nav">
-                        <?php if( $t->vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $t->vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) ): ?>
+                        @if( $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) )
                             <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
                                 <li class="nav-item">
                                     <div class="nav-link d-flex ">
                                         <label for="select_protocol" class="col-sm-4 col-lg-4">Protocol:</label>
                                         <select id="select_protocol" name="protocol" class="form-control">
-                                            <?php foreach( IXP\Services\Grapher\Graph::PROTOCOLS_REAL as $pvalue => $pname ): ?>
-                                                <?php if( $t->vli->canGraphForLatency( $pvalue ) ): ?>
-                                                    <option value="<?= $pvalue ?>" <?php if( $t->protocol === $pvalue ): ?> selected <?php endif; ?>  >
-                                                        <?= IXP\Services\Grapher\Graph::PROTOCOL_DESCS[ $pvalue ] ?> :: <?= $t->ee( $t->vli->getIPAddress( $pvalue )->address ) ?>
+                                            @foreach( IXP\Services\Grapher\Graph::PROTOCOLS_REAL as $pvalue => $pname )
+                                                @if( $vli->canGraphForLatency( $pvalue ) )
+                                                    <option value="{{ $pvalue }}" {{ ( $protocol === $pvalue ) ? ' selected ' : '' }}  >
+                                                        {{ IXP\Services\Grapher\Graph::PROTOCOL_DESCS[ $pvalue ] }} :: {{ $vli->getIPAddress( $pvalue )->address }}
                                                     </option>
-                                                <?php endif; ?>
-                                            <?php endforeach; ?>
+                                                @endif
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
                             </form>
-                        <?php endif; ?>
+                        @endif
                     </ul>
                 </div>
 
-                <?php if( Auth::check() && $isSuperUser ): ?>
+                @if( Auth::check() && $isSuperUser )
                     <button type="button" class="btn btn-white pull-right" data-toggle="modal" data-target="#grapher-backend-info-modal">
                         Backend Info
                     </button>
-                <?php endif; ?>
+                @endif
             </nav>
         </div>
 
@@ -83,27 +81,27 @@
                         Latency graphs are a tool for monitoring network latency and are an invaluable asset when diagnosing some IXP issues.
                         <b>While they should never be used as a tool for monitoring IXP latency or packet loss</b> (as routers de-prioritise ICMP requests
                         and/or may not have a suitably powerful management plane), they can act as an extremely useful tool for identifying and diagnosing
-                        <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> issues. What we really look for here is recent changes over time.
+                        {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} issues. What we really look for here is recent changes over time.
                     </div>
                 </div>
             </div>
         </div>
 
-        <?php foreach( IXP\Services\Grapher\Graph\Latency::PERIODS_DESC as $scale => $name ): ?>
+        @foreach( IXP\Services\Grapher\Graph\Latency::PERIODS_DESC as $scale => $name )
             <div class="col-md-12">
                 <div class="card mt-4">
                     <div class="card-header">
-                        <h4>Last <?= $name ?></h4>
+                        <h4>Last {{ $name }}</h4>
                     </div>
                     <div class="card-body">
-                        <img border="0" class="img-fluid" src="<?= $t->graph->setPeriod( $scale )->url() ?>" />
+                        <img border="0" class="img-fluid" src="{{ $graph->setPeriod( $scale )->url() }}" />
                     </div>
                 </div>
             </div>
-        <?php endforeach; ?>
+        @endforeach
     </div>
 
-    <?php if( Auth::check() && $isSuperUser ):?>
+    @if( Auth::check() && $isSuperUser )
         <div class="modal" tabindex="-1" role="dialog" id="grapher-backend-info-modal">
             <div class="modal-dialog modal-xl" role="document">
                 <div class="modal-content">
@@ -114,18 +112,18 @@
                         </button>
                     </div>
                     <div class="modal-body">
-                        <?php foreach( $t->graph::PERIODS_DESC as $pvalue => $pname ): ?>
-                            <h6><?= $pname ?></h6>
+                        @foreach( $graph::PERIODS_DESC as $pvalue => $pname )
+                            <h6>{{ $pname }}</h6>
                             <ul>
                                 <li>
-                                    Backend: <?= $t->graph->setPeriod( $pvalue )->backend()->name() ?> <code><?= get_class( $t->graph->backend() ) ?></code>
+                                    Backend: {{ $graph->setPeriod( $pvalue )->backend()->name() }} <code>{{ get_class( $graph->backend() ) }}</code>
                                 </li>
                                 <li>
-                                    Data File Path: <code><?= $t->graph->dataPath() ?></code>
+                                    Data File Path: <code>{{ $graph->dataPath() }}</code>
                                 </li>
                             </ul>
-                        <?php endforeach; ?>
-                        <pre><?= print_r( $t->graph->toc() ) ?></pre>
+                        @endforeach
+                        <pre>{{ print_r( $graph->toc() ) }}</pre>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -134,18 +132,18 @@
                 </div>
             </div>
         </div>
-    <?php endif; ?>
-<?php $this->append() ?>
+    @endif
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?php if( $t->vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $t->vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) ): ?>
+@section( 'scripts' )
+    @if( $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) )
         <script type="module">
-            let base_route   = "<?= url( 'statistics/latency' ) . '/' . $t->vli->id ?>";
+            let base_route   = "{!! url( 'statistics/latency' ) . '/' . $vli->id !!}";
             let dd_protocol = $('#select_protocol');
 
             dd_protocol.change( function() {
                 window.location = `${base_route}/${dd_protocol.val()}`;
             });
         </script>
-    <?php endif; ?>
-<?php $this->append() ?>
+    @endif
+@endsection

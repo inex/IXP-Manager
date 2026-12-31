@@ -1,31 +1,31 @@
 <script type="module">
     let vlan_protocols = {
-        <?php foreach( $t->srcVlis as $svli ): /** @var \IXP\Models\VlanInterface $svli */ ?>
-        "<?= $svli->id ?>": {
-            "ipv4": <?= $svli->ipv4enabled ? 'true' : 'false' ?>,
-            "ipv6": <?= $svli->ipv6enabled ? 'true' : 'false' ?>
+        @foreach( $srcVlis as $svli )
+        "{!! $svli->id !!}": {
+            "ipv4": {!! $svli->ipv4enabled ? 'true' : 'false' !!},
+            "ipv6": {!! $svli->ipv6enabled ? 'true' : 'false' !!}
         },
-        <?php endforeach; ?>
+        @endforeach
     };
 
     let ipv4_select_options = "";
     let ipv6_select_options = "";
 
-    <?php foreach( $t->srcVlis as $vli ): ?>
-        <?php if( $vli->ipv4enabled ): ?>
-            ipv4_select_options += `<option value="<?= $t->ee( $vli->id )?>"><?= $t->ee( $vli->vlan->name, "js") ?> :: `
-                + `<?= $t->ee( $vli->ipv4Address->address ?? 'No IP - VLI ID: '.$vli->id ) ?>`
+    @foreach( $srcVlis as $vli )
+        @if( $vli->ipv4enabled )
+            ipv4_select_options += `<option value="{{ $vli->id }}">{!! ViewHelper::js( $vli->vlan->name ) !!} :: `
+                + `{{ $vli->ipv4Address->address ?? 'No IP - VLI ID: '.$vli->id }}`
                 + `</option>`;
-        <?php endif; ?>
+        @endif
 
-        <?php if( $vli->ipv6enabled ): ?>
-            ipv6_select_options += `<option value="<?= $vli->id ?>"><?= $t->ee( $vli->vlan->name, "js" ) ?> :: `
-                + `<?= $t->ee( $vli->ipv6Address->address ?? 'No IP - VLI ID: '.$vli->id ) ?>`
+        @if( $vli->ipv6enabled )
+            ipv6_select_options += `<option value="{!! $vli->id !!}">{!! ViewHelper::js( $vli->vlan->name ) !!} :: `
+                + `{{ $vli->ipv6Address->address ?? 'No IP - VLI ID: '.$vli->id }}`
                 + `</option>`;
-        <?php endif; ?>
-    <?php endforeach; ?>
+        @endif
+    @endforeach
 
-    let protocol = "<?= $t->ee( $t->protocol, 'js' ) ?>";
+    let protocol = "{!! ViewHelper::js( $protocol ) !!}";
 
     let sel_network   = $("#select_network");
     let sel_protocol  = $("#select_protocol");

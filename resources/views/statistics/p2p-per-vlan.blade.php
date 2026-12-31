@@ -1,49 +1,45 @@
-<?php
-/** @var Foil\Template\Template $t */
-$this->layout( 'layouts/ixpv4' );
+@extends( 'layouts/ixpv4' )
 
-$isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
+@php
+    $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
+@endphp
 
-?>
-
-<?php $this->section( 'page-header-preamble' ) ?>
-    <?php if( Auth::check() && $isSuperUser ): ?>
-        <a href="<?= route( 'customer@overview', [ 'cust' => $t->srcCustomer->id ] ) ?>" >
-            <?= $t->ee( $t->srcCustomer->getFormattedName() ) ?>
+@section( 'page-header-preamble' )
+    @if( Auth::check() && $isSuperUser )
+        <a href="{{ route( 'customer@overview', [ 'cust' => $srcCustomer->id ] ) }}" >
+            {{ $srcCustomer->getFormattedName() }}
         </a>
         /
-        <a href="<?= route( 'statistics@member', [ 'cust' => $t->srcCustomer->id ] ) ?>" >
+        <a href="{{ route( 'statistics@member', [ 'cust' => $srcCustomer->id ] ) }}" >
             Statistics
         </a>
         /
-        <a href="<?= route( 'statistics@p2p-table', [ 'custid' => $t->srcCustomer->id ] ) ?>" >
+        <a href="{{ route( 'statistics@p2p-table', [ 'custid' => $srcCustomer->id ] ) }}" >
             P2P
         </a>
         /
         Traffic Exchanged with
-        <a href="<?= route( 'statistics@p2p-per-vlan', [
-                'srcCust' => $this->dstCustomer->id,
-                'dstCust' => $t->srcCustomer->id ,
-                'period' => $t->period,
-                'category' => $t->category,
-                'protocol' => $t->protocol,
-        ] )
-        ?>">
-            <?= $t->ee( $this->dstCustomer->getFormattedName() ) ?>
+        <a href="{{ route( 'statistics@p2p-per-vlan', [
+                'srcCust' => $dstCustomer->id,
+                'dstCust' => $srcCustomer->id ,
+                'period' => $period,
+                'category' => $category,
+                'protocol' => $protocol,
+        ] ) }}">
+            {{ $dstCustomer->getFormattedName() }}
         </a>
 
-    <?php else: ?>
-        P2P Traffic with <?= $t->ee( $t->dstCustomer->abbreviatedName ) ?>
-    <?php endif; ?>
-<?php $this->append() ?>
+    @else
+        P2P Traffic with {{ $dstCustomer->abbreviatedName }}
+    @endif
+@endsection
 
-
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
-        <?= $t->alerts() ?>
+        {!! AlertContainer::html() !!}
         <div class="col-md-12">
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand" href="<?= route( "statistics@p2p-per-vlan", ['srcCust' => $t->srcCustomer->id, 'dstCust' => $t->dstCustomer->id] ) ?>">
+                <a class="navbar-brand" href="{{ route( "statistics@p2p-per-vlan", ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) }}">
                     Graph Options:
                 </a>
 
@@ -58,10 +54,10 @@ $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
                                 <div class="nav-link d-flex">
                                     <label for="form-select-protocol" class="col-lg-6 col-sm-4" >Protocol:</label>
                                     <select id="form-select-protocol" name="protocol" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::PROTOCOL_DESCS as $pvalue => $pname  ): ?>
-                                            <?php if( !in_array($pvalue, $t->possibleProtocols)) continue; ?>
-                                            <option value="<?= $pvalue ?>" <?= $t->protocol !== $pvalue ?: 'selected="selected"' ?>><?= $pname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( IXP\Services\Grapher\Graph::PROTOCOL_DESCS as $pvalue => $pname )
+                                            @continue( !in_array($pvalue, $possibleProtocols) )
+                                            <option value="{{ $pvalue }}" {!! $protocol !== $pvalue ?: 'selected="selected"' !!}>{{ $pname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -69,9 +65,9 @@ $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
                                 <div class="nav-link d-flex">
                                     <label for="form-select-category" class="col-lg-6 col-sm-4" >Category:</label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname ): ?>
-                                            <option value="<?= $cvalue ?>" <?= $t->category !== $cvalue ?: 'selected="selected"' ?>><?= $cname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname )
+                                            <option value="{{ $cvalue }}" {!! $category !== $cvalue ?: 'selected="selected"' !!}>{{ $cname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -79,21 +75,21 @@ $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
                                 <div class="nav-link d-flex">
                                     <label for="form-select-period" class="col-lg-6 col-sm-4" >Period:</label>
                                     <select id="form-select-period" name="period" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname ): ?>
-                                            <option value="<?= $pvalue ?>" <?= $t->period !== $pvalue ?: 'selected="selected"' ?>><?= $pname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname )
+                                            <option value="{{ $pvalue }}" {!! $period !== $pvalue ?: 'selected="selected"' !!}>{{ $pname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
 
                             <li class="nav-item">
                                 <div class="nav-link d-flex">
-                                    <a class="btn btn-white ml-2" href="<?= route( 'statistics@p2p-totals', [
-                                            'srcCust' => $t->srcCustomer->id,
-                                            'dstCust' => $this->dstCustomer->id,
-                                            'category' => $t->category,
-                                            'protocol' => $t->protocol,
-                                    ] ) ?>">Overall Traffic</a>
+                                    <a class="btn btn-white ml-2" href="{{ route( 'statistics@p2p-totals', [
+                                            'srcCust' => $srcCustomer->id,
+                                            'dstCust' => $dstCustomer->id,
+                                            'category' => $category,
+                                            'protocol' => $protocol,
+                                    ] ) }}">Overall Traffic</a>
                                 </div>
                             </li>
                         </ul>
@@ -102,50 +98,49 @@ $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
             </nav>
 
             <div class="row">
-                <?php foreach( $t->graphData as $graphData ): ?>
+                @foreach( $graphData as $vlanGraph )
                     <div class="col-md-12 col-lg-6 mb-4">
                         <div class="card">
                             <div class="card-header">
                                 <h4>
-                                    <?= $t->ee( $graphData['title'] ) ?>
+                                    {{ $vlanGraph['title'] }}
                                 </h4>
                             </div>
                             <div class="card-body">
-                                <?= $graphData['graph']->renderer()->boxLegacy() ?>
+                                {!! $vlanGraph['graph']->renderer()->boxLegacy() !!}
                             </div>
                         </div>
                     </div>
-                <?php endforeach; ?>
+                @endforeach
             </div>
         </div>
     </div>
 
-
     <div class="card mt-4">
         <div class="card-header">
-            <h3>Peer-to-Peer Traffic Breakdown with <?= $t->ee( $this->dstCustomer->getFormattedName() ) ?></h3>
+            <h3>Peer-to-Peer Traffic Breakdown with {{ $dstCustomer->getFormattedName() }}</h3>
         </div>
         <div class="card-body">
             <p>
-                These graphs chart the traffic across each VLAN between you and <?= $t->ee( $this->dstCustomer->getFormattedName() ) ?>.
+                These graphs chart the traffic across each VLAN between you and {{ $dstCustomer->getFormattedName() }}.
             </p>
 
-            <?php if (count($t->possibleProtocols) > 1): ?>
+            @if( count($possibleProtocols) > 1 )
                 <p>
                     You can select a particular protocol to view, or choose all to see the total traffic for all protocols.
                 </p>
-            <?php endif; ?>
+            @endif
 
             <p>
                 You can also select a period for the charts to display.
             </p>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
-        let base_route   = "<?= route( 'statistics@p2p-per-vlan', ['srcCust' => $t->srcCustomer->id, 'dstCust' => $t->dstCustomer->id] ) ?>";
+        let base_route   = "{!! route( 'statistics@p2p-per-vlan', ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) !!}";
         let sel_category = $("#form-select-category");
         let sel_protocol = $("#form-select-protocol");
         let sel_period   = $("#form-select-period");
@@ -159,4 +154,4 @@ $isSuperUser = Auth::check() ? Auth::getUser()->isSuperUser() : false;
         sel_period.on( 'change', changeGraph );
 
     </script>
-<?php $this->append() ?>
+@endsection

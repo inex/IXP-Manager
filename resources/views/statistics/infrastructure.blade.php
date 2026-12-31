@@ -1,19 +1,15 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' )
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    Infrastructure Aggregate Graphs - <?= $t->ee( $t->infra->name ) ?> (<?= IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ?>)
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    Infrastructure Aggregate Graphs - {{ $infra->name }} ({{ IXP\Services\Grapher\Graph::resolveCategory( $category ) }})
+@endsection
 
-
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
-        <?= $t->alerts() ?>
+        {!! AlertContainer::html() !!}
         <div class="col-md-12">
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand" href="<?= route( "statistics@infrastructure" ) ?>">
+                <a class="navbar-brand" href="{{ route( "statistics@infrastructure" ) }}">
                     Graph Options:
                 </a>
 
@@ -28,9 +24,9 @@
                                 <div class="nav-link d-flex ">
                                     <label for="category" class="col-lg-6 col-sm-4">Infrastructure:</label>
                                     <select id="form-select-infraid" name="infraid" class="form-control" >
-                                        <?php foreach( $t->infras as $i ): ?>
-                                            <option value="<?= $i->id ?>" <?= $t->infra->id !== $i->id ?: 'selected="selected"' ?>><?= $t->ee( $i->name ) ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( $infras as $i )
+                                            <option value="{{ $i->id }}" {!! $infra->id !== $i->id ?: 'selected="selected"' !!}>{{ $i->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -38,13 +34,13 @@
                                 <div class="nav-link d-flex ">
                                     <label for="period" class="col-lg-6 col-sm-4" >Category:</label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname ): ?>
-                                            <option value="<?= $cvalue ?>" <?= $t->category !== $cvalue ?: 'selected="selected"' ?>><?= $cname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname )
+                                            <option value="{{ $cvalue }}" {!! $category !== $cvalue ?: 'selected="selected"' !!}>{{ $cname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
-                            <a class="btn btn-white float-right ml-2" href="<?= route( 'statistics@ixp' ) ?>">
+                            <a class="btn btn-white float-right ml-2" href="{{ route( 'statistics@ixp' ) }}">
                                 Overall IXP Graphs
                             </a>
                         </form>
@@ -53,26 +49,26 @@
             </nav>
 
             <div class="row">
-                <?php foreach( IXP\Services\Grapher\Graph::PERIODS as $pvalue => $pname ): ?>
+                @foreach( IXP\Services\Grapher\Graph::PERIODS as $pvalue => $pname )
                     <div class="col-md-12 col-lg-6 mb-4">
                         <div class="card">
                             <div class="card-header">
-                                <h3><?= IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) ?> Graph</h3>
+                                <h3>{{ IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) }} Graph</h3>
                             </div>
                             <div class="card-body">
-                                <?= $t->graph->setPeriod( $pvalue )->renderer()->boxLegacy() ?>
+                                {!! $graph->setPeriod( $pvalue )->renderer()->boxLegacy() !!}
                             </div>
                         </div>
                     </div>
-                <?php endforeach; ?>
+                @endforeach
             </div>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
-        let base_route   = "<?= route( 'statistics@infrastructure' ) ?>";
+        let base_route   = "{!! route( 'statistics@infrastructure' ) !!}";
         let sel_infraid  = $("#form-select-infraid");
         let sel_category = $("#form-select-category");
 
@@ -84,4 +80,4 @@
         sel_category.on( 'change', changeGraph );
 
     </script>
-<?php $this->append() ?>
+@endsection

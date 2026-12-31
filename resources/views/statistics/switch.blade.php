@@ -1,19 +1,16 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' )
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'title' ) ?>
-    Switch Aggregate Graphs - <?= $t->ee( $t->switch->name ) ?> (<?= IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ?>)
-<?php $this->append() ?>
+@section( 'title' )
+    Switch Aggregate Graphs - {{ $switch->name }} ({{ IXP\Services\Grapher\Graph::resolveCategory( $category ) }})
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-md-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
 
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand" href="<?= route( "statistics@switch" ) ?>">
+                <a class="navbar-brand" href="{{ route( "statistics@switch" ) }}">
                     Graph Options:
                 </a>
 
@@ -28,9 +25,9 @@
                                 <div class="nav-link d-flex ">
                                     <label for="switchid" class="col-sm-4 col-lg-4">Switch:</label>
                                     <select id="form-select-switchid" name="switchid" class="form-control">
-                                        <?php foreach( $t->switches as $s ): ?>
-                                            <option value="<?= $s->id ?>" <?= $t->switch->id !== $s->id ?: 'selected="selected"' ?>><?= $t->ee( $s->name ) ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( $switches as $s )
+                                            <option value="{{ $s->id }}" {!! $switch->id !== $s->id ?: 'selected="selected"' !!}>{{ $s->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -38,9 +35,9 @@
                                 <div class="nav-link d-flex ">
                                     <label for="category" class="col-sm-4 col-lg-6">Category:</label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname ): ?>
-                                            <option value="<?= $cvalue ?>" <?= $t->category !== $cvalue ?: 'selected="selected"' ?>><?= $cname ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname )
+                                            <option value="{{ $cvalue }}" {!! $category !== $cvalue ?: 'selected="selected"' !!}>{{ $cname }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </li>
@@ -50,18 +47,18 @@
             </nav>
 
             <div class="row">
-                <?php foreach( IXP\Services\Grapher\Graph::PERIODS as $pvalue => $pname ): ?>
+                @foreach( IXP\Services\Grapher\Graph::PERIODS as $pvalue => $pname )
                     <div class="col-md-12 col-lg-6 mt-4">
                         <div class="card">
                             <div class="card-header">
-                                <h3><?= IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) ?> Graph</h3>
+                                <h3>{{ IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) }} Graph</h3>
                             </div>
                             <div class="card-body">
-                                <?= $t->graph->setPeriod( $pvalue )->renderer()->boxLegacy() ?>
+                                {!! $graph->setPeriod( $pvalue )->renderer()->boxLegacy() !!}
                             </div>
                         </div>
                     </div>
-                <?php endforeach; ?>
+                @endforeach
             </div>
         </div>
     </div>
@@ -77,11 +74,11 @@
         </div>
     </div>
 
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
-        let base_route   = "<?= route( 'statistics@switch' ) ?>";
+        let base_route   = "{!! route( 'statistics@switch' ) !!}";
         let sel_switchid = $("#form-select-switchid");
         let sel_category = $("#form-select-category");
 
@@ -93,4 +90,4 @@
         sel_category.on( 'change', changeGraph );
 
     </script>
-<?php $this->append() ?>
+@endsection

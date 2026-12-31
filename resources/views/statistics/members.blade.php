@@ -1,41 +1,38 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' )
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Statistics / Graphs
-    <?php if( $t->graph ): ?>
+    @if( $graph )
 
-        <?php if( !(Auth::check() && Auth::getUser()->isSuperUser() ) ): ?>
+        @if( !(Auth::check() && Auth::getUser()->isSuperUser() ) )
             <small>
-        <?php endif; ?>
+        @endif
 
         (
-        <?= $t->infra ? 'MRTG: '  . $t->ee( $t->infra->name ) : '' ?>
-        <?= $t->vlan  ? 'SFlow: ' . $t->ee( $t->vlan->name )  : '' ?>
+        {!! $infra ? 'MRTG: '  . e( $infra->name ) : '' !!}
+        {!! $vlan  ? 'SFlow: ' . e( $vlan->name )  : '' !!}
         /
-        <?= $t->graph->resolveCategory( $t->graph->category() ) ?>
+        {{ $graph->resolveCategory( $graph->category() ) }}
         /
-        <?= $t->graph->resolvePeriod( $t->graph->period() ) ?>
-        <?php if( $t->graph->protocol() !== IXP\Services\Grapher\Graph::PROTOCOL_ALL ): ?>
+        {{ $graph->resolvePeriod( $graph->period() ) }}
+        @if( $graph->protocol() !== IXP\Services\Grapher\Graph::PROTOCOL_ALL )
             /
-            <?= $t->graph->resolveProtocol( $t->graph->protocol() ) ?>
-        <?php endif; ?>
+            {{ $graph->resolveProtocol( $graph->protocol() ) }}
+        @endif
         )
 
-        <?php if( !(Auth::check() && Auth::getUser()->isSuperUser() ) ): ?>
+        @if( !(Auth::check() && Auth::getUser()->isSuperUser() ) )
             </small>
-        <?php endif; ?>
-    <?php endif; ?>
-<?php $this->append() ?>
+        @endif
+    @endif
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <?php if( in_array( 'mrtg', config( 'grapher.backend' ), true ) ): ?>
+            @if( in_array( 'mrtg', config( 'grapher.backend' ), true ) )
                 <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                    <a class="navbar-brand" href="<?= route('statistics@members') ?>">
+                    <a class="navbar-brand" href="{{ route('statistics@members') }}">
                         MRTG:
                     </a>
                     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,15 +41,15 @@
 
                     <div class="collapse navbar-collapse" id="navbarNavDropdown">
                         <ul class="navbar-nav">
-                            <form class="navbar-form navbar-left form-inline d-block d-lg-flex" method="post" action="<?= route('statistics@members' ) ?>">
+                            <form class="navbar-form navbar-left form-inline d-block d-lg-flex" method="post" action="{{ route('statistics@members' ) }}">
                                 <li class="nav-item">
                                     <div class="nav-link d-flex ">
                                         <label for="selectInfra" class="col-sm-4 col-lg-6">Infrastructure:</label>
                                         <select id="selectInfra" class="form-control" name="infra">
                                             <option>All</option>
-                                            <?php foreach( $t->infras as  $i ): ?>
-                                                <option value="<?= $i[ 'id' ] ?>" <?= $t->infra && $t->infra->id === $i[ 'id' ] ? 'selected="selected"' : '' ?>><?= $t->ee( $i[ 'name' ] ) ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( $infras as  $i )
+                                                <option value="{{ $i[ 'id' ] }}" {!! $infra && $infra->id === $i[ 'id' ] ? 'selected="selected"' : '' !!}>{{ $i[ 'name' ] }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
@@ -61,9 +58,9 @@
                                     <div class="nav-link d-flex ">
                                         <label for="selectCategory" class="col-sm-4 col-lg-6">Category:</label>
                                         <select id="selectCategory" class="form-control" name="category">
-                                            <?php foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $c => $d ): ?>
-                                                <option value="<?= $c ?>" <?= $t->r->category === $c ? 'selected="selected"' : '' ?>><?= $d ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $c => $d )
+                                                <option value="{{ $c }}" {!! $r->category === $c ? 'selected="selected"' : '' !!}>{{ $d }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
@@ -72,13 +69,13 @@
                                     <div class="nav-link d-flex ">
                                         <label for="selectPeriod" class="col-sm-4 col-lg-6">Period:</label>
                                         <select id="selectPeriod" class="form-control" name="period">
-                                            <?php foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $p => $d ): ?>
-                                                <option value="<?= $p ?>" <?= $t->r->period === $p ? 'selected="selected"' : '' ?>><?= $d ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $p => $d )
+                                                <option value="{{ $p }}" {!! $r->period === $p ? 'selected="selected"' : '' !!}>{{ $d }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
-                                <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                 <li class="nav-item ml-3">
                                     <input class="btn btn-white float-right" type="submit" name="submit" value="Show Graphs" />
                                 </li>
@@ -86,11 +83,11 @@
                         </ul>
                     </div>
                 </nav>
-            <?php endif; ?>
+            @endif
 
-            <?php if( in_array( 'sflow', config( 'grapher.backend' ), true ) ): ?>
+            @if( in_array( 'sflow', config( 'grapher.backend' ), true ) )
                 <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                    <a class="navbar-brand" href="<?= route('statistics@members') ?>">
+                    <a class="navbar-brand" href="{{ route('statistics@members') }}">
                         SFlow:
                     </a>
                     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown2" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,15 +95,15 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarNavDropdown2">
                         <ul class="navbar-nav">
-                            <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="<?= route('statistics@members' ) ?>" method="post">
+                            <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="{{ route('statistics@members' ) }}" method="post">
                                 <li class="nav-item">
                                     <div class="nav-link d-flex ">
                                         <label for="selectVlan" class="col-sm-4 col-lg-3">VLAN:</label>
                                         <select id="selectVlan" class="form-control" name="vlan">
                                             <option>All</option>
-                                            <?php foreach( $t->vlans as $i ): ?>
-                                                <option value="<?= $i[ 'id' ] ?>" <?= $t->vlan && $t->vlan->id === $i[ 'id' ] ? 'selected="selected"' : '' ?>><?= $t->ee( $i[ 'name' ] ) ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( $vlans as $i )
+                                                <option value="{{ $i[ 'id' ] }}" {!! $vlan && $vlan->id === $i[ 'id' ] ? 'selected="selected"' : '' !!}>{{ $i[ 'name' ] }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
@@ -115,9 +112,9 @@
                                         <label for="selectVlan" class="col-sm-4 col-lg-6">Protocol:</label>
                                         <select id="selectVlan" class="form-control" name="protocol">
                                             <option>All</option>
-                                            <?php foreach( \IXP\Services\Grapher\Graph::PROTOCOL_REAL_DESCS as $p => $n ): ?>
-                                                <option value="<?= $p ?>" <?= $t->r->protocol === $p ? 'selected="selected"' : '' ?>><?= $n ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( \IXP\Services\Grapher\Graph::PROTOCOL_REAL_DESCS as $p => $n )
+                                                <option value="{{ $p }}" {!! $r->protocol === $p ? 'selected="selected"' : '' !!}>{{ $n }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
@@ -126,9 +123,9 @@
                                     <div class="nav-link d-flex ">
                                         <label for="selectCategory2" class="col-sm-4 col-lg-6">Category:</label>
                                         <select id="selectCategory2" class="form-control" name="category">
-                                            <?php foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $c => $d ): ?>
-                                                <option value="<?= $c ?>" <?= $t->r->category === $c ? 'selected="selected"' : '' ?>><?= $d ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $c => $d )
+                                                <option value="{{ $c }}" {!! $r->category === $c ? 'selected="selected"' : '' !!}>{{ $d }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
@@ -137,13 +134,13 @@
                                     <div class="nav-link d-flex ">
                                         <label for="selectPeriod2" class="col-sm-4 col-lg-6">Period:</label>
                                         <select id="selectPeriod2" class="form-control" name="period">
-                                            <?php foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $p => $d ): ?>
-                                                <option value="<?= $p ?>" <?= $t->r->period === $p ? 'selected="selected"' : '' ?>><?= $d ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $p => $d )
+                                                <option value="{{ $p }}" {!! $r->period === $p ? 'selected="selected"' : '' !!}>{{ $d }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
-                                <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                 <li class="nav-item ml-3">
                                   <input class="btn btn-white float-right" type="submit" name="submit" value="Show Graphs" />
                                 </li>
@@ -151,9 +148,9 @@
                         </ul>
                     </div>
                 </nav>
-            <?php endif; ?>
+            @endif
 
-            <?php if( !sizeof( array_intersect( ['mrtg', 'sflow'], config( 'grapher.backend' ) ) ) ): ?>
+            @if( !sizeof( array_intersect( ['mrtg', 'sflow'], config( 'grapher.backend' ) ) ) )
 
                 <div id="infra_reg_banner" class="tw:bg-blue-100 tw:border-l-4 tw:border-blue-500 tw:text-blue-700 p-4 alert-dismissible mb-4" role="alert">
                     <div class="d-flex align-items-center">
@@ -164,61 +161,62 @@
                     </div>
                 </div>
 
-            <?php endif; ?>
+            @endif
 
-
-    <?php if( !$t->graph ): ?>
+    @if( !$graph )
                 <div class="alert alert-info mt-4" role="alert">
                     <div class="d-flex align-items-center">
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
                         <div class="col-sm-12">
-                            <?php if( !$t->infra && !$t->vlan  ): ?>
+                            @if( !$infra && !$vlan )
                                 Select parameters above and click <em>Show Graphs</em>.
-                            <?php else: ?>
+                            @else
                                 No graphs found for the requested parameters.
-                            <?php endif; ?>
+                            @endif
                         </div>
                     </div>
                 </div>
-            <?php else: ?>
+            @else
                 <div class="row">
-                    <?php foreach( $t->graphs as $graph ): ?>
+                    @foreach( $graphs as $memberGraph )
                         <div id="graph-row" class="col-sm-12 col-md-6 mb-4">
                             <div class="card">
                                 <div class="card-header d-flex">
                                     <div class="mr-auto">
                                         <b class="align-middle">
-                                            <?= $t->ee( $graph->customer()->getFormattedName() ) ?>
+                                            {{ $memberGraph->customer()->getFormattedName() }}
                                         </b>
                                     </div>
                                     <div class="btn-group btn-group-sm my-auto" role="group">
-                                        <?php if( config('grapher.backends.sflow.enabled') && isset( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS[$graph->category()] ) && $t->grapher()->canAccessAllCustomerP2pGraphs() ): ?>
-                                            <a class="btn btn-white" href="<?= route('statistics@p2p-table', [
-                                                'custid' => $graph->customer()->id ,
-                                                'category' => $graph->category(),
-                                                'period' => $graph->period(),
-                                            ] ) ?>">
+                                        @if( config('grapher.backends.sflow.enabled') && isset( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS[$memberGraph->category()] ) && GrapherHelper::canAccessAllCustomerP2pGraphs() )
+                                            <a class="btn btn-white" href="{{ route('statistics@p2p-table', [
+                                                'custid' => $memberGraph->customer()->id ,
+                                                'category' => $memberGraph->category(),
+                                                'period' => $memberGraph->period(),
+                                            ] ) }}">
                                                 <span class="fa fa-random"></span>
                                             </a>
-                                        <?php endif; ?>
-                                        <?php if( $t->grapher()->canAccessAllCustomerGraphs() ): ?>
-                                            <a class="btn btn-white" href="<?= route( 'statistics@member', [ $graph->customer()->id ] ) ?>">
+                                        @endif
+                                        @if( GrapherHelper::canAccessAllCustomerGraphs() )
+                                            <a class="btn btn-white" href="{{ route( 'statistics@member', [ $memberGraph->customer()->id ] ) }}">
                                                 <span class="fa fa-search-plus"></span>
                                             </a>
-                                        <?php endif; ?>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="card-body">
-                                    <?php $graph->authorise() ?>
-                                    <?= $graph->renderer()->boxLegacy() ?>
+                                    @php
+                                        $memberGraph->authorise();
+                                    @endphp
+                                    {!! $memberGraph->renderer()->boxLegacy() !!}
                                 </div>
                             </div>
                         </div>
-                    <?php endforeach; ?>
+                    @endforeach
                 </div>
-            <?php endif; ?>
+            @endif
         </div>
     </div>
-<?php $this->append() ?>
+@endsection

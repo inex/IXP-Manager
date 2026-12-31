@@ -1,6 +1,6 @@
 <script type="module">
 
-    let category = "<?= $t->ee( $t->category, 'js' ) ?>";
+    let category = "{!! ViewHelper::js( $category ) !!}";
 
     // from phpjs - MIT license:
     function number_format (number, decimals, dec_point, thousands_sep) {
@@ -27,8 +27,10 @@
         return s.join(dec);
     }
 
-    //Define a custom format function for scale and type
+    // Define a custom format function for scale and type
+    // This function is used with 'average' and 'max' metric types which are transfer _rates_
     let myScale = function( data, type, full ) {
+
         if( type === 'sort' || type === 'type' ) {
             return data;
         }
@@ -37,9 +39,8 @@
 
         switch( category ) {
             case 'bytes':
+                // Note: this table doesn't seem to support displaying data in bytes?
                 strFormat = [ "Bytes", "KBytes", "MBytes", "GBytes", "TBytes" ];
-                // According to http://oss.oetiker.ch/mrtg/doc/mrtg-logfile.en.html, data is stored in bytes
-                // data = data / 8.0;
                 break;
             case 'errs':
             case 'discs':
@@ -55,7 +56,7 @@
 
         for( let i = 0; i < strFormat.length; i++ )  {
             if( ( data / 1000 < 1 ) || ( strFormat.length === i + 1 ) ) {
-                retString =  number_format( data, 1 ) + '&nbsp;' + strFormat[i];
+                retString =  number_format( data, 0 ) + '&nbsp;' + strFormat[i];
                 break;
             } else {
                 data = data / 1000;
@@ -65,6 +66,7 @@
         return retString;
     };
 
+    // myScaleTotal is used with 'total' metric types which are a quantity, not a rate
     let myScaleTotal = function( data, type, full ) {
 
         if( type === 'sort' || type === 'type' ) {
@@ -80,9 +82,10 @@
                 strFormat = [ "p", "Kp", "Mp", "Gp", "Tp" ];
                 break;
             default:
+                // Data in traffic daily table is stored as bits. To convert to total in bytes,
+                // divide by 8.
                 strFormat = [ "B", "KB", "MB", "GB", "TB" ];
-                // According to http://oss.oetiker.ch/mrtg/doc/mrtg-logfile.en.html, data is stored in bytes
-                // oData /= 8;
+                data /= 8;
                 break;
         }
 
@@ -90,7 +93,7 @@
 
         for( let i = 0; i < strFormat.length; i++ )  {
             if( ( data / 1000 < 1 ) || ( strFormat.length === i + 1 ) ) {
-                retString =  number_format( data, 1 ) + strFormat[i];
+                retString =  number_format( data, 0 ) + strFormat[i];
                 break;
             } else {
                 data = data / 1000;
@@ -100,7 +103,7 @@
         return retString;
     };
 
-    let scalefn  = <?= $t->metric === 'data' ? 'myScaleTotal' : 'myScale' ?>;
+    let scalefn  = {!! $metric === 'data' ? 'myScaleTotal' : 'myScale' !!};
     let tableList = $( '#ixpDataTable' );
 
     tableList.dataTable({
@@ -114,7 +117,8 @@
         "aaSorting": [[6, 'desc']],
         "iDisplayLength": 100,
         "aoColumnDefs": [
-            {"render": scalefn, "aTargets": [3, 4, 5]}
+            {"bVisible": false, "aTargets": [0]},
+            {"render": scalefn, "aTargets": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}
         ]
     });
 

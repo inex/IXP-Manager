@@ -1,21 +1,17 @@
-<?php
+{{-- IXP Manager v3 version of graph boxes to fit with the existing UI
+RRD graphs already have all the information embedded: --}}
+@if( ( $graph->backend()->name() === "mrtg" && config( 'grapher.backends.mrtg.dbtype' ) === 'rrd' ) ||
+        $graph->backend()->name() === "sflow" ||
+        $graph->classType() === "Smokeping" )
 
-// IXP Manager v3 version of graph boxes to fit with the existing UI
+    <img width="100%" border="0" src="data:image/png;base64,{{ base64_encode( $graph->png() ) }}" />
 
-// RRD graphs already have all the information embedded:
-
-if( ( $t->graph->backend()->name() === "mrtg" && config( 'grapher.backends.mrtg.dbtype' ) === 'rrd' ) ||
-        $t->graph->backend()->name() === "sflow" ||
-        $t->graph->classType() === "Smokeping" ): ?>
-
-    <img width="100%" border="0" src="data:image/png;base64,<?=base64_encode( $t->graph->png() )?>" />
-
-<?php else: ?>
+@else
 
     <table cellspacing="1" cellpadding="1" style="font-size: 12px;">
         <tr>
             <td colspan="8">
-                <img class="img-fluid" src="data:image/png;base64,<?=base64_encode( $t->graph->png() )?>" />
+                <img class="img-fluid" src="data:image/png;base64,{{ base64_encode( $graph->png() ) }}" />
             </td>
         </tr>
         <tr>
@@ -39,13 +35,13 @@ if( ( $t->graph->backend()->name() === "mrtg" && config( 'grapher.backends.mrtg.
                 </b>
             </td>
             <td class="text-right">
-                <?=$this->grapher()->scale( $t->graph->statistics()->maxIn(), $t->graph->category() )?>
+                {!! GrapherHelper::scale( $graph->statistics()->maxIn(), $graph->category() ) !!}
             </td>
             <td class="text-right">
-                <?=$this->grapher()->scale( $t->graph->statistics()->averageIn(), $t->graph->category() )?>
+                {!! GrapherHelper::scale( $graph->statistics()->averageIn(), $graph->category() ) !!}
             </td>
             <td class="text-right">
-                <?=$this->grapher()->scale( $t->graph->statistics()->curIn(), $t->graph->category() )?>
+                {!! GrapherHelper::scale( $graph->statistics()->curIn(), $graph->category() ) !!}
             </td>
             <td></td>
         </tr>
@@ -56,16 +52,16 @@ if( ( $t->graph->backend()->name() === "mrtg" && config( 'grapher.backends.mrtg.
                 </b>
             </td>
             <td class="text-right">
-                <?=$this->grapher()->scale( $t->graph->statistics()->maxOut(), $t->graph->category() )?>
+                {!! GrapherHelper::scale( $graph->statistics()->maxOut(), $graph->category() ) !!}
             </td>
             <td class="text-right">
-                <?=$this->grapher()->scale( $t->graph->statistics()->averageOut(), $t->graph->category() )?>
+                {!! GrapherHelper::scale( $graph->statistics()->averageOut(), $graph->category() ) !!}
             </td>
             <td class="text-right">
-                <?=$this->grapher()->scale( $t->graph->statistics()->curOut(), $t->graph->category() )?>
+                {!! GrapherHelper::scale( $graph->statistics()->curOut(), $graph->category() ) !!}
             </td>
             <td></td>
         </tr>
     </table>
 
-<?php endif; ?>
+@endif
