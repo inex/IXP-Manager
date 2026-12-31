@@ -1,10 +1,7 @@
-<?php
-    $ppp = $t->ppp; /** @var $ppp \IXP\Models\PatchPanelPort*/
-?>
 <html>
     <head>
         <title>
-            LoA - <?= $ppp->circuitReference() ?> - <?= now()->format('Y-m-d' ) ?>
+            LoA - {{ $ppp->circuitReference() }} - {{ now()->format('Y-m-d' ) }}
         </title>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     </head>
@@ -21,12 +18,12 @@
                     Citywest, Dublin<br>
                     D24 AX06 Ireland<br>
                     <br>
-                    <?= now()->format( "F d, Y" ) ?>
+                    {{ now()->format( "F d, Y" ) }}
                 </td>
             </tr>
         </table>
         <h2>
-            Letter of Authority (LoA) - Our Reference:</b> <?= $ppp->circuitReference() ?>
+            Letter of Authority (LoA) - Our Reference:</b> {{ $ppp->circuitReference() }}
         </h2>
         <hr>
         <blockquote>
@@ -40,7 +37,7 @@
         </blockquote>
 
         <p>
-            With this letter, INEX hereby authorises <?= $ppp->customer->name ?>
+            With this letter, INEX hereby authorises {{ $ppp->customer->name }}
             and / or its agents to order a connection to the following demarcation point:
         </p>
 
@@ -52,7 +49,7 @@
                       <b>Location:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->cabinet->location->name ) ?>
+                        {{ $ppp->patchPanel->cabinet->location->name }}
                     </td>
                 </tr>
                 <tr>
@@ -61,7 +58,7 @@
                       <b>Rack:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->cabinet->colocation ) ?>
+                        {{ $ppp->patchPanel->cabinet->colocation }}
                     </td>
                 </tr>
                 <tr>
@@ -70,7 +67,7 @@
                       <b>Patch Panel:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->colo_reference ) ?>
+                        {{ $ppp->patchPanel->colo_reference }}
                     </td>
                 </tr>
                 <tr>
@@ -79,7 +76,7 @@
                       <b>Type:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->cableType() ) ?> / <?= $t->ee( $ppp->patchPanel->connectorType() ) ?>
+                        {{ $ppp->patchPanel->cableType() }} / {{ $ppp->patchPanel->connectorType() }}
                     </td>
                 </tr>
                 <tr>
@@ -88,7 +85,7 @@
                       <b>Port:</b>
                     </td>
                     <td>
-                      <?= $ppp->name() ?>
+                      {{ $ppp->name() }}
                     </td>
                 </tr>
             </table>
@@ -100,8 +97,8 @@
             associated with such cross-connect services.
         </p>
         <p>
-            The <?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?> agrees that should INEX issue a request to have this cross connect disconnected at any time,
-            the <?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?> will arrange to have the cross connect decommissioned within 30 days and accept associated
+            The {{ config( 'ixp_fe.lang.customer.one' ) }} agrees that should INEX issue a request to have this cross connect disconnected at any time,
+            the {{ config( 'ixp_fe.lang.customer.one' ) }} will arrange to have the cross connect decommissioned within 30 days and accept associated
             disconnection costs where applicable.
         </p>
         <p>
@@ -109,8 +106,8 @@
             via the details found at <a href="https://www.inex.ie/support/">https://www.inex.ie/support/</a>.
             <em>We generate our LoA's via our provisioning system. Each LoA can be individually
             authenticated by clicking on the following unique link:</em><br><br>
-        &nbsp;&nbsp;&nbsp;&nbsp;<a target="_blank" href="<?= route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) ?>">
-              <?= route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) ?>
+        &nbsp;&nbsp;&nbsp;&nbsp;<a target="_blank" href="{{ route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) }}">
+              {{ route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) }}
             </a>
         </p>
 

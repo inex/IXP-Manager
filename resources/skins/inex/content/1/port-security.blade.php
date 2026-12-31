@@ -1,15 +1,10 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     INEX Port Security Policies
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section('content') ?>
-
+@section( 'content' )
 
 <p>For the purposes of ensuring layer 2 stability, INEX implements three port security policies.</p>
 
@@ -88,7 +83,6 @@
 	</li>
 </ul>
 
-
 <h3>Broadcast Traffic Monitoring </h3>
 
 <p>
@@ -104,6 +98,4 @@ notified, who will normally follow the issue up with the source of the
 traffic.
 </p>
 
-
-
-<?php $this->append() ?>
+@endsection

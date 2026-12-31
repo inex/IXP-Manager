@@ -1,14 +1,10 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Technical Support and Contact Information
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
 
 <div class="container tw:mx-auto">
 
@@ -37,7 +33,6 @@
     </div>
 </div>
 
-
 <p class="tw:mb-6">
     Regular technical support at INEX is provided on an office hours basis from 08:00 to 18:00 GMT,
     Monday through Friday. The normal communications channel for technical support is email to
@@ -58,5 +53,4 @@
 
 </div>
 
-
-<?php $this->append() ?>
+@endsection

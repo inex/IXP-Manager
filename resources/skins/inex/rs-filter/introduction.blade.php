@@ -1,5 +1,3 @@
-
-
 <div class="alert alert-info mt-4" role="alert">
     <div class="d-flex align-items-center">
         <div class="mr-4 text-center">
@@ -29,11 +27,11 @@
             </p>
             <ol>
                 <li>
-                    Above all else, if you have any questions please <a href="<?= route( 'public-content', 'support' ) ?>">just ask us</a>.
+                    Above all else, if you have any questions please <a href="{{ route( 'public-content', 'support' ) }}">just ask us</a>.
                 </li>
                 <li>
                     Changes should be live within ten minutes. Each route server pair pulls fresh configuration at least once every 10 minutes. You can see
-                    the last reconfigure times for each router on <a href="<?= route('lg::index') ?>">the looking glasses</a>. <em>Do note that a
+                    the last reconfigure times for each router on <a href="{{ route('lg::index') }}">the looking glasses</a>. <em>Do note that a
                     configuration 'diff' is performed and the configuration is only reloaded when it changes.</em>
                 </li>
                 <li>

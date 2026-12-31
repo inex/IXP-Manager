@@ -3,17 +3,17 @@
         <div>
             <small>
 
-                IXP Manager V<?= APPLICATION_VERSION ?>
+                IXP Manager V{{ APPLICATION_VERSION }}
 
                 |
 
-                <?php if( Auth::check() && Auth::getUser()->isSuperUser() ): ?>
+                @if( Auth::check() && Auth::getUser()->isSuperUser() )
                     Generated in
-                    <?= sprintf( "%0.3f", microtime(true) - APPLICATION_STARTTIME ) ?>
+                    {{ sprintf( "%0.3f", microtime(true) - APPLICATION_STARTTIME ) }}
                     seconds
-                <?php else: ?>
-                    Copyright &copy; 2009 - <?= now()->format('Y') ?> Internet Neutral Exchange Association CLG
-                <?php endif; ?>
+                @else
+                    Copyright &copy; 2009 - {{ now()->format('Y') }} Internet Neutral Exchange Association CLG
+                @endif
                 |
                 Discover INEX at:
                 <a href="https://www.inex.ie/">

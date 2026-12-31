@@ -1,17 +1,12 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Miscellaneous Benefits
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section('content') ?>
+@section( 'content' )
 
 <h3>IRC Channel</h3>
-
 
 <p>
 Members of the INEX operations team, along with many NOC personnel from INEX member organisations
@@ -34,8 +29,4 @@ communications medium for operational matters. The #inex-ops IRC channel is encr
 </tr>
 </table>
 
-
-
-
-
-<?php $this->append() ?>
+@endsection

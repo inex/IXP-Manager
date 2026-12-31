@@ -1,7 +1,8 @@
-<?php if( $t->forJson ): ?>
+@if( $forJson )
 IXPM-OBJECT:   aut-num
 IXPM-KEY:      AS43760
-<?php endif; ?>aut-num:        AS43760
+@endif
+aut-num:        AS43760
 as-name:        INEX-RS
 descr:          Internet Neutral Exchange Association Company Limited By Guarantee
 remarks:        ------------------------------------------------------------------
@@ -44,28 +45,28 @@ tech-c:         INO7-RIPE
 notify:         ripe-notify@inex.ie
 mnt-by:         RIPE-NCC-END-MNT
 mnt-by:         INEX-NOC
-<?php foreach( $t->rsclients[ "clients" ] as $asn => $cdetails ): ?>
-<?php $cust = $t->customers[ $cdetails[ "id" ] ] ?>
-<?php foreach( $cdetails[ "vlans" ] as $vlanid => $vli ): ?>
-<?php foreach( $vli as $vliid => $interface ): ?>
-<?php foreach( $t->protocols as $proto ): ?>
-<?php if( !isset( $interface[ $proto ] ) ): ?>
-<?php continue; ?>
-<?php endif; ?>
-<?php foreach( $t->rsclients[ "vlans" ][ $vlanid ][ "servers" ][ $proto ] as $serverip ): ?>
-<?php if( $proto == 4 ): ?>
-import:         from AS<?= $cust->autsys ?> <?= $interface[ $proto ] ?> at <?= $serverip ?> accept <?= $cust->asMacro( $proto, 'AS' ) ?>  # <?= $cust->name ?>
-
-export:         to AS<?= $cust->autsys ?> <?= $interface[ $proto ] ?> at <?= $serverip ?> announce AS-SET-INEX-RS
-<?php else: ?>
-mp-import:      afi ipv6.unicast from AS<?= $cust->autsys?> <?= $interface[ $proto ] ?> at <?= $serverip ?> accept <?= $cust->asMacro( $proto, 'AS' ) ?>  # <?= $cust->name ?>
-
-mp-export:      afi ipv6.unicast to AS<?= $cust->autsys ?> <?= $interface[ $proto ] ?> at <?= $serverip ?> announce AS-SET-INEX-RS
-<?php endif; ?>
-<?php endforeach; ?>
-<?php endforeach; ?>
-<?php endforeach; ?>
-<?php endforeach; ?>
-<?php endforeach; ?>
+@foreach( $rsclients[ "clients" ] as $asn => $cdetails )
+@php
+    $cust = $customers[ $cdetails[ "id" ] ] ;
+@endphp
+@foreach( $cdetails[ "vlans" ] as $vlanid => $vli )
+@foreach( $vli as $vliid => $interface )
+@foreach( $protocols as $proto )
+@if( !isset( $interface[ $proto ] ) )
+@continue
+@endif
+@foreach( $rsclients[ "vlans" ][ $vlanid ][ "servers" ][ $proto ] as $serverip )
+@if( $proto == 4 )
+import:         from AS{!! $cust->autsys !!} {!! $interface[ $proto ] !!} at {!! $serverip !!} accept {!! $cust->asMacro( $proto, 'AS' ) !!}  # {!! $cust->name !!}
+export:         to AS{!! $cust->autsys !!} {!! $interface[ $proto ] !!} at {!! $serverip !!} announce AS-SET-INEX-RS
+@else
+mp-import:      afi ipv6.unicast from AS{!! $cust->autsys !!} {!! $interface[ $proto ] !!} at {!! $serverip !!} accept {!! $cust->asMacro( $proto, 'AS' ) !!}  # {!! $cust->name !!}
+mp-export:      afi ipv6.unicast to AS{!! $cust->autsys !!} {!! $interface[ $proto ] !!} at {!! $serverip !!} announce AS-SET-INEX-RS
+@endif
+@endforeach
+@endforeach
+@endforeach
+@endforeach
+@endforeach
 status:         ASSIGNED
 source:         RIPE

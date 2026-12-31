@@ -1,15 +1,10 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Connecting Switches to INEX
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section('content') ?>
-
+@section( 'content' )
 
 <p>
 Many members choose to connect their INEX port to a layer 2 switch and then forward their peering
@@ -122,4 +117,4 @@ can be disabled on a per-interface basis using the following command:
 </pre>
 </p>
 
-<?php $this->append() ?>
+@endsection
