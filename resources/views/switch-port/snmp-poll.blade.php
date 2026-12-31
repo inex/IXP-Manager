@@ -1,21 +1,21 @@
-<?php $this->layout( 'layouts/ixpv4' ) ?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Switches
     /
-    Ports for <?= $t->ee( $t->s->name ) ?> (via SNMP)
-<?php $this->append() ?>
+    Ports for {{ $s->name }} (via SNMP)
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
-    <?= $t->insert( "switch-port/page-header-preamble", [ "data" => [ "params" => [ "switch" => $t->s, "switches" => $t->switches ] ] , "feParams" => (object)[ "route_prefix" => "switch-port", "route_action" => "snmp-poll" ] ] ) ?>
-<?php $this->append() ?>
+@section( 'page-header-postamble' )
+    @include( 'switch-port/page-header-preamble', [ "data" => [ "params" => [ "switch" => $s, "switches" => $switches ] ] , "feParams" => (object)[ "route_prefix" => "switch-port", "route_action" => "snmp-poll" ] ] )
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
 
-            <?php if( count( $t->ports ) ): ?>
+            @if( count( $ports ) )
                 <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                     <a class="navbar-brand" href="#">
                         With selected:
@@ -41,9 +41,9 @@
                                         <label for="shared-type">Set type:</label>
                                         <select id="shared-type" name="shared-type" class="form-control input-sp-action">
                                             <option value="" label="Choose a type">Choose a type</option>
-                                            <?php foreach( \IXP\Models\SwitchPort::$TYPES as $idx => $name ): ?>
-                                                <option value="<?= $idx ?>" label="<?= $name ?>"><?= $name ?></option>
-                                            <?php endforeach; ?>
+                                            @foreach( \IXP\Models\SwitchPort::$TYPES as $idx => $name )
+                                                <option value="{{ $idx }}" label="{{ $name }}">{{ $name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </li>
@@ -68,7 +68,7 @@
                         </ul>
                     </div>
                 </nav>
-            <?php endif; ?>
+            @endif
 
             <table id="list-port" class="table table-bordered table-hover">
                 <thead class="thead-dark">
@@ -83,7 +83,7 @@
                             Name
                         </th>
                         <th>
-                            <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>
+                            {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
                         </th>
                         <th>
                             Description
@@ -103,68 +103,70 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if( count( $t->ports ) ): ?>
-                        <?php foreach( $t->ports as $port ): ?>
-                            <tr id="poll-tr-<?= $port[ "port" ]->id ?>" class="poll-tr">
+                    @if( count( $ports ) )
+                        @foreach( $ports as $port )
+                            <tr id="poll-tr-{{ $port[ "port" ]->id }}" class="poll-tr">
                                 <td>
-                                    <input type="checkbox" class="sp-checkbox" name="switch-port[<?= $port[ "port"]->id ?>]" id="switch-port-<?= $port[ "port"]->id ?>" value="<?= $port[ "port"]->id ?>" />
+                                    <input type="checkbox" class="sp-checkbox" name="switch-port[{{ $port[ "port"]->id }}]" id="switch-port-{{ $port[ "port"]->id }}" value="{{ $port[ "port"]->id }}" />
                                 </td>
                                 <td>
-                                    <?= $t->ee( $port[ "port"]->ifName ) ?>
+                                    {{ $port[ "port"]->ifName }}
                                 </td>
                                 <td>
-                                    <?php if( $port[ "port"]->physicalInterface()->exists() ): ?>
-                                        <?php $cust = $port[ "port"]->physicalInterface->virtualInterface->customer ?>
-                                        <a href="<?= route( 'customer@overview', [ 'cust' => $cust->id , 'tab' => 'ports' ] ) ?>">
-                                            <?= $t->ee( $cust->shortname ) ?>
+                                    @if( $port[ "port"]->physicalInterface()->exists() )
+                                        @php
+                                            $cust = $port[ "port"]->physicalInterface->virtualInterface->customer;
+                                        @endphp
+                                        <a href="{{ route( 'customer@overview', [ 'cust' => $cust->id , 'tab' => 'ports' ] ) }}">
+                                            {{ $cust->shortname }}
                                         </a>
-                                    <?php endif; ?>
+                                    @endif
                                 </td>
                                 <td>
-                                    <?= $t->ee( $port[ "port"]->name ) ?>
+                                    {{ $port[ "port"]->name }}
                                 </td>
                                 <td>
-                                    <?= $t->ee( $port[ "port"]->ifAlias ) ?>
+                                    {{ $port[ "port"]->ifAlias }}
                                 </td>
                                 <td>
-                                    <?= $port[ "port"]->active ? "Yes" : "No" ?>
+                                    {{ $port[ "port"]->active ? "Yes" : "No" }}
                                 </td>
                                 <td>
                                     <div style="float: left;">
-                                        <select id="port-type-<?= $port[ "port"]->id ?>" class="form-control">
-                                            <?php foreach( \IXP\Models\SwitchPort::$TYPES as $idx => $name ): ?>
+                                        <select id="port-type-{{ $port[ "port"]->id }}" class="form-control">
+                                            @foreach( \IXP\Models\SwitchPort::$TYPES as $idx => $name )
 
-                                                <option value="<?= $idx ?>" label="<?= $name ?>" <?= $port[ "port"]->type === $idx ? "selected='selected'" : "" ?>>
-                                                    <?= $name ?>
+                                                <option value="{{ $idx }}" label="{{ $name }}" {!! $port[ "port"]->type === $idx ? "selected='selected'" : "" !!}>
+                                                    {{ $name }}
                                                 </option>
-                                            <?php endforeach; ?>
+                                            @endforeach
                                         </select>
                                     </div>
-                                    <div id="port-type-state-<?= $port[ "port"]->id ?>" class="text-secondary ml-1 float-left" style="width: 25px; height: 25px"></div>
+                                    <div id="port-type-state-{{ $port[ "port"]->id }}" class="text-secondary ml-1 float-left" style="width: 25px; height: 25px"></div>
                                 </td>
 
                                 <td>
-                                    <?php if( $port[ "bullet" ] ===  "new" ): ?>
+                                    @if( $port[ "bullet" ] ===  "new" )
                                         <span class="badge badge-success">New</span>
-                                    <?php elseif( $port[ "bullet" ] ===  "db" ): ?>
+                                    @elseif( $port[ "bullet" ] ===  "db" )
                                         <span class="badge badge-danger">DB Only</span>
-                                    <?php endif; ?>
+                                    @endif
                                 </td>
                             </tr>
-                        <?php endforeach; ?>
-                    <?php else: ?>
+                        @endforeach
+                    @else
                         <tr align="center">
                             <td colspan="8">
                                 <b>SNMP polling information failed or there are no Ethernet ports on this switch</b>
                             </td>
                         </tr>
-                    <?php endif; ?>
+                    @endif
                 </tbody>
             </table>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'switch-port/js/snmp-poll' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'switch-port/js/snmp-poll' )
+@endsection

@@ -12,12 +12,12 @@
                 say the uptime is <b>at least</b> a particular time period.
             </p>
             <p>
-                <?php if( $t->data[ 'item' ]['snmp_system_uptime'] ): ?>
+                @if( $data[ 'item' ]['snmp_system_uptime'] )
                     Switch last rebooted <b>at least</b>
-                    <?= \Carbon\Carbon::createFromTimestamp( time() - floor( $t->data[ 'item' ]['snmp_system_uptime'] / 100 ) )->diffForHumans( \Carbon\Carbon::now(), \Carbon\CarbonInterface::DIFF_RELATIVE_TO_NOW, false, 4 ) ?>.
-                <?php else: ?>
+                    {{ \Carbon\Carbon::createFromTimestamp( time() - floor( $data[ 'item' ]['snmp_system_uptime'] / 100 ) )->diffForHumans( \Carbon\Carbon::now(), \Carbon\CarbonInterface::DIFF_RELATIVE_TO_NOW, false, 4 ) }}.
+                @else
                     <em>This switch has either not been polled or it does not support the system.sysUpTime OID.</em>
-                <?php endif; ?>
+                @endif
             </p>
         </div>
     </div>

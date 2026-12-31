@@ -1,38 +1,36 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    <?=  $t->feParams->pagetitle  ?>
+@section( 'page-header-preamble' )
+    {{ $feParams->pagetitle }}
     /
-    View <?=  $t->feParams->titleSingular  ?>
-<?php $this->append() ?>
+    View {{ $feParams->titleSingular }}@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <a id="e2f-list-a" class="btn btn-white" href="<?= route($t->feParams->route_prefix.'@list') ?>">
+        <a id="e2f-list-a" class="btn btn-white" href="{{ route($feParams->route_prefix.'@list') }}">
             <span class="fa fa-table-list"></span>
         </a>
-        <?php if( !isset( $t->feParams->readonly ) || !$t->feParams->readonly ): ?>
-            <a class="btn btn-white" href="<?= route($t->feParams->route_prefix.'@edit' , [ 'id' => $t->data[ 'item' ][ 'id' ] ]) ?>">
+        @if( !isset( $feParams->readonly ) || !$feParams->readonly )
+            <a class="btn btn-white" href="{{ route($feParams->route_prefix.'@edit' , [ 'id' => $data[ 'item' ][ 'id' ] ]) }}">
                 <span class="fa fa-pencil"></span>
             </a>
-            <a class="btn btn-white" href="<?= route($t->feParams->route_prefix.'@create') ?>">
+            <a class="btn btn-white" href="{{ route($feParams->route_prefix.'@create') }}">
                 <span class="fa fa-plus"></span>
             </a>
-        <?php endif; ?>
+        @endif
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
 
-    <?= $t->data[ 'view' ]['viewPreamble'] ? $t->insert( $t->data[ 'view' ]['viewPreamble'] ) : '' ?>
+    @if( $data[ 'view' ]['viewPreamble'] )
+        @include( $data[ 'view' ]['viewPreamble'] )
+    @endif
 
     <div class="card">
         <div class="card-header">
-            <b>Details for switch port: <?= $t->ee( $t->data[ 'item' ]['switchname'] ) ?> :: <?= $t->ee( $t->data[ 'item' ]['name'] ) ?></b>
-            (DB ID: <?= $t->data[ 'item' ]['id'] ?>)
+            <b>Details for switch port: {{ $data[ 'item' ]['switchname'] }} :: {{ $data[ 'item' ]['name'] }}</b>
+            (DB ID: {{ $data[ 'item' ]['id'] }})
         </div>
 
         <div class="card-body">
@@ -45,7 +43,7 @@
                                     <b>DB ID</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ]['id'] ?>
+                                    {{ $data[ 'item' ]['id'] }}
                                 </td>
                             </tr>
                             <tr>
@@ -53,7 +51,7 @@
                                     <b>Name</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ]['name'] ) ?>
+                                    {{ $data[ 'item' ]['name'] }}
                                 </td>
                             </tr>
                             <tr>
@@ -61,8 +59,8 @@
                                     <b>Switch</b>
                                 </td>
                                 <td>
-                                    <a href="<?= route( 'switch@view', [ 'id' => $t->data[ 'item' ]['switchid'] ] ) ?>">
-                                        <?= $t->ee( $t->data[ 'item' ]['switchname'] ) ?>
+                                    <a href="{{ route( 'switch@view', [ 'id' => $data[ 'item' ]['switchid'] ] ) }}">
+                                        {{ $data[ 'item' ]['switchname'] }}
                                     </a>
                                 </td>
                             </tr>
@@ -71,7 +69,7 @@
                                     <b>Type</b>
                                 </td>
                                 <td>
-                                    <?= \IXP\Models\SwitchPort::$TYPES[ $t->data[ 'item' ][ 'type' ] ] ?>
+                                    {{ \IXP\Models\SwitchPort::$TYPES[ $data[ 'item' ][ 'type' ] ] }}
                                 </td>
                             </tr>
 
@@ -80,7 +78,7 @@
                                     <b>Active</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'active' ] ? 'Yes' : 'No' ?>
+                                    {{ $data[ 'item' ][ 'active' ] ? 'Yes' : 'No' }}
                                 </td>
                             </tr>
                             <tr>
@@ -88,7 +86,7 @@
                                     <b>MAU Type</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'mauType' ] ) ?? '(not supported / unknown)' ?>
+                                    {!! e( $data[ 'item' ][ 'mauType' ] ) ?? '(not supported / unknown)' !!}
                                 </td>
                             </tr>
                             <tr>
@@ -96,7 +94,7 @@
                                     <b>MAU State</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'mauState' ] ) ?? '(not supported / unknown)' ?>
+                                    {!! e( $data[ 'item' ][ 'mauState' ] ) ?? '(not supported / unknown)' !!}
                                 </td>
                             </tr>
                             <tr>
@@ -104,7 +102,7 @@
                                     <b>MAU Availability</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'mauAvailability' ] ) ?? '(not supported / unknown)' ?>
+                                    {!! e( $data[ 'item' ][ 'mauAvailability' ] ) ?? '(not supported / unknown)' !!}
                                 </td>
                             </tr>
                             <tr>
@@ -112,7 +110,7 @@
                                     <b>MAU Jacktype</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'mauJacktype' ] ) ?? '(not supported / unknown)' ?>
+                                    {!! e( $data[ 'item' ][ 'mauJacktype' ] ) ?? '(not supported / unknown)' !!}
                                 </td>
                             </tr>
                             <tr>
@@ -120,7 +118,7 @@
                                     <b>MAU Autoneg Supported?</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'mauAutoNegSupported' ] === null ? '(not supported / unknown)' : ( $t->data[ 'item' ][ 'mauAutoNegSupported' ] ? 'Yes' : 'No' ) ?>
+                                    {{ $data[ 'item' ][ 'mauAutoNegSupported' ] === null ? '(not supported / unknown)' : ( $data[ 'item' ][ 'mauAutoNegSupported' ] ? 'Yes' : 'No' ) }}
                                 </td>
                             </tr>
                             <tr>
@@ -128,7 +126,7 @@
                                     <b>MAU Authneg Admin State</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'mauAutoNegAdminState' ] === null ? '(not supported / unknown)' : ( $t->data[ 'item' ][ 'mauAutoNegAdminState' ] ? 'Enabled' : 'No' ) ?>
+                                    {{ $data[ 'item' ][ 'mauAutoNegAdminState' ] === null ? '(not supported / unknown)' : ( $data[ 'item' ][ 'mauAutoNegAdminState' ] ? 'Enabled' : 'No' ) }}
                                 </td>
                             </tr>
                             <tr>
@@ -138,7 +136,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'created_at' ] ? \Carbon\Carbon::create( $t->data[ 'item' ][ 'created_at' ] ) : ''?>
+                                    {{ $data[ 'item' ][ 'created_at' ] ? \Carbon\Carbon::create( $data[ 'item' ][ 'created_at' ] ) : '' }}
                                 </td>
                             </tr>
                             <tr>
@@ -148,7 +146,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'updated_at' ] ? \Carbon\Carbon::create( $t->data[ 'item' ][ 'updated_at' ] ) : '' ?>
+                                    {{ $data[ 'item' ][ 'updated_at' ] ? \Carbon\Carbon::create( $data[ 'item' ][ 'updated_at' ] ) : '' }}
                                 </td>
                             </tr>
                         </tbody>
@@ -163,7 +161,7 @@
                                     <b>ifIndex</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'ifIndex' ] ) ?>
+                                    {{ $data[ 'item' ][ 'ifIndex' ] }}
                                 </td>
                             </tr>
                             <tr>
@@ -171,7 +169,7 @@
                                     <b>ifName</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'ifName' ] ) ?>
+                                    {{ $data[ 'item' ][ 'ifName' ] }}
                                 </td>
                             </tr>
 
@@ -180,7 +178,7 @@
                                     <b>ifAlias</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'ifAlias' ] ) ?>
+                                    {{ $data[ 'item' ][ 'ifAlias' ] }}
                                 </td>
                             </tr>
 
@@ -189,7 +187,7 @@
                                     <b>ifHighSpeed</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'ifHighSpeed' ] )?>
+                                    {{ $data[ 'item' ][ 'ifHighSpeed' ] }}
                                 </td>
                             </tr>
 
@@ -198,7 +196,7 @@
                                     <b>iMtu</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'ifMtu' ] ) ?>
+                                    {{ $data[ 'item' ][ 'ifMtu' ] }}
                                 </td>
                             </tr>
                             <tr>
@@ -206,7 +204,7 @@
                                     <b>ifPhysAddress</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'ifPhysAddress' ] ) ?>
+                                    {{ $data[ 'item' ][ 'ifPhysAddress' ] }}
                                 </td>
                             </tr>
                             <tr>
@@ -214,7 +212,7 @@
                                     <b>ifAdminStatus</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'ifAdminStatus' ] === null ? '(not supported / unknown)' : \OSS_SNMP\MIBS\Iface::$IF_ADMIN_STATES[ $t->data[ 'item' ][ 'ifAdminStatus' ] ] ?>
+                                    {{ $data[ 'item' ][ 'ifAdminStatus' ] === null ? '(not supported / unknown)' : \OSS_SNMP\MIBS\Iface::$IF_ADMIN_STATES[ $data[ 'item' ][ 'ifAdminStatus' ] ] }}
                                 </td>
                             </tr>
                             <tr>
@@ -222,7 +220,7 @@
                                     <b>ifOperStatus</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'ifOperStatus' ] === null ? '(not supported / unknown)' : \OSS_SNMP\MIBS\Iface::$IF_OPER_STATES[ $t->data[ 'item' ][ 'ifOperStatus' ] ] ?>
+                                    {{ $data[ 'item' ][ 'ifOperStatus' ] === null ? '(not supported / unknown)' : \OSS_SNMP\MIBS\Iface::$IF_OPER_STATES[ $data[ 'item' ][ 'ifOperStatus' ] ] }}
                                 </td>
                             </tr>
                             <tr>
@@ -230,7 +228,7 @@
                                     <b>ifLastChange</b>
                                 </td>
                                 <td>
-                                    <?= $t->data[ 'item' ][ 'ifLastChange' ] ? \Carbon\Carbon::createFromTimestamp( $t->data[ 'item' ][ 'ifLastChange' ] )->format( 'Y-m-d H:m:s' ) : 'Never' ?> <sup>*</sup>
+                                    {{ $data[ 'item' ][ 'ifLastChange' ] ? \Carbon\Carbon::createFromTimestamp( $data[ 'item' ][ 'ifLastChange' ] )->format( 'Y-m-d H:m:s' ) : 'Never' }} <sup>*</sup>
                                 </td>
                             </tr>
                             <tr>
@@ -238,7 +236,7 @@
                                     <b>lastSnmpPoll</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'lastSnmpPoll' ] ?? '(not yet polled)' ) ?>
+                                    {{ $data[ 'item' ][ 'lastSnmpPoll' ] ?? '(not yet polled)' }}
                                 </td>
                             </tr>
                             <tr>
@@ -246,7 +244,7 @@
                                     <b>lagIfIndex</b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $t->data[ 'item' ][ 'lagIfIndex' ] ) ?>
+                                    {{ $data[ 'item' ][ 'lagIfIndex' ] }}
                                 </td>
                             </tr>
                         </tbody>
@@ -263,27 +261,31 @@
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
                     <div>
-                        <?php if( $t->data[ 'item' ][ 'cid' ] ): ?>
+                        @if( $data[ 'item' ][ 'cid' ] )
                             <b>
                                 This port is in use by
-                                <a href="<?= route( 'customer@overview', [ 'cust' => $t->data[ 'item' ][ 'cid' ] ] ) ?>">
-                                    <?= $t->ee( $t->data[ 'item' ][ 'cname' ] ) ?></a>.
+                                <a href="{{ route( 'customer@overview', [ 'cust' => $data[ 'item' ][ 'cid' ] ] ) }}">
+                                    {{ $data[ 'item' ][ 'cname' ] }}</a>.
                             </b>
-                        <?php else: ?>
+                        @else
                             <b>
                                 This port is not currently in use by an IXP customer.
                             </b>
-                        <?php endif; ?>
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <?= $t->data[ 'view' ]['viewPostamble'] ? $t->insert( $t->data[ 'view' ]['viewPostamble'] ) : '' ?>
+    @if( $data[ 'view' ]['viewPostamble'] )
+        @include( $data[ 'view' ]['viewPostamble'] )
+    @endif
 
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->data[ 'view' ][ 'viewScript' ] ? $t->insert( $t->data[ 'view' ][ 'viewScript' ] ) : '' ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @if( $data[ 'view' ][ 'viewScript' ] )
+        @include( $data[ 'view' ][ 'viewScript' ] )
+    @endif
+@endsection

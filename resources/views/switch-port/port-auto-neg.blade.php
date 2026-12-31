@@ -1,13 +1,13 @@
-<?php if( !$t->mauAutoNegAdminState ): ?>
+@if( !$mauAutoNegAdminState )
     <span class="badge badge-info">
         Not Supported / Disabled
     </span>
-<?php elseif( $t->mauAutoNegAdminState ): ?>
+@elseif( $mauAutoNegAdminState )
     <span class="badge badge-success">
         Enabled
     </span>
-<?php else: ?>
+@else
     <span class="badge badge-danger">
         Disabled
     </span>
-<?php endif; ?>
+@endif

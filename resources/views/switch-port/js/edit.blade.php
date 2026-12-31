@@ -5,11 +5,11 @@
     const port_area = $("#ports-area");
     const type_dd   = $( '#type' );
 
-    <?php if( $t->data[ 'params'][ 'isAdd'] ):?>
+    @if( $data[ 'params'][ 'isAdd'] )
         $( document ).ready(function() {
-            <?php if( old( "numfirst" ) &&  old( "numports" ) ): ?>
+            @if( old( "numfirst" ) &&  old( "numports" ) )
                 generatePorts();
-            <?php endif; ?>
+            @endif
         });
 
         /**
@@ -81,9 +81,9 @@
                                         <label class='control-label col-lg-3 col-sm-6'>Type</label>
                                         <div class='col-lg-5 col-sm-6'>
                                             <select class='form-control chzn-select gggg port-type' id="${inputPortType}" data-select2-id="${inputPortType}" name="${inputPortType}">
-                                                <?php foreach( \IXP\Models\SwitchPort::$TYPES as $index => $type ): ?>
-                                                    <option value='<?= $index ?>'><?= $type ?></option>
-                                                <?php endforeach; ?>
+                                                @foreach( \IXP\Models\SwitchPort::$TYPES as $index => $type )
+                                                    <option value='{!! $index !!}'>{!! $type !!}</option>
+                                                @endforeach
                                             </select>
                                         </div>
                                     </div>
@@ -106,11 +106,11 @@
      * Display error message from the request for the ports name/type
      */
     function displayErrorMessage() {
-            <?php if( count( $t->errors ) ): ?>
-                <?php foreach( $t->errors->getMessages() as $id => $message ): ?>
-                    $( '#<?= $id ?>' ).addClass( 'is-invalid' ).closest( 'div' ).append( "<span class='invalid-feedback' style='display: inline;'><?= $message[ 0 ] ?></span>");
-                <?php endforeach; ?>
-            <?php endif; ?>
+            @if( count( $errors ) )
+                @foreach( $errors->getMessages() as $id => $message )
+                    $( '#{!! $id !!}' ).addClass( 'is-invalid' ).closest( 'div' ).append( "<span class='invalid-feedback' style='display: inline;'>{!! $message[ 0 ] !!}</span>");
+                @endforeach
+            @endif
         }
 
         function sprintf()
@@ -139,5 +139,5 @@
                 return val;
             });
         }
-    <?php endif; ?>
+    @endif
 </script>

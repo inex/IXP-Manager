@@ -1,94 +1,89 @@
-<?php
-/** @var Foil\Template\Template $t */
-$this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= $t->ee( $t->customer->name ) ?></a>
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $customer->name }}</a>
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
 <div>
-    <?php foreach($t->badges as $badge): ?>
-    <?= $badge ?>
-    <?php endforeach ?>
+    @foreach( $badges as $badge )
+    {{ $badge }}
+    @endforeach
 </div>
 <div class="btn-group btn-group-sm tw:ml-2" role="group">
-    <a class="btn btn-white" href="<?= route('diagnostics@customer', [ "customer" => $t->customer ] ) ?>">
+    <a class="btn btn-white" href="{{ route('diagnostics@customer', [ "customer" => $customer ] ) }}">
         <span class="fa fa-rotate-right"></span>
     </a>
 </div>
-<?php $this->append() ?>
+@endsection
 
+@section( 'content' )
 
-
-<?php $this->section('content') ?>
-
-<?= $t->alerts() ?>
+{!! AlertContainer::html() !!}
 <div class="row">
 
-
-        <?php   /** @var \IXP\Services\Diagnostics\DiagnosticResultSet $drs */
-            foreach( $t->resultSets as $drs ): ?>
+        @foreach( $resultSets as $drs )
             <div class="set-wrapper col-12 tw:mb-8">
                 <h1 class="head-set tw:font-semibold tw:text-base tw:border-b-1 tw:h-8 tw:leading-8 tw:text-gray-900 tw:mb-0 tw:mt-3 tw:border-gray-600 tw:overflow-hidden">
                     <button type="button" class="tw:mr-1 tw:rounded tw:bg-white tw:text-gray-700 tw:hover:bg-gray-50 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                            data-toggle="popover" title="<?= $t->ee( $drs->suite->name() ) ?>" data-content="<?= $t->ee( $drs->suite->description() ) ?>"
+                            data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
                     >
                         <i class="fa fa-info" aria-hidden="true"></i>
                     </button>
-                    <?= $t->ee( $drs->suite->name() ) ?>
+                    {{ $drs->suite->name() }}
 
-                    <?php if( $drs->suite->link() ): ?>
-                        &nbsp;&nbsp;&nbsp;&nbsp;<a href="<?= $drs->suite->link() ?>"><i class="ml-2 fa fa-circle-arrow-right"></i></a>
-                    <?php endif; ?>
+                    @if( $drs->suite->link() )
+                        &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{ $drs->suite->link() }}"><i class="ml-2 fa fa-circle-arrow-right"></i></a>
+                    @endif
                 </h1>
 
-                <?php foreach( $drs->results as $r ): ?>
-                <?php $resultText = IXP\Services\Diagnostics\DiagnosticResult::$RESULT_TYPES_TEXT[$r->result]; ?>
-                <div class="info-line tw:text-xs tw:border-b-1 tw:h-6 tw:leading-6 tw:text-gray-900 tw:pl-4 tw:mt-2 tw:flex tw:justify-start tw:align-middle" data-status="<?= $r->result ?>">
-                    <div class="badgeDot tw:rounded-full tw:border-2 tw:w-5 tw:h-5 tw:mr-1 <?= $t->badgeTypes[$r->result] ?>" title="<?= $resultText ?>"></div>
-                    <div class="tw:min-w-16 tw:ml-1"><?= strtoupper($resultText) ?></div>
-                    <div class="info-content"><?= $t->ee( $r->name ) ?><div class="info-extra-content">
-                            <?= $r->narrative ? $t->ee( $r->narrative ) : ( $r->narrativeHtml ?: '' ) ?></div>
+                @foreach( $drs->results as $r )
+                @php
+                    $resultText = IXP\Services\Diagnostics\DiagnosticResult::$RESULT_TYPES_TEXT[$r->result];
+                @endphp
+                <div class="info-line tw:text-xs tw:border-b-1 tw:h-6 tw:leading-6 tw:text-gray-900 tw:pl-4 tw:mt-2 tw:flex tw:justify-start tw:align-middle" data-status="{{ $r->result }}">
+                    <div class="badgeDot tw:rounded-full tw:border-2 tw:w-5 tw:h-5 tw:mr-1 {{ $badgeTypes[$r->result] }}" title="{{ $resultText }}"></div>
+                    <div class="tw:min-w-16 tw:ml-1">{{ strtoupper($resultText) }}</div>
+                    <div class="info-content">{{ $r->name }}<div class="info-extra-content">
+                            {!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}</div>
                     </div>
                 </div>
 
-                    <?php foreach( $drs->subsets() as $drs ): ?>
+                    @foreach( $drs->subsets() as $drs )
                     <div class="subset-wrapper">
                         <h2 class="head-subset tw:font-semibold tw:text-base tw:border-b-1 tw:h-7 tw:leading-7 tw:text-gray-700 tw:mb-0 tw:mt-3 tw:border-gray-300 tw:overflow-hidden">
                             <button type="button" class="tw:mr-1 tw:rounded tw:bg-white tw:text-gray-700 tw:hover:bg-gray-50 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                                    data-toggle="popover" title="<?= $t->ee( $drs->suite->name() ) ?>" data-content="<?= $t->ee( $drs->suite->description() ) ?>"
+                                    data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
                             >
                                 <i class="fa fa-info" aria-hidden="true"></i>
                             </button>
-                            <?= $t->ee( $drs->suite->name() ) ?>
+                            {{ $drs->suite->name() }}
                         </h2>
 
-                        <?php foreach( $drs->results as $r ): ?>
-                            <?php $resultText = IXP\Services\Diagnostics\DiagnosticResult::$RESULT_TYPES_TEXT[$r->result]; ?>
-                            <div class="info-line tw:text-xs tw:border-b-1 tw:h-6 tw:leading-6 tw:text-gray-900 tw:pl-4 tw:mt-2 tw:flex tw:justify-start tw:align-middle" data-status="<?= $r->result ?>">
-                                <div class="badgeDot tw:rounded-full tw:border-2 tw:w-5 tw:h-5 tw:mr-1 <?= $t->badgeTypes[$r->result] ?>" title="<?= $resultText ?>"></div>
-                                <div class="tw:min-w-16 tw:ml-1"><?= strtoupper($resultText) ?></div>
-                                <div class="info-content"><?= $t->ee( $r->name ) ?><div class="info-extra-content">
-                                        <?= $r->narrative ? $t->ee( $r->narrative ) : ( $r->narrativeHtml ?: '' ) ?></div>
+                        @foreach( $drs->results as $r )
+                            @php
+                                $resultText = IXP\Services\Diagnostics\DiagnosticResult::$RESULT_TYPES_TEXT[$r->result];
+                            @endphp
+                            <div class="info-line tw:text-xs tw:border-b-1 tw:h-6 tw:leading-6 tw:text-gray-900 tw:pl-4 tw:mt-2 tw:flex tw:justify-start tw:align-middle" data-status="{{ $r->result }}">
+                                <div class="badgeDot tw:rounded-full tw:border-2 tw:w-5 tw:h-5 tw:mr-1 {{ $badgeTypes[$r->result] }}" title="{{ $resultText }}"></div>
+                                <div class="tw:min-w-16 tw:ml-1">{{ strtoupper($resultText) }}</div>
+                                <div class="info-content">{{ $r->name }}<div class="info-extra-content">
+                                        {!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}</div>
                                 </div>
                             </div>
-                        <?php endforeach; ?>
+                        @endforeach
                     </div>
 
-                    <?php endforeach; ?>
+                    @endforeach
 
-                <?php endforeach; ?>
+                @endforeach
             </div>
-        <?php endforeach; ?>
-
+        @endforeach
 
 </div>
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section('scripts') ?>
+@section( 'scripts' )
 <script type="module">
 
     $(function () {
@@ -165,4 +160,4 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
     })
 
 </script>
-<?php $this->append() ?>
+@endsection

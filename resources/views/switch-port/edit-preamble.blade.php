@@ -1,4 +1,4 @@
-<?php if( $t->data[ 'params'][ 'isAdd'] ): ?>
+@if( $data[ 'params'][ 'isAdd'] )
     <div class="alert alert-danger" role="alert">
         <div class="d-flex align-items-center">
             <div class="mr-4 text-center">
@@ -16,7 +16,7 @@
             </div>
         </div>
     </div>
-<?php else: ?>
+@else
     <div class="alert alert-info" role="alert">
         <div class="d-flex align-items-center">
             <div class="mr-4 text-center">
@@ -34,5 +34,5 @@
             </div>
         </div>
     </div>
-<?php endif; ?>
+@endif
 

@@ -1,31 +1,30 @@
-<?php $this->layout( 'layouts/ixpv4' ) ?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Switches
     /
-    Port Report for <?= $t->ee( $t->s->name ) ?>
-<?php $this->append() ?>
+    Port Report for {{ $s->name }}@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
         <!-- Single button -->
         <div class="btn-group btn-group-sm">
             <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <?= $t->ee( $t->s->name ) ?> <span class="caret"></span>
+                {{ $s->name }} <span class="caret"></span>
             </button>
             <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
-                <?php foreach( $t->switches as $switch ): ?>
-                    <a class="dropdown-item <?= $t->s->id === $switch[ 'id' ] ? 'active' : '' ?>" href="<?= route( "switch@port-report", [ "switch" => $switch[ 'id' ] ] ) ?>"><?= $t->ee( $switch[ 'name' ] ) ?></a>
-                <?php endforeach; ?>
+                @foreach( $switches as $switch )
+                    <a class="dropdown-item {{ $s->id === $switch[ 'id' ] ? 'active' : '' }}" href="{{ route( "switch@port-report", [ "switch" => $switch[ 'id' ] ] ) }}">{{ $switch[ 'name' ] }}</a>
+                @endforeach
             </div>
         </div>
-        <a class="btn btn-white" href="<?= route ('switch@list' ) ?>" title="list">
+        <a class="btn btn-white" href="{{ route ('switch@list' ) }}" title="list">
             <span class="fa fa-table-list"></span>
         </a>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
             <table id="list-port" class="collapse table table-striped table-bordered" width="100%">
@@ -44,42 +43,42 @@
                             Speed/Duplex
                         </th>
                         <th>
-                            <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>
+                            {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
                         </th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach( $t->ports as $port ): ?>
+                    @foreach( $ports as $port )
                         <tr>
                             <td>
-                                <?= $port[ "id" ] ?>
+                                {{ $port[ "id" ] }}
                             </td>
                             <td>
-                                <?= $t->ee( $port[ "name" ] ) ?>
+                                {{ $port[ "name" ] }}
                             </td>
                             <td>
-                                <?= \IXP\Models\SwitchPort::$TYPES[ $port[ "porttype" ] ]?>
+                                {{ \IXP\Models\SwitchPort::$TYPES[ $port[ "porttype" ] ] }}
                             </td>
-                            <?php if( isset( $port[ "speed" ] ) ): ?>
+                            @if( isset( $port[ "speed" ] ) )
                                 <td>
-                                    <?= $port[ "speed" ] ?>/<?= $t->ee( $port[ "duplex" ] ) ?>
+                                    {{ $port[ "speed" ] }}/{{ $port[ "duplex" ] }}
                                 </td>
                                 <td>
-                                    <?= $t->ee( $port[ "custname" ] ) ?>
+                                    {{ $port[ "custname" ] }}
                                 </td>
-                            <?php else: ?>
+                            @else
                                 <td></td>
                                 <td></td>
-                            <?php endif; ?>
+                            @endif
                         </tr>
-                    <?php endforeach; ?>
+                    @endforeach
                 </tbody>
             </table>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
         $( document ).ready( function() {
 
@@ -107,4 +106,4 @@
 
         });
     </script>
-<?php $this->append() ?>
+@endsection

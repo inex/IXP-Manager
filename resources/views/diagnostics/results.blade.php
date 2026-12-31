@@ -1,48 +1,38 @@
-<?php
-/** @var Foil\Template\Template $t */
-$this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= $t->ee( $t->customer->name ) ?></a>
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $customer->name }}</a>
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
 <div>
-    <?php foreach($t->badges as $badge): ?>
-    <?= $badge ?>
-    <?php endforeach ?>
+    @foreach( $badges as $badge )
+    {{ $badge }}
+    @endforeach
 </div>
 <div class="btn-group btn-group-sm tw:ml-2" role="group">
-    <a class="btn btn-white" href="<?= route('diagnostics@customer', [ "customer" => $t->customer ] ) ?>">
+    <a class="btn btn-white" href="{{ route('diagnostics@customer', [ "customer" => $customer ] ) }}">
         <span class="fa fa-rotate-right"></span>
     </a>
 </div>
-<?php $this->append() ?>
+@endsection
 
-
-
-<?php $this->section('content') ?>
+@section( 'content' )
 
 <div class="row">
     <div class="col-md-12 tw:bg-gray-100 tw:py-4 tw:rounded-lg">
-        <?= $t->alerts() ?>
+        {!! AlertContainer::html() !!}
 
-
-        <?php   /** @var \IXP\Services\Diagnostics\DiagnosticResultSet $drs */
-            foreach( $t->resultSets as $drs ): ?>
-
-
-
+        @foreach( $resultSets as $drs )
 
         <div class="tw:divide-y tw:divide-gray-200 tw:overflow-hidden tw:rounded-lg tw:bg-white tw:shadow tw:mb-8">
             <div class="tw:px-4 tw:py-5 tw:sm:px-6">
 
                         <h1 class="tw:text-lg tw:font-semibold tw:leading-6 tw:text-gray-900">
-                            <?= $t->ee( $drs->suite->name() ) ?>
+                            {{ $drs->suite->name() }}
 
                             <button type="button" class="tw:ml-2 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                    data-toggle="popover" title="<?= $t->ee( $drs->suite->name() ) ?>" data-content="<?= $t->ee( $drs->suite->description() ) ?>"
+                                    data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
                             >
                                 <i class="fa fa-info-circle" aria-hidden="true"></i>
                             </button>
@@ -55,17 +45,17 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
                     <table class="tw:min-w-full tw:divide-y tw:divide-gray-300">
                         <tbody class="tw:divide-y tw:divide-gray-200 tw:bg-white">
 
-                        <?php foreach( $drs->results as $r ): ?>
+                        @foreach( $drs->results as $r )
 
                             <tr>
                                 <td class="tw:whitespace-nowrap tw:py-2 tw:pl-4 tw:px-3 tw:text-sm tw:sm:pl-0 tw:w-20">
-                                    <?= $r->badge() ?>
+                                    {{ $r->badge() }}
                                 </td>
 
                                 <td class="tw:whitespace-nowrap tw:pl-4 tw:px-3 tw:text-sm tw:sm:pl-0 tw:w-10">
                                     <button type="button" class="tw:ml-4 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                            data-toggle="popover" title="<?= $t->ee( $r->name ) ?>" <?= $r->narrativeHtml ? 'data-html="true"' : '' ?>
-                                            data-content="<?= $r->narrative ? $t->ee( $r->narrative ) : ( $r->narrativeHtml ?: '' ) ?>"
+                                            data-toggle="popover" title="{{ $r->name }}" {!! $r->narrativeHtml ? 'data-html="true"' : '' !!}
+                                            data-content="{!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}"
                                     >
                                         <i class="fa fa-info-circle" aria-hidden="true"></i>
                                     </button>
@@ -73,19 +63,19 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
 
                                 <td class="tw:whitespace-nowrap tw:px-3 tw:text-sm">
                                     <div class="tw:text-gray-700">
-                                        <?php if( $r->infoBadge ): ?><?= $r->infoBadge ?><?php endif; ?>
-                                        <?= $t->ee( $r->name ) ?>
+                                        @if( $r->infoBadge ){{ $r->infoBadge }}@endif
+                                        {{ $r->name }}
                                     </div>
                                 </td>
                             </tr>
 
-                        <?php endforeach; ?>
+                        @endforeach
 
                         </tbody>
                     </table>
                 </div>
 
-                <?php foreach( $drs->subsets() as $drs ): ?>
+                @foreach( $drs->subsets() as $drs )
 
                     <div class="tw:relative tw:mt-8 tw:mb-8">
                         <div class="tw:absolute tw:inset-0 tw:flex tw:items-center" aria-hidden="true">
@@ -96,15 +86,13 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
                         </div>
                     </div>
 
-
-
                     <div class="tw:px-4 tw:py-5 tw:sm:px-6">
 
                         <h1 class="tw:text-base tw:font-semibold tw:leading-6 tw:text-gray-900">
-                            <?= $t->ee( $drs->suite->name() ) ?>
+                            {{ $drs->suite->name() }}
 
                             <button type="button" class="tw:ml-2 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                    data-toggle="popover" title="<?= $t->ee( $drs->suite->name() ) ?>" data-content="<?= $t->ee( $drs->suite->description() ) ?>"
+                                    data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
                             >
                                 <i class="fa fa-info-circle" aria-hidden="true"></i>
                             </button>
@@ -112,24 +100,23 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
 
                     </div>
 
-
                     <div class="tw:px-4 tw:py-5 tw:sm:p-6">
 
                         <div>
                             <table class="tw:min-w-full tw:divide-y tw:divide-gray-300">
                                 <tbody class="tw:divide-y tw:divide-gray-200 tw:bg-white">
 
-                                <?php foreach( $drs->results as $r ): ?>
+                                @foreach( $drs->results as $r )
 
                                     <tr>
                                         <td class="tw:whitespace-nowrap tw:py-2 tw:pl-4 tw:px-3 tw:text-sm tw:sm:pl-0 tw:w-20">
-                                            <?= $r->badge() ?>
+                                            {{ $r->badge() }}
                                         </td>
 
                                         <td class="tw:whitespace-nowrap tw:pl-4 tw:px-3 tw:text-sm tw:sm:pl-0 tw:w-10">
                                             <button type="button" class="tw:ml-4 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                                    data-toggle="popover" title="<?= $t->ee( $r->name ) ?>" <?= $r->narrativeHtml ? 'data-html="true"' : '' ?>
-                                                    data-content="<?= $r->narrative ? $t->ee( $r->narrative ) : ( $r->narrativeHtml ?: '' ) ?>"
+                                                    data-toggle="popover" title="{{ $r->name }}" {!! $r->narrativeHtml ? 'data-html="true"' : '' !!}
+                                                    data-content="{!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}"
                                             >
                                                 <i class="fa fa-info-circle" aria-hidden="true"></i>
                                             </button>
@@ -137,13 +124,13 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
 
                                         <td class="tw:whitespace-nowrap tw:px-3 tw:text-sm">
                                             <div class="tw:text-gray-700">
-                                                <?php if( $r->infoBadge ): ?><?= $r->infoBadge ?><?php endif; ?>
-                                                <?= $t->ee( $r->name ) ?>
+                                                @if( $r->infoBadge ){{ $r->infoBadge }}@endif
+                                                {{ $r->name }}
                                             </div>
                                         </td>
                                     </tr>
 
-                                <?php endforeach; ?>
+                                @endforeach
 
                                 </tbody>
                             </table>
@@ -151,22 +138,18 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
 
                     </div>
 
-                <?php endforeach; ?>
-
+                @endforeach
 
             </div>
         </div>
 
-
-        <?php endforeach; ?>
-
+        @endforeach
 
     </div>
 </div>
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section('scripts') ?>
+@section( 'scripts' )
 <script type="module">
 
     $(function () {
@@ -205,4 +188,4 @@ Diagnostics for <a href="<?= route( 'customer@overview', $t->customer ) ?>"><?= 
     })
 
 </script>
-<?php $this->append() ?>
+@endsection

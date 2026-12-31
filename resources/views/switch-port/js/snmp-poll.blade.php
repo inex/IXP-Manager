@@ -84,7 +84,6 @@
             return spids;
         }
 
-
         /**
          *  Change the type on the selected Switch port
          *
@@ -96,7 +95,7 @@
             let sharedType = dd_shared_type;
             let portType;
             let returnMessage = 1;
-            let urlAction     = '<?= route( "switch-port@set-type" ) ?>';
+            let urlAction     = '{!! route( "switch-port@set-type" ) !!}';
             let type          = element === "port-type" ? $( '#port-type-' + id ).val() : sharedType.val();
 
             if( !id ) {
@@ -162,7 +161,7 @@
             let id = getSelectedSwitchPorts();
             if( id ) {
 
-                let urlAction = '<?= route( "switch-port@delete-snmp-poll" ) ?>';
+                let urlAction = '{!! route( "switch-port@delete-snmp-poll" ) !!}';
 
                 disableInputsAction();
 
@@ -191,7 +190,7 @@
             let id = getSelectedSwitchPorts();
             if( id ) {
 
-                let urlAction = '<?= route( "switch-port@change-status" ) ?>';
+                let urlAction = '{!! route( "switch-port@change-status" ) !!}';
                 disableInputsAction();
                 $.ajax( urlAction, {
                     data: {
