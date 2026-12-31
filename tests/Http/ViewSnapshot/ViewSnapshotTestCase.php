@@ -110,6 +110,9 @@ abstract class ViewSnapshotTestCase extends TestCase
 
         $app['config']->set( 'ixp_fe.layer2-addresses.customer_can_edit', true );
 
+        // graphs are cached in files by default, which the tests would share with a development site
+        $app['config']->set( 'grapher.cache.store', 'array' );
+
         // optional configuration files an installation creates from the shipped config/*.php.dist examples
         $app['config']->set( 'contact_group', require config_path( 'contact_group.php.dist' ) );
         $app['config']->set( 'ixp_tools', require config_path( 'ixp_tools.php.dist' ) );
