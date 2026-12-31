@@ -21,6 +21,7 @@
         "tailwindcss-development",
         "psalm-security-analysis",
         "update-ci-fixture",
-        "writing-tests"
+        "writing-tests",
+        "convert-foil-to-blade"
     ]
 }

@@ -1,0 +1,21 @@
+password:       xxxxx
+aut-num:        AS66500
+as-name:        FOOBAR
+descr:          Some City Internet Exchange Association Limited
+import:         from AS42 accept AS-PCH # PCH DNS
+export:         to   AS42 announce AS-MYIXPASSET
+import:         from AS112 accept AS112 # AS112
+export:         to   AS112 announce AS-MYIXPASSET
+import:         from AS1213 accept AS-HEANET # HEAnet
+export:         to   AS1213 announce AS-MYIXPASSET
+import:         from AS25441 accept AS-IBIS # Imagine
+export:         to   AS25441 announce AS-MYIXPASSET
+import:         from AS65501 accept AS65501 # SCIX Route Servers
+export:         to   AS65501 announce AS-MYIXPASSET
+org:            ORG-BT1-TEST
+admin-c:        BA1-TEST
+tech-c:         BA1-TEST
+notify:         ripe-notify@example.com
+mnt-by:         BARRYTEST-MNT
+mnt-by:         RIPE-NCC-END-MNT
+source:         TEST-NONAUTH
