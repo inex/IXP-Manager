@@ -1,5 +1,5 @@
 <script type="module">
-    const switchArray = {!! json_encode( $switches ) !!};
+    const switchArray = {!! \Illuminate\Support\Js::encode( $switches ) !!};
 
     //////////////////////////////////////////////////////////////////////////////////////
     // we'll need these handles to html elements in a few places:

@@ -66,14 +66,14 @@
                                 @if( $c->routeServerClient() )
 
                                     @if( !config( 'ixp_fe.frontend.disabled.filtered-prefixes' ) )
-                                        <li class="nav-item" onclick="window.location.href = '{{ route( "filtered-prefixes@list", [ 'cust' =>  $c->id ] ) }}'">
-                                          <a class="nav-link" data-toggle="tab"  href="">
+                                        <li class="nav-item">
+                                          <a class="nav-link" href="{{ route( "filtered-prefixes@list", [ 'cust' =>  $c->id ] ) }}">
                                             Filtered Prefixes &raquo;
                                           </a>
                                         </li>
                                     @elseif( $c->irrdbFiltered() )
-                                        <li class="nav-item" onclick="window.location.href = '{{ route( "irrdb@list", [ "cust" => $c->id, "type" => 'prefix', "protocol" => $c->isIPvXEnabled( 4 ) ? 4 : 6 ] ) }}'">
-                                          <a class="nav-link" data-toggle="tab"  href="">
+                                        <li class="nav-item">
+                                          <a class="nav-link" href="{{ route( "irrdb@list", [ "cust" => $c->id, "type" => 'prefix', "protocol" => $c->isIPvXEnabled( 4 ) ? 4 : 6 ] ) }}">
                                             IRRDB Entries &raquo;
                                           </a>
                                         </li>

@@ -14,7 +14,7 @@
                 <ul class="nav nav-tabs">
                     @foreach( $tabRouters as $infra => $router )
                         <li class="nav-item">
-                            <a class="nav-link {{ !($infra === array_key_first( $tabRouters ) ) ?: 'active' }}" href="#{!! ViewHelper::attr( Str::kebab( strtolower( $infra ) ) ) !!}" data-toggle="tab">
+                            <a class="nav-link {{ !($infra === array_key_first( $tabRouters ) ) ?: 'active' }}" href="#routers-{{ $loop->iteration }}" data-toggle="tab">
                                 {{ $infra }}
                             </a>
                         </li>
