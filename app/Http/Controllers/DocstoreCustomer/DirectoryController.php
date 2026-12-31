@@ -119,12 +119,13 @@ class DirectoryController extends Controller
     {
         $this->authorize( 'listPatchPanelPortFiles', [ DocstoreCustomerDirectory::class, $cust ] );
 
+        // Only superusers may see that there are private files, so use the same relation throughout
+        $files = $r->user()->isSuperUser() ? 'patchPanelPortFiles' : 'patchPanelPortFilesPublic';
+
         return view( 'docstore-customer/dir/list-ppp-files', [
             'cust'          => $cust,
             'history'       => false,
-            'files'         => $cust->patchPanelPorts()->with( $r->user()->isSuperUser() ? 'patchPanelPortFiles' : 'patchPanelPortFilesPublic' )
-                ->has($r->user()->isSuperUser() ? 'patchPanelPortFiles' : 'patchPanelPortFilesPublic' )->get()
-                ->pluck( 'patchPanelPortFiles' )->flatten(),
+            'files'         => $cust->patchPanelPorts()->with( $files )->has( $files )->get()->pluck( $files )->flatten(),
         ] );
     }
 

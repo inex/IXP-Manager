@@ -24,7 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\DocstoreCustomer\Controllers;
 
-use IXP\Models\{Customer, DocstoreCustomerDirectory};
+use IXP\Models\{Customer, DocstoreCustomerDirectory, PatchPanel, PatchPanelPort, PatchPanelPortFile};
 
 use Tests\TestCase;
 
@@ -530,5 +530,31 @@ class DirectoryControllerTest extends TestCase
             ->delete( route( 'docstore-c-dir@delete-for-customer', [ 'cust' => $cust ] ) )
             ->assertRedirectToRoute( 'docstore-c-dir@customers' );
         $this->assertDatabaseMissing( 'docstore_customer_directories', [ 'name' => $dir->name,     'description' => $dir->description,     'parent_dir_id' => $dir->parent_dir_id, ] );
+    }
+
+    /**
+     * The files of a customer's patch panel ports are listed with their documents. Only superusers see private files.
+     */
+    public function testPrivatePatchPanelPortFilesAreOnlyListedForSuperusers(): void
+    {
+        $panel = PatchPanel::forceCreate( [ 'cabinet_id' => 1, 'name' => 'Test', 'colo_reference' => 'Test', 'cable_type' => 1, 'connector_type' => 1, 'active' => true, 'chargeable' => 0, 'mounted_at' => 1 ] );
+        $url   = route( 'docstore-c-dir@list-patch-panel-port-file', 5 );
+        $users = [ 'travis' => true, 'imcustadmin' => false, 'imcustuser' => false ];
+
+        // one port with both, and another with only a private file
+        foreach( [ [ 'public-1' => false, 'private-1' => true ], [ 'private-2' => true ] ] as $i => $files ) {
+            $port = PatchPanelPort::forceCreate( [ 'patch_panel_id' => $panel->id, 'number' => $i + 1, 'customer_id' => 5, 'state' => 3, 'chargeable' => 0 ] );
+            foreach( $files as $name => $private ) {
+                PatchPanelPortFile::forceCreate( [ 'patch_panel_port_id' => $port->id, 'name' => "{$name}.pdf", 'type' => 'application/pdf', 'uploaded_at' => now(),
+                    'uploaded_by' => 'travis', 'size' => 1, 'is_private' => $private, 'storage_location' => "{$name}-stored" ] );
+            }
+        }
+
+        foreach( $users as $username => $seesPrivate ) {
+            $page = $this->actingAs( $this->getSuperUser( $username ) )->get( $url )->assertOk()->assertSee( 'public-1.pdf' );
+            foreach( [ 'private-1.pdf', 'private-2.pdf' ] as $private ) {
+                $seesPrivate ? $page->assertSee( $private ) : $page->assertDontSee( $private );
+            }
+        }
     }
 }
