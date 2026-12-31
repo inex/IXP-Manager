@@ -549,6 +549,8 @@ class UserController extends Controller
         /** @var User $us */
         $us = Auth::user();
 
+        $this->authorize( 'access', $u );
+
         Mail::to( $u->email )->send( new UserCreatedeMailable( $u, true ) );
         Log::notice("The user welcome email has been resent to {$u->email}");
         AlertContainer::push( sprintf( 'The welcome email has been resent' ), Alert::SUCCESS );
