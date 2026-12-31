@@ -1,5 +1,5 @@
 <script type="module">
-    let cabinets        = JSON.parse( '<?= json_encode( $t->cabinets ) ?>' );
+    let cabinets        = <?= \Illuminate\Support\Js::encode( $t->cabinets ) ?>;
     let locations_dd    = $('#adv-search-select-locations');
 
     $( document ).ready( function() {
@@ -27,7 +27,7 @@
             if( locations_dd.val() !== 'all' ) {
                 for ( let i in cabinets ) {
                     if( cabinets[ i ].locationid === parseInt( locations_dd.val() ) ) {
-                        opts += `<option value='${cabinets[ i ].id}'> ${ cabinets[ i ].name }</option>`;
+                        opts += `<option value='${cabinets[ i ].id}'> ${ htmlEntities( cabinets[ i ].name ) }</option>`;
                     }
                 }
             }

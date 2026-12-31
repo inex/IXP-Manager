@@ -23,7 +23,7 @@
 
                     <?= Former::text( 'name' )
                         ->label( 'Current position' )
-                        ->value( $t->ee( $ppp->patchPanel->name ) . ' :: ' . $t->ee( $ppp->name() ) )
+                        ->value( $ppp->patchPanel->name . ' :: ' . $ppp->name() )
                         ->blockHelp( 'The current patch panel and port.' )
                         ->disabled( true );
                     ?>
