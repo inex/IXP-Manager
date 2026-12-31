@@ -1,13 +1,13 @@
 <div class="tw:max-w-lg">
 
-    <?php if( Auth::getUser()->isSuperUser() ): ?>
+    @if( Auth::getUser()->isSuperUser() )
         <h3 class="tw:mb-8">
-          Welcome to the <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> Document Store for <?= $t->ee( $t->cust->name ) ?>
+          Welcome to the {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Document Store for {{ $cust->name }}
         </h3>
 
         <p>
-            This is <b>IXP Manager's</b> <b><u>per-<?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?></u></b> document store allowing
-            administrators to upload documents into individual <?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?>-silos.
+            This is <b>IXP Manager's</b> <b><u>per-{{ config( 'ixp_fe.lang.customer.one' ) }}</u></b> document store allowing
+            administrators to upload documents into individual {{ config( 'ixp_fe.lang.customer.one' ) }}-silos.
         </p>
 
         <p>
@@ -19,12 +19,12 @@
             <b>For more information, <a target="_blank" href="https://docs.ixpmanager.org/latest/features/docstore/">see the official documentation here</a>.</b>
         </p>
 
-    <?php else: ?>
+    @else
 
-        <h3 class="tw:mb-8">Welcome To Your Document Store for <?= $t->ee( $t->cust->name ) ?></h3>
+        <h3 class="tw:mb-8">Welcome To Your Document Store for {{ $cust->name }}</h3>
 
         <p>
-            If <?= $t->ee( config( 'identity.orgname' ) ) ?> has uploaded any files that are accessible by you then they will appear here.
+            If {{ config( 'identity.orgname' ) }} has uploaded any files that are accessible by you then they will appear here.
         </p>
 
         <p>
@@ -35,5 +35,5 @@
         <p>
             <b>For more information, <a target="_blank" href="https://docs.ixpmanager.org/latest/features/docstore/">see the official documentation here</a>.</b>
         </p>
-    <?php endif; ?>
+    @endif
 </div>

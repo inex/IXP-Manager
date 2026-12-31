@@ -1,45 +1,46 @@
-<?php
-    $this->layout( 'layouts/ixpv4' );
+@extends( 'layouts/ixpv4' )
+
+@php
     $sixmonthsago = now()->subMonths(6)->startOfDay();
-?>
+@endphp
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Document Store
-    / <a class="tw:font-normal" href="<?= route( 'docstore-dir@list', [ 'dir' => $t->file->directory ] ) ?>"><?= $t->file->directory ? $t->ee( $t->file->directory->name ) : 'Root Directory' ?></a>
-    / <?= $t->unique ? 'Unique' : 'All' ?> Logs
-<?php $this->append() ?>
+    / <a class="tw:font-normal" href="{{ route( 'docstore-dir@list', [ 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
+    / {{ $unique ? 'Unique' : 'All' }} Logs
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
-    <?php if( Auth::check() && Auth::user()->isSuperUser() ): ?>
+@section( 'page-header-postamble' )
+    @if( Auth::check() && Auth::user()->isSuperUser() )
         <div class="btn-group btn-group-sm ml-auto" role="group">
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
         </div>
-    <?php endif; ?>
-<?php $this->append() ?>
+    @endif
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-md-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
             <h3 class="tw:my-4">
-                <?= $t->unique ? 'Unique' : 'All' ?> Downloads for: <?= $t->ee( $t->file->name ) ?>
+                {{ $unique ? 'Unique' : 'All' }} Downloads for: {{ $file->name }}
                 <small class="tw:ml-8 tw:text-sm">
-                    [Switch to <?php if( $t->unique ): ?>
-                        <a href="<?= route( 'docstore-log@list', [ 'file' => $t->file ] ) ?>">All Downloads</a>]
-                    <?php else: ?>
-                        <a href="<?= route( 'docstore-log@unique-list', [ 'file' => $t->file ] ) ?>">Unique Downloads</a>]
-                    <?php endif; ?>
+                    [Switch to @if( $unique )
+                        <a href="{{ route( 'docstore-log@list', [ 'file' => $file ] ) }}">All Downloads</a>]
+                    @else
+                        <a href="{{ route( 'docstore-log@unique-list', [ 'file' => $file ] ) }}">Unique Downloads</a>]
+                    @endif
                 </small>
             </h3>
 
-            <?php if( $t->file->created_at < $sixmonthsago ): ?>
+            @if( $file->created_at < $sixmonthsago )
                 <p>
                     <b>Note:</b> This file is more than six months old. As such, all download logs older than six months
                     (except the first / original download) have been expunged.
                 </p>
-            <?php endif; ?>
+            @endif
 
             <div class="tw:mt-8">
                 <table id="table-logs" class="table collapse table-striped">
@@ -48,61 +49,61 @@
                             <th>
                                 Downloaded By
                             </th>
-                            <?php if( $t->unique ): ?>
+                            @if( $unique )
                                 <th>
                                     Downloads
                                 </th>
                                 <th>
                                     First Downloaded
                                 </th>
-                                <?php if( $t->file->created_at > $sixmonthsago ): ?>
+                                @if( $file->created_at > $sixmonthsago )
                                     <th>
                                         Last Downloaded
                                     </th>
-                                <?php endif; ?>
-                            <?php else: ?>
+                                @endif
+                            @else
                                 <th>
                                     Downloaded At
                                 </th>
-                            <?php endif; ?>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach( $t->logs as $log ): ?>
+                        @foreach( $logs as $log )
                             <tr>
                                 <td>
-                                    <?= $t->ee( $log->name ) ?? '' ?>
-                                    <?php if( $log->username ): ?>
-                                        (<?= $t->ee( $log->username ) ?>)
-                                    <?php endif; ?>
+                                    {!! e( $log->name ) ?? '' !!}
+                                    @if( $log->username )
+                                        ({{ $log->username }})
+                                    @endif
                                 </td>
-                                <?php if( $t->unique ): ?>
+                                @if( $unique )
                                     <td>
-                                        <?= $log->downloads ?>
+                                        {{ $log->downloads }}
                                     </td>
                                     <td>
-                                        <?= $log->first_downloaded ?>
+                                        {{ $log->first_downloaded }}
                                     </td>
-                                    <?php if( $t->file->created_at > $sixmonthsago ): ?>
+                                    @if( $file->created_at > $sixmonthsago )
                                         <td>
-                                            <?= $log->first_downloaded !== $log->last_downloaded ? $log->last_downloaded : '' ?>
+                                            {{ $log->first_downloaded !== $log->last_downloaded ? $log->last_downloaded : '' }}
                                         </td>
-                                    <?php endif?>
-                                <?php else: ?>
+                                    @endif
+                                @else
                                     <td>
-                                        <?= $log->created_at ?>
+                                        {{ $log->created_at }}
                                     </td>
-                                <?php endif; ?>
+                                @endif
                             </tr>
-                        <?php endforeach; ?>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
         $( document ).ready( function() {
             $('#table-logs').dataTable( {
@@ -116,4 +117,4 @@
             } ).show();
         });
     </script>
-<?php $this->append() ?>
+@endsection

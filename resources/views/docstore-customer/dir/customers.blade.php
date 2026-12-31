@@ -1,36 +1,32 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    /** @var $t->active */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    Per-<?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?> Document Store
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    Per-{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Document Store
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm ml-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
             Documentation
         </a>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('content') ?>
-    <?php if( Auth::check() && Auth::getUser()->isSuperUser() && !$t->files->count() ): ?>
-        <?= $t->insert( 'docstore-customer/welcome.foil.php' ) ?>
-    <?php endif; ?>
+@section( 'content' )
+    @if( Auth::check() && Auth::getUser()->isSuperUser() && !$files->count() )
+        @include( 'docstore-customer/welcome' )
+    @endif
 
-    <?= $t->alerts() ?>
+    {!! AlertContainer::html() !!}
 
     <div class="docstore">
         <table class="tw:mt-8">
             <tbody>
-                <?php foreach( $t->files as $file ): ?>
+                @foreach( $files as $file )
                     <tr>
                         <td class="tw:px-4 tw:py-2 tw:w-auto">
-                            <a href="<?= route('docstore-c-dir@list', [ 'cust' => $file->customer ] ) ?>">
-                                <?= $t->ee( $file->customer->name ) ?>
+                            <a href="{{ route('docstore-c-dir@list', [ 'cust' => $file->customer ] ) }}">
+                                {{ $file->customer->name }}
                             </a>
                         </td>
                         <td class="meta">
@@ -39,22 +35,22 @@
                                     &middot;&middot;&middot;
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
-                                    <a class="dropdown-item btn-delete"  href="<?= route( 'docstore-c-dir@delete-for-customer', [ 'cust' => $file->customer ] ) ?>">
+                                    <a class="dropdown-item btn-delete"  href="{{ route( 'docstore-c-dir@delete-for-customer', [ 'cust' => $file->customer ] ) }}">
                                       Purge
                                     </a>
                                 </div>
                             </div>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                @endforeach
                 <tr>
                     <td class="top" colspan="7"></td>
                 </tr>
             </tbody>
         </table>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'docstore-customer/dir/js/customers' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'docstore-customer/dir/js/customers' )
+@endsection
