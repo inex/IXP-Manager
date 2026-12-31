@@ -34,13 +34,14 @@ use Tests\TestCase;
 class ViewHelperTest extends TestCase
 {
     /**
-     * @return array<string, array{string|int|null, string, string}>
+     * @return array<string, array{string|int|bool|null, string, string}>
      */
     public static function values(): array
     {
         return [
             'null'           => [ null, '', '' ],
             'empty'          => [ '', '', '' ],
+            'false'          => [ false, '', '' ],
             'number'         => [ 65536, '65536', '65536' ],
             'plain'          => [ 'Az09,._', 'Az09,._', 'Az09,._' ],
             'script'         => [ '</script>"\'&', '\x3C\x2Fscript\x3E\x22\x27\x26', '&lt;&#x2F;script&gt;&quot;&#x27;&amp;' ],
@@ -57,7 +58,7 @@ class ViewHelperTest extends TestCase
      * The escaping is the same as that of Foil, which it replaces.
      */
     #[DataProvider( 'values' )]
-    public function testEscaping( string|int|null $value, string $js, string $attr ): void
+    public function testEscaping( string|int|bool|null $value, string $js, string $attr ): void
     {
         $this->assertSame( $js, ViewHelper::js( $value ) );
         $this->assertSame( $attr, ViewHelper::attr( $value ) );

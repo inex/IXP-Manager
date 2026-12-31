@@ -426,7 +426,7 @@ class ViewHelper
      *
      * Prefer Laravel's Js::from(), which adds the quotes itself, in new code.
      */
-    public static function js( string|int|float|null $value ): string
+    public static function js( string|int|float|bool|null $value ): string
     {
         return (string)preg_replace_callback( '/[^a-z0-9,._]/iu', function( array $match ): string {
             if( strlen( $match[ 0 ] ) === 1 ) {
@@ -443,7 +443,7 @@ class ViewHelper
      *
      * {{ }} is enough for a quoted attribute in new code.
      */
-    public static function attr( string|int|float|null $value ): string
+    public static function attr( string|int|float|bool|null $value ): string
     {
         return (string)preg_replace_callback( '/[^a-z0-9,.\-_]/iu', function( array $match ): string {
             $code = mb_ord( $match[ 0 ], 'UTF-8' );

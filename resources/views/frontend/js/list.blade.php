@@ -1,18 +1,18 @@
 <script type="module">
     $(document).ready(function() {
-        <?php if( !isset( $t->feParams->readonly ) || !$t->feParams->readonly || isset( $t->feParams->readonly ) || $t->feParams->allowDeleteForReadOnly ): ?>
+        @if( !isset( $feParams->readonly ) || !$feParams->readonly || isset( $feParams->readonly ) || $feParams->allowDeleteForReadOnly )
             $( '.btn-2f-list-delete' ).click( function( event ) {
                 event.preventDefault();
                 let url = this.href;
                 let html = `<form id="d2f-form-delete" method="POST" action="${url}">
-                                    <div>Do you really want to delete this <?= $t->feParams->nameSingular ?>?</div>
-                                    <?php if( isset( $t->feParams->extraDeleteMessage ) ): ?><div> <?= $t->feParams->extraDeleteMessage ?> </div><?php endif;?>
-                                    <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                                    <div>Do you really want to delete this {!! $feParams->nameSingular !!}?</div>
+                                    @if( isset( $feParams->extraDeleteMessage ) )<div> {!! $feParams->extraDeleteMessage !!} </div>@endif
+                                    <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                                     <input type="hidden" name="_method" value="delete" />
                                 </form>`;
 
                 bootbox.dialog({
-                    title: "Delete <?= $t->feParams->titleSingular ?>",
+                    title: "Delete {!! $feParams->titleSingular !!}",
                     message: html,
                     buttons: {
                         cancel: {
@@ -34,7 +34,7 @@
                 });
             });
 
-        <?php endif; ?>
+        @endif
 
         let tableList = $( '#table-list' );
 
@@ -49,31 +49,29 @@
                 { responsivePriority: 2, targets: -1 }
             ],
 
-            <?php
-            $count = 0;
-            if( isset( $t->feParams->listOrderBy ) ) {
-            foreach( $t->feParams->listColumns as $col => $cconf ) {
-            if( !is_array( $cconf ) || !isset( $cconf[ 'display' ] ) || $cconf[ 'display' ] ) {
-            if( isset( $t->feParams->listOrderBy ) && $t->feParams->listOrderBy == $col ) { ?>
-            "aaSorting": [[ <?= $count ?>, "<?= isset( $t->feParams->listOrderByDir ) && $t->feParams->listOrderByDir == "DESC" ? 'desc' : 'asc' ?>" ]], <?php
-            } // endif
-            } // endif
-            $count++;
-            } //endforeach
-            } // endif
-            ?>
+            @php
+                $count = 0;
+            @endphp
+            @if( isset( $feParams->listOrderBy ) )
+                @foreach( $feParams->listColumns as $col => $cconf )
+                    @if( ( !is_array( $cconf ) || !isset( $cconf[ 'display' ] ) || $cconf[ 'display' ] ) && $feParams->listOrderBy == $col )
+                        "aaSorting": [[ {!! $count !!}, "{!! isset( $feParams->listOrderByDir ) && $feParams->listOrderByDir == "DESC" ? 'desc' : 'asc' !!}" ]],
+                    @endif
+                    @php
+                        $count++;
+                    @endphp
+                @endforeach
+            @endif
 
             "aoColumns": [
-                <?php
-                foreach( $t->feParams->listColumns as $col => $cconf ) {
-                    if( !is_array( $cconf ) || !isset( $cconf[ 'display' ] ) || $cconf[ 'display' ] ) {
-                        echo "null, ";
-                    }
-                }
-                ?>
-                <?php if( !isset( $t->feParams->hideactioncolumn ) || !$t->feParams->hideactioncolumn ): ?>
+                @foreach( $feParams->listColumns as $col => $cconf )
+                    @if( !is_array( $cconf ) || !isset( $cconf[ 'display' ] ) || $cconf[ 'display' ] )
+                        null,
+                    @endif
+                @endforeach
+                @if( !isset( $feParams->hideactioncolumn ) || !$feParams->hideactioncolumn )
                 { 'bSortable': false, "bSearchable": false, "sWidth": "150px" }
-                <?php endif; ?>
+                @endif
             ]
         }).show();
     });

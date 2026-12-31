@@ -641,9 +641,9 @@ abstract class EloquentController extends Controller
     /**
      * Resolves the standard Frontend template or the controllers overridden version.
      *
-     * All frontend actions have their own template: `frontend/{$action}.foil.php` which is
+     * All frontend actions have their own template: `frontend/{$action}.blade.php` which is
      * displayed by default. You can however override these by creating a template named:
-     * `{$controller}/{$action}.foil.php`. This function looks for an overriding template
+     * `{$controller}/{$action}.blade.php`. This function looks for an overriding template
      * and displays that if it exists, otherwise it displays the default.
      *
      * This will also work for subdirectories: e.g. `$tpl = forms/add.html` is also valid.

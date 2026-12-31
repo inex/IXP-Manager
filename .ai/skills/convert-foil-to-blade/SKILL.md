@@ -37,7 +37,7 @@ Work one area (one controller or feature's views) at a time, one commit per area
 
 - **Blade can include Foil**: `@include( 'x' )` finds `x.foil.php` and gives it the page's variables as `$t->name`.
 - **Foil can insert Blade**: `$t->insert( 'x' )` and `insertif()` find templates as Laravel does, in the skin and then in the defaults, whichever of the two they are (`IXP\Utils\Foil\Template`). So templates can be converted in any order, and an IXP's own Foil page can still insert a partial that is now Blade.
-- **A layout is needed in both** for as long as Foil pages use it: `layouts/ixpv4` has a `.foil.php` and a `.blade.php`, which `tests/Http/BladeLayoutTest.php` compares for every kind of user. Change both or neither. In every other case, delete the Foil file.
+- **A layout is needed in both** for as long as Foil pages use it: `layouts/ixpv4` has a `.foil.php` and a `.blade.php`, which `tests/Http/BladeLayoutTest.php` compares for every kind of user. Change both or neither. `services/lg/layout` is the same, for the looking glass pages of an IXP's skin. In every other case, delete the Foil file.
 - If a directory has both, Laravel (`view()`, `@include`, `@extends` and Foil's `insert()`) uses the Blade one, and only Foil's own `layout()` uses the Foil one.
 - A Blade page whose layout is a Foil template in an IXP's skin still works: `IXP\Services\FoilEngine` gives the page's sections to it.
 - A Foil **partial** that a Blade page includes cannot add to the page's sections. Convert a partial that does so together with its page.
@@ -72,6 +72,16 @@ Foil is configured with `autoescape => false`, so `<?= $x ?>` outputs raw. Blade
 - `<?= $x ?>` with plain data (names, numbers, IPs, dates) becomes `{{ $x }}`. With the CI data this usually renders identically; where it does not, the snapshot shows it and the commit must say that output is now escaped (an XSS hardening, intended).
 - `<?= $x ?>` where `$x` is HTML by design (Former output, `$t->insert()`, markdown rendered by Parsedown, helpers that return markup, `json_encode()` for scripts) becomes `{!! $x !!}`.
 - Inside `<script>` blocks keep exactly what Foil output: raw `<?= $x ?>` becomes `{!! $x !!}`, `ee( $x )` becomes `{{ $x }}`. Changing how JavaScript receives data is not part of this phase.
+
+Watch for these in pages:
+
+- `<?= route( ... ) ?>` with a query string becomes `{{ route( ... ) }}`, whose `&` is now `&amp;`. That is correct HTML and works the same.
+- Values that contain HTML need `{!! !!}`: the QR codes for 2FA, the separators in the list and view pages of the frontend, the help texts of the settings.
+- `selected="selected"` chosen by a condition needs `{!! !!}`, or its quotes are escaped.
+- `@else` and `@endif` need a space before any word that follows. `badge-@elsedanger` is not compiled.
+- `@parsedown( ... )` is a Blade directive too. To suppress its warnings in an expression, write `@\parsedown( ... )`.
+- An included name has no extension: `'a/b.foil.php'` becomes `'a/b'`.
+- Pages whose layout is `services/lg/layout` start their `content` and `scripts` sections with `@parent`, as that layout has content of its own.
 
 ### Generated configuration (BIRD, MRTG, Nagios, DNS, RIR, sflow, TACACS, ...)
 
