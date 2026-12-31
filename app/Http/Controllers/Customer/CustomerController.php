@@ -562,7 +562,8 @@ class CustomerController extends Controller
             }
         }
 
-        Former::populate( [
+        // if it is shown again after an error, don't put back addresses that were removed
+        Former::populate( request()->old() ? [] : [
             'to'                        => $cust->nocemail,
             'cc'                        => implode( ',', $emails ),
             'bcc'                       => config('identity.email'),

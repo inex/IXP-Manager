@@ -838,4 +838,37 @@ class CustomerControllerTest extends DuskTestCase
         $browser->press( 'Save Changes' )
             ->waitForLocation( route( 'customer@overview', [ 'cust' => $customer, 'tab' => 'details' ] ) );
     }
+
+    public function testWelcomeEmail(): void
+    {
+        $customer = Customer::findOrFail( 5 );
+        $customer->forceFill( [ 'name' => 'Seán\'s </textarea> & <b>Co</b>', 'nocemail' => 'noc@example.com' ] )->save();
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $customer ): void {
+            $customers = $this->rows( Customer::class );
+
+            $browser->visit( '/admin/customer/welcome-email/5' );
+            $this->assertFormShows( $browser, [ 'to' => 'noc@example.com', 'cc' => 'imagine-custadmin@example.com,imagine-custuser@example.com' ] );
+            $this->assertStringContainsString( 'Member name:                    ' . $customer->name, $browser->inputValue( 'message' ) );
+
+            // what was entered is kept if it is refused
+            $values = [ 'to' => 'someone@example.com', 'cc' => 'not-an-email', 'bcc' => '', 'subject' => 'Hi & "welcome"', 'message' => "# Hello <b>there</b>\n\n</textarea> & more" ];
+            $this->fillForm( $browser, $values );
+            $browser->click( '.tab-link-preview-note' )
+                ->waitForTextIn( '#preview h1', 'Hello <b>there</b>' )
+                ->press( 'Send Email' )
+                ->waitForText( 'One or more of the email addresses are invalid' );
+            $this->assertFormShows( $browser, $values );
+            $this->fillForm( $browser, [ 'to' => 'x', 'cc' => '' ] );
+            $browser->press( 'Send Email' )
+                ->waitForText( 'One or more of the email addresses are invalid' );
+            $this->assertFormShows( $browser, [ ...$values, 'to' => 'x', 'cc' => '' ] );
+
+            $this->fillForm( $browser, [ 'to' => 'someone@example.com', 'cc' => 'other@example.com' ] );
+            $browser->press( 'Send Email' )
+                ->waitForText( 'Welcome email sent.' )
+                ->assertPathIs( '/admin/customer/overview/5' );
+            $this->assertSame( $customers, $this->rows( Customer::class ) );
+        } );
+    }
 }
