@@ -7,6 +7,6 @@
             Any members shown with a red badge indicates that you can potentially improve your peering
             with that member on the LAN and protocol displayed.
         </p>
-        <?= $t->insert( 'peering-manager/tabs/table', [ "listOfCusts" => $t->peered ] ); ?>
+        @include( 'peering-manager/tabs/table', [ "listOfCusts" => $peered ] )
     </div>
 </div>

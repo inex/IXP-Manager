@@ -11,6 +11,6 @@
         <p>
             Any members shown with a green badge indicates that you exchange routes with that member via the route servers.
         </p>
-        <?= $t->insert( 'peering-manager/tabs/table', [ "listOfCusts" => $t->potential_bilat ] ); ?>
+        @include( 'peering-manager/tabs/table', [ "listOfCusts" => $potential_bilat ] )
     </div>
 </div>

@@ -8,6 +8,6 @@
             <li> either you, they or both of you are not route server clients; and </li>
             <li> we have not detected that you have a bilateral peering session with them. </li>
         </ul>
-        <?= $t->insert( 'peering-manager/tabs/table', [ "listOfCusts" => $t->potential ] ); ?>
+        @include( 'peering-manager/tabs/table', [ "listOfCusts" => $potential ] )
     </div>
 </div>

@@ -1,17 +1,15 @@
-<?php
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Peering Manager
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-lg-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
 
-            <?php if( config( 'ixp.peering_manager.testmode', false ) ): ?>
+            @if( config( 'ixp.peering_manager.testmode', false ) )
                 <div class="alert alert-warning mt-4" role="alert">
                     <div class="d-flex align-items-center">
                         <div class="text-center">
@@ -19,13 +17,13 @@
                         </div>
                         <div class="col-sm-12">
                             <strong>Test mode enabled.</strong>
-                            All peering requests will only be sent to <code><?= $t->ee( config( 'ixp.peering_manager.testemail' ) ) ?></code>.
+                            All peering requests will only be sent to <code>{{ config( 'ixp.peering_manager.testemail' ) }}</code>.
                             The CC/BCC recipients will be ignored.
                             This can be changed in your <code>.env</code> configuration file.
                         </div>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
 
             <div class="card mt-4">
                 <div class="card-header">
@@ -55,25 +53,25 @@
                 <div class="card-body">
                     <div class="tab-content">
                         <div id="potential" class="tab-pane fade active show">
-                            <?= $t->insert( 'peering-manager/tabs/potential' ); ?>
+                            @include( 'peering-manager/tabs/potential' )
                         </div>
                         <div id="potential-bilat" class="tab-pane fade">
-                            <?= $t->insert( 'peering-manager/tabs/potential-bilat' ); ?>
+                            @include( 'peering-manager/tabs/potential-bilat' )
                         </div>
                         <div id="peers" class="tab-pane fade">
-                            <?= $t->insert( 'peering-manager/tabs/peers' ); ?>
+                            @include( 'peering-manager/tabs/peers' )
                         </div>
                         <div id="rejected" class="tab-pane fade">
-                            <?= $t->insert( 'peering-manager/tabs/rejected' ); ?>
+                            @include( 'peering-manager/tabs/rejected' )
                         </div>
                     </div>
                 </div>
             </div>
-            <?= $t->insert( 'peering-manager/modal-peering' ); ?>
+            @include( 'peering-manager/modal-peering' )
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'peering-manager/js/index' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'peering-manager/js/index' )
+@endsection

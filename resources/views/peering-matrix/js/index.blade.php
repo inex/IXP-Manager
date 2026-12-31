@@ -50,7 +50,6 @@
              }
          });
 
-
         /**
          * Highlight the column
          */
@@ -102,7 +101,6 @@
             }
         });
 
-
         /**
          * Allow to zoom/dezoom the table of result
          */
@@ -123,7 +121,6 @@
                 $( '.zoom' + zoom ).removeClass( 'zoom' + zoom ).addClass( 'zoom' + nzoom );
             }
         });
-
 
         /**
          * Allow to filter result (Bilateral/Route server/All peering)

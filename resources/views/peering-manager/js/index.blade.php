@@ -8,7 +8,7 @@
     const btn_save_note         = $( '#modal-peering-notes-save' );
     const table                 = $('.table');
 
-    let notesIntro = "### <?= $t->ee( date("Y-m-d" ) . ' - ' . Auth::getUser()->username, "js") ?> \n\n\n";
+    let notesIntro = "### {!! ViewHelper::js( date("Y-m-d" ) . ' - ' . Auth::getUser()->username ) !!} \n\n\n";
 
     $(document).ready( function() {
         table.show();
@@ -88,12 +88,12 @@
     {
         $('#modal-peering-request').modal( 'show' );
         $( ".btn-footer-modal" ).hide();
-        let url = "<?= route( 'peering-manager@form-email-frag' ) ?>";
+        let url = "{!! route( 'peering-manager@form-email-frag' ) !!}";
         $.ajax( url, {
             data: {
                 peerid    : peerid,
                 form      : action,
-                _token    : "<?= csrf_token() ?>"
+                _token    : "{!! csrf_token() !!}"
             },
             type: 'POST'
         })
@@ -116,12 +116,12 @@
     function peeringNote()
     {
         $("#modal-peering-request-content .readonlyChange").attr( "readonly", true );
-        let url = "<?= route( 'peering-manager@notes' ) ?>";
+        let url = "{!! route( 'peering-manager@notes' ) !!}";
         $.ajax( url , {
             data: {
                 "notes": $("#peering-manager-notes").val(),
                 "peerid": $("#peerid").val(),
-                "_token": "<?= csrf_token() ?>"
+                "_token": "{!! csrf_token() !!}"
             },
             type: 'POST'
         })
@@ -160,7 +160,6 @@
         })
     }
 
-
     /**
      * Send email to request a peering to an other customer
      */
@@ -177,10 +176,10 @@
         $('[data-toggle="tooltip"]').tooltip( 'hide' );
 
         let custid  = $( '#peerid' ).val();
-        let url     = "<?= route('peering-manager@send-peering-email')?>";
+        let url     = "{!! route('peering-manager@send-peering-email') !!}";
         $.ajax( url, {
             data: {
-                "_token"            : "<?= csrf_token() ?>",
+                "_token"            : "{!! csrf_token() !!}",
                 "to"                : $( "#to"  ).val(),
                 "cc"                : $( "#cc"  ).val(),
                 "bcc"               : $( "#bcc" ).val(),

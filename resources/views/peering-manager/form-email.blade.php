@@ -1,27 +1,22 @@
-<?= Former::open()->method( 'POST' )
+{!! Former::open()->method( 'POST' )
     ->action( "#" )
     ->customInputWidthClass( 'col-sm-8' )
-    ->id( "form-peering-request" );
-?>
+    ->id( "form-peering-request" ) !!}
 
-    <?php if( $t->form === "email" ): ?>
-        <?= Former::text( 'to' )
+    @if( $form === "email" )
+        {!! Former::text( 'to' )
             ->label( 'To' )
-            ->required();
-        ?>
+            ->required() !!}
 
-        <?= Former::text( 'cc' )
-            ->label( 'CC' );
-        ?>
+        {!! Former::text( 'cc' )
+            ->label( 'CC' ) !!}
 
-        <?= Former::text( 'bcc' )
-            ->label( 'BCC' );
-        ?>
+        {!! Former::text( 'bcc' )
+            ->label( 'BCC' ) !!}
 
-        <?= Former::text( 'subject' )
+        {!! Former::text( 'subject' )
             ->label( 'Subject' )
-            ->required();
-        ?>
+            ->required() !!}
 
         <div class="form-group">
             <div class="card mt-4">
@@ -38,7 +33,7 @@
 
                 <div class="tab-content card-body">
                     <div role="tabpanel" class="tab-pane show active" id="body">
-                        <textarea class="bootbox-input bootbox-input-textarea form-control" style="font-family:monospace;" rows="30" id="message" name="message"><?= $t->insert( 'peering-manager/peering-message', [ "peer" => $t->peer, "pp" => $t->pp, "user" => \IXP\Models\User::find( Auth::id() ) ] ) ?></textarea>
+                        <textarea class="bootbox-input bootbox-input-textarea form-control" style="font-family:monospace;" rows="30" id="message" name="message">@include( 'peering-manager/peering-message', [ "peer" => $peer, "pp" => $pp, "user" => \IXP\Models\User::find( Auth::id() ) ] )</textarea>
                     </div>
                     <div role="tabpanel" class="tab-pane" id="preview">
                         <div class="bg-light p-4 well-preview">
@@ -49,17 +44,15 @@
             </div>
         </div>
 
-        <?= Former::hidden( 'input-marksent' )
+        {!! Former::hidden( 'input-marksent' )
             ->id( 'input-marksent' )
-            ->value( 0 );
-        ?>
+            ->value( 0 ) !!}
 
-        <?= Former::hidden( 'input-sendtome' )
+        {!! Former::hidden( 'input-sendtome' )
             ->id( 'input-sendtome' )
-            ->value( 0 );
-        ?>
+            ->value( 0 ) !!}
 
-    <?php else: ?>
+    @else
 
         <div class="form-group">
             <div class="card mt-4">
@@ -76,7 +69,7 @@
 
                 <div class="tab-content card-body">
                     <div role="tabpanel" class="tab-pane show active" id="body">
-                        <textarea class="bootbox-input bootbox-input-textarea form-control" style="font-family:monospace;" rows="20" id="peering-manager-notes" name="peering-manager-notes"><?= $t->ee( $t->peeringManager->notes ) ?></textarea>
+                        <textarea class="bootbox-input bootbox-input-textarea form-control" style="font-family:monospace;" rows="20" id="peering-manager-notes" name="peering-manager-notes">{{ $peeringManager->notes }}</textarea>
                     </div>
                     <div role="tabpanel" class="tab-pane" id="preview">
                         <div class="bg-light p-4 well-preview">
@@ -86,18 +79,17 @@
                 </div>
             </div>
         </div>
-    <?php endif; ?>
+    @endif
 
-    <?= Former::hidden( 'peerid' )
+    {!! Former::hidden( 'peerid' )
         ->id( 'peerid' )
-        ->value( $t->peer->id );
-    ?>
+        ->value( $peer->id ) !!}
 
-<?= Former::close() ?>
+{!! Former::close() !!}
 
 <script type="module">
 
-    let notesIntro = "### <?= $t->ee( date("Y-m-d" ) . ' - ' . Auth::getUser()->username, "js") ?> \n\n\n";
+    let notesIntro = "### {!! ViewHelper::js( date("Y-m-d" ) . ' - ' . Auth::getUser()->username ) !!} \n\n\n";
 
     /**
      * Adds a prefix when a user goes to add/edit notes (typically name and date).
@@ -127,7 +119,6 @@
         $( '#peering-manager-notes' ).on( 'focusout', unsetNotesTextArea )
             .on( 'focus', setNotesTextArea )
             .on( 'keyup change', function() { $(this).off('blur focus focusout keyup change') } );
-
 
         $('.tab-link-body-note').on( 'click', function(e) {
             e.preventDefault();
