@@ -68,7 +68,10 @@ class MailingList
 
 
     /**
-     * Get all users who are (un)subscribed from the mailing list.
+     * Get the users who chose on their profile to be (un)subscribed, to add them to or remove them from the mailing list.
+     *
+     * This does not include those who are only known to be (or not to be) a member from init(). They are stored as a
+     * number rather than as text.
      *
      * All emails are validated, normalised to lowercase, duplicates removed and sorted alphabetically.
      *
@@ -95,13 +98,17 @@ class MailingList
     }
 
     /**
-     * Initialise a new mailing list.
+     * Update the users' preferences to match the members of the mailing list.
+     *
+     * This is run when a mailing list is set up, and then before each synchronisation. It finds users who were a member
+     * already, and people who joined or left in the mailing list manager itself. A choice that a user made on their
+     * profile is kept until the list matches it.
      *
      * See documentation for full details: https://docs.ixpmanager.org/latest/features/mailing-lists/
      *
      * Returns an array with three arrays keyed as:
      *
-     * - skipped: users that already had a preference for this list
+     * - skipped: users whose preference already matched, or who are yet to be added to or removed from the list
      * - subscribed: users with a preference added to indicate they are subscribed
      * - unsubscribed: users with a preference added to indicate they are unsubscribed
      * - unknown: no matching user
@@ -115,42 +122,58 @@ class MailingList
      */
     public function init( Collection $addresses ): array
     {
-        // three types of results:
         $skipped      = [];
         $subscribed   = [];
         $unsubscribed = [];
+        $known        = [];
+
+        $addresses = $addresses->filter();
+
+        // The members could not be listed, or there are none. Don't record that everyone has left.
+        if( $addresses->isEmpty() ) {
+            return [ 'skipped' => [], 'subscribed' => [], 'unsubscribed' => [], 'unknown' => [] ];
+        }
 
         foreach( User::all() as $u ) {
-            $e = strtolower( $u->email );
-            $prefs = $u->prefs;
+            $e        = strtolower( $u->email );
+            $isMember = $addresses->contains( $e );
 
-            if( isset( $prefs[ 'mailinglist' ][ $this->key ] ) && (int)$prefs[ 'mailinglist' ][ $this->key ] === 1 ) {
-                if( $addresses->contains( $e ) ) {
-                    $skipped[] = $e;
-                    $addresses->forget( $addresses->search( $e ) );
-                }
+            if( $isMember ) {
+                $known[] = $e;
+            } else if( filter_var( $e, FILTER_VALIDATE_EMAIL ) === false ) {
                 continue;
             }
 
-            if( $addresses->contains( $e ) ) {
-                $value = 1;
+            $prefs   = $u->prefs;
+            $current = $prefs[ 'mailinglist' ][ $this->key ] ?? null;
+
+            // The user chose this on their profile (it is text), and the list has not been updated yet
+            if( is_string( $current ) && (bool)$current !== $isMember ) {
+                $skipped[] = $e;
+                continue;
+            }
+
+            if( $current !== null && (bool)$current === $isMember ) {
+                $skipped[] = $e;
+            } else if( $isMember ) {
                 $subscribed[] = $e;
-                $addresses->forget( $addresses->search( $e ) );
-            } else if( filter_var( $e, FILTER_VALIDATE_EMAIL ) !== false ) {
-                $value = 0;
+            } else {
                 $unsubscribed[] = $e;
             }
 
-            $prefs[ 'mailinglist' ][ $this->key ] = $value;
-            $u->prefs = $prefs;
-            $u->save();
+            // A number, so that from now on this follows the list until the user makes another choice
+            if( $current !== (int)$isMember ) {
+                $prefs[ 'mailinglist' ][ $this->key ] = (int)$isMember;
+                $u->prefs = $prefs;
+                $u->save();
+            }
         }
 
         return [
             'skipped'      => $skipped,
             'subscribed'   => $subscribed,
             'unsubscribed' => $unsubscribed,
-            'unknown'      => $addresses->toArray(),
+            'unknown'      => $addresses->diff( $known )->values()->all(),
         ];
     }
 }

@@ -9,7 +9,7 @@
             members and for our members to interact with each other.
         </p>
         <p>
-            The below are your subscriptions for <strong><?= Auth::getUser()->email ?></strong>.
+            The below are your subscriptions for <strong><?= $t->ee( Auth::getUser()->email ) ?></strong>.
         </p>
 
         <?= Former::open()

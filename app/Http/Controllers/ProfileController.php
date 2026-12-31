@@ -192,13 +192,17 @@ class ProfileController extends Controller
             /** @var User $user */
             $user           = Auth::getUser();
             $prefs          = $user->prefs;
-            $mailintLists   = [];
 
             foreach( config( 'mailinglists.lists' ) as $name => $ml ) {
-                $mailintLists[ $name ] = $r->input( "ml_" . $name );
+                $subscribe = $r->boolean( "ml_" . $name );
+
+                // Only store what the user changed, and as text: see MailingList::init(). Not all lists are on the form
+                // of an associate, and a new user may be a member of a list that is not known yet.
+                if( $r->has( "ml_" . $name ) && $subscribe !== (bool)( $prefs[ 'mailinglist' ][ $name ] ?? false ) ) {
+                    $prefs[ 'mailinglist' ][ $name ] = $subscribe ? '1' : '0';
+                }
             }
 
-            $prefs[ 'mailinglist' ] = $mailintLists;
             $user->prefs = $prefs;
             $user->save();
             AlertContainer::push( 'Mailing list subscriptions updated and will take effect within 12 hours.', Alert::SUCCESS );

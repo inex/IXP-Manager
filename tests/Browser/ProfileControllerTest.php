@@ -24,13 +24,17 @@ declare(strict_types=1);
 
 namespace Tests\Browser;
 
+use IXP\Models\Customer;
 use IXP\Models\User;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
 
 class ProfileControllerTest extends DuskTestCase
 {
+    use FillsForms;
+
     public static function getChangePasswordTestUsers(): array
     {
         return [
@@ -284,5 +288,52 @@ class ProfileControllerTest extends DuskTestCase
         $this->assertArrayHasKey( 'notes', $user->prefs );
         $this->assertArrayHasKey( 'global_notifs', $user->prefs['notes'] );
         $this->assertEquals($preference, $user->prefs['notes']['global_notifs'] );
+    }
+
+    public function testMailingLists(): void
+    {
+        $list = fn( string $name, bool $associates = false ): array => [ 'name' => $name, 'desc' => "The {$name} list", 'email' => "{$name}@example.com", 'archive' => 'https://www.example.com/', 'associates' => $associates ];
+        $this->overrideServerConfig( [ 'mailinglists' => [ 'enabled' => true, 'lists' => [ 'members' => $list( 'members' ), 'tech' => $list( 'tech', true ) ] ] ] );
+
+        $user = User::whereUsername( 'imcustuser' )->firstOrFail();
+        $user->prefs = [ 'notes' => [ 'global_notifs' => 'all' ], 'mailinglist' => [ 'removed' => '1' ] ];
+        $user->save();
+
+        $this->browseAs( 'imcustuser', function( Browser $browser ) use ( $user ): void {
+            $others = $this->rows( User::class, $user->id );
+            $row    = $this->rowWithoutTimestamp( $user->refresh() );
+
+            // only what was changed is stored
+            foreach( [ [ true, false, [ 'members' => '1' ] ], [ true, true, [ 'members' => '1', 'tech' => '1' ] ], [ false, false, [ 'members' => '0', 'tech' => '0' ] ] ] as $i => [ $members, $tech, $stored ] ) {
+                $browser->visit( '/profile' );
+                $i ?: $this->assertFormShows( $browser, [ 'ml_members' => false, 'ml_tech' => false ] );
+                $this->fillForm( $browser, [ 'ml_members' => $members, 'ml_tech' => $tech ] );
+
+                // and then save it without changes
+                foreach( [ 1, 2 ] as $ignored ) {
+                    $browser->waitForReload( fn( Browser $browser ) => $browser->press( 'Update Subscriptions' ) )
+                        ->waitForText( 'Mailing list subscriptions updated' );
+                    $this->assertFormShows( $browser, [ 'ml_members' => $members, 'ml_tech' => $tech ] );
+                    $this->assertEquals(
+                        [ 'notes' => [ 'global_notifs' => 'all' ], 'mailinglist' => [ 'removed' => '1', ...$stored ] ],
+                        $user->refresh()->prefs
+                    );
+                }
+            }
+            $this->assertSame( [ ...$row, 'prefs' => null ], [ ...$this->rowWithoutTimestamp( $user ), 'prefs' => null ] );
+
+            // a list that isn't offered to associates is not changed
+            $user->prefs = [ 'mailinglist' => [ 'members' => '1', 'tech' => '0' ] ];
+            $user->save();
+            $user->customer->forceFill( [ 'type' => Customer::TYPE_ASSOCIATE ] )->save();
+            $browser->visit( '/profile' )
+                ->assertMissing( 'input[type="checkbox"][name="ml_members"]' )
+                ->check( 'ml_tech' )
+                ->press( 'Update Subscriptions' )
+                ->waitForText( 'Mailing list subscriptions updated' );
+            $this->assertEquals( [ 'mailinglist' => [ 'members' => '1', 'tech' => '1' ] ], $user->refresh()->prefs );
+
+            $this->assertSame( $others, $this->rows( User::class, $user->id ) );
+        } );
     }
 }
