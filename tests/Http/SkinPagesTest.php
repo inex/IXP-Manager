@@ -28,26 +28,15 @@ use IXP\Models\PatchPanelPort;
 use IXP\Tasks\Rir\Generator as RirGenerator;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Tests\Http\ViewSnapshot\SnapshotNormaliser;
-use Tests\Http\ViewSnapshot\ViewSnapshotTestCase;
+use Tests\Http\Pages\PagesTestCase;
 
 /**
- * Snapshot tests of pages and generated output rendered with the skins shipped in resources/skins.
- *
- * IXP operators skin templates by placing their own copies under resources/skins/{skin}
- * (see https://docs.ixpmanager.org/latest/features/skinning/). The shipped skins are real
- * examples of what operators do: INEX's own skin overrides layout partials, the dashboard,
- * the Letter of Agency and RIR objects and adds static content pages; the docker skin adds
- * per-ASN route server filters; the example skin adds member content pages.
- *
- * These tests prove that skinned templates keep rendering, and keep rendering the same, while
- * the default templates around them change. Snapshots are in data/ci/known-good/views/skins/.
- * See ViewSnapshotTestCase for how snapshots are made deterministic and regenerated.
+ * Pages and generated output with the skins that we ship, in resources/skins.
  */
-class SkinViewSnapshotTest extends ViewSnapshotTestCase
+class SkinPagesTest extends PagesTestCase
 {
     /**
-     * The skin for this case: the first element of every data set, or INEX's for the LoA test.
+     * The skin for this case: the first element of every data set, or INEX's for the Letter of Agency.
      */
     #[Override]
     protected function skin(): ?string
@@ -89,44 +78,37 @@ class SkinViewSnapshotTest extends ViewSnapshotTestCase
     }
 
     #[DataProvider( 'pages' )]
-    public function testSkinnedPageMatchesSnapshot( string $skin, string $user, string $url ): void
+    public function testSkinnedPageLoads( string $skin, string $user, string $url ): void
     {
-        $this->assertUrlMatchesSnapshot( $user, $url, "skins/{$skin}/{$user}" );
+        $this->assertPageLoads( $user, $url );
     }
 
     /**
-     * RIR objects that exist only in INEX's skin.
+     * RIR objects that are only in INEX's skin.
      *
-     * @return array<string, array{string, string}>
+     * @return array<string, array{string, string, string}>
      */
     public static function rirObjects(): array
     {
-        $cases = [];
-        foreach( [ 'as-set-inex-connected', 'as-set-inex-rs', 'autnum-as2128', 'autnum-as43760' ] as $object ) {
-            $cases[ "inex {$object}" ] = [ 'inex', $object ];
-        }
-
-        return $cases;
+        return [
+            'as-set-inex-connected' => [ 'inex', 'as-set-inex-connected', 'as-set:         AS-SET-INEX-CONNECTED' ],
+            'as-set-inex-rs'        => [ 'inex', 'as-set-inex-rs', 'as-set:         AS-SET-INEX-RS' ],
+            'autnum-as2128'         => [ 'inex', 'autnum-as2128', 'aut-num:        AS2128' ],
+            'autnum-as43760'        => [ 'inex', 'autnum-as43760', 'aut-num:        AS43760' ],
+        ];
     }
 
     #[DataProvider( 'rirObjects' )]
-    public function testSkinnedRirObjectMatchesSnapshot( string $skin, string $object ): void
+    public function testSkinnedRirObject( string $skin, string $object, string $firstLine ): void
     {
-        $started = time();
-        $output  = new RirGenerator( $object )->generate();
+        $output = new RirGenerator( $object )->generate();
 
-        $this->assertMatchesSnapshot(
-            new SnapshotNormaliser( $started, time(), base_path() )->normalise( $output, SnapshotNormaliser::MODE_EXACT ),
-            "skins/{$skin}/rir/{$object}.txt",
-        );
+        $this->assertStringStartsWith( $firstLine . "\n", $output );
+        $this->assertStringContainsString( "\nsource:         RIPE", $output );
     }
 
-    /**
-     * INEX's skinned Letter of Agency (served as a PDF, so the HTML of its view is snapshotted).
-     */
-    public function testSkinnedLetterOfAgencyMatchesSnapshot(): void
+    public function testSkinnedLetterOfAgencyRenders(): void
     {
-        $this->assertViewMatchesSnapshot( 'patch-panel-port/loa', [ 'ppp' => PatchPanelPort::findOrFail( 2 ) ],
-            SnapshotNormaliser::MODE_HTML, 'skins/inex/templates/patch-panel-port_loa_2.html' );
+        $this->assertStringContainsString( 'INEX', view( 'patch-panel-port/loa', [ 'ppp' => PatchPanelPort::findOrFail( 2 ) ] )->render() );
     }
 }

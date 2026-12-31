@@ -35,7 +35,7 @@ use Tests\TestCase;
  * Both forms are compared byte for byte: the text object (used for email and printing) and the
  * text the RIPE REST API JSON is built from (generate( forJson: true )).
  *
- * To regenerate the known-good files after an intended change, run with IXP_UPDATE_VIEW_SNAPSHOTS=1
+ * To regenerate the known-good files after an intended change, run with IXP_UPDATE_KNOWN_GOOD=1
  * and review the diff.
  */
 class GeneratorTest extends TestCase
@@ -69,7 +69,7 @@ class GeneratorTest extends TestCase
     {
         $path = base_path( "data/ci/known-good/rir/{$file}" );
 
-        if( getenv( 'IXP_UPDATE_VIEW_SNAPSHOTS' ) ) {
+        if( getenv( 'IXP_UPDATE_KNOWN_GOOD' ) ) {
             if( !is_dir( dirname( $path ) ) ) {
                 mkdir( dirname( $path ), 0755, true );
             }

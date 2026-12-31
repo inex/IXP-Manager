@@ -28,7 +28,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Supplementary data for the view snapshot tests (Tests\Http\ViewSnapshotTest).
+ * Supplementary data for the tests that open every page (Tests\Http\PagesTest and Tests\Browser\PagesTest).
  *
  * The CI fixture (CiTestDataSeeder) has no rows for several features, so pages that
  * view or edit a single record of those features cannot render. This seeder adds a
@@ -41,7 +41,7 @@ use Illuminate\Support\Facades\DB;
  * Customer 5 (imagine) owns the seeded customer user and customer admin user
  * (imcustuser / imcustadmin), so member-visible records belong to it.
  */
-class ViewSnapshotDataSeeder extends Seeder
+class PagesDataSeeder extends Seeder
 {
     /**
      * The fixed timestamp used for created_at / updated_at on every seeded row.
@@ -67,7 +67,7 @@ class ViewSnapshotDataSeeder extends Seeder
     {
         DB::table( 'patch_panel' )->insert( [
             [
-                'id' => 1, 'cabinet_id' => 1, 'name' => 'PP-SNAPSHOT-1', 'colo_reference' => 'COLO-REF-0001',
+                'id' => 1, 'cabinet_id' => 1, 'name' => 'PP-PAGES-1', 'colo_reference' => 'COLO-REF-0001',
                 'cable_type' => 2, 'connector_type' => 3, 'installation_date' => '2025-01-01', 'port_prefix' => 'F',
                 'active' => 1, 'colo_pp_type' => 1, 'chargeable' => 0, 'location_notes' => 'Row A, front of rack',
                 'u_position' => 10, 'mounted_at' => 1, 'created_at' => self::TIMESTAMP, 'updated_at' => self::TIMESTAMP,
@@ -169,12 +169,12 @@ class ViewSnapshotDataSeeder extends Seeder
 
         DB::table( 'cust_notes' )->insert( [
             [
-                'id' => 1, 'customer_id' => 5, 'private' => 1, 'title' => 'Private snapshot note',
+                'id' => 1, 'customer_id' => 5, 'private' => 1, 'title' => 'Private test note',
                 'note' => "A **private** note.\n\n* item one\n* item two",
                 'created_at' => self::TIMESTAMP, 'updated_at' => self::TIMESTAMP,
             ],
             [
-                'id' => 2, 'customer_id' => 5, 'private' => 0, 'title' => 'Public snapshot note',
+                'id' => 2, 'customer_id' => 5, 'private' => 0, 'title' => 'Public test note',
                 'note' => 'A public note with a [link](https://www.example.com/).',
                 'created_at' => self::TIMESTAMP, 'updated_at' => self::TIMESTAMP,
             ],
@@ -221,12 +221,12 @@ class ViewSnapshotDataSeeder extends Seeder
         DB::table( 'app_passwords' )->insert( [
             'id' => 1, 'user_id' => 1, 'password' => '$2y$04$snapshotsnapshotsnapshOq7wQ3kQ0pW5tVq6Xy7z8a9b0c1d2e3f',
             'salt' => null, 'expires' => '2027-01-15 10:00:00', 'last_seen_at' => '2026-01-14 09:00:00',
-            'last_seen_from' => '192.0.2.1', 'description' => 'Snapshot app password',
+            'last_seen_from' => '192.0.2.1', 'description' => 'Test app password',
             'created_at' => self::TIMESTAMP, 'updated_at' => self::TIMESTAMP,
         ] );
 
         DB::table( 'user_remember_tokens' )->insert( [
-            'id' => 1, 'user_id' => 3, 'token' => 'snapshot-remember-token', 'device' => 'Snapshot Browser',
+            'id' => 1, 'user_id' => 3, 'token' => 'pages-test-remember-token', 'device' => 'Test Browser',
             'ip' => '192.0.2.2', 'expires' => '2027-01-15 10:00:00', 'is_2fa_complete' => 0,
             'created_at' => self::TIMESTAMP, 'updated_at' => self::TIMESTAMP,
         ] );

@@ -27,17 +27,14 @@ namespace Tests\Http;
 use Illuminate\Support\Facades\DB;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Tests\Http\ViewSnapshot\ViewSnapshotTestCase;
+use Tests\Http\Pages\PagesTestCase;
 
 /**
- * The pages of ViewSnapshotTest again, with characters that need escaping in every free text field.
- *
- * The CI fixture has none, so its snapshots are the same whether or not a page escapes its data. Here, both a page
- * that stopped escaping something, and one that escapes it twice, differ from their snapshot.
+ * Pages escape their data: every page again, with characters that need escaping in every free text field.
  *
  * Generated configuration is not HTML and is not escaped, so it is left out.
  */
-class EscapingViewSnapshotTest extends ViewSnapshotTestCase
+class EscapedPagesTest extends PagesTestCase
 {
     /**
      * Added to the end of each field.
@@ -115,12 +112,18 @@ class EscapingViewSnapshotTest extends ViewSnapshotTestCase
     public static function pages(): array
     {
         // (a document can only be viewed if its name ends in .txt or .md)
-        return array_filter( ViewSnapshotTest::pages(), fn( array $case ): bool => !preg_match( '#^/((admin/)?api|docstore/file/view)/#', $case[ 1 ] ) );
+        return array_filter( PagesTest::pages(), fn( array $case ): bool => !preg_match( '#^/((admin/)?api|docstore/file/view)/#', $case[ 1 ] ) );
     }
 
     #[DataProvider( 'pages' )]
     public function testPageEscapesItsData( string $user, string $url ): void
     {
-        $this->assertUrlMatchesSnapshot( $user, $url, "escaping/{$user}" );
+        $content = (string)$this->assertPageLoads( $user, $url )->getContent();
+
+        $this->assertStringNotContainsString( '<x-raw>', $content, 'Data is not escaped' );
+
+        // the tooltips of files are HTML themselves, so what is in them is escaped once more for the attribute
+        $content = preg_replace( '/data-html="true" title="[^"]*"/', '', $content );
+        $this->assertStringNotContainsString( '&amp;lt;x-raw', $content, 'Data is escaped twice' );
     }
 }

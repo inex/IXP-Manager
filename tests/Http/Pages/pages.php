@@ -21,19 +21,20 @@
  */
 
 /*
- * The cases for Tests\Http\ViewSnapshotTest.
+ * The pages for Tests\Http\PagesTest, Tests\Http\EscapedPagesTest and Tests\Browser\PagesTest.
  *
- * 'pages':    route URI => list of [ URL, users the URL is snapshotted as ]
- * 'excluded': route URI => why the route is not snapshotted
+ * 'pages':    route URI => list of [ URL, users that the URL is requested as ]
+ * 'excluded': route URI => why the route is not requested
  *
- * Every GET route must appear in one of the two lists (see testEveryGetRouteIsSnapshotOrExcluded()).
- * Record IDs refer to the CI fixture (data/ci/ci_test_db_data.sql) and ViewSnapshotDataSeeder.
+ * Every GET route must be in one of the two lists (see PagesTest::testEveryGetRouteIsListed()).
+ * Record IDs refer to the CI fixture (data/ci/ci_test_db_data.sql) and PagesDataSeeder.
  * Customer 5 owns the custuser and custadmin users.
  */
 
 return [
 
     'pages' => [
+        'switch/configuration' => [ [ '/switch/configuration', [ 'custuser', 'custadmin', 'superuser' ] ] ],
         'admin/api/v4/mailing-list/subscribers/{listname}' => [ [ '/admin/api/v4/mailing-list/subscribers/xxx', [ 'superuser' ] ] ],
         'admin/api/v4/mailing-list/unsubscribed/{listname}' => [ [ '/admin/api/v4/mailing-list/unsubscribed/xxx', [ 'superuser' ] ] ],
         'admin/api/v4/nagios/birdseye-bgp-sessions/{vlan}/{protocol}/{type}/{template}' => [ [ '/admin/api/v4/nagios/birdseye-bgp-sessions/1/4/2/default', [ 'superuser' ] ] ],
@@ -41,11 +42,11 @@ return [
         'admin/contact-group/edit/{id}' => [ [ '/admin/contact-group/edit/1', [ 'superuser' ] ] ],
         'admin/contact-group/list' => [ [ '/admin/contact-group/list', [ 'superuser' ] ] ],
         'admin/customer/delete-recap/{cust}' => [ [ '/admin/customer/delete-recap/6', [ 'superuser' ] ] ],
-        'admin/validation/view/{id}' => [ [ '/admin/validation/view/view-snapshot-job', [ 'superuser' ] ] ],
+        'admin/validation/view/{id}' => [ [ '/admin/validation/view/pages-test-job', [ 'superuser' ] ] ],
         'customer-to-user/create/{email}' => [ [ '/customer-to-user/create/heanet-custuser@example.com', [ 'custadmin', 'superuser' ] ] ],
         'docstorec/{cust}/patch-panel-port-files' => [ [ '/docstorec/5/patch-panel-port-files', [ 'custuser', 'custadmin', 'superuser' ] ] ],
         'docstorec/{cust}/patch-panel-port-history-files' => [ [ '/docstorec/2/patch-panel-port-history-files', [ 'superuser' ] ] ],
-        'password/reset/{token}' => [ [ '/password/reset/view-snapshot-token?username=imcustuser', [ 'guest' ] ] ],
+        'password/reset/{token}' => [ [ '/password/reset/pages-test-token?username=imcustuser', [ 'guest' ] ] ],
         'statistics/p2p-table' => [ [ '/statistics/p2p-table', [ 'custuser', 'custadmin', 'superuser' ] ] ],
         'statistics/trunk/{trunk?}/{category?}' => [ [ '/statistics/trunk', [ 'guest', 'custuser', 'custadmin', 'superuser' ] ], [ '/statistics/trunk/trunk-2', [ 'guest', 'custuser', 'custadmin', 'superuser' ] ] ],
         'weather-map/{id}' => [ [ '/weather-map/1', [ 'guest', 'custuser', 'custadmin', 'superuser' ] ] ],
@@ -382,7 +383,6 @@ return [
     ],
 
     'excluded' => [
-        'switch/configuration' => 'Port order is not deterministic: SwitcherAggregator::getConfiguration() uses GROUP_CONCAT() without ORDER BY (see also issue #757).',
         'statistics/latency/{vli}/{protocol}' => 'Redirects unless Smokeping latency graphs are configured for the VLAN; not configured in tests.',
         '/' => 'Redirects for every user; no view of its own.',
         'admin/api/v4/customer/query-peeringdb/asn/{asn}' => 'Fetches data from an external service (PeeringDB / IX-F / ixpmanager.org); outbound HTTP is blocked in tests.',
@@ -448,7 +448,7 @@ return [
         'api/v4/member-export/ixf/{version}' => 'JSON API response, not rendered from a view.',
         'api/v4/ping' => 'JSON API response, not rendered from a view.',
         'api/v4/prefix-whois/{prefix}/{mask?}' => 'Queries a whois server; outbound network access is not available in tests.',
-        'api/v4/public/content/members/0/list.json' => 'Renders pages a skin provides; covered by Tests\\Http\\SkinViewSnapshotTest with the shipped skins.',
+        'api/v4/public/content/members/0/list.json' => 'Renders pages a skin provides; covered by Tests\\Http\\SkinPagesTest with the shipped skins.',
         'api/v4/public/statistics/overall-by-month' => 'JSON API response, not rendered from a view.',
         'api/v4/statistics/overall-by-month' => 'JSON API response, not rendered from a view.',
         'api/v4/test' => 'JSON API response, not rendered from a view.',
@@ -461,7 +461,7 @@ return [
         'auth/logout' => 'Logs the user out and redirects; no view.',
         'auth/lost-password' => 'Redirects for every user; no view of its own.',
         'auth/lost-username' => 'Redirects for every user; no view of its own.',
-        'content/members/{priv}/{page}' => 'Renders pages a skin provides; covered by Tests\\Http\\SkinViewSnapshotTest with the shipped skins.',
+        'content/members/{priv}/{page}' => 'Renders pages a skin provides; covered by Tests\\Http\\SkinPagesTest with the shipped skins.',
         'docstore/file/download/{file}' => 'File download, not a view.',
         'docstorec/{cust}/file/download/{file}' => 'File download, not a view.',
         'docstorec/{cust}/file/view/{file}' => 'Redirects to the download for files that cannot be shown inline; the only customer file in the CI fixture is a PDF.',
@@ -492,7 +492,7 @@ return [
         'participants.json' => 'Fetches data from an external service (PeeringDB / IX-F / ixpmanager.org); outbound HTTP is blocked in tests.',
         'patch-panel-port/file/download/{file}' => 'File download, not a view.',
         'patch-panel-port/loa/download/{ppp}' => 'File download, not a view.',
-        'patch-panel-port/loa/view/{ppp}' => 'Streams a PDF; its view is snapshotted by testLetterOfAgencyTemplateMatchesSnapshot().',
+        'patch-panel-port/loa/view/{ppp}' => 'Streams a PDF; its view is rendered by PagesTest::testLetterOfAgencyRenders().',
         'peeringdb/fac' => 'Fetches data from an external service (PeeringDB / IX-F / ixpmanager.org); outbound HTTP is blocked in tests.',
         'peeringdb/ix' => 'Fetches data from an external service (PeeringDB / IX-F / ixpmanager.org); outbound HTTP is blocked in tests.',
         'static/support' => 'Redirects for every user; no view of its own.',
