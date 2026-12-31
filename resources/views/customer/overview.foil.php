@@ -158,7 +158,7 @@
                         <?php endif; ?>
                     <?php endif; ?>
 
-                    <?php if( $c->tags ): ?>
+                    <?php if( $c->tags->isNotEmpty() ): ?>
                         <?php foreach( $c->tags as $tag ): ?>
                             <span class="badge badge-secondary">
                                 <?= $t->ee( $tag->display_as ) ?>

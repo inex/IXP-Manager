@@ -203,7 +203,6 @@ class CustomerTagController extends EloquentController
     public function doStore( Request $r ): bool|RedirectResponse
     {
         $this->checkForm( $r );
-        $r->request->set( 'tag', preg_replace( "/[^a-z0-9\-]/" , "", strtolower( $r->tag ) ) );
         $this->object = CustomerTag::create( $r->all() );
         return true;
     }
@@ -223,7 +222,6 @@ class CustomerTagController extends EloquentController
     {
         $this->object = CustomerTag::findOrFail( $r->id );
         $this->checkForm( $r );
-        $r->request->set( 'tag', preg_replace( "/[^a-z0-9\-]/" , "", strtolower( $r->tag ) ) );
         $this->object->update( $r->all() );
         return true;
     }
@@ -265,6 +263,13 @@ class CustomerTagController extends EloquentController
      */
     public function link( Request $r, Customer $cust ): RedirectResponse
     {
+        $r->validate( [
+            'tags'      => 'nullable|array',
+            'tags.*'    => 'integer|exists:cust_tag,id',
+        ], [
+            'tags.*.exists' => 'One of the tags no longer exists. Please try again.',
+        ] );
+
         $tagsToCreate  = array_diff( $r->tags ?? [], array_keys( $cust->tags->keyBy( 'id' )->toArray() ) );
         $tagsToDelete  = array_diff( array_keys( $cust->tags->keyBy( 'id' )->toArray() ), $r->tags ?? [] );
 
@@ -296,6 +301,9 @@ class CustomerTagController extends EloquentController
     #[\Override]
     public function checkForm( Request $r ): void
     {
+        // check the tag as it will be stored, as different entries can become the same tag
+        $r->merge( [ 'tag' => preg_replace( "/[^a-z0-9\-]/" , "", strtolower( (string)$r->input( 'tag' ) ) ) ] );
+
         $r->validate( [
             'tag'               => 'required|string|max:255|unique:cust_tag,tag' . ( $this->object ? ',' . $this->object->id : '' ),
             'description'       => 'nullable|string|max:255',

@@ -159,9 +159,11 @@ class CustomerController extends Controller
                 $r->session()->remove( "cust-list-tag" );
                 $tid = false;
             }
-        } else if( $r->session()->exists( "cust-list-tag" ) ) {
+        } else if( isset( $tags[ $r->session()->get( "cust-list-tag" ) ] ) ) {
             $tid = $r->session()->get( "cust-list-tag" );
         } else {
+            // none was chosen, or it has been deleted since
+            $r->session()->remove( "cust-list-tag" );
             $tid = false;
         }
 
