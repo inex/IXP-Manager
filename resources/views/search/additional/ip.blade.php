@@ -3,7 +3,7 @@
                 <h5>
             IP Address: {!! $type === 'ipv4' ? e( $vli->ipv4address->address ) : e( $vli->ipv6address->address ) !!}
 
-            <a class="ml-2 btn btn-white btn-sm" href="{{ route( 'virtual-interface@edit' , [ 'vi' => $vli->virtualinterfaceid ] ) }}">
+            <a class="ms-2 btn btn-white btn-sm" href="{{ route( 'virtual-interface@edit' , [ 'vi' => $vli->virtualinterfaceid ] ) }}">
                 Virtual Interface
             </a>
         </h5>
@@ -23,7 +23,7 @@
                     @if( $vli->ipv4address )
                         <li>
                             <a href="{{ route( 'vlan-interface@edit' , [ 'vli' => $vli->id ] ) }}">
-                                <span class="badge badge-{{ $vli->ipv4enabled ? 'success' : 'danger' }}">
+                                <span class="badge text-bg-{{ $vli->ipv4enabled ? 'success' : 'danger' }}">
                                     {{ $vli->ipv4address->address }}
                                 </span>
                             </a>
@@ -33,7 +33,7 @@
                     @if( $vli->ipv6address )
                         <li>
                             <a href="{{ route( 'vlan-interface@edit' , [ 'vli' => $vli->id ] ) }}">
-                                <span class="badge badge-{{ $vli->ipv6enabled ? 'success' : 'danger' }}">
+                                <span class="badge text-bg-{{ $vli->ipv6enabled ? 'success' : 'danger' }}">
                                     {{ $vli->ipv6address->address }}
                                 </span>
                             </a>

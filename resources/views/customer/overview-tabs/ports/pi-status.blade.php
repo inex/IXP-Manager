@@ -3,15 +3,15 @@
         <a href="{{ route( 'physical-interface@edit-from-virtual-interface', [ "pi" => $pi->id, "vi" => $pi->virtualinterfaceid ] ) }}">
     @endif
             @if( $pi->statusQuarantine() )
-                <span class="badge badge-warning">IN QUARANTINE</span>
+                <span class="badge text-bg-warning">IN QUARANTINE</span>
             @elseif( $pi->statusDisabled() )
-                <span class="badge badge-warning">DISABLED</span>
+                <span class="badge text-bg-warning">DISABLED</span>
             @elseif( $pi->statusNotConnected() )
-                <span class="badge badge-warning">NOT CONNECTED</span>
+                <span class="badge text-bg-warning">NOT CONNECTED</span>
             @elseif( $pi->statusAwaitingXConnect() )
-                <span class="badge badge-warning">AWAITING XCONNECT</span>
+                <span class="badge text-bg-warning">AWAITING XCONNECT</span>
             @else
-                <span class="badge badge-inverse">UNKNOWN STATE</span>
+                <span class="badge text-bg-dark">UNKNOWN STATE</span>
             @endif
     @if( $isSuperUser )
         </a>

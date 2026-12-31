@@ -3,7 +3,7 @@
         <div class="text-center">
             <i class="fa fa-question-circle fa-2x"></i>
         </div>
-        <div class="col-sm-12">
+        <div class="flex-grow-1 ms-3">
             <p>
                 You can use this page to manage IRRDB sources available in IXP Manager. Each member is assigned an IRRDB source
                 from which IXP Manager pulls a member's configured IRRDB entries.

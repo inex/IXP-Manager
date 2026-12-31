@@ -25,7 +25,7 @@
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header tw:flex">
-                    <div class="mr-auto">
+                    <div class="me-auto">
                         Details
                     </div>
                     @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\Router::class, 'logSubject') )
@@ -119,7 +119,7 @@
                                 <td>
                                     {{ $rt->last_updated ?: '(unknown)' }}
                                     @if( $rt->last_updated && $rt->lastUpdatedGreaterThanSeconds( 86400 ) )
-                                        <span class="badge badge-danger">
+                                        <span class="badge text-bg-danger">
                                             <i class="fa fa-exclamation-triangle" title="Last updated more than 1 day ago"></i>
                                         </span>
                                     @endif

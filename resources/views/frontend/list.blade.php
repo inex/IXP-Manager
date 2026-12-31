@@ -14,7 +14,7 @@
     @if( $data[ 'view' ]['pageHeaderPreamble'] )
         @include( $data[ 'view' ]['pageHeaderPreamble'] )
     @else
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
             @if( isset( $feParams->documentation ) && $feParams->documentation )
                 <a target="_blank" class="btn btn-white" href="{{ $feParams->documentation }}">
                     Documentation
@@ -48,10 +48,10 @@
                             <div class="text-center">
                                 <i class="fa fa-info-circle fa-2x"></i>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="flex-grow-1 ms-3">
                                 <b>No {{ $feParams->nameSingular }} exists.</b>
                                 @if( !isset( $feParams->readonly ) || !$feParams->readonly )
-                                    <a class="btn btn-white ml-2" href="{{ $feParams->addRoute ?? route($feParams->route_prefix.'@create') }}">Create one...</a>
+                                    <a class="btn btn-white ms-2" href="{{ $feParams->addRoute ?? route($feParams->route_prefix.'@create') }}">Create one...</a>
                                 @endif
                             </div>
                         </div>
@@ -63,7 +63,7 @@
                     @if( $data[ 'view' ]['listHeadOverride'] )
                         @include( $data[ 'view' ]['listHeadOverride'] )
                     @else
-                        <thead class="thead-dark">
+                        <thead class="table-light">
                             <tr>
                                 @foreach( $feParams->listColumns as $col => $cconf )
 
@@ -149,11 +149,11 @@
 
                                                     @elseif( $cconf[ 'type'] === $data[ 'col_types' ][ 'YES_NO'] )
 
-                                                        {!! $row[ $col ] ? "<span class='badge badge-success'>Yes</span>" : "<span class='badge badge-danger'>No</span>" !!}
+                                                        {!! $row[ $col ] ? "<span class='badge text-bg-success'>Yes</span>" : "<span class='badge text-bg-danger'>No</span>" !!}
 
                                                     @elseif( $cconf[ 'type'] === $data[ 'col_types' ][ 'INVERSE_YES_NO'] )
 
-                                                        {!! !$row[ $col ] ? "<span class='badge badge-success'>Yes</span>" : "<span class='badge badge-danger'>No</span>" !!}
+                                                        {!! !$row[ $col ] ? "<span class='badge text-bg-success'>Yes</span>" : "<span class='badge text-bg-danger'>No</span>" !!}
 
                                                     @elseif( $cconf[ 'type'] === $data[ 'col_types' ][ 'REPLACE'] )
 
@@ -229,12 +229,12 @@
 
                                                                 @foreach( $exploded as $explode )
 
-                                                                    <span class="badge badge-success">{{ $explode }} </span>{!! $cconf[ 'explode' ][ 'replace' ] !!}
+                                                                    <span class="badge text-bg-success">{{ $explode }} </span>{!! $cconf[ 'explode' ][ 'replace' ] !!}
 
                                                                 @endforeach
 
                                                             @else
-                                                                <span class="badge badge-success">{{ $row[ $col ] }}</span>
+                                                                <span class="badge text-bg-success">{{ $row[ $col ] }}</span>
 
                                                             @endif
 
@@ -242,14 +242,14 @@
 
                                                             @foreach( $row[ $col ] as $item )
                                                                 @if( isset( $cconf[ 'array' ][ 'index' ] ) )
-                                                                    <span class="badge badge-success">{{ $item[ $cconf[ 'array' ][ 'index' ] ] }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
+                                                                    <span class="badge text-bg-success">{{ $item[ $cconf[ 'array' ][ 'index' ] ] }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
                                                                 @else
-                                                                    <span class="badge badge-success">{{ $item }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
+                                                                    <span class="badge text-bg-success">{{ $item }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
                                                                 @endif
 
                                                             @endforeach
                                                         @else
-                                                            <span class="badge badge-success">{{ $row[ $col ] }}</span>
+                                                            <span class="badge text-bg-success">{{ $row[ $col ] }}</span>
                                                         @endif
                                                     @elseif( $cconf[ 'type'] === $data[ 'col_types' ][ 'ARRAY'] )
 

@@ -11,23 +11,23 @@
 
 @section( 'page-header-postamble' )
     @if( Auth::check() && $isSuperUser )
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-dir@list' ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Root Directory">
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Root Directory">
                 <i class="fa fa-home"></i>
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-dir@create', ['parent_dir_id' => $dir->id ?? null ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Create Directory">
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Directory">
                 <i class="fa fa-plus"></i> <i class="fa fa-folder"></i>
             </a>
 
             <a id="add-file" class="btn btn-white" href="{{ route('docstore-file@upload', ['docstore_directory_id' => $dir->id ?? null ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Upload File">
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Upload File">
                 <i class="fa fa-plus"></i> <i class="fa fa-file"></i>
             </a>
 
@@ -91,10 +91,10 @@
                         <td class="{{ $i ? '' : 'top' }} meta">
                             @if( Auth::check() && $isSuperUser )
                                 <div class="dropdown">
-                                    <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         &middot;&middot;&middot;
                                     </button>
-                                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item" href="{{ route( "docstore-dir@edit", [ "dir" => $subdir['id'] ] ) }}">
                                             Edit
                                         </a>
@@ -120,7 +120,7 @@
                         <td class="{{ $i ? '' : 'tw:border-t-2' }} tw:px-4 tw:w-auto">
                             <a href="{{ route($file->isViewable() ? 'docstore-file@view' : 'docstore-file@download', ['file' => $file->id] ) }}"
                                 @if( trim( $file->description ) )
-                                    data-toggle="tooltip" data-placement="top" data-html="true" title="{{ clean( @\parsedown( $file->description ) ) }}"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title="{{ clean( @\parsedown( $file->description ) ) }}"
                                 @endif>{{ $file->name }}</a>
                         </td>
 
@@ -136,12 +136,12 @@
                             @if( Auth::check() && $isSuperUser )
                                 @if( $file->created_at < $sixmonthsago )
                                     <span class="tw:align-middle tw:border-gray-200 tw:border-1 tw:rounded-sm tw:bg-gray-200 tw:px-1 tw:text-sm tw:text-gray-700"
-                                          data-toggle="tooltip" data-placement="left" data-html="true" title="Unique User Downloads: {{ $file->unique_downloads_count }}">
+                                          data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true" title="Unique User Downloads: {{ $file->unique_downloads_count }}">
                                         {{ $file->unique_downloads_count }}
                                     </span>
                                 @else
                                     <span class="tw:align-middle tw:border-gray-200 tw:border-1 tw:rounded-sm tw:bg-gray-200 tw:px-1 tw:text-sm tw:text-gray-700"
-                                            data-toggle="tooltip" data-placement="left" data-html="true" title="Unique User Downloads:<br> {{ $file->downloads_count }} Total ({{ $file->unique_downloads_count }} Unique)">
+                                            data-bs-toggle="tooltip" data-bs-placement="left" data-bs-html="true" title="Unique User Downloads:<br> {{ $file->downloads_count }} Total ({{ $file->unique_downloads_count }} Unique)">
                                         {{ $file->downloads_count }} ({{ $file->unique_downloads_count }})
                                     </span>
                                 @endif
@@ -156,10 +156,10 @@
 
                         <td class="{{ $i ? '' : 'tw:border-t-2' }} meta">
                             <div class="dropdown">
-                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     &middot;&middot;&middot;
                                 </button>
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                     @if( $file->isViewable() )
                                         <a class="dropdown-item" href="{{ route( 'docstore-file@download', ['file' => $file->id] ) }}">Download</a>
                                     @endif

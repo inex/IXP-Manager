@@ -12,7 +12,7 @@
 
 @section( 'page-header-postamble' )
     @if( Auth::check() && Auth::user()->isSuperUser() )
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
@@ -44,7 +44,7 @@
 
             <div class="tw:mt-8">
                 <table id="table-logs" class="table collapse table-striped">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 Downloaded By

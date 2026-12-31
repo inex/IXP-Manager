@@ -21,7 +21,7 @@
                         <div class="text-center">
                             <i class="fa fa-exclamation-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             <b>WARNING:</b> The physical interfaces do not share the same switch. This is not supported by IXP Manager.
                         </div>
                     </div>
@@ -29,7 +29,7 @@
             @endif
 
             <table id="table-pi" class="table table-striped table-responsive-ixp-no-header w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Facility
@@ -77,7 +77,7 @@
 
                                 @if( $cb )
                                     @if( ( $otherPi = $pi->otherPICoreLink() ) && $otherPi->switchPort->switchid === $pi->switchPort->switchid )
-                                        <span class="badge badge-danger">Core interface to same switch!</span>
+                                        <span class="badge text-bg-danger">Core interface to same switch!</span>
                                     @endif
                                 @endif
                             </td>
@@ -97,13 +97,13 @@
                                 {{ ViewHelper::scaleSpeed( $pi->configuredSpeed() ) }}
                                 @if( $pi->isRateLimited() )
                                     / {{ $pi->speed() }}
-                                    <span class="badge badge-info" data-toggle="tooltip" title="Rate Limited">RL</span>
+                                    <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
                                 @endif
 
                                 @if( $pi->autoneg )
-                                    <span class="badge badge-success phys-int-autoneg-state" data-toggle="tooltip" title="Auto-Negotiation Enabled">AN</span>
+                                    <span class="badge text-bg-success phys-int-autoneg-state" data-bs-toggle="tooltip" title="Auto-Negotiation Enabled">AN</span>
                                 @else
-                                    <span class="badge badge-danger phys-int-autoneg-state" data-toggle="tooltip" title="Hard-Coded - Auto-Negotiation DISABLED">HC</span>
+                                    <span class="badge text-bg-danger phys-int-autoneg-state" data-bs-toggle="tooltip" title="Hard-Coded - Auto-Negotiation DISABLED">HC</span>
                                 @endif
                             </td>
                             <td>
@@ -142,7 +142,7 @@
                     <div class="text-center">
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         There are no physical interfaces defined for this virtual interface.
                         <a class="btn btn-white" href="{{ route('physical-interface@create' , [ 'vi' => $vi->id ] ) }}">
                             Create one now...

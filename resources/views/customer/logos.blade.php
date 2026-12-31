@@ -5,7 +5,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-<div class="btn-group btn-group-sm ml-auto" role="group">
+<div class="btn-group btn-group-sm ms-auto" role="group">
     <a target="_blank" class="btn btn-white" href="{{ route( 'logo@logos', [ 'bg' => request('bg') ? 0 : 1 ] ) }}">
         {{ request('bg') ? 'Transparent' : 'Add Background' }}
     </a>

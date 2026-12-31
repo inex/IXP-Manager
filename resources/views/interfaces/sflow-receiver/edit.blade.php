@@ -50,7 +50,7 @@
                     <div class="text-center">
                         <i class="fa fa-info-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         <h3>Sflow Receivers / Exporting Sflow Telemetry</h3>
 
                         <span>

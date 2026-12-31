@@ -1,6 +1,6 @@
 <script type="module">
     $(function () {
-        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-bs-toggle="tooltip"]').tooltip();
 
         $( '.btn-delete' ).click( function( e ) {
             e.preventDefault();

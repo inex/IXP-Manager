@@ -4,8 +4,8 @@
             <div class="text-center">
                 <i class="fa fa-info-circle fa-2x"></i>
             </div>
-            <div class="col-sm-12 d-flex">
-                <div class="mr-auto">
+            <div class="flex-grow-1 ms-3 d-flex">
+                <div class="me-auto">
                     Only showing {{ ( isset( $feParams->publicOnly ) and $feParams->publicOnly ) ? ' public ' : '' }}
                     VLANs for: <b>{{ $feParams->infra->name }}</b>.
                 </div>

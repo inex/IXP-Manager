@@ -1,11 +1,11 @@
 @if( !isset( $feParams->readonly ) || !$feParams->readonly )
     <div class="btn-group btn-group-sm" role="group">
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {!! isset( $data[ 'params'][ "cs" ] ) ? e( $data[ 'params'][ "css" ][$data[ 'params'][ "cs" ] ][ 'name' ] ) : "All Console Server Ports" !!} <span class="caret"></span>
             </button>
 
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ isset($data[ 'params'][ "cs" ]) ? "" : "active" }}" href="{{ route( "console-server-connection@list" ) }}">
                     All Console Server Ports
                 </a>

@@ -22,7 +22,7 @@
 
 namespace IXP\Utils\Former\Framework;
 
-use Former\Framework\TwitterBootstrap4 as FormerTwitterBootstrap4;
+use Former\Framework\TwitterBootstrap5 as FormerTwitterBootstrap5;
 use Former\Traits\Field;
 use HtmlObject\Element;
 use Illuminate\Foundation\Application;
@@ -36,7 +36,7 @@ use Illuminate\Foundation\Application;
  * @license    http://www.gnu.org/licenses/gpl-2.0.html GNU GPL V2.0
  * @psalm-suppress ImplementedReturnTypeMismatch  - upstream has a mismatch between template and the interface, so we'll never pass
  */
-class TwitterBootstrap4 extends FormerTwitterBootstrap4
+class TwitterBootstrap5 extends FormerTwitterBootstrap5
 {
     /**
      * Create a new TwitterBootstrap instance
@@ -79,13 +79,13 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
         $width = $this->app[ 'former.form' ]->getAttributes()[ 'custom-label-width-class' ] ?? $this->labelWidth;
 
         if( $this->app[ 'former.form' ]->isOfType( 'horizontal' ) ) {
-            return [ 'control-label', $width ];
+            return [ 'col-form-label', $width ];
         }
         if ( $this->app[ 'former.form' ]->isOfType( 'inline' ) ) {
-            return [ 'sr-only' ];
+            return [ 'visually-hidden' ];
         }
 
-        return [ 'control-label' ];
+        return [ 'form-label' ];
     }
 
     /**
@@ -100,27 +100,19 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
     public function createBlockHelp( $text, $attributes = array() )
     {
         return Element::create('small', $text, $attributes )
-            ->addClass('form-text text-muted former-help-text' );
+            ->addClass( 'form-text former-help-text' );
     }
 
     /**
-     * Wrap an item to be prepended or appended to the current field
+     * Wrap what is put before or after a field, other than when there is nothing to wrap
      *
-     * @param string|object $item
-     * @return Element A wrapped item
+     * @param string|object|array $item
+     * @param string|null $place
      */
     #[\Override]
-    public function placeAround( $item, $place = null ): Element
+    public function placeAround( $item, $place = null ): ?string
     {
-        // Render object
-        if( is_object( $item ) && method_exists( $item, '__toString' ) ) {
-            $item = $item->__toString();
-        }
-
-        // Get class to use
-        $class = ( strpos( $item, '<button' ) !== false ) ? 'append' : 'addon';
-
-        return Element::create('span', $item )->addClass('input-group-' . $class );
+        return is_string( $item ) && trim( $item ) === '' ? '' : (string) parent::placeAround( $item, $place );
     }
 
     /**
@@ -132,7 +124,7 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
     #[\Override]
     public function getGroupClasses(): string
     {
-        $classes = 'form-group ';
+        $classes = 'mb-3 ';
         if( $this->app[ 'former.form' ]->isOfType( 'horizontal' ) ){
             $classes .= 'row ';
         }
@@ -153,7 +145,7 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
     public function getActionClasses(): ?string
     {
         if( $this->app[ 'former.form' ]->isOfType( 'horizontal' ) || $this->app[ 'former.form' ]->isOfType( 'inline' ) ) {
-            $classes = 'form-group';
+            $classes = 'mb-3';
 
             if( isset( $this->app[ 'former.form' ]->getAttributes()[ 'inputs-positions' ] ) ){
                 $classes .= $this->app[ 'former.form' ]->getAttributes()[ 'inputs-positions' ];
@@ -186,7 +178,7 @@ class TwitterBootstrap4 extends FormerTwitterBootstrap4
             $class = $this->app[ 'former.form' ]->getAttributes()[ 'action-buttons-custom-class' ] ?? "";
 
             if( $class === 'grey-box' ){
-                return (string) Element::create('div', $actions )->addClass( "bg-light p-4 mt-4 shadow-sm text-center col-lg-12" );
+                return (string) Element::create('div', $actions )->addClass( 'ixp-form-actions' );
             }
             return (string) Element::create('div', $actions )->addClass( $this->fieldOffset.' '.$this->fieldWidth.' '.$class );
         }

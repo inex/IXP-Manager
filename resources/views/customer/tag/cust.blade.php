@@ -26,8 +26,8 @@
                             ->actionButtonsCustomClass( "grey-box") !!}
 
                         @foreach( $tags as $tag )
-                            <div class="form-group row">
-                                <label for="tags" class="control-label col-sm-2 col-2"> </label>
+                            <div class="row mb-3">
+                                <label for="tags" class="col-form-label col-sm-2 col-2"> </label>
                                 <div class="col-sm-6 col-md-6 col-lg-8 col-xl-6">
                                     <div class="form-check form-check-inline">
                                         <input id='tag_{{ $tag->id }}' type='checkbox' name='tags[]' {{ $c->tags->contains( 'id', $tag->id ) ? 'checked' : '' }} value='{{ $tag->id }}'>
@@ -56,7 +56,7 @@
                         <div class="text-center">
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             No {{ config( 'ixp_fe.lang.customer.one' ) }} tags are available.
                             <a class="btn btn-white" href="{{ route( "customer-tag@create" ) }}">
                                 Create one

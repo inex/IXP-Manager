@@ -18,7 +18,7 @@
             @endif
         </p>
 
-        <div class="form-group col-sm-12">
+        <div class="mb-3 col-sm-12">
             <div class="bg-light p-4 mt-4 shadow-sm text-center col-lg-12">
                 <a id="configue-2fa" class="btn btn-primary" href="{{ route('2fa@configure') }}">
                     Configure 2FA

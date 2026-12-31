@@ -6,7 +6,7 @@
     </div>
     <div class="card-body">
         <table class="table table-striped table-responsive-ixp collapse w-100">
-            <thead class="thead-dark">
+            <thead class="table-light">
             <tr>
                 <th>
                     Name

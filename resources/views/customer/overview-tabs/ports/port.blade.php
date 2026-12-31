@@ -1,7 +1,7 @@
 <div class="row col-sm-12">
     <div class="col-lg-6 col-md-12">
         <div class="d-flex">
-            <h3 class="mr-auto">
+            <h3 class="me-auto">
                 Connection {{ $nbVi }}
 
                 <small>
@@ -94,7 +94,7 @@
                                 <td>
                                     {{ ViewHelper::scaleSpeed( $pi->configuredSpeed() ) }}
                                     @if( $pi->isRateLimited() )
-                                        <span class="badge badge-info" data-toggle="tooltip" title="Rate Limited">RL</span>
+                                        <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
                                     @endif
                                     @if( $pi->duplex !== 'full' )
                                         (HD)
@@ -362,7 +362,7 @@
 
             <div class="card mb-4">
                 <div class="card-header d-flex">
-                    <div class="mr-auto">
+                    <div class="me-auto">
                         <h5>
                             Day Graph for {{ $pi->switchPort->switcher->name }} / {{ $pi->switchPort->name }}
                         </h5>
@@ -384,7 +384,7 @@
             @if( $vi->isGraphable() )
                 <div class="card mb-4">
                     <div class="card-header d-flex">
-                        <div class="mr-auto">
+                        <div class="me-auto">
                             <h5>
                                 Aggregate Day Graph for LAG
                             </h5>

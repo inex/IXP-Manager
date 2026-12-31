@@ -1,5 +1,5 @@
 <table class="table tw:border-1 tw:border-grey-light tw:shadow-md table-striped table-responsive-ixp-action collapse w-100">
-    <thead class="thead-dark">
+    <thead class="table-light">
         <tr>
             <th>
                 Name
@@ -21,7 +21,7 @@
             </th>
             <th>
                 Actions
-                <a id="users-add-btn" class="btn btn-white btn-sm ml-2" href="{{ route( "user@create-wizard", [ 'cust' => $c->id ] ) }}">
+                <a id="users-add-btn" class="btn btn-white btn-sm ms-2" href="{{ route( "user@create-wizard", [ 'cust' => $c->id ] ) }}">
                     <i class="fa fa-plus"></i>
                 </a>
             </th>
@@ -52,13 +52,13 @@
                 </td>
                 <td>
                     @if( $u2fa && $u2fa->isEnabled() )
-                        <span class="badge badge-success">2FA</span>
+                        <span class="badge text-bg-success">2FA</span>
                     @else
-                        <span class="badge badge-danger">2FA</span>
+                        <span class="badge text-bg-danger">2FA</span>
                     @endif
 
                     @if( config( 'auth.peeringdb.enabled' ) && $user->peeringdb_id )
-                        <span class="badge badge-info">OAuth</span>
+                        <span class="badge text-bg-info">OAuth</span>
                     @endif
                 </td>
                 <td>
@@ -77,8 +77,8 @@
                             <i class="fa fa-user"></i>
                         </button>
 
-                        <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
-                        <ul class="dropdown-menu dropdown-menu-right">
+                        <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
                             <form id="welcome-email" method="POST" action="{{ route('user@welcome-email', [ 'u' => $c2u->user_id ] ) }}">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                 <input type="hidden" name="resend" value="1">

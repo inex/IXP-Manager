@@ -39,7 +39,8 @@ use Tests\Http\PagesTest as HttpPagesTest;
  * Open every page (see tests/Http/Pages/pages.php) in a browser, as each type of user that can see it.
  *
  * This does not use the pages: the other browser tests do so. It finds what is wrong as soon as a page is opened: errors in
- * its JavaScript, files that are missing, menus, tabs and dialogs that point at nothing, and tables that stay hidden.
+ * its JavaScript, files that are missing, menus, tabs and dialogs that point at nothing, tables that stay hidden, and
+ * pages that do not fit on a small screen.
  *
  * To save a picture of every page, for comparing before and after a change to how pages look, set DUSK_PICTURES to a
  * directory:
@@ -50,6 +51,20 @@ class PagesTest extends DuskTestCase
 {
     /** Widths that pictures are taken at: a desktop, and the narrowest that Chrome can be. */
     private const array PICTURE_WIDTHS = [ 1600, 500 ];
+
+    /** Widths that every page has to fit: a phone (the narrowest that Chrome can be), a tablet and a small laptop. */
+    private const array WIDTHS = [ 500, 768, 1024 ];
+
+    /** What is wider than the screen, other than in something that scrolls by itself. */
+    private const string TOO_WIDE = <<<'JS'
+        const width = document.documentElement.clientWidth;
+        if( document.documentElement.scrollWidth <= width + 1 ) return null;
+
+        const scrolls = e => e && ( [ 'auto', 'scroll', 'hidden' ].includes( getComputedStyle( e ).overflowX ) || scrolls( e.parentElement ) );
+        const wide = [ ...document.querySelectorAll( 'body *' ) ].find( e => e.getBoundingClientRect().right > width + 1 && !scrolls( e.parentElement ) );
+
+        return wide ? wide.outerHTML.slice( 0, 160 ).replace( /\s+/g, ' ' ) : 'unknown element';
+        JS;
 
     /** Finds problems in the page, as a list of strings. */
     private const string PROBLEMS = <<<'JS'
@@ -128,6 +143,14 @@ class PagesTest extends DuskTestCase
                     }
                 }
 
+                foreach( self::WIDTHS as $width ) {
+                    $browser->resize( $width, 1200 );
+                    if( $wide = $browser->script( self::TOO_WIDE )[ 0 ] ) {
+                        $found[] = "wider than a screen of {$width} pixels: {$wide}";
+                    }
+                }
+                $browser->resize( 1600, 1200 );
+
                 if( $found ) {
                     $problems[ $url ] = $found;
                 }
@@ -153,6 +176,51 @@ class PagesTest extends DuskTestCase
                 ->clickLink( 'Infrastructure #2' )
                 ->waitForTextIn( '#looking-glasses > .tab-pane.active', 'LAN2' )
                 ->assertDontSeeIn( '#looking-glasses > .tab-pane.active', 'LAN1' );
+        } );
+    }
+
+    /**
+     * On a small screen, the menus are opened by buttons in the header.
+     */
+    public function testMenusOnASmallScreen(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->resize( 500, 1000 )
+                ->visit( '/admin/dashboard' )
+                ->assertMissing( '#side-navbar' )
+                ->assertMissing( '#navbarSupportedContent' )
+                ->click( '#sidebarCollapse' )
+                ->waitFor( '#side-navbar' )
+                ->pause( 400 )
+                ->click( '#side-navbar .btn-close' )
+                ->waitUntilMissing( '#side-navbar' )
+                ->click( '#sidebarCollapse' )
+                ->waitFor( '#side-navbar' )
+                ->pause( 400 )
+                ->with( '#side-navbar', fn( Browser $menu ) => $menu->clickLink( 'Facilities' ) )
+                ->waitForLocation( '/admin/facility/list' )
+                ->click( '.ixp-header .navbar-toggler' )
+                ->waitFor( '#navbarSupportedContent.show' )
+                ->clickLink( 'My Account' )
+                ->waitFor( '#my-account-dd' )
+                ->assertSeeIn( '#my-account-dd', 'Logout' )
+                ->resize( 1600, 1200 )
+                ->assertVisible( '#side-navbar' );
+        } );
+    }
+
+    /**
+     * Lists hide the columns that do not fit, and show them again if there is room, e.g. when a tablet is turned.
+     */
+    public function testListsFollowTheWidthOfTheScreen(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/patch-panel-port/list' )
+                ->waitForText( 'Colocation Ref' )
+                ->resize( 500, 1000 )
+                ->waitUntilMissingText( 'Colocation Ref' )
+                ->resize( 1600, 1200 )
+                ->waitForText( 'Colocation Ref' );
         } );
     }
 
@@ -189,7 +257,7 @@ class PagesTest extends DuskTestCase
             $browser->driver->manage()->window()->setSize( new WebDriverDimension( $width, 1200 ) );
             $height = (int)$browser->script( 'return document.documentElement.scrollHeight;' )[ 0 ];
             $browser->driver->manage()->window()->setSize( new WebDriverDimension( $width, min( max( $height + 150, 1200 ), 6000 ) ) );
-            $browser->pause( 150 );
+            $browser->pause( 350 ); // lists follow the width after a moment
             $browser->driver->takeScreenshot( "{$directory}/{$width}/{$user}/" . trim( preg_replace( '/[^a-z0-9.-]+/i', '_', $url ), '_' ) . '.png' );
         }
 

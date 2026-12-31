@@ -10,7 +10,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/users/">
             Documentation
         </a>
@@ -27,7 +27,7 @@
             {!! AlertContainer::html() !!}
 
             <table id='table-list' class=" table table-striped" width="100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Name
@@ -66,7 +66,7 @@
                             <td>
                                 {{ $u[ 'username' ] }}
                                 @if( $u[ 'disabled' ] )
-                                    <span class="badge badge-danger">X</span>
+                                    <span class="badge text-bg-danger">X</span>
                                 @endif
                             </td>
                             <td>
@@ -76,12 +76,12 @@
                             @if( $isSuperUser )
                                 <td>
                                     @if( $u['nbC2U'] > 1 )
-                                        <a href="{{ route( 'user@edit' , [ 'u' => $u[ 'id' ] ] ) }}" class="badge badge-info">
+                                        <a href="{{ route( 'user@edit' , [ 'u' => $u[ 'id' ] ] ) }}" class="badge text-bg-info">
                                           Multiple ({{ $u['nbC2U'] }})
                                         </a>
                                     @else
                                         @if( !$u['customer'] || !$u[ 'custid' ] )
-                                            <span class="badge badge-warning">DB Issue?</span> User not affiliated to a customer.
+                                            <span class="badge text-bg-warning">DB Issue?</span> User not affiliated to a customer.
                                         @else
                                             <a href="{{ route( "customer@overview" , [ 'cust' => $u[ 'custid' ] ] ) }}">
                                                 {{ $u['customer'] }}
@@ -96,13 +96,13 @@
                             </td>
                             <td data-sort="{{ $u[ 'u2fa_enabled' ] ? 1 : 0 }}">
                                 @if( $u[ 'u2fa_enabled' ] )
-                                    <span class="badge badge-success">2FA</span>
+                                    <span class="badge text-bg-success">2FA</span>
                                 @else
-                                    <span class="badge badge-danger">2FA</span>
+                                    <span class="badge text-bg-danger">2FA</span>
                                 @endif
 
                                 @if( $u[ 'password_throttled' ] || ( config('google2fa.enabled') && $u[ 'u2fa_fail_count' ] >= config( 'auth.lockout.two_factor_attempts' ) ) )
-                                    <span id="lockout-state-{{ $u['id'] }}" class="badge badge-danger"><i class="fa fa-lock"></i>
+                                    <span id="lockout-state-{{ $u['id'] }}" class="badge text-bg-danger"><i class="fa fa-lock"></i>
                                         @php
                                             $locks = [];
                                             if ( $u[ 'password_throttled' ] ) {
@@ -117,7 +117,7 @@
                                 @endif
 
                                 @if( config( 'auth.peeringdb.enabled' ) && $u['peeringdb_id'] )
-                                    <span class="badge badge-info">OAuth</span>
+                                    <span class="badge text-bg-info">OAuth</span>
                                 @endif
                             </td>
                             <td>
@@ -142,8 +142,8 @@
                                     @endif
 
                                     @if( $isSuperUser )
-                                        <button id="d2f-more-options-{{ $u[ 'id' ] }}" type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
-                                        <ul class="dropdown-menu dropdown-menu-right">
+                                        <button id="d2f-more-options-{{ $u[ 'id' ] }}" type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
                                             <form id="welcome-email" method="POST" action="{{ route('user@welcome-email', [ 'u' => $u[ 'id' ] ] ) }}">
                                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                                 <button class="dropdown-item" type="submit">
@@ -184,8 +184,8 @@
 
                                     @elseif( Auth::user()->isCustAdmin() && (config('google2fa.enabled') && $u[ 'u2fa_fail_count' ] >= config( 'auth.lockout.two_factor_attempts' ) ) )
                                     {{-- This dropdown contains a single button that's only there when specific conditions are met. Check them before creating the dropdown. --}}
-                                        <button id="d2f-more-options-{{ $u[ 'id' ] }}" type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
-                                        <ul class="dropdown-menu dropdown-menu-right">
+                                        <button id="d2f-more-options-{{ $u[ 'id' ] }}" type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
                                             @if( $u['u2fa_fail_count'] > 0 )
                                                 <a id="d2f-option-reset-2fa-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-2fa-lockout-state" href="{{ route( '2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}">
                                                     Reset 2FA lockout state
@@ -205,8 +205,8 @@
     <div class="tw:mt-16 tw:border-2 tw:border-gray-400 tw:rounded-lg">
         <p class="tw:p-6 tw:m-0">
             <b>Privileges:</b> CU - Cust User; CA - Cust Admin; SU - Super User.<br>
-            <b>Flags:</b> <span class="badge badge-success">2FA</span> - Two-factor authentication is enabled; <span class="badge badge-success">OAuth</span> - user created via PeeringDB OAuth; <span class="badge badge-danger"><i class="fa fa-lock"></i>PW</span> - user's login is throttled due to recent failed password attempts; <span class="badge badge-danger"><i class="fa fa-lock"></i>2FA</span> - user's 2FA is locked because of {{ config('auth.lockout.two_factor_attempts') }} failed attempts. <br>
-            <b>Disabled Users:</b> - identified with <span class="badge badge-danger">X</span> badge beside username.
+            <b>Flags:</b> <span class="badge text-bg-success">2FA</span> - Two-factor authentication is enabled; <span class="badge text-bg-success">OAuth</span> - user created via PeeringDB OAuth; <span class="badge text-bg-danger"><i class="fa fa-lock"></i>PW</span> - user's login is throttled due to recent failed password attempts; <span class="badge text-bg-danger"><i class="fa fa-lock"></i>2FA</span> - user's 2FA is locked because of {{ config('auth.lockout.two_factor_attempts') }} failed attempts. <br>
+            <b>Disabled Users:</b> - identified with <span class="badge text-bg-danger">X</span> badge beside username.
         </p>
     </div>
 @endsection

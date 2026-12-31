@@ -1,6 +1,6 @@
 <div class="col-sm-12 mt-4">
     <table id="peers-table" class="table peers-table table-striped w-100">
-        <thead class="thead-dark">
+        <thead class="table-light">
             <tr>
                 <th>
                     Name
@@ -44,7 +44,7 @@
                                 <td>
                                     @foreach( $peers[ "protos" ] as $proto )
                                         @if( isset( $c[ $vlan ][ $proto ] ) )
-                                            <span class="badge {{ ( $c[ $vlan ][ $proto ] )? "badge-success" : "badge-danger" }}" >
+                                            <span class="badge {{ ( $c[ $vlan ][ $proto ] )? "text-bg-success" : "text-bg-danger" }}" >
                                               IPv{{ $proto }}
                                             </span>
                                         @endif

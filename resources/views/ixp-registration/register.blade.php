@@ -14,7 +14,7 @@ Register on IXP Manager Community
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
     </div>
 @endsection
 
@@ -25,7 +25,7 @@ Register on IXP Manager Community
             <div class="text-center">
                 <i class="fa fa-info fa-2x"></i>
             </div>
-            <div class="col-sm-12">
+            <div class="flex-grow-1 ms-3">
 
                 <p>It really helps the core IXP Manager team at INEX to know that the community is growing. Every new user builds our momentum to keep developing and supporting the platform.</p>
 

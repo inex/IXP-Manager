@@ -11,7 +11,7 @@
         </a>
 
         <div class="btn-group btn-group-sm">
-            <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $state ? 'State: ' . \IXP\Models\Customer::$CUST_STATUS_TEXT[ $state ] : "Limit to state..." }}
             </button>
             <div class="dropdown-menu">
@@ -30,10 +30,10 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $type ? 'Type: ' . \IXP\Models\Customer::$CUST_TYPES_TEXT[ $type ] : "Limit to type..." }}
             </button>
-            <ul class="dropdown-menu dropdown-menu-right">
+            <ul class="dropdown-menu dropdown-menu-end">
                 <a class="dropdown-item {{ $type ?: "active" }}" href="{{ route( 'customer@list', [ 'type' => 0 ] ) }}">
                     All Types
                 </a>
@@ -48,11 +48,11 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button class="btn btn-white btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {!! $tag ? 'Tag: ' . e( $tags[ $tag ][ 'display_as' ] ) : "Limit to tag..." !!}
             </button>
 
-            <ul class="dropdown-menu dropdown-menu-right">
+            <ul class="dropdown-menu dropdown-menu-end">
                 <a class="dropdown-item {{ $tag ?: "active" }}" href="{{ route( 'customer@list', [ 'tag' => 0 ] ) }}">
                     All Tags
                 </a>
@@ -68,10 +68,10 @@
 
         @if( ViewHelper::resellerMode() )
             <div class="btn-group btn-group-sm">
-                <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     {{ $resellerType ? 'Reseller Type: ' . $resellerTypes[ $resellerType ] : 'Limit to reseller type...' }}
                 </button>
-                <div class="dropdown-menu dropdown-menu-right">
+                <div class="dropdown-menu dropdown-menu-end">
                     <a class="dropdown-item {{ $resellerType ?: 'active' }}" href="{{ route( 'customer@list', [ 'reseller-type' => 'all' ] ) }}">
                         All
                     </a>
@@ -96,7 +96,7 @@
 @section( 'content' )
     {!! AlertContainer::html() !!}
         <table id='customer-list' class="table collapse table-striped no-wrap responsive tw:shadow-md w-100" >
-            <thead class="thead-dark">
+            <thead class="table-light">
                 <tr>
                     <th>
                         Name

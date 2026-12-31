@@ -37,7 +37,7 @@
                  </p>
 
                  <div class="tw:mb-6">
-                     <label class="control-label" for="username">
+                     <label class="col-form-label" for="username">
                          Username
                      </label>
 
@@ -48,7 +48,7 @@
                  </div>
 
                  <div class="tw:mb-6">
-                     <label class="control-label" for="token">
+                     <label class="col-form-label" for="token">
                          Token
                      </label>
                      <input name="token" class="form-control" id="token" type="text" placeholder="" value="{{ $token }}">
@@ -58,7 +58,7 @@
                  </div>
 
                  <div class="tw:mb-6">
-                     <label class="control-label" for="password">
+                     <label class="col-form-label" for="password">
                          Password
                      </label>
                      <input name="password" class="form-control" id="password" type="password" autofocus placeholder="******************">
@@ -68,7 +68,7 @@
                  </div>
 
                  <div class="tw:mb-6">
-                     <label class="control-label" for="password_confirmation">
+                     <label class="col-form-label" for="password_confirmation">
                          Confirm Password
                      </label>
                      <input name="password_confirmation" class="form-control" id="password_confirmation" type="password" placeholder="******************">

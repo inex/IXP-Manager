@@ -123,7 +123,7 @@ class EscapedPagesTest extends PagesTestCase
         $this->assertStringNotContainsString( '<x-raw>', $content, 'Data is not escaped' );
 
         // the tooltips of files are HTML themselves, so what is in them is escaped once more for the attribute
-        $content = preg_replace( '/data-html="true" title="[^"]*"/', '', $content );
+        $content = preg_replace( '/data-bs-html="true" title="[^"]*"/', '', $content );
         $this->assertStringNotContainsString( '&amp;lt;x-raw', $content, 'Data is escaped twice' );
     }
 }

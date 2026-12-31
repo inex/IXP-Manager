@@ -2,17 +2,17 @@
     <div class="card-header">
         <ul class="nav nav-pills card-header-pills">
             <li class="nav-item">
-                <a class="nav-link active" data-toggle="tab" href="#peering">
+                <a class="nav-link active" data-bs-toggle="tab" href="#peering">
                     Peering Ports
                 </a>
             </li>
             <li class="nav-item" >
-                <a class="nav-link" data-toggle="tab" href="#reseller">
+                <a class="nav-link" data-bs-toggle="tab" href="#reseller">
                     Reseller Uplink Ports
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#fanout">
+                <a class="nav-link" data-bs-toggle="tab" href="#fanout">
                     Fanout Ports
                 </a>
             </li>

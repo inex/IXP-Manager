@@ -48,12 +48,12 @@
         /**
          * set data to the tooltip
          */
-        $( "#icon-nb-port" ).parent().attr( 'data-toggle','popover' ).attr( 'title' , 'Help - Number of Ports' ).attr( 'data-content' , '<b>Note that duplex ports should be entered as two ports.</b>' );
+        $( "#icon-nb-port" ).attr( 'data-bs-toggle','popover' ).attr( 'title' , 'Help - Number of Ports' ).attr( 'data-bs-content' , '<b>Note that duplex ports should be entered as two ports.</b>' );
 
         /**
          * configuration of the tooltip
          */
-        $( "[data-toggle=popover]" ).popover( { placement: 'left',container: 'body', html: true, trigger: "hover" } );
+        $( "[data-bs-toggle=popover]" ).popover( { placement: 'left',container: 'body', html: true, trigger: "hover" } );
 
         $( "#location_notes" ).parent().removeClass().addClass( "col-sm-12" )
     });

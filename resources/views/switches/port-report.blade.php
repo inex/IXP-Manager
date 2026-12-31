@@ -9,10 +9,10 @@
     <div class="btn-group btn-group-sm" role="group">
         <!-- Single button -->
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $s->name }} <span class="caret"></span>
             </button>
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 @foreach( $switches as $switch )
                     <a class="dropdown-item {{ $s->id === $switch[ 'id' ] ? 'active' : '' }}" href="{{ route( "switch@port-report", [ "switch" => $switch[ 'id' ] ] ) }}">{{ $switch[ 'name' ] }}</a>
                 @endforeach
@@ -28,7 +28,7 @@
     <div class="row">
         <div class="col-sm-12">
             <table id="list-port" class="collapse table table-striped table-bordered" width="100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             ID

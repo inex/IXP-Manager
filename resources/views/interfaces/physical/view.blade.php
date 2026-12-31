@@ -20,7 +20,7 @@
         <div class="col-lg-12">
             <div class="card">
                 <div class="card-header tw:flex">
-                    <div class="mr-auto">
+                    <div class="me-auto">
                         Details
                     </div>
                     @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PhysicalInterface::class, 'logSubject') )

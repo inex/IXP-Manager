@@ -4,7 +4,7 @@
         @if( $aggregateGraph )
             <div class="card mb-4">
                 <div class="card-header d-flex">
-                    <div class="mr-auto">
+                    <div class="me-auto">
                         <h3>
                             Aggregate Traffic Statistics
                         </h3>
@@ -22,7 +22,8 @@
         @endif
 
         <div class="row tw:p-4 m-1 tw:shadow-md tw:border-1 tw:border-grey-light tw:rounded-sm">
-            <table class="table table-md table-no-border table-sm col-lg-6 col-sm-12">
+            <div class="col-lg-6">
+            <table class="table table-borderless table-sm">
                 <tbody>
                     <tr>
                         <td>
@@ -81,7 +82,7 @@
                                 @endif
 
                                 @if( config( 'auth.peeringdb.enabled' ) && !$c->peeringdb_oauth )
-                                    <span class="badge badge-warning">
+                                    <span class="badge text-bg-warning">
                                         <i class="fa fa-exclamation-circle"></i> OAuth Disabled
                                     </span>
                                 @endif
@@ -163,18 +164,20 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
 
-            <table class="table table-md table-no-border table-sm col-lg-6 col-sm-12">
+            <div class="col-lg-6">
+            <table class="table table-borderless table-sm">
                 <tbody>
                     <tr>
                         <td colspan="2">
                             @if( !$c->typeAssociate() )
-                                <span class="badge badge-{{ $rsclient ? 'success' : 'danger' }}">
+                                <span class="badge text-bg-{{ $rsclient ? 'success' : 'danger' }}">
                                     RS Client
                                 </span>
                                 @if( $as112UiActive )
                                     &nbsp;&nbsp;&nbsp;
-                                    <span class="badge badge-{{ $as112client ? 'success' : 'danger' }}">
+                                    <span class="badge text-bg-{{ $as112client ? 'success' : 'danger' }}">
                                         AS112
                                     </span>
                                 @endif
@@ -191,7 +194,7 @@
                                     {{ $c->routeServerFiltersInProduction()->count() }}
                                 </a>
                                 @if( $c->routeServerFiltersInProduction()->count() )
-                                    <span class="ml-4 badge badge-info">
+                                    <span class="ms-4 badge text-bg-info">
                                         Active Filters
                                     </span>
                                 @endif
@@ -281,14 +284,14 @@
                             @if( $c->maxprefixes || count( $arrayVal ) )
                                 {{ $c->maxprefixes }}
                                 @if( count( $arrayVal ) )
-                                    <span class="badge badge-secondary" data-toggle="tooltip" data-placement="top"
+                                    <span class="badge text-bg-secondary" data-bs-toggle="tooltip" data-bs-placement="top"
                                           title="Global max of {!! ViewHelper::attr( $c->maxprefixes ) !!} is overridden on {{ count( $arrayVal ) }} VLAN(s)"
                                     >
                                             ({{ implode( ', ', $arrayVal ) }})
                                     </span>
                                 @endif
                             @else
-                                <span class="badge badge-warning" data-toggle="tooltip" data-placement="top"
+                                <span class="badge text-bg-warning" data-bs-toggle="tooltip" data-bs-placement="top"
                                       title="No max prefixes configured on customer or VLAN interface, default value imposed."
                                 >
                                             {{ config( 'ixp.default_maxprefixes.v4' ) }}
@@ -317,14 +320,14 @@
                             @if( $c->maxprefixes || count( $arrayVal ) )
                                 {{ $c->maxprefixesv6 }}
                                 @if( count( $arrayVal ) )
-                                    <span class="badge badge-secondary" data-toggle="tooltip" data-placement="top"
+                                    <span class="badge text-bg-secondary" data-bs-toggle="tooltip" data-bs-placement="top"
                                           title="Global max of {!! ViewHelper::attr( $c->maxprefixesv6 ) !!} is overridden on {{ count( $arrayVal ) }} VLAN(s)"
                                     >
                                             ({{ implode( ', ', $arrayVal ) }})
                                     </span>
                                 @endif
                             @else
-                                <span class="badge badge-warning" data-toggle="tooltip" data-placement="top"
+                                <span class="badge text-bg-warning" data-bs-toggle="tooltip" data-bs-placement="top"
                                       title="No max prefixes configured on customer or VLAN interface, default value imposed."
                                 >
                                             {{ config( 'ixp.default_maxprefixes.v6' ) }}
@@ -334,6 +337,7 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </div>

@@ -44,7 +44,7 @@
         </div>
     </div>
     <div class="modal fade" id="route-modal" role="dialog">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
             </div>
         </div>

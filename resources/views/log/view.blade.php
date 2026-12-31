@@ -85,7 +85,7 @@
                                     $changed    = $log->models[ 'changed' ];
                                 @endphp
                                 <table class="table table-striped">
-                                    <thead class="thead-dark">
+                                    <thead class="table-light">
                                         <tr>
                                             <th>
                                                 Field

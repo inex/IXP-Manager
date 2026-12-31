@@ -26,7 +26,7 @@
                 <div class="text-center">
                     <i class="fa fa-exclamation-circle fa-2x"></i>
                 </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                     <b>Note:</b>
                     IXP Manager provides context-aware actions for allocating / setting connected / requested ceases / ceasing a patch
                     panel port and these <i>do the right thing</i>. As such, editing a patch panel port manually through this
@@ -130,20 +130,20 @@
 
     <div class="card bg-light mb-4">
         <div class="card-body d-flex ">
-            <div class="mr-auto col-lg-11 col-md-10">
+            <div class="me-auto col-lg-11 col-md-10">
                 {!! Former::select( 'switch' )
                     ->label( 'Switch' )
                     ->fromQuery( $switches, fn ( $model ) => e( $model->name ) )
                     ->placeholder( 'Choose a switch' )
                     ->addClass( 'chzn-select' )
-                    ->append(  $ppp->switchPort ? "<span class='badge badge-info'> Was " . e( $ppp->switchPort->switcher->name ) . " </span>"  : '' ) !!}
+                    ->append(  $ppp->switchPort ? "<span class='badge text-bg-info'> Was " . e( $ppp->switchPort->switcher->name ) . " </span>"  : '' ) !!}
 
                 {!! Former::select( 'switch_port_id' )
                     ->label( 'Switch Port' )
                     ->fromQuery( $switchPorts, fn ( $model ) => e( $model->name ) )
                     ->placeholder( 'Choose a switch port' )
                     ->addClass( 'chzn-select' )
-                    ->append(  $ppp->switchPort ? "<span class='badge badge-info'> Was " . e( $ppp->switchPort->name ) . " </span>" : '' ) !!}
+                    ->append(  $ppp->switchPort ? "<span class='badge text-bg-info'> Was " . e( $ppp->switchPort->name ) . " </span>" : '' ) !!}
             </div>
 
             <div class="my-auto">
@@ -158,13 +158,13 @@
     @if( !$prewired )
         <div class="card bg-light mb-4">
             <div class="card-body d-flex">
-                <div class="mr-auto col-lg-11 col-md-10">
+                <div class="me-auto col-lg-11 col-md-10">
                     {!! Former::select( 'customer_id' )
                         ->label( e( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) )
                         ->addOption( 'Choose a ' . e( config( 'ixp_fe.lang.customer.one' ) ), '', [ 'disabled' => 'disabled' ] )
                         ->fromQuery( $customers , fn ( $model ) => e( $model->name ) )
                         ->addClass( 'chzn-select' )
-                        ->append(  $ppp->customer ? "<span class='badge badge-info'> Was " . e( $ppp->customer->name ). " </span>" : '' ) !!}
+                        ->append(  $ppp->customer ? "<span class='badge text-bg-info'> Was " . e( $ppp->customer->name ). " </span>" : '' ) !!}
                 </div>
 
                 <div class="my-auto">
@@ -198,7 +198,7 @@
     @endif
 
     @if( !$prewired )
-        <div class="form-group row">
+        <div class="row mb-3">
             <div class="col-sm-8">
                 <div class="card">
                     <div class="card-header">
@@ -231,7 +231,7 @@
         </div>
     @endif
 
-    <div class="form-group row mt-4 mb-4">
+    <div class="row mb-3 mt-4 mb-4">
         <div class="col-sm-8">
             <div class="card">
                 <div class="card-header">

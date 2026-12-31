@@ -13,7 +13,7 @@
             {!! AlertContainer::html() !!}
 
             <table id='customer-list' class="table table-hover ixpm-table">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}

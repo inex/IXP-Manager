@@ -7,7 +7,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         @if( isset( $feParams->documentation ) && $feParams->documentation )
             <a target="_blank" class="btn btn-white" href="{{ $feParams->documentation }}">
                 Documentation
@@ -30,7 +30,7 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             <b>No usage records for this application-specific password exists.</b>
                         </div>
                     </div>
@@ -38,7 +38,7 @@
             @else
 
                 <table id="table-list" class="table collapse table-striped" width="100%">
-                        <thead class="thead-dark">
+                        <thead class="table-light">
                         <tr>
                             <th>
                                 Seen At

@@ -54,7 +54,7 @@
             <span id="message-ppp"></span>
 
             <table id='table-ppp' class="collapse table table-striped" width="100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Id
@@ -151,30 +151,30 @@
                                 <td>
                                     <!-- FLAGS -->
                                     @if( $ppp->internal_use )
-                                        <span class="badge badge-secondary" data-toggle="tooltip" title="Internal Use">INT</span>
+                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="Internal Use">INT</span>
                                     @endif
 
                                     @if( isset( \IXP\Models\PatchPanelPort::$CHARGEABLES[ $ppp->chargeable ] ) && $ppp->chargeable !== \IXP\Models\PatchPanelPort::CHARGEABLE_NO )
-                                        <span class="badge badge-secondary" data-toggle="tooltip" title="{{ \IXP\Models\PatchPanelPort::$CHARGEABLES[ $ppp->chargeable ] ?? 'Unknown' }}">{{ env( 'CURRENCY_HTML_ENTITY', '&euro;' ) }}</span>
+                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="{{ \IXP\Models\PatchPanelPort::$CHARGEABLES[ $ppp->chargeable ] ?? 'Unknown' }}">{{ env( 'CURRENCY_HTML_ENTITY', '&euro;' ) }}</span>
                                     @endif
 
                                     @if( $ppp->files > 0 )
-                                        <span class="badge badge-secondary" data-toggle="tooltip" title="Files">F</span>
+                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="Files">F</span>
                                     @endif
 
                                     @if( trim( $ppp->notes ) !== '' )
-                                        <span class="badge badge-secondary" data-toggle="tooltip" title="Public Note">N+</span>
+                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="Public Note">N+</span>
                                     @endif
 
                                     @if( trim( $ppp->private_notes ) !== '' )
-                                        <span class="badge badge-secondary" data-toggle="tooltip" title="Private Note">N-</span>
+                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="Private Note">N-</span>
                                     @endif
                                 </td>
                                 <td>
                                     {{ $ppp->assigned_at }}
                                 </td>
                                 <td>
-                                    <span title="" class="badge badge-{{ \IXP\Models\PatchPanelPort::stateCssClass( $ppp->state, $isSuperUser ) }}">
+                                    <span title="" class="badge text-bg-{{ \IXP\Models\PatchPanelPort::stateCssClass( $ppp->state, $isSuperUser ) }}">
                                         {{ $ppp->states() }}
                                     </span>
                                 </td>
@@ -190,7 +190,7 @@
                                                 href="{{ route( 'patch-panel-port@view' , [ 'ppp' => $ppp->id ] ) }}  ">
                                             <div class="d-flex mt-1">
                                                 <i class="fa fa-folder-open"></i>
-                                                <span class="badge badge-dark ml-1">{{ $ppp->histories }}</span>
+                                                <span class="badge text-bg-dark ms-1">{{ $ppp->histories }}</span>
                                             </div>
                                         </a>
                                     </div>

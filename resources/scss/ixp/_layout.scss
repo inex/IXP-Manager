@@ -1,0 +1,126 @@
+// The frame of every page: header, side menu, content and footer.
+
+:root {
+    --ixp-header-height: 3.5rem;
+    --ixp-sidebar-width: 15.5rem;
+}
+
+.ixp-header {
+    min-height: var(--ixp-header-height);
+
+    .navbar-brand img { height: 1.6rem; }
+
+    .select2-container { min-width: 14rem; }
+
+    .select2-selection {
+        background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$gray-400}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>") !important;
+    }
+}
+
+// The header is over the page as it scrolls, so leave room for it when jumping to a part of the page
+html { scroll-padding-top: calc(var(--ixp-header-height) + 1rem); }
+
+.ixp-page {
+    display: flex;
+    flex: 1 0 auto;
+}
+
+// Below the lg breakpoint this is an "offcanvas", that opens from the side
+.ixp-sidebar {
+    @include media-breakpoint-up(lg) {
+        flex: 0 0 var(--ixp-sidebar-width);
+        width: var(--ixp-sidebar-width);
+        border-right: 1px solid var(--bs-border-color);
+
+        .ixp-sidebar-body {
+            position: sticky;
+            top: var(--ixp-header-height);
+            max-height: calc(100vh - var(--ixp-header-height));
+            overflow-y: auto;
+        }
+    }
+
+    .ixp-sidebar-body { padding: 1rem .75rem 2rem; }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+
+    h6 {
+        margin: 1.25rem .75rem .35rem;
+        color: var(--bs-secondary-color);
+        font-size: .72rem;
+        font-weight: 600;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+    }
+
+    .nav-link {
+        padding: .38rem .75rem;
+        border-radius: var(--bs-border-radius-sm);
+        color: var(--bs-gray-700);
+        font-weight: 500;
+
+        &:hover, &:focus-visible {
+            background: var(--bs-gray-200);
+            color: var(--bs-gray-900);
+        }
+    }
+
+    li.active > .nav-link {
+        background: rgba(var(--bs-success-rgb), .1);
+        color: var(--bs-success);
+        font-weight: 600;
+    }
+
+    ul ul, .nav-sub-menu-item { margin-left: .85rem; }
+
+    .nav-sub-menu-item .nav-sub-menu-item { margin-left: 0; }
+}
+
+.ixp-main {
+    flex: 1 1 auto;
+    min-width: 0;       // so that something wide in the content scrolls by itself, rather than stretching the page
+    padding: 1.25rem clamp(1rem, 2.5vw, 2.25rem) 3rem;
+}
+
+// Without a side menu, long lines are hard to read on a wide screen
+.ixp-main-only {
+    max-width: 90rem;
+    margin-inline: auto;
+}
+
+.ixp-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--bs-border-color);
+
+    h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+
+    .btn-toolbar { gap: .5rem; min-width: 0; margin-left: auto; }
+}
+
+.ixp-footer {
+    a { color: inherit; }
+    small > * { margin-inline: .35rem; }
+}
+
+// Menus that are longer than the screen
+.dropdown-menu.show { max-height: min(70vh, 32rem); overflow-y: auto; }
+
+.dropdown-submenu {
+    position: relative;
+
+    > .dropdown-menu { top: 0; right: 100%; left: auto; }
+
+    // there is no room beside the menu on a small screen
+    @include media-breakpoint-down(md) {
+        > .dropdown-menu { position: static; box-shadow: none; border: 0; padding-left: 1rem; }
+    }
+}
+
+// a menu with another inside it cannot scroll by itself
+.dropdown-menu.show:has(.dropdown-submenu) { max-height: none; overflow: visible; }

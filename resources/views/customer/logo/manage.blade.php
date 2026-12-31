@@ -25,7 +25,7 @@
                         <h3>Your Existing Logo:</h3>
                     </div>
                     <div class="col-md-6 text-center col-sm-12">
-                        <img id="existing-logo" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" class="www80-padding img-responsive">
+                        <img id="existing-logo" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" class="www80-padding img-fluid">
                     </div>
                 </div>
             @endif
@@ -43,7 +43,7 @@
                     <div class="text-center">
                         <i class="fa fa-info-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         <b>
                             For best results, your logo must be uploaded as a PNG image with a <u>transparent background</u> that is 80px high and without any margin.
                         </b>
@@ -89,11 +89,11 @@
                         <div class="text-center">
                             <i class="fa fa-exclamation-triangle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 Delete your logo ...
                             </b>
-                            <a id="btn-delete" class="btn btn-danger mr-4 " href="{{ route( "logo@delete" , [ 'id' => $c->id ] ) }}">
+                            <a id="btn-delete" class="btn btn-danger me-4 " href="{{ route( "logo@delete" , [ 'id' => $c->id ] ) }}">
                                 Remove My Logo
                             </a>
                         </div>

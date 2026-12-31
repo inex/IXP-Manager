@@ -5,7 +5,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/irrdb/">
             Documentation
         </a>
@@ -24,7 +24,7 @@
             {!! AlertContainer::html() !!}
 
             <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}</th>
                         <th class="tw:text-center">V4 Prefixes</th>
@@ -50,13 +50,13 @@
 
                                     @if( !$c->isIPvXEnabled( substr( $type, -1 ) ) )
 
-                                        <a class="badge badge-secondary">n/a</a>
+                                        <a class="badge text-bg-secondary">n/a</a>
 
                                     @else
 
                                         @if( $c->irrdbUpdateLog === null || $c->irrdbUpdateLog->$type === null )
 
-                                            <a class="badge badge-danger"
+                                            <a class="badge text-bg-danger"
                                                href="{{ route( 'irrdb@list', [
                                                         'cust' => $c,
                                                         'type' => str_starts_with( $type, 'prefix' ) ? 'prefix' : 'asn',
@@ -72,7 +72,7 @@
 
                                             @if( $c->irrdbUpdateLog->$type->isBefore( now()->subDay() ) )
 
-                                                <a class="badge badge-warning"
+                                                <a class="badge text-bg-warning"
                                                    href="{{ route( 'irrdb@list', [
                                                        'cust' => $c,
                                                        'type' => str_starts_with( $type, 'prefix' ) ? 'prefix' : 'asn',
@@ -86,7 +86,7 @@
                                                     'cust' => $c,
                                                     'type' => str_starts_with( $type, 'prefix' ) ? 'prefix' : 'asn',
                                                     'protocol' => str_ends_with( $type, '4' ) ? '4' : '6',
-                                                ] ) }}"> <i class="ml-2 fa fa-circle-arrow-right"></i></a>
+                                                ] ) }}"> <i class="ms-2 fa fa-circle-arrow-right"></i></a>
 
                                             @endif
 

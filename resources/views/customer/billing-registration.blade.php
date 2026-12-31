@@ -20,7 +20,7 @@
                             <div class="text-center">
                                 <i class="fa fa-question-circle fa-2x"></i>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="flex-grow-1 ms-3">
                                 <b>NB:</b> Billing update notifications have been enabled. As such, any changes to the below form will be
                                 emailed to
                                 <a href="mailto:{!! ViewHelper::attr( config( 'ixp_fe.customer.billing_updates_notify' ) ) !!}">{{ config( 'ixp_fe.customer.billing_updates_notify' ) }}</a>
@@ -94,8 +94,8 @@
                             ->addClass( 'chzn-select' )
                             ->blockHelp( '' ) !!}
 
-                        <div class="form-group">
-                            <div class="col-lg-offset-2 col-sm-10">
+                        <div class="mb-3">
+                            <div class="offset-lg-2 col-sm-10">
                                 <div class="card mt-4">
                                     <div class="card-header">
                                         <ul class="nav nav-tabs card-header-tabs">
@@ -224,8 +224,8 @@
                                 ->label( 'VAT Number' )
                                 ->blockHelp( '' ) !!}
 
-                            <div class="form-group">
-                                <div class="col-lg-offset-2 col-sm-10">
+                            <div class="mb-3">
+                                <div class="offset-lg-2 col-sm-10">
                                     <div class="card mt-4">
                                         <div class="card-header">
                                             <ul class="nav nav-tabs card-header-tabs">

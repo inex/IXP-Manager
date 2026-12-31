@@ -14,12 +14,12 @@
             if (!validSubnet(value)) {
                 $subnet.addClass('is-invalid');
                 $subnet.parent().append(
-                    `<span class='help-block invalid-feedback' style='display: block'>The subnet is not valid</span>`
+                    `<span class='invalid-feedback' style='display: block'>The subnet is not valid</span>`
                 );
             } else {
                 $subnet.addClass('is-valid');
                 $subnet.parent().append(
-                    `<span class='help-block valid-feedback' style='display: block'>The subnet is valid</span>`
+                    `<span class='valid-feedback' style='display: block'>The subnet is valid</span>`
                 );
             }
         }

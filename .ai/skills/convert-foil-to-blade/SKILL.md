@@ -15,7 +15,7 @@ IXP Manager's own templates have all been converted from Foil (`*.foil.php`) to 
 
 - **Blade can include Foil**: `@include( 'x' )` finds `x.foil.php` and gives it the page's variables as `$t->name`.
 - **Foil can insert Blade**: `$t->insert( 'x' )` and `insertif()` find templates as Laravel does, in the skin and then in the defaults, whichever of the two they are (`IXP\Utils\Foil\Template`). So templates can be converted in any order, and an IXP's own Foil page can still insert a partial that is now Blade.
-- **A layout is needed in both** for as long as Foil pages use it: `layouts/ixpv4` has a `.foil.php` and a `.blade.php`, which `tests/Http/BladeLayoutTest.php` compares for every kind of user. Change both or neither. `services/lg/layout` is the same, for the looking glass pages of an IXP's skin. In every other case, delete the Foil file.
+- **There is one page layout**, `layouts/ixpv4.blade.php`. `layouts/ixpv4.foil.php` only gives the sections of a skin's Foil page to it, and `tests/Http/BladeLayoutTest.php` checks that both give the same page. `services/lg/layout` is still in both, for the looking glass pages of an IXP's skin: change both or neither. In every other case, delete the Foil file.
 - If a directory has both, Laravel (`view()`, `@include`, `@extends` and Foil's `insert()`) uses the Blade one, and only Foil's own `layout()` uses the Foil one.
 - A Blade page whose layout is a Foil template in an IXP's skin still works: `IXP\Services\FoilEngine` gives the page's sections to it.
 - A Foil **partial** that a Blade page includes cannot add to the page's sections. Convert a partial that does so together with its page.

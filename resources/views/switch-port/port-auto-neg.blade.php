@@ -1,13 +1,13 @@
 @if( !$mauAutoNegAdminState )
-    <span class="badge badge-info">
+    <span class="badge text-bg-info">
         Not Supported / Disabled
     </span>
 @elseif( $mauAutoNegAdminState )
-    <span class="badge badge-success">
+    <span class="badge text-bg-success">
         Enabled
     </span>
 @else
-    <span class="badge badge-danger">
+    <span class="badge text-bg-danger">
         Disabled
     </span>
 @endif

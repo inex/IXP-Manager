@@ -21,8 +21,8 @@
             ->blockHelp( "A comma-separated lists of IRRDB dataset source(s) to use. E.g. bgpq3 recommend <code>RADB,RIPE,APNIC</code>.<br><br>"
                 . "A set of supported datasets supported by RADB <a href='http://www.radb.net/query/?advanced_query=1'>can be found here</a>." ) !!}
 
-        <div class="form-group col-sm-8">
-            <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="mb-3 col-sm-8">
+            <div class="offset-lg-2 offset-sm-2">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

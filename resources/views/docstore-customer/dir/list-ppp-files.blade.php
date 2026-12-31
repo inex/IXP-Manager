@@ -12,13 +12,13 @@
 
 @section( 'page-header-postamble' )
     @if( Auth::check() && Auth::getUser()->isSuperUser() )
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-c-dir@list', [ 'cust' => $cust ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Root Directory"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Root Directory"
             >
                 <i class="fa fa-home"></i>
             </a>
@@ -57,10 +57,10 @@
                         </td>
                         <td class="{{ $i ? '' : 'tw:border-t-2' }} meta">
                             <div class="dropdown">
-                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     &middot;&middot;&middot;
                                 </button>
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                     <a class="dropdown-item" href="{{ route( 'patch-panel-port-file@download', [ 'file' => $file->id] ) }}">Download</a>
                                 </div>
                             </div>

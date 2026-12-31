@@ -6,11 +6,11 @@
 @section( 'page-header-postamble' )
     @if( $cust->routeServerClient() && $cust->irrdbFiltered() )
         <div class="btn-group btn-group-sm" role="group">
-            <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 View / Update IRRDB Entries
             </button>
 
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 @if( $cust->isIPvXEnabled( 4 ) )
                     <a class="dropdown-item" href="{{ route( "irrdb@list", [ "cust" => $cust->id, "type" => "asn", "protocol" => 4 ] ) }}">IPv4 IRRDB ASNs</a>
                     <a class="dropdown-item" href="{{ route( "irrdb@list", [ "cust" => $cust->id, "type" => "prefix", "protocol" => 4 ] ) }}">IPv4 IRRDB Prefixes</a>
@@ -52,7 +52,7 @@
                 </p>
 
                 <table class="table">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <th>Prefix</th>
                         <th>Filtered Because</th>
                         <th>Filtered On Router(s)</th>
@@ -74,7 +74,7 @@
                                 <td>
                                     @foreach( $detail['reasons'] as $r )
                                         @if( $lcinfo = BirdHelper::translateBgpFilteringLargeCommunity( substr( $r, strpos( $r, ':' ) ) ) )
-                                            <span class="badge badge-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
+                                            <span class="badge text-bg-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
                                         @else
                                             {{ $r }}
                                         @endif

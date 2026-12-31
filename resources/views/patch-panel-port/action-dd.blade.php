@@ -1,10 +1,10 @@
 @use( 'IXP\Models\PatchPanelPort' )
 <div class="btn-group {{ $btnClass }} " role="group">
-    <button type="button" class="d-flex btn btn-white dropdown-toggle extra-action center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <button type="button" class="btn btn-white dropdown-toggle extra-action" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         Action
     </button>
 
-    <ul class="dropdown-menu dropdown-menu-right">
+    <ul class="dropdown-menu dropdown-menu-end">
         @if( $tpl === "index" )
             <a class="dropdown-item btn-edit-notes" data-object-id="{{ $ppp->id }}"  href="{{ url()->current() }}" >
                 Notes...

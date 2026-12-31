@@ -17,7 +17,7 @@
     <div  class="col-md-12">
         @if( $vi->vlanInterfaces()->count() )
             <table id="table-vli" class="table table-striped table-responsive-ixp-no-header w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             VLAN Name
@@ -51,9 +51,9 @@
                             <td>
                                 <a href="{{ route( "layer2-address@forVlanInterface" , [ 'vli' => $vli->id ] ) }} " >
                                     @if( !$vli->layer2addresses()->count() )
-                                        <span class="badge badge-warning">(none)</span>
+                                        <span class="badge text-bg-warning">(none)</span>
                                     @elseif( $vli->layer2addresses()->count()  > 1 )
-                                        <span class="badge badge-warning">(multiple)</span>
+                                        <span class="badge text-bg-warning">(multiple)</span>
                                     @else
                                         @php
                                             $l2a = $vli->layer2addresses;
@@ -98,7 +98,7 @@
                     <div class="text-center">
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         There are no VLAN interfaces defined for this virtual interface.
                         <a class="btn btn-white" href="{{ route('vlan-interface@create' , [ 'vi' => $vi->id ] ) }}">
                             Create one now...

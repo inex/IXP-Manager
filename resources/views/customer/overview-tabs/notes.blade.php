@@ -1,5 +1,5 @@
 <table class="w-100 table table-striped table-note {{ ( !$notes->count() ) ? 'collapse ' : '' }}" id="co-notes-table">
-    <thead class="thead-dark">
+    <thead class="table-light">
         <tr>
             <th>
                 Title
@@ -15,7 +15,7 @@
             <th>
                 Action
                 @if( $isSuperUser )
-                    &nbsp;<div class="btn-group btn-group-sm ml-2">
+                    &nbsp;<div class="btn-group btn-group-sm ms-2">
                         <a id="btn-create-note" href="{{ route( 'customer-notes@create', [ 'cust' => $c->id ]  ) }}" class="btn btn-white btn-create-note">
                             <i class="fa fa-plus"></i>
                         </a>
@@ -39,9 +39,9 @@
                     <td id="co-notes-table-row-title-{{ $n->id }}">
                         @if( ( !$notesInfo[ "notesLastRead" ] || $n->updated_at > $notesInfo[ "notesLastRead" ] ) && ( !$notesInfo[ "notesReadUpto" ] || $n->updated_at >  $notesInfo[ "notesReadUpto" ]  ) )
                             @if( $n->updated_at->eq( $n->created_at ) )
-                                <span class="badge badge-primary"> NEW </span>
+                                <span class="badge text-bg-primary"> NEW </span>
                             @else
-                                <span class="badge badge-success"> UPDATED </span>
+                                <span class="badge text-bg-success"> UPDATED </span>
                             @endif
                             &nbsp;&nbsp;
                         @endif
@@ -51,11 +51,11 @@
                     @if( $isSuperUser )
                         <td id="co-notes-table-row-public-{{ $n->id }}">
                             @if( !$n->private )
-                                <span class="badge badge-success">
+                                <span class="badge text-bg-success">
                                     PUBLIC
                                 </span>
                             @else
-                                <span class="badge badge-secondary">
+                                <span class="badge text-bg-secondary">
                                     PRIVATE
                                 </span>
                             @endif
@@ -97,7 +97,7 @@
     <p class="mt-4" id="co-notes-no-notes-msg">
         There are no notes for this customer.
         @if( $isSuperUser )
-            <a class="btn btn-white ml-2" href="#" id="co-notes-add-link">Create one...</a>
+            <a class="btn btn-white ms-2" href="#" id="co-notes-add-link">Create one...</a>
         @endif
     </p>
 @endif
@@ -105,7 +105,7 @@
 @if( $isSuperUser )
     <!-- Modal dialog for notes / state changes -->
     <div class="modal fade" id="co-notes-dialog" tabindex="-1" role="dialog" aria-labelledby="notes-modal-label">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title" id="notes-modal-label">
@@ -114,9 +114,7 @@
                         </span>
                         Note for {{ $c->name }}
                     </h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <i class="fa fa-times"></i>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-body" id="notes-modal-body">
@@ -129,10 +127,10 @@
                             <div class="card-header">
                                 <ul class="nav nav-tabs card-header-tabs">
                                     <li role="presentation" class="nav-item" >
-                                        <a class="tab-link-body-note nav-link active" href="#body" data-toggle="tab">Notes</a>
+                                        <a class="tab-link-body-note nav-link active" href="#body" data-bs-toggle="tab">Notes</a>
                                     </li>
                                     <li role="presentation" class="nav-item">
-                                        <a class="tab-link-preview-note nav-link" href="#preview" data-toggle="tab">Preview</a>
+                                        <a class="tab-link-preview-note nav-link" href="#preview" data-bs-toggle="tab">Preview</a>
                                     </li>
                                 </ul>
                             </div>
@@ -160,8 +158,8 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <span class="mr-auto"  id="co-notes-dialog-date"></span>
-                    <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-dismiss="modal">
+                    <span class="me-auto"  id="co-notes-dialog-date"></span>
+                    <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         <i class="fa fa-times"></i> Cancel
                     </button>
                     <button id="co-notes-fadd"  type="button" class="btn btn-primary">
@@ -174,20 +172,18 @@
 @endif
 
 <div class="modal fade" id="co-notes-view-dialog" tabindex="-1" role="dialog" aria-labelledby="notes-modal-label">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="co-notes-view-dialog-title"></h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <i class="fa fa-times"></i>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="bootbox-body" id="co-notes-view-dialog-note"></div>
             </div>
             <div class="modal-footer">
-                <span class="mr-auto"  id="co-notes-view-dialog-date"></span>
-                <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-dismiss="modal">
+                <span class="me-auto"  id="co-notes-view-dialog-date"></span>
+                <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="fa fa-times"></i> Close
                 </button>
             </div>

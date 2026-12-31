@@ -452,17 +452,17 @@
                                                 Totals
                                             </b>
                                         </td>
-                                        <td class="text-right">
+                                        <td class="text-end">
                                             <b>
                                                 {{ $ipv6 }}
                                             </b>
                                         </td>
-                                        <td class="text-right">
+                                        <td class="text-end">
                                             <b>
                                                 {{ $total }}
                                             </b>
                                         </td>
-                                        <td class="text-right">
+                                        <td class="text-end">
                                             <b>
                                                 {{ $total ? round( (100.0 * $ipv6 ) / $total ) : 0 }}%
                                             </b>
@@ -609,7 +609,7 @@
                     <div class="tw:mb-6">
                         @foreach( $graph_periods as $period => $desc )
                             <a class="tw:mr-6 tw:hover:no-underline" href="{{ route('admin@dashboard', [ 'graph_period' => $period ]) }}">
-                                <span class="btn btn-white tw:rounded-full {{ $graph_period === $period ? 'tw:font-semibold tw:text-grey-darkest' : 'tw:text-grey-dark' }} mr-2">
+                                <span class="btn btn-white tw:rounded-full {{ $graph_period === $period ? 'tw:font-semibold tw:text-grey-darkest' : 'tw:text-grey-dark' }} me-2">
                                     {{ $desc }}
                                 </span>
                             </a>
@@ -621,7 +621,7 @@
                             <div class="card mb-4">
                                 <div class="card-header ">
                                     <h5 class="d-flex mb-0">
-                                        <span class="mr-auto">
+                                        <span class="me-auto">
                                             {{ $graph->name() }} Aggregate Traffic
                                         </span>
 

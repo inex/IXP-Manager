@@ -1,9 +1,9 @@
 @if ($paginator->hasPages())
     <div class="d-flex">
-        <div class="float-left mr-auto my-auto">
+        <div class="float-start me-auto my-auto">
             Showing {{$paginator->firstItem()}} to {{$paginator->lastItem()}} of {{ $paginator->total() }} entries
         </div>
-        <ul class="pagination float-right">
+        <ul class="pagination float-end">
             {{-- Previous Page Link --}}
             @if ($paginator->onFirstPage())
                 <li class="page-item disabled"><span class="page-link"><b>Previous</b></span></li>

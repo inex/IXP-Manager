@@ -6,8 +6,8 @@
     @endsection
 @section( 'content' )
     @parent
-    <table class="table table-striped table-sm text-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary">
-        <thead class="thead-dark">
+    <table class="table table-striped table-sm font-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary">
+        <thead class="table-light">
             <tr>
                 <th>
                     Neighbor
@@ -15,19 +15,19 @@
                 <th>
                     Description
                 </th>
-                <th class="text-right">
+                <th class="text-end">
                     ASN&nbsp;
                 </th>
                 <th>
                     Table
                 </th>
-                <th class="text-right">
+                <th class="text-end">
                     PfxLimit&nbsp;
                 </th>
-                <th class="text-right">
+                <th class="text-end">
                     State/PfxRcd&nbsp;
                 </th>
-                <th class="text-right">
+                <th class="text-end">
                     PfxExp&nbsp;
                 </th>
                 <th>
@@ -39,13 +39,13 @@
             @foreach( $content->protocols as $name => $p )
 
                 <tr {!! $p->state === 'up' ? '' : 'class="warning"' !!}>
-                    <td class="pr-4">
+                    <td class="pe-4">
                         {{ $p->neighbor_address }}
                     </td>
-                    <td class="pr-4">
+                    <td class="pe-4">
                         {!! ( $p->description_short ?? false ) ? e( $p->description_short ) : e( $p->description ?? "" ) !!}
                     </td>
-                    <td class="text-right pr-4" data-order="{{ $p->neighbor_as }}">
+                    <td class="text-end pe-4" data-order="{{ $p->neighbor_as }}">
                         {!! ViewHelper::asNumber( $p->neighbor_as, false ) !!}
                     </td>
                     <td>
@@ -54,23 +54,23 @@
                         </a>
                     </td>
                     @if( isset($p->import_limit) and isset( $p->route_limit_at ) and $p->import_limit )
-                        <td class="text-right pr-4" data-order="{{ $p->import_limit }}">
+                        <td class="text-end pe-4" data-order="{{ $p->import_limit }}">
                             <span
                                 @if( ( (float)$p->route_limit_at / $p->import_limit ) >= .9 )
-                                    class="badge badge-danger"
+                                    class="badge text-bg-danger"
                                 @elseif( ( (float)$p->route_limit_at / $p->import_limit ) >= .8 )
-                                    class="badge badge-warning"
+                                    class="badge text-bg-warning"
                                 @endif
                             >
                                 {{ $p->route_limit_at }}/{{ $p->import_limit }}
                             </span>
                     @else
-                        <td class="text-right pr-4">
+                        <td class="text-end pe-4">
                     @endif
                     </td>
-                    <td class="text-right pr-4" data-order="{{ $p->state !== 'up' ? "-1" : $p->routes->imported }}">
+                    <td class="text-end pe-4" data-order="{{ $p->state !== 'up' ? "-1" : $p->routes->imported }}">
                         @if( $p->state !== 'up' )
-                            <span class="badge badge-warning">{{ $p->bgp_state }}</span>
+                            <span class="badge text-bg-warning">{{ $p->bgp_state }}</span>
                         @else
                             @if( is_int( $p->routes->imported ) && is_int( $content->api->max_routes ) && $p->routes->imported < $content->api->max_routes )
                                 <a href="{{ route('lg::route-protocol', [ 'protocol' => $name, 'handle' => $lg->router()->handle ] ) }}">
@@ -81,7 +81,7 @@
                             @endif
                         @endif
                     </td>
-                    <td class="text-right pr-4" data-order="{{ $p->state === 'up' ? $p->routes->exported : -1 }}">
+                    <td class="text-end pe-4" data-order="{{ $p->state === 'up' ? $p->routes->exported : -1 }}">
                         @if( $p->state === 'up' )
                             @if( is_int( $p->routes->exported ) && is_int( $content->api->max_routes ) && $p->routes->exported < $content->api->max_routes )
                                 <a href="{{ route('lg::route-export', [ 'protocol' => $name, 'handle' => $lg->router()->handle ] ) }}">
@@ -104,15 +104,13 @@
     </table>
 
 <div class="modal fade" id="protocol-info-modal" role="dialog">
-  <div class="modal-dialog modal-xl" role="document">
+  <div class="modal-dialog modal-xl">
     <div class="modal-content">
         <div class="modal-header">
             <h4 class="modal-title" id="myModalLabel">
                 Protocol Details for <code><span id="title_p_name"></span></code>
             </h4>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
             <pre>
@@ -142,7 +140,7 @@
 </pre>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
     </div>
   </div>

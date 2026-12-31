@@ -32,7 +32,7 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
                             {{ $drs->suite->name() }}
 
                             <button type="button" class="tw:ml-2 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                    data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
+                                    data-bs-toggle="popover" title="{{ $drs->suite->name() }}" data-bs-content="{{ $drs->suite->description() }}"
                             >
                                 <i class="fa fa-info-circle" aria-hidden="true"></i>
                             </button>
@@ -54,8 +54,8 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
 
                                 <td class="tw:whitespace-nowrap tw:pl-4 tw:px-3 tw:text-sm tw:sm:pl-0 tw:w-10">
                                     <button type="button" class="tw:ml-4 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                            data-toggle="popover" title="{{ $r->name }}" {!! $r->narrativeHtml ? 'data-html="true"' : '' !!}
-                                            data-content="{!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}"
+                                            data-bs-toggle="popover" title="{{ $r->name }}" {!! $r->narrativeHtml ? 'data-bs-html="true"' : '' !!}
+                                            data-bs-content="{!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}"
                                     >
                                         <i class="fa fa-info-circle" aria-hidden="true"></i>
                                     </button>
@@ -92,7 +92,7 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
                             {{ $drs->suite->name() }}
 
                             <button type="button" class="tw:ml-2 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                    data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
+                                    data-bs-toggle="popover" title="{{ $drs->suite->name() }}" data-bs-content="{{ $drs->suite->description() }}"
                             >
                                 <i class="fa fa-info-circle" aria-hidden="true"></i>
                             </button>
@@ -115,8 +115,8 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
 
                                         <td class="tw:whitespace-nowrap tw:pl-4 tw:px-3 tw:text-sm tw:sm:pl-0 tw:w-10">
                                             <button type="button" class="tw:ml-4 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
-                                                    data-toggle="popover" title="{{ $r->name }}" {!! $r->narrativeHtml ? 'data-html="true"' : '' !!}
-                                                    data-content="{!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}"
+                                                    data-bs-toggle="popover" title="{{ $r->name }}" {!! $r->narrativeHtml ? 'data-bs-html="true"' : '' !!}
+                                                    data-bs-content="{!! $r->narrative ? e( $r->narrative ) : ( $r->narrativeHtml ?: '' ) !!}"
                                             >
                                                 <i class="fa fa-info-circle" aria-hidden="true"></i>
                                             </button>
@@ -153,7 +153,7 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
 <script type="module">
 
     $(function () {
-        $('[data-toggle="popover"]').popover()
+        $('[data-bs-toggle="popover"]').popover()
     })
 
     /**

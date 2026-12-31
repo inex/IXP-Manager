@@ -29,7 +29,7 @@
                     ->action( route( 'login@login' ) )
                     ->class( "tw:bg-white tw:shadow-md tw:rounded-sm tw:px-8 tw:pt-6 tw:pb-8 tw:mb-6" ) !!}
                 <div class="tw:mb-6">
-                    <label class="control-label" for="username">
+                    <label class="col-form-label" for="username">
                         Username
                     </label>
                     <input name="username" class="form-control" id="username" type="text" placeholder="Username" autofocus value="{{ old('username') }}">
@@ -39,7 +39,7 @@
                 </div>
 
                 <div class="tw:mb-6">
-                    <label class="control-label" for="password">
+                    <label class="col-form-label" for="password">
                         Password
                     </label>
                     <input name="password" class="form-control" id="password" type="password" placeholder="...">

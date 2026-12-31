@@ -12,7 +12,7 @@
                     <div class="text-center">
                         <i class="fa fa-info-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         You can create sflow receivers via the {{ config( 'ixp_fe.lang.customer.many' ) }} virtual interface edit page.
                     </div>
                 </div>
@@ -20,7 +20,7 @@
 
             {!! AlertContainer::html() !!}
             <table id='table-sflr' class="table table-striped table-responsive-ixp-with-header collapse w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}

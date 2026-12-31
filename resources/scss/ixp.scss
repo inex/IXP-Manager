@@ -1,0 +1,24 @@
+// All of IXP Manager's styles: Bootstrap 5 with our settings, the libraries that have styles, and our own.
+
+@import 'ixp/variables';
+@import 'bootstrap/scss/bootstrap';
+
+@import 'datatables.net-bs5/css/dataTables.bootstrap5';
+@import 'datatables.net-responsive-bs5/css/responsive.bootstrap5';
+@import 'select2/dist/css/select2';
+@import 'select2-bootstrap-5-theme/src/include-all';
+@import '@fortawesome/fontawesome-free/css/all';
+@import '@fortawesome/fontawesome-free/css/v4-shims';
+
+@import 'ixp/layout';
+@import 'ixp/components';
+@import 'ixp/forms';
+@import 'ixp/tables';
+@import 'ixp/filters';
+@import 'ixp/pages';
+
+// Tailwind is being replaced by Bootstrap. Until that is done, this has its utilities only, all with the prefix "tw:".
+// They must be last, so that they win over the above.
+@import 'tailwindcss/theme';
+@import 'tailwindcss/utilities';
+@config "../../tailwind.config.js";

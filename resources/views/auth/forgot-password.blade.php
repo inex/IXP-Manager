@@ -35,7 +35,7 @@
                 </p>
 
                 <div class="tw:mb-16">
-                    <label class="control-label" for="username">
+                    <label class="col-form-label" for="username">
                         Username
                     </label>
                     <input name="username" class="form-control" id="username" type="text" placeholder="Username" autofocus value="{{ old('username') }}">

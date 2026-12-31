@@ -156,7 +156,7 @@
                 $( `#${input_select}_prefix` ).val( prefixes[ input_select ] );
             } else {
                 // create and populate the dedicated prefix dropdown
-                let select = `<select class="chzn-select form-control" id="${input_select}_prefix" name="${input_select}_prefix">
+                let select = `<select class="chzn-select form-select" id="${input_select}_prefix" name="${input_select}_prefix">
                           <option value="" disabled="disabled">Choose ${input_select} prefix</option>
                           <option value="*" selected>*</option>`;
 

@@ -8,10 +8,10 @@
 @section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
         <div class="btn-group btn-group-sm" id="peer-btn-group">
-            <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 All peerings
             </button>
-            <div id="ul-dd-peer" class="dropdown-menu dropdown-menu-right">
+            <div id="ul-dd-peer" class="dropdown-menu dropdown-menu-end">
                 <a id="peer-filter-all" href="#" class="dropdown-item active" >
                     All Peerings
                 </a>
@@ -26,10 +26,10 @@
         </div>
         @if( count( $vlans ) > 1 )
             <div class="btn-group btn-group-sm">
-                <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     {!! $vl ? 'Vlan: ' . e( $vlans[ $vl ][ 'name' ] ) : "Limit to Vlan..." !!}
                 </button>
-                <div class="dropdown-menu dropdown-menu-right">
+                <div class="dropdown-menu dropdown-menu-end">
                     @foreach( $vlans as $option )
                         <a class="dropdown-item {{ $vl === $option[ 'id' ] ? "active" : "" }}" href="{{ route( "peering-matrix@index", [ 'vlan' => $option['id'] ] ) }}">
                             {{ $option[ 'name' ] }}
@@ -40,10 +40,10 @@
         @endif
 
         <div class="btn-group btn-group btn-group-sm">
-            <button class="btn btn-white btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $protos[ $proto ] }}
             </button>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
                 @foreach( $protos as $id => $name )
                     <a class="dropdown-item {{ $proto == $id ? "active" : "" }}" href="{{ route( "peering-matrix@index", [ 'proto' => $id ] ) }}">
                         {{ $name }}
@@ -53,10 +53,10 @@
         </div>
 
         <div class="btn-group btn-group btn-group-sm">
-            <button id="btn-zoom-out" class="btn btn-white btn-xs btn-zoom">
+            <button id="btn-zoom-out" class="btn btn-white btn-sm btn-zoom">
                 <i class="fa fa-search-minus"></i>
             </button>
-            <button id="btn-zoom-in"  class="btn btn-white btn-xs btn-zoom">
+            <button id="btn-zoom-in"  class="btn btn-white btn-sm btn-zoom">
                 <i class="fa fa-search-plus"></i>
             </button>
         </div>
@@ -198,7 +198,7 @@
                 <div class="text-center">
                     <i class="fa fa-question-circle fa-2x"></i>
                 </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                     <ul>
                         <li>
                             bilat: {{ $bilat }}, multilat: {{ $rspeer }}

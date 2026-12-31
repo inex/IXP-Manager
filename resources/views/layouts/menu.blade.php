@@ -1,19 +1,19 @@
-<nav id="side-navbar" class="col-md-3 col-xl-2 d-none d-md-block sidebar border-r border-grey bg-grey-lightest text">
-    <div class="sidebar-sticky">
-        <ul class="nav d-inline ">
-            <form class="bd-search d-flex align-items-center tw:border-grey-lighter tw:border-r-4 tw:py-4" method="get" action="{{ route( 'search' ) }}">
-                <div class="input-group tw:pr-4">
+<nav id="side-navbar" class="ixp-sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-label="Administration">
+    <div class="offcanvas-header d-lg-none">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#side-navbar" aria-label="Close"></button>
+    </div>
+    <div class="ixp-sidebar-body offcanvas-body d-block">
+            <form method="get" action="{{ route( 'search' ) }}">
+                <div class="input-group input-group-sm">
                     <input type="text" class="form-control" aria-label="Search" placeholder="Search for..." name="search">
-                    <div class="input-group-append">
-                        <button class="btn btn-light input-group-text" type="button" id="searchHelp" data-toggle="modal" data-target="#searchHelpModal">
-                            <i class="fa fa-question-circle"></i>
-                        </button>
-                    </div>
+                    <button class="btn btn-white" type="button" id="searchHelp" data-bs-toggle="modal" data-bs-target="#searchHelpModal">
+                        <i class="fa fa-question-circle"></i>
+                    </button>
                 </div>
             </form>
 
-            <hr class="w-100 tw:my-0" style="margin-left: -10px ">
-
+        <ul>
             <h6>
                 <span>IXP {{ strtoupper( config( 'ixp_fe.lang.customer.one' ) ) }} ACTIONS</span>
             </h6>
@@ -463,13 +463,11 @@
 </nav>
 
 <div class="modal fade" id="searchHelpModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl" role="document">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="myModalLabel">Search Help</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -528,7 +526,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

@@ -5,7 +5,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
             Documentation
         </a>
@@ -34,8 +34,8 @@
             ->addClass( 'chzn-select' )
             ->blockHelp( "Where to create the new directory." ) !!}
 
-        <div class="form-group">
-            <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="mb-3">
+            <div class="offset-lg-2 offset-sm-2">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

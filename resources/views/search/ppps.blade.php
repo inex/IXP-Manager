@@ -4,7 +4,7 @@
 @endphp
 
 <table class="table table-striped w-100">
-    <thead class="thead-dark">
+    <thead class="table-light">
         <tr>
             <th>
                 Facility

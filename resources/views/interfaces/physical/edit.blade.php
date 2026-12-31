@@ -90,7 +90,7 @@
                         ->inline()
                         ->blockHelp( "Unless you are provisioning switches from IXP Manager, this is informational." ) !!}
 
-                    <div class="form-group row">
+                    <div class="row mb-3">
                         <div class="{{ $otherPICoreLink || $enableFanout ? 'col-sm-10': 'col-sm-8' }}">
                             <div class="card mt-4">
                                 <div class="card-header">
@@ -177,8 +177,8 @@
                                 ->inline()
                                 ->blockHelp( "" ) !!}
 
-                            <div class="form-group">
-                                <label for="notes" class="control-label col-lg-6 col-sm-6">Notes</label>
+                            <div class="mb-3">
+                                <label for="notes" class="col-form-label col-lg-6 col-sm-6">Notes</label>
                                 <div class="col-sm-8">
                                     {!! clean( @\parsedown( $notesb ) ) !!}
                                 </div>

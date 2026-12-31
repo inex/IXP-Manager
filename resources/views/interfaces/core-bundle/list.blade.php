@@ -20,7 +20,7 @@
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
             <table id='table-cb' class="table collapse table-striped w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Description
@@ -65,7 +65,7 @@
                                 @elseif( $cb->enabled && $cb->allCoreLinksEnabled() )
                                     <i class="fa fa-check"></i>
                                 @else
-                                    <span class="badge badge-warning">
+                                    <span class="badge text-bg-warning">
                                         {{ $cb->coreLinks()->active()->count() }} / {{ $clsNb }}
                                     </span>
                                 @endif

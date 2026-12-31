@@ -7,10 +7,10 @@
             <i class="fa fa-pencil"></i>
         </a>
 
-        <button class="btn btn-white dropdown-toggle" type="button" id="e2f-list-delete-dd-{{ $row[ 'id' ] }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <button class="btn btn-white dropdown-toggle" type="button" id="e2f-list-delete-dd-{{ $row[ 'id' ] }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fa fa-trash"></i>
         </button>
-        <ul class="dropdown-menu dropdown-menu-right">
+        <ul class="dropdown-menu dropdown-menu-end">
             <a class="dropdown-item btn-2f-list-delete" id='e2f-list-delete-{{ $row[ 'id' ] }}' data-object-id="{{ $row[ 'id' ] }}" href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ]  ) }}" title="Delete">
                 Delete the VLAN
             </a>

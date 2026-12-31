@@ -29,7 +29,7 @@
                         ->customLabelWidthClass( 'col-lg-4 col-md-3 col-sm-4' )
                         ->actionButtonsCustomClass( "grey-box") !!}
                     <div class="d-flex">
-                        <div class="mr-auto">
+                        <div class="me-auto">
                             <h3>
                                 General Core Bundle Settings:
                             </h3>
@@ -153,10 +153,10 @@
                         <i class="fa fa-exclamation-triangle"></i>
                     </div>
                     <div class="col-sm-12 d-flex">
-                        <b class="mr-auto my-auto">
+                        <b class="me-auto my-auto">
                             Do you want to delete this core bundle?
                         </b>
-                        <a class="btn btn-warning mr-4 btn-delete-cb" id="btn-delete-cb" href="{{ route( 'core-bundle@delete', [ 'cb' => $cb->id ] ) }}"  title="Delete">
+                        <a class="btn btn-warning me-4 btn-delete-cb" id="btn-delete-cb" href="{{ route( 'core-bundle@delete', [ 'cb' => $cb->id ] ) }}"  title="Delete">
                             Delete
                         </a>
                     </div>

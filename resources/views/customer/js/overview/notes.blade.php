@@ -26,7 +26,7 @@
                 $( "#co-notes-dialog-date" ).html( '' );
                 $( "#notes-dialog-noteid" ).val( '0' );
                 coNotesClearDialog();
-                $( "#co-notes-dialog" ).modal();
+                $( "#co-notes-dialog" ).modal( 'show' );
             });
 
             $( "#co-notes-add-link" ).click( function( e ){
@@ -113,7 +113,7 @@
                     $( "#co-notes-fpublic"      ).prop( 'checked', !data.note[ 'private' ] );
                     coNotesPublicCheckbox();
                     $( "#co-notes-dialog-title-action" ).html( 'Edit' );
-                    $( "#co-notes-dialog" ).modal();
+                    $( "#co-notes-dialog" ).modal( 'show' );
                 })
                 .fail( function(){
                     bootbox.alert( "Error running ajax query for " + urlAction );
@@ -235,7 +235,7 @@
             $( "#co-notes-view-dialog-title" ).text( data.note[ 'title' ] );
             $( "#co-notes-view-dialog-note"  ).html( data.note[ 'note_parsedown' ] );
             $( "#co-notes-view-dialog-date"  ).html( 'Note first created: ' + data.note[ 'created_at' ] );
-            $( "#co-notes-view-dialog" ).modal();
+            $( "#co-notes-view-dialog" ).modal( 'show' );
         })
         .fail( function(){
             bootbox.alert( "Error running ajax query for " + urlAction );

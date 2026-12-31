@@ -43,7 +43,7 @@
                                 $current = get_class( $history ) === PatchPanelPort::class;
                             @endphp
                             <li class="nav-item">
-                                <a href="#ppp-{{ $current ? '' : 'history-' }}{{ $history->id }}" data-toggle="tab" class="nav-link {{ $current ? ' active current-ppp' : '' }}" >
+                                <a href="#ppp-{{ $current ? '' : 'history-' }}{{ $history->id }}" data-bs-toggle="tab" class="nav-link {{ $current ? ' active current-ppp' : '' }}" >
                                     @if( $current )Current @else {{ $history->ceased_at }} @endif
                                 </a>
                             </li>
@@ -213,13 +213,13 @@
                                                             </b>
                                                         </td>
                                                         <td>
-                                                            <div class="float-left my-2 badge badge-{{ PatchPanelPort::stateCssClass( $history->state, $isSuperUser ) }}">
+                                                            <div class="float-start my-2 badge text-bg-{{ PatchPanelPort::stateCssClass( $history->state, $isSuperUser ) }}">
                                                                 {{ $history->states() }}
                                                             </div>
 
                                                                 @if( $isSuperUser )
-                                                                    <div class="float-right dropdown btn-group-sm ml-2">
-                                                                        <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                                                    <div class="float-end dropdown btn-group-sm ms-2">
+                                                                        <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                                                                             Change State
                                                                         </button>
                                                                         <div class="dropdown-menu" aria-labelledby="dropdownMenu1">
@@ -489,7 +489,7 @@
                                                 <div class="card-header">
                                                     Public Notes:
                                                     @if( $current )
-                                                        <a class="btn btn-white btn-sm pull-right btn-edit-notes" data-notes-target="#public-note-tab" data-object-id="{{ $ppp->id }}" href="{{ url()->current() }}" title="edit note" >
+                                                        <a class="btn btn-white btn-sm float-end btn-edit-notes" data-notes-target="#public-note-tab" data-object-id="{{ $ppp->id }}" href="{{ url()->current() }}" title="edit note" >
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                     @endif
@@ -504,7 +504,7 @@
                                                 <div class="card-header">
                                                         Private Notes:
                                                     @if( $current )
-                                                        <a class="btn btn-white btn-sm pull-right btn-edit-notes" data-notes-target="#private-note-tab" data-object-id="{{ $ppp->id }}" href="{{ url()->current() }}" title="edit note" >
+                                                        <a class="btn btn-white btn-sm float-end btn-edit-notes" data-notes-target="#private-note-tab" data-object-id="{{ $ppp->id }}" href="{{ url()->current() }}" title="edit note" >
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
                                                     @endif
@@ -549,7 +549,7 @@
                                                     Attached Files
                                                 @if( $current )
                                                     @if( Auth::getUser()->isSuperUser() )
-                                                        <a class="btn btn-white btn-sm ml-auto btn-upload-file" href="{{ route( 'patch-panel-port-file@upload', [ 'ppp' => $ppp->id ] ) }}" >
+                                                        <a class="btn btn-white btn-sm ms-auto btn-upload-file" href="{{ route( 'patch-panel-port-file@upload', [ 'ppp' => $ppp->id ] ) }}" >
                                                             <i class="fa fa-upload"></i>
                                                         </a>
                                                     @endif
@@ -558,7 +558,7 @@
                                             <div class="card-body">
                                                 @if( $listFile->count() > 0 )
                                                     <table class="table table-bordered table-striped table-responsive-ixp-no-header w-100">
-                                                        <thead class="thead-dark">
+                                                        <thead class="table-light">
                                                             <tr>
                                                                 <th>
                                                                     Name
@@ -585,12 +585,12 @@
                                                             @if( $isSuperUser || !$file->is_private )
                                                                 <tr id="file_row_{{ $file->id }}">
                                                                     <td class="d-flex">
-                                                                        <div class="mr-auto">
+                                                                        <div class="me-auto">
                                                                             {{ $file->nameTruncated() }}
                                                                         </div>
                                                                         <div>
                                                                             <i id="file-private-state-{{ $file->id }}"
-                                                                               class="pull-right fa fa-{{ $file->is_private ? 'lock' : 'unlock' }} fa-lg"></i>
+                                                                               class="float-end fa fa-{{ $file->is_private ? 'lock' : 'unlock' }} fa-lg"></i>
                                                                         </div>
                                                                     </td>
                                                                     <td>

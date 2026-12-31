@@ -98,7 +98,7 @@
 
                             {!! Former::close() !!}
                         </div>
-                        <div class="form-group col-sm-12">
+                        <div class="mb-3 col-sm-12">
                             <div class="bg-light p-4 mt-4 shadow-sm text-center col-lg-12">
                                 <a href="{{ route( "profile@edit" ) }}" class="mb-2 mb-sm-0 btn-secondary btn">Go Back</a>
                             </div>

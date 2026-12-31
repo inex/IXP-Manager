@@ -3,7 +3,7 @@
         <div class="text-center">
             <i class="fa fa-info-circle fa-2x"></i>
         </div>
-        <div class="col-sm-12">
+        <div class="flex-grow-1 ms-3">
             <p>
                 You can use this page to manage your VLANs. There are typically two types of VLANs at an IXP: the public peering LAN(s) and,
                 where the service is offered, private VLANs between subsets of members (usually just two).

@@ -1,0 +1,78 @@
+// The look of IXP Manager: everything here is a Bootstrap variable (https://getbootstrap.com/docs/5.3/customize/sass/).
+// Change colours, spacing and sizes here rather than in the templates.
+
+// colours: each has enough contrast with white text (WCAG AA), other than warning, which has dark text
+$blue:      #1d6fb8;
+$green:     #047857;
+$red:       #c81e1e;
+$orange:    #f59e0b;
+$teal:      #0e7490;
+$gray-100:  #f8fafc;
+$gray-200:  #edf1f5;
+$gray-300:  #dde3ea;
+$gray-400:  #cbd3dc;
+$gray-500:  #94a1b0;
+$gray-600:  #5b6b7c;
+$gray-700:  #45525f;
+$gray-800:  #2b3540;
+$gray-900:  #1a222b;
+
+$primary:   $blue;
+$secondary: $gray-600;
+$success:   $green;
+$info:      $teal;
+$warning:   $orange;
+$danger:    $red;
+$light:     $gray-100;
+$dark:      $gray-800;
+
+$body-color:    $gray-900;
+$border-color:  $gray-300;
+
+// type
+$font-size-base:            0.9375rem;
+$headings-font-weight:      500;
+$h1-font-size:              $font-size-base * 1.9;
+$h2-font-size:              $font-size-base * 1.6;
+$h3-font-size:              $font-size-base * 1.4;
+$h4-font-size:              $font-size-base * 1.2;
+$h5-font-size:              $font-size-base * 1.1;
+$h6-font-size:              $font-size-base;
+$link-decoration:           none;
+$link-hover-decoration:     underline;
+$code-color:                $gray-700;
+
+// shape
+$border-radius:             0.5rem;
+$border-radius-sm:          0.375rem;
+$border-radius-lg:          0.75rem;
+$box-shadow-sm:             0 1px 2px rgba($gray-900, .06), 0 1px 3px rgba($gray-900, .08);
+
+// components
+$btn-font-weight:           500;
+$badge-font-weight:         600;
+$badge-font-size:           .78em;
+$badge-padding-x:           .6em;
+$badge-border-radius:       50rem;
+$card-border-color:         $border-color;
+$card-cap-bg:               $gray-100;
+$card-cap-padding-y:        .75rem;
+$card-title-spacer-y:       0;
+$table-cell-padding-y:      .55rem;
+$table-cell-padding-x:      .65rem;
+$table-striped-bg:          $gray-100;
+$nav-link-color:            $gray-700;
+$nav-tabs-link-active-color: $primary;
+$dropdown-link-active-bg:   $primary;
+$form-label-font-weight:    600;
+$input-placeholder-color:   $gray-500;
+$input-border-color:        $gray-400;
+$form-check-input-border:   1px solid $gray-500;
+$offcanvas-horizontal-width: 280px;
+$navbar-dark-color:         rgba(#fff, .78);
+$navbar-dark-hover-color:   #fff;
+$enable-negative-margins:   true;
+$enable-smooth-scroll:      false;     // go straight to a part of the page
+
+// Select2's theme works this colour out from a border colour, which it cannot do as of Bootstrap 5.3
+$s2bs5-clear-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$gray-600}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>");

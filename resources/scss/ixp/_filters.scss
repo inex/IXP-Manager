@@ -1,0 +1,41 @@
+// The options above a page of graphs or a list: a row of labelled fields, that wraps to fit.
+
+.ixp-filters {
+    margin-bottom: 1.5rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-gray-100);
+
+    // when it can be shown and hidden, this is set by the script that does so
+    &:not(.collapse) { display: flex; }
+
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1.25rem;
+
+    form {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .6rem 1.25rem;
+    }
+
+    .form-select, .form-control { width: auto; max-width: 100%; }
+    .select2-container { min-width: 16rem; }
+    .mb-3 { margin-bottom: 0 !important; }     // Former's groups
+}
+
+.ixp-filters-title { color: var(--bs-gray-700); font-weight: 600; }
+
+.ixp-filter {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    max-width: 100%;
+
+    label { white-space: nowrap; }
+
+    @include media-breakpoint-down(sm) { flex: 1 1 100%; label { flex: 0 0 6rem; } .form-select, .form-control { flex: 1 1 auto; min-width: 0; } }
+}

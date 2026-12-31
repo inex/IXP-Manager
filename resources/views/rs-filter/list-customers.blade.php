@@ -11,7 +11,7 @@
 
             @if( $customers->count() )
                 <table id='table-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 Customer
@@ -45,8 +45,8 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 No customer has route server filters configured.
                             </b>
                         </div>

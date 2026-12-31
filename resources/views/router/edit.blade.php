@@ -30,7 +30,7 @@
                         <div class="text-center">
                             <i class="fa fa-exclamation-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             <b>WARNING:</b> Do not change any parameters of a router object if it is in production. Please consider
                             change control procedures when ever editing the configuration of a critical service such as a route server.
                         </div>

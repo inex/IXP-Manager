@@ -26,15 +26,15 @@
             Total
         </th>
         <td>
-            <span class='badge badge-secondary' data-toggle='tooltip' data-placement='top' title='Number of ATLAS measurements created'>
+            <span class='badge text-bg-secondary' data-bs-toggle='tooltip' data-bs-placement='top' title='Number of ATLAS measurements created'>
                 {{ $row[ 'nb_am_created' ] }} / {{ $row[ 'nb_am' ] }}
             </span>
 
-            <span class='badge badge-secondary' data-toggle='tooltip' data-placement='top' title='Number of ATLAS measurements started'>
+            <span class='badge text-bg-secondary' data-bs-toggle='tooltip' data-bs-placement='top' title='Number of ATLAS measurements started'>
                 {{ $row[ 'nb_am_started' ] }} / {{ $row[ 'nb_am' ] }}
             </span>
 
-            <span class='badge badge-secondary' data-toggle='tooltip' data-placement='top' title='Number of ATLAS measurements completed'>
+            <span class='badge text-bg-secondary' data-bs-toggle='tooltip' data-bs-placement='top' title='Number of ATLAS measurements completed'>
                 {{ $row[ 'nb_am_stopped' ] }} / {{ $row[ 'nb_am' ] }}
             </span>
         </td>
@@ -63,7 +63,7 @@
             @if( $row[ 'started_at' ] )
                 {{ Carbon\Carbon::parse( $row['started_at'] ) }}
             @else
-                <span class="badge badge-info">
+                <span class="badge text-bg-info">
                     Waiting for run Action
                 </span>
             @endif
@@ -77,7 +77,7 @@
             @if( $row[ 'completed_at' ] )
                 {{ Carbon\Carbon::parse( $row['completed_at'] ) }}
             @else
-                <span class="badge badge-info">
+                <span class="badge text-bg-info">
                 Running
             </span>
             @endif

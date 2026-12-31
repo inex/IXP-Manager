@@ -26,8 +26,7 @@
 
         dd_vlan.on( 'change', updateIpAddresses );
 
-        $( ".glyphicon-generator-ipv6" ).parent().click( updateMD5 );
-        $( ".glyphicon-generator-ipv4" ).parent().click( updateMD5 );
+        $( "#generator-ipv6, #generator-ipv4" ).on( 'click', updateMD5 );
 
         //////////////////////////////////////////////////////////////////////////////////////
         // Initial states:

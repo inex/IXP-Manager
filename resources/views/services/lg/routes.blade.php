@@ -13,17 +13,17 @@
                 <b>Routes {!! $source === 'export to protocol' ? 'exported to protocol' : 'from ' . e( $source ) !!}: <code>{{ $name }}</code>.</b>
             @endif
             
-            <b>Key:</b> <span class="badge badge-success">P</span>
+            <b>Key:</b> <span class="badge text-bg-success">P</span>
             - Primary / active route.
-            <span class="badge badge-warning">N</span>
+            <span class="badge text-bg-warning">N</span>
             - Inactive route.
             <i class="fa fa-exclamation-triangle"></i>
             - Blocked / filtered route.
         </div>
     </div>
 
-    <table class="table table-striped table-sm text-monospace"  style="font-size: 14px;" id="routes">
-        <thead class="thead-dark">
+    <table class="table table-striped table-sm font-monospace"  style="font-size: 14px;" id="routes">
+        <thead class="table-light">
             <tr>
                 <th>
                     Network
@@ -71,7 +71,7 @@
                                 'mask' => $mask,
                                 'table' => "master".((int)$lg->router()->software === \IXP\Models\Router::SOFTWARE_BIRD2 ? $lg->router()->protocol()[-1] : '')
                         ] ) }}"
-                           data-toggle="modal" data-target="#route-modal">
+                           data-bs-toggle="modal" data-bs-target="#route-modal">
                             {{ $r->network }}
                         </a>
                     </td>
@@ -80,14 +80,14 @@
                     </td>
                     <td>
                         @if( $r->primary )
-                            <span class="badge badge-success">P</span>
+                            <span class="badge text-bg-success">P</span>
                         @else
-                            <span class="badge badge-warning">N</span>
+                            <span class="badge text-bg-warning">N</span>
                         @endif
                     </td>
                     <td>{{ $r->metric }}</td>
                     <td>
-                        <span class="badge badge-secondary">
+                        <span class="badge text-bg-secondary">
                             @if( isset( $r->bgp->communities ) )
                                 {{ count( $r->bgp->communities ) }}
                             @else
@@ -96,7 +96,7 @@
                         </span>
 
                         @if( isset( $r->bgp->large_communities ) )
-                            <span class="badge badge-secondary">LC:
+                            <span class="badge text-bg-secondary">LC:
                                 {{ count( $r->bgp->large_communities ) }}
                             </span>
 
@@ -126,9 +126,9 @@
                         @php
                             [$net, $mask] = explode('/',$r->network);
                         @endphp
-                        <a class="btn btn-white btn-sm" style="font-size: 14px;" data-toggle="modal"
+                        <a class="btn btn-white btn-sm" style="font-size: 14px;" data-bs-toggle="modal"
                             href="{{ route( $routeName, [ 'handle' => $lg->router()->handle, 'net' => $net, 'mask' => $mask, $routeSource => $name ] ) }}"
-                            data-target="#route-modal">Details</a>
+                            data-bs-target="#route-modal">Details</a>
                     </td>
                 </tr>
             @endforeach
@@ -136,7 +136,7 @@
     </table>
 
     <div class="modal fade" id="route-modal" role="dialog">
-      <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-dialog modal-lg">
         <div class="modal-content">
         </div>
       </div>
@@ -165,11 +165,11 @@
                 ]
             });
 
-            $('body').on('click', '[data-toggle="modal"]', function() {
+            $('body').on('click', '[data-bs-toggle="modal"]', function() {
                 $( $( this ).data( "target" )+' .modal-content').html( `
                     <div class="text-center">
                         <div class="spinner-border m-5" style="width: 5rem; height: 5rem;" role="status">
-                            <span class="sr-only">Loading...</span>
+                            <span class="visually-hidden">Loading...</span>
                         </div>
                     </div>
                 ` );

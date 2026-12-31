@@ -30,7 +30,7 @@
                         <div class="text-center">
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             This form allows you to duplicate the selected VLAN interface from <em>{{ $vli->vlan->name }}</em> to your chosen VLAN as indicated below.
                             The IP address(es) will be created if they do not already exist (and will be checked to ensure they are not already in use). The new interface will not
                             be created until you click the <em>Save Changes</em> button below.
@@ -44,7 +44,7 @@
                     <div class="text-center">
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         <b>Instructions: </b> You are strongly advised to review <a href="https://docs.ixpmanager.org/latest/usage/interfaces/">the official documentation</a> before adding / editing interfaces
                         on a production system.
                     </div>

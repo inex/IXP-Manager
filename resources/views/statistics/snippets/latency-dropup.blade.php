@@ -16,7 +16,7 @@
 @if( count( $latencyGraphs ) )
     @if( GrapherHelper::canAccessAllCustomerLatencyGraphs() || ( Auth::check() && Auth::getUser()->custid === $vi->customer->id ) )
         <div class="btn-group btn-group-sm dropup">
-            <button type="button" class="btn btn-white btn-sm dropdown-toggle d-flex" data-toggle="dropdown" title="Latency Graphs"  aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white btn-sm dropdown-toggle d-flex" data-bs-toggle="dropdown" title="Latency Graphs"  aria-haspopup="true" aria-expanded="false">
                 <i class="fa fa-clock"></i>
             </button>
 

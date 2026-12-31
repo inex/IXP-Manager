@@ -189,7 +189,7 @@
 
                 <div id="div-links" class="card mt-4 collapse">
                     <div class="card-header d-flex">
-                        <div class="mr-auto">
+                        <div class="me-auto">
                             <h3>
                                 Core Links:
                             </h3>
@@ -198,7 +198,7 @@
 
                     <div class="card-body" id="core-links-area"></div>
 
-                    <div class="form-group col-sm-12">
+                    <div class="mb-3 col-sm-12">
                         <div class="p-4 text-center col-lg-12">
                             <button id="add-new-core-link" type="button" class="btn btn-secondary" title="Add Core link">
                                 Add another core link to the bundle...

@@ -62,13 +62,13 @@
                         table.api().rows().invalidate().draw();
                     })
                     .fail(function () {
-                        $( '#' + handle + '-bgp-sessions' ).html( '<i class="badge badge-danger">Error</i>' );
+                        $( '#' + handle + '-bgp-sessions' ).html( '<i class="badge text-bg-danger">Error</i>' );
                     });
                 })
                 .fail(function () {
                     let numFetchedErrors = $('#fetched-errors');
                     numFetchedErrors.text( parseInt( numFetchedErrors.text() ) + 1 );
-                    $( '#' + handle + '-version' ).html( '<i class="badge badge-danger">Error</i>' );
+                    $( '#' + handle + '-version' ).html( '<i class="badge text-bg-danger">Error</i>' );
                 })
                 .always( function() {
                     let numFetched       = parseInt( $( '#fetched' ).text() );
@@ -84,7 +84,7 @@
                         let vdiv = $("#daemon-stats");
 
                         for( let v in versions.bird ) {
-                            vdiv.append( $( '<span class="badge badge-secondary">' ).text( `${v}:\u00a0\u00a0${versions.bird[v]}` ), '&nbsp;&nbsp;' );
+                            vdiv.append( $( '<span class="badge text-bg-secondary">' ).text( `${v}:\u00a0\u00a0${versions.bird[v]}` ), '&nbsp;&nbsp;' );
                         }
 
                         vdiv.show();

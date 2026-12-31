@@ -9,7 +9,7 @@
     <div class="card-header">
         <ul class="nav nav-tabs card-header-tabs">
             <li role="user-remember-token" class="nav-item">
-                <a class="nav-link active" data-toggle="tab" href="#user-remember-token">
+                <a class="nav-link active" data-bs-toggle="tab" href="#user-remember-token">
                     Active Sessions
                 </a>
             </li>

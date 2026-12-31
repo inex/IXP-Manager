@@ -15,7 +15,7 @@
                         <div class="text-center">
                             <i class="fa fa-exclamation-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             <strong>Test mode enabled.</strong>
                             All peering requests will only be sent to <code>{{ config( 'ixp.peering_manager.testemail' ) }}</code>.
                             The CC/BCC recipients will be ignored.
@@ -29,22 +29,22 @@
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">
                         <li id="peering-potential-li" role="potential" class="nav-item">
-                            <a class="nav-link active" data-toggle="tab" href="#potential">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#potential">
                                 Potential Peers
                             </a>
                         </li>
                         <li id="peering-potential-bilat-li" role="potential-bilat" class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#potential-bilat">
+                            <a class="nav-link" data-bs-toggle="tab" href="#potential-bilat">
                                 Potential Bilateral Peers
                             </a>
                         </li>
                         <li id="peering-peers-li" role="peers" class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#peers">
+                            <a class="nav-link" data-bs-toggle="tab" href="#peers">
                                 Peers
                             </a>
                         </li>
                         <li id="peering-rejected-li" role="rejected" class="nav-item">
-                            <a class="nav-link" data-toggle="tab" href="#rejected">
+                            <a class="nav-link" data-bs-toggle="tab" href="#rejected">
                                 Rejected / Ignored Peers
                             </a>
                         </li>

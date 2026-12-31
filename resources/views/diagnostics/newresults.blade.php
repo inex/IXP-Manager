@@ -26,14 +26,14 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
             <div class="set-wrapper col-12 tw:mb-8">
                 <h1 class="head-set tw:font-semibold tw:text-base tw:border-b-1 tw:h-8 tw:leading-8 tw:text-gray-900 tw:mb-0 tw:mt-3 tw:border-gray-600 tw:overflow-hidden">
                     <button type="button" class="tw:mr-1 tw:rounded tw:bg-white tw:text-gray-700 tw:hover:bg-gray-50 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                            data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
+                            data-bs-toggle="popover" title="{{ $drs->suite->name() }}" data-bs-content="{{ $drs->suite->description() }}"
                     >
                         <i class="fa fa-info" aria-hidden="true"></i>
                     </button>
                     {{ $drs->suite->name() }}
 
                     @if( $drs->suite->link() )
-                        &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{ $drs->suite->link() }}"><i class="ml-2 fa fa-circle-arrow-right"></i></a>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<a href="{{ $drs->suite->link() }}"><i class="ms-2 fa fa-circle-arrow-right"></i></a>
                     @endif
                 </h1>
 
@@ -53,7 +53,7 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
                     <div class="subset-wrapper">
                         <h2 class="head-subset tw:font-semibold tw:text-base tw:border-b-1 tw:h-7 tw:leading-7 tw:text-gray-700 tw:mb-0 tw:mt-3 tw:border-gray-300 tw:overflow-hidden">
                             <button type="button" class="tw:mr-1 tw:rounded tw:bg-white tw:text-gray-700 tw:hover:bg-gray-50 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                                    data-toggle="popover" title="{{ $drs->suite->name() }}" data-content="{{ $drs->suite->description() }}"
+                                    data-bs-toggle="popover" title="{{ $drs->suite->name() }}" data-bs-content="{{ $drs->suite->description() }}"
                             >
                                 <i class="fa fa-info" aria-hidden="true"></i>
                             </button>
@@ -87,7 +87,7 @@ Diagnostics for <a href="{{ route( 'customer@overview', $customer ) }}">{{ $cust
 <script type="module">
 
     $(function () {
-        $('[data-toggle="popover"]').popover()
+        $('[data-bs-toggle="popover"]').popover()
     })
 
     /**

@@ -33,43 +33,30 @@
     <div class="row">
         {!! AlertContainer::html() !!}
         <div class="col-md-12">
-            <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand" href="{{ route( "statistics@p2p-totals", ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) }}">
+            <div id="filter-row" class="ixp-filters">
+                <a class="ixp-filters-title" href="{{ route( "statistics@p2p-totals", ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) }}">
                     Graph Options:
                 </a>
-
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
-                        <ul class="navbar-nav mt-2 mt-lg-0">
-                            <li class="nav-item">
-                                <div class="nav-link d-flex">
-                                    <label for="form-select-protocol" class="col-lg-6 col-sm-4">Protocol:</label>
-                                    <select id="form-select-protocol" name="protocol" class="form-control">
+                    <form>
+                            <div class="ixp-filter">
+                                    <label for="form-select-protocol">Protocol:</label>
+                                    <select id="form-select-protocol" name="protocol" class="form-select">
                                         @foreach( IXP\Services\Grapher\Graph::PROTOCOL_DESCS as $pvalue => $pname )
                                             @continue( !in_array($pvalue, $possibleProtocols) )
                                             <option value="{{ $pvalue }}" {!! $protocol !== $pvalue ?: 'selected="selected"' !!}>{{ $pname }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-                            <li class="nav-item">
-                                <div class="nav-link d-flex">
-                                    <label for="form-select-category" class="col-lg-6 col-sm-4" >Category:</label>
-                                    <select id="form-select-category" name="category" class="form-control" >
+                            </div>
+                            <div class="ixp-filter">
+                                    <label for="form-select-category" >Category:</label>
+                                    <select id="form-select-category" name="category" class="form-select" >
                                         @foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname )
                                             <option value="{{ $cvalue }}" {!! $category !== $cvalue ?: 'selected="selected"' !!}>{{ $cname }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-                        </ul>
+                            </div>
                     </form>
-                </div>
-            </nav>
+            </div>
 
             <div class="row">
                 @foreach( IXP\Services\Grapher\Graph::PERIODS as $pvalue => $pname )

@@ -5,7 +5,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/users/">
             Documentation
         </a>
@@ -29,7 +29,7 @@
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header tw:flex">
-                    <div class="mr-auto">
+                    <div class="me-auto">
                         Details for User (DB ID: {{ $u[ 'id' ] }})
                     </div>
 
@@ -141,65 +141,64 @@
                                     </td>
                                 </tr>
                             @endif
-                            @if( Auth::user()->isSuperUser() )
-                                <tr>
-                                    <td colspan="2">
-                                        <table class="table table-striped w-100">
-                                            <thead class="thead-dark">
-                                                <tr>
-                                                    <th>
-                                                        {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
-                                                    </th>
-                                                    <th>
-                                                        Privilege
-                                                    </th>
-                                                    <th>
-                                                        Created By
-                                                    </th>
-                                                    <th>
-                                                        Created
-                                                    </th>
-                                                    <th>
-                                                        Updated
-                                                    </th>
-                                                    <th>
-                                                        Actions
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                @foreach( $c2us as $c2u )
-                                                    <tr>
-                                                        <td>
-                                                            {{ $c2u->customer->name }}
-                                                        </td>
-                                                        <td>
-                                                            {{ \IXP\Models\User::$PRIVILEGES_TEXT[ $c2u->privs ] }}
-                                                        </td>
-                                                        <td>
-                                                            {{ $c2u->extra_attributes['created_by']['type'] ?? '' }}
-                                                        </td>
-                                                        <td>
-                                                            {{ $c2u->created_at }}
-                                                        </td>
-                                                        <td>
-                                                            {{ $c2u->updated_at }}
-                                                        </td>
-                                                        <td>
-                                                            @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\CustomerToUser::class, 'logSubject') )
-                                                                <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'CustomerToUser' , 'model_id' => $c2u->id ] ) }}">
-                                                                    View logs
-                                                                </a>
-                                                            @endif
-                                                        </td>
-                                                    </tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            @endif
                         </table>
+
+                        @if( Auth::user()->isSuperUser() )
+                            <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>
+                                            {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
+                                        </th>
+                                        <th>
+                                            Privilege
+                                        </th>
+                                        <th>
+                                            Created By
+                                        </th>
+                                        <th>
+                                            Created
+                                        </th>
+                                        <th>
+                                            Updated
+                                        </th>
+                                        <th>
+                                            Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach( $c2us as $c2u )
+                                        <tr>
+                                            <td>
+                                                {{ $c2u->customer->name }}
+                                            </td>
+                                            <td>
+                                                {{ \IXP\Models\User::$PRIVILEGES_TEXT[ $c2u->privs ] }}
+                                            </td>
+                                            <td>
+                                                {{ $c2u->extra_attributes['created_by']['type'] ?? '' }}
+                                            </td>
+                                            <td>
+                                                {{ $c2u->created_at }}
+                                            </td>
+                                            <td>
+                                                {{ $c2u->updated_at }}
+                                            </td>
+                                            <td>
+                                                @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\CustomerToUser::class, 'logSubject') )
+                                                    <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'CustomerToUser' , 'model_id' => $c2u->id ] ) }}">
+                                                        View logs
+                                                    </a>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

@@ -6,7 +6,7 @@
                     <ul class="nav nav-pills card-header-pills">
                         @foreach( $info as $protocol => $routers )
                             <li class="nav-item" >
-                                <a class="nav-link {{ !($protocol === array_key_first( $info ) ) ?: 'active' }}" data-toggle="pill" href="#routers-{{ $loop->parent->iteration }}-ipv{{ $protocol }}">
+                                <a class="nav-link {{ !($protocol === array_key_first( $info ) ) ?: 'active' }}" data-bs-toggle="pill" href="#routers-{{ $loop->parent->iteration }}-ipv{{ $protocol }}">
                                     IPv{{ $protocol }}
                                 </a>
                             </li>

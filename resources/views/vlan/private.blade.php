@@ -15,8 +15,8 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <div class=" mr-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <div class=" me-auto">
                                 Only showing
                                 VLANs for: <b>{{ $data[ 'params'][ 'infra' ]->name }}</b>.
                             </div>
@@ -29,7 +29,7 @@
             @endif
 
             <table id="table-list" class="table collapse table-striped w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             VLAN Name

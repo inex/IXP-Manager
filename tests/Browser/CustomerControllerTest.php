@@ -698,7 +698,8 @@ class CustomerControllerTest extends DuskTestCase
      */
     private function typeJurisdiction( Browser $browser, string $jurisdiction ): void
     {
-        $browser->click( '#select2-jurisdiction-container' )
+        $browser->scrollIntoView( '#select2-jurisdiction-container' )
+            ->click( '#select2-jurisdiction-container' )
             ->waitFor( '.select2-search__field' )
             ->type( '.select2-search__field', $jurisdiction )
             ->keys( '.select2-search__field', '{enter}' );

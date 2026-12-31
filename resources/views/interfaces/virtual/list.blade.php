@@ -6,10 +6,10 @@
 
 @section( 'page-header-postamble' )
     <div class=" btn-group btn-group-sm" role="group">
-        <button class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <button class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fa fa-plus"></i>
         </button>
-        <ul class="dropdown-menu dropdown-menu-right">
+        <ul class="dropdown-menu dropdown-menu-end">
             <a class="dropdown-item" href="{{ route( 'virtual-interface@wizard' ) }}" >
                 Add Interface Wizard...
             </a>
@@ -26,8 +26,8 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table-vi' class="collapse table table-stripped no-wrap table-responsive-ixp-with-header w-100">
-                <thead class="thead-dark">
+            <table id='table-vi' class="collapse table table-striped no-wrap table-responsive-ixp-with-header w-100">
+                <thead class="table-light">
                     <tr>
                         <th>
                             {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
@@ -78,7 +78,7 @@
                                 <td>
                                     {{ ViewHelper::scaleBits( ( $vi['rate_limit'] ?: $vi[ 'speed' ] ) * 1000 * 1000, 0 ) }}
                                     @if( $vi['rate_limit'] )
-                                        <span class="badge badge-info" data-toggle="tooltip" title="Rate Limited">RL</span>
+                                        <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
                                     @endif
                                 </td>
                                 <td>

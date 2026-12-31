@@ -1,0 +1,66 @@
+// Additions to Bootstrap's components.
+
+// The plain button, used for most actions
+.btn-white {
+    --bs-btn-color: var(--bs-gray-800);
+    --bs-btn-bg: var(--bs-white);
+    --bs-btn-border-color: var(--bs-gray-400);
+    --bs-btn-hover-color: var(--bs-gray-900);
+    --bs-btn-hover-bg: var(--bs-gray-200);
+    --bs-btn-hover-border-color: var(--bs-gray-400);
+    --bs-btn-active-color: var(--bs-gray-900);
+    --bs-btn-active-bg: var(--bs-gray-300);
+    --bs-btn-active-border-color: var(--bs-gray-500);
+    --bs-btn-disabled-color: var(--bs-gray-500);
+    --bs-btn-disabled-bg: var(--bs-white);
+    --bs-btn-disabled-border-color: var(--bs-gray-300);
+}
+
+.card { box-shadow: $box-shadow-sm; }
+
+.card-header-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+
+// Tabs that do not fit are scrolled, rather than put on several lines
+.nav-tabs .nav-link, .nav-pills .nav-link { white-space: nowrap; }
+
+// Buttons that are in a form of their own, so that they send a CSRF token, but look like the link beside them
+button.nav-link, button.dropdown-item { border: 0; background: none; text-align: left; }
+button.dropdown-item:hover { background-color: var(--bs-dropdown-link-hover-bg); }
+
+.a-disabled, .cursor-default { pointer-events: none; cursor: default; }
+.a-disabled { opacity: .6; }
+.cursor-pointer { cursor: pointer; }
+
+.scrollable-dropdown { max-height: min(60vh, 24rem); overflow-y: auto; }
+
+.wrap { overflow-wrap: anywhere; }
+
+// Notes and other text written in Markdown
+blockquote:not(.blockquote) {
+    margin: 0 0 1rem;
+    padding: .25rem 0 .25rem 1rem;
+    border-left: 4px solid var(--bs-gray-400);
+    color: var(--bs-secondary-color);
+
+    > :last-child { margin-bottom: 0; }
+}
+
+.modal-body pre, .bootbox-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.loader {
+    width: 2rem;
+    height: 2rem;
+    border: .3rem solid var(--bs-gray-200);
+    border-top-color: var(--bs-primary);
+    border-radius: 50%;
+    animation: ixp-spin 1.5s linear infinite;
+}
+
+@keyframes ixp-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .loader { animation-duration: 6s; } }
+
+// Groups of buttons that do not fit go on to another line
+.btn-toolbar .btn-group { flex-wrap: wrap; }
+
+.btn-group .btn { white-space: nowrap; }

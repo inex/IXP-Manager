@@ -7,10 +7,10 @@
         @endif
 
         @if( config('contact_group.types.ROLE') )
-            <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {!! e( $data[ 'params'][ "roles" ][ $data[ 'params'][ "role" ] ][ 'name' ] ?? "All Roles" ) // inactive role won't be in roles, so use nullable !!}
             </button>
-            <ul class="dropdown-menu dropdown-menu-right">
+            <ul class="dropdown-menu dropdown-menu-end">
                 <a class="dropdown-item {{ isset( $data[ 'params'][ "role" ]) ?: "active" }}" href="{{ route( $feParams->route_prefix . "@list" ) }}">
                     All Roles
                 </a>

@@ -26,10 +26,10 @@
                 <i class="fa fa-list"></i>
             </a>
             <div class="btn-group btn-group-sm" role="group">
-                <button type="button" class="d-flex btn btn-white dropdown-toggle extra-action center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button type="button" class="btn btn-white dropdown-toggle extra-action" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     Action
                 </button>
-                <ul class="dropdown-menu dropdown-menu-right">
+                <ul class="dropdown-menu dropdown-menu-end">
                     <li class="dropdown-submenu">
                         <a class="dropdown-item submenu" tabindex="-1" href="#">
                             Change unused ports <i class="fa fa-caret-down"></i>
@@ -90,7 +90,7 @@
                         <div class="text-center">
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             To add additional ports to an existing patch panel, add the number of ports <b>you want to add</b> in <em>Add Number of Ports</em> below.
                         </div>
                     </div>
@@ -147,7 +147,7 @@
 
                     {!! Former::number( 'numberOfPorts' )
                         ->label( ( $pp ? 'Add ' : '' ) . 'Number of Ports' )
-                        ->append( '<button class="btn-white btn rounded-right" id="icon-nb-port" type="button"><i class="nb-port fa fa-info-circle"></i></button>' )
+                        ->append( '<button class="btn-white btn rounded-end" id="icon-nb-port" type="button"><i class="nb-port fa fa-info-circle"></i></button>' )
                         ->min( 0 )
                         ->blockHelp(
                             $pp ? 'There are ' . $pp->patchPanelPorts()->count() . " ports in this panel already. Enter the number of ports <b> you want to add</b> above."
@@ -188,7 +188,7 @@
 
                     {!! Former::date( 'installation_date' )
                         ->label( 'Installation Date' )
-                        ->append( '<button class="btn-white btn rounded-right" id="date-today" type="button">Today</button>' )
+                        ->append( '<button class="btn-white btn rounded-end" id="date-today" type="button">Today</button>' )
                         ->value( date( 'Y-m-d' ) ) !!}
 
                     {!! Former::select( 'colo_pp_type' )
@@ -207,7 +207,7 @@
                                 collect(PatchPanelPort::$AVAILABLE_STATES)->map(fn(int $state) => "'" . PatchPanelPort::$STATES[ $state ] . "'")->implode(", ")
                             ) !!}
 
-                    <div class="form-group row">
+                    <div class="row mb-3">
                         <div class="col-sm-8">
                             <div class="card mt-4">
                                 <div class="card-header">

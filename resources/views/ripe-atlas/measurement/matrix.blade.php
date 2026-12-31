@@ -23,10 +23,10 @@
             <table id="table-am" class="collapse hover-highlight table-bordered atlas-matrix">
                 <thead>
                 <tr>
-                    <th class="border-right-0 pl-2">
+                    <th class="border-end-0 ps-2">
                         {{ ucfirst( config( 'ixp_fe.lang.customer.many' ) ) }}
                     </th>
-                    <th class="border-left-0">
+                    <th class="border-start-0">
 
                     </th>
                     @foreach( $custs as $c )
@@ -54,11 +54,11 @@
                 @foreach( $custs as $custSource )
                     <tr class="atlas-matrix-tr">
 
-                        <td id="" class="tw:p-0  tw:whitespace-no-wrap pl-2 pr-2 cell-x-{{ $custSource->autsys }} cell-hover border-right-0 cell-hover-{{ $custSource->autsys }}" data-cust-asn="{{ $custSource->autsys }}">
+                        <td id="" class="tw:p-0  tw:whitespace-no-wrap ps-2 pe-2 cell-x-{{ $custSource->autsys }} cell-hover border-end-0 cell-hover-{{ $custSource->autsys }}" data-cust-asn="{{ $custSource->autsys }}">
                             {{ $custSource[ "abbreviatedName" ] }}
                         </td>
 
-                        <td class="tw:p-0 tw:whitespace-no-wrap text-right cell-x-{{ $custSource->autsys }} border-left-0 border-left-0 cell-hover cell-hover-{{ $custSource->autsys }} pr-2" data-cust-asn="{{ $custSource->autsys }}">
+                        <td class="tw:p-0 tw:whitespace-no-wrap text-end cell-x-{{ $custSource->autsys }} border-start-0 border-start-0 cell-hover cell-hover-{{ $custSource->autsys }} pe-2" data-cust-asn="{{ $custSource->autsys }}">
                             {{ $custSource->autsys }}
                         </td>
 

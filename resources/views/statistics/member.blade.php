@@ -25,57 +25,44 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand">
+            <div id="filter-row" class="ixp-filters">
+                <a class="ixp-filters-title">
                     Graph Options:
                 </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
-                        <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="{{ route( "statistics@member", [ "cust" => $c->id ] ) }}" method="GET">
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-4">Type:</label>
-                                    <select id="category" name="category" onchange="" class="form-control">
+                        <form  action="{{ route( "statistics@member", [ "cust" => $c->id ] ) }}" method="GET">
+                            <div class="ixp-filter">
+                                    <label for="category">Type:</label>
+                                    <select id="category" name="category" onchange="" class="form-select">
                                         @foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $cvalue => $cname )
                                             <option value="{{ $cvalue }}" {{ ( $category === $cvalue ) ? ' selected ' : '' }} >{{ $cname }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <label for="period" class="col-sm-4 col-lg-6">Period:</label>
-                                    <select id="period" name="period" onchange="" class="form-control">
+                            </div>
+                            <div class="ixp-filter">
+                                    <label for="period">Period:</label>
+                                    <select id="period" name="period" onchange="" class="form-select">
                                         <option></option>
                                         @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname )
                                             <option value="{{ $pvalue }}" {{ ( $period === $pvalue ) ? ' selected ' : '' }}  >{{ $pname }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-
-                            <li class="nav-item float-right ml-3">
+                            </div>
+                            <div class="ixp-filter">
                                 <input type="submit" class="btn btn-white" value="Show Graphs">
                                 @if( config('grapher.backends.sflow.enabled') && GrapherHelper::canAccessAllCustomerP2pGraphs() )
-                                    <a class="btn btn-white ml-2" href="{{ route( 'statistics@p2p-table', [ 'custid' => $c->id ] ) }}">
+                                    <a class="btn btn-white ms-2" href="{{ route( 'statistics@p2p-table', [ 'custid' => $c->id ] ) }}">
                                         <i class="fa fa-random"></i>&nbsp;&nbsp;P2P Graphs
                                     </a>&nbsp;&nbsp;&nbsp;&nbsp;
                                 @endif
-                            </li>
+                            </div>
                         </form>
-                    </ul>
-                </div>
-            </nav>
+            </div>
 
             <div class="row">
                 <div class="col-sm-12 col-lg-6">
                     <div class="card">
                         <div class="card-header d-flex">
-                            <h3 class="mr-auto">
+                            <h3 class="me-auto">
                                 Aggregate Peering Traffic
                                 @if( ViewHelper::resellerMode() && $c->isReseller )
                                     <small><em>(Peering ports only)</em></small>
@@ -115,7 +102,7 @@
                             <div class="col-sm-12 col-lg-6">
                                 <div class="card mb-4">
                                     <div class="card-header d-flex">
-                                        <h5 class="mr-auto">
+                                        <h5 class="me-auto">
                                             LAG on {{ $pi->switchPort->switcher->cabinet->location->name }}
                                             / {{ $pi->switchPort->switcher->name }}
                                         </h5>
@@ -152,7 +139,7 @@
                                 <div class="card">
                                     <div class="card-header">
                                         <div class="d-flex">
-                                            <div class="mr-auto">
+                                            <div class="me-auto">
                                                 <h5>
                                                     @if( $isLAG )
                                                         {{ $pi->switchPort->switcher->name }} ::

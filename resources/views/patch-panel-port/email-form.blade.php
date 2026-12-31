@@ -36,7 +36,7 @@
                 ->inline() !!}
         @endif
 
-        <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="offset-lg-2 offset-sm-2">
             <div class="card mt-4">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">

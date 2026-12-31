@@ -13,10 +13,10 @@
             <a class="btn btn-white" href="<?= url('lg') ?>">
                 <span class="fa fa-list"></span>
             </a>
-            <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+            <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                 <?= $t->lg ? $t->ee( $t->lg->router()->name ) : 'Select a router...' ?>
             </button>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
                 <?php foreach( $t->routers as $type => $subRouters ): ?>
                     <div class="dropdown-divider"></div>
                     <h6 class="dropdown-header">
@@ -67,7 +67,7 @@
     <?php if( $t->lg ): ?>
         <div class="card mb-4">
             <div class="card-body bg-light d-flex">
-                <div class="mr-auto">
+                <div class="me-auto">
                     <?= $t->ee( $t->lg->router()->software() ) ?>
                     <?= $t->ee( $t->status->status->version ) ?>
                     &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -84,7 +84,7 @@
 
                     <?php if( isset( $t->content->api->from_cache ) && $t->content->api->from_cache ): ?>
                         &nbsp;&nbsp;|&nbsp;&nbsp;
-                        <span class="badge badge-info">
+                        <span class="badge text-bg-info">
                             Cached data. Maximum age: <?= $t->ee( $t->content->api->ttl_mins ) ?> mins.
                         </span>
                     <?php endif; ?>

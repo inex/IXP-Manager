@@ -416,7 +416,7 @@
 
                     let tpl = $(`<li class="col-md-12 tw:border-t-1 tw:border-gray-300 tw:relative tw:h-24 tw:p-2 tw:pl-4">
                                     <div class="row info-area">
-                                        <p class="info-text tw:font-bold col-md-8 mr-auto">
+                                        <p class="info-text tw:font-bold col-md-8 me-auto">
                                             ${data.files[0].name}
                                             <span class="tw:block tw:font-normal tw:text-gray-500">
                                                 ${ixpFormatFileSize( data.files[ 0 ].size )}

@@ -29,8 +29,8 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 As a read-only user, you can only view the rules below and cannot alter them. Please contact a member of your organisation with read/write access.
                             </b>
                         </div>
@@ -44,8 +44,8 @@
                         <div class="text-center">
                             <i class="fa {{ $rsFilters->count() ? 'fa-check' : 'fa-info-circle' }} fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 {{ $rsFilters->count() ? 'Your filters are in sync with our production configuration.' : 'You have no filters in production.' }}
                             </b>
                         </div>
@@ -57,21 +57,21 @@
                         <div class="text-center">
                             <i class="fa fa-exclamation fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 Your filters are not in sync with our production configuration.{{ $isCustUser ? '' : ' You can continue editing or:' }}
                             </b>
                             @if( !$isCustUser )
-                            <div class="pull-right d-flex">
+                            <div class="float-end d-flex">
                                 <form id="form-revert" action="{{ route( 'rs-filter@revert', [ 'cust' => $c->id ] ) }}" method="post">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                    <button type="submit" class="btn btn-warning mr-4" id="submit-revert"  title="Revert Changes">
+                                    <button type="submit" class="btn btn-warning me-4" id="submit-revert"  title="Revert Changes">
                                         Revert
                                     </button>
                                 </form>
                                 <form id="form-commit" action="{{ route( 'rs-filter@commit', [ 'cust' => $c->id ] ) }}" method="post">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                    <button type="submit" class="btn btn-warning mr-4" id="submit-commit"  title="Commit Changes to Production">
+                                    <button type="submit" class="btn btn-warning me-4" id="submit-commit"  title="Commit Changes to Production">
                                         Commit
                                     </button>
                                 </form>
@@ -88,7 +88,7 @@
 
             @if( $rsFilters->count() )
                 <table id='{{ $in_sync ? 'production-table-list' : 'staged-table-list' }}' class="table table-striped table-responsive-ixp-with-header" width="100%">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 Peer
@@ -222,8 +222,8 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 {{ $in_sync ? 'No route server filters have been defined.' : ( $isCustUser ? 'There are no staged filters.' : 'Commit now to remove all filters from production.' ) }}
                                 &nbsp;&nbsp;&nbsp;&nbsp;
                                 @if( !$isCustUser )
@@ -243,7 +243,7 @@
                 @if( $rsFiltersProd->count() )
                 {{-- / note - we name the ABOVE table production-table-list if the tables are in sync --}}
                     <table id='production-table-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
-                        <thead class="thead-dark">
+                        <thead class="table-light">
                         <tr>
                             <th>
                                 Peer
@@ -344,8 +344,8 @@
                             <div class="text-center">
                                 <i class="fa fa-check fa-2x"></i>
                             </div>
-                            <div class="col-sm-12 d-flex">
-                                <b class="mr-auto my-auto">
+                            <div class="flex-grow-1 ms-3 d-flex">
+                                <b class="me-auto my-auto">
                                     There are no filters in production.
                                 </b>
                             </div>

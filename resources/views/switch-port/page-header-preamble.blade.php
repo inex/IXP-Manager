@@ -5,7 +5,7 @@
                 $s = $data[ 'params'][ "switch" ];
             @endphp
             <div class="btn-group btn-group-sm">
-                <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     @if( request()->is( 'admin/switch-port/op-status/*' ) )
                         Live Port States (via SNMP poll)
                     @elseif( request()->is( 'admin/switch-port/snmp-poll/*' ) )
@@ -19,7 +19,7 @@
                     @endif
                 </button>
 
-                <div class="dropdown-menu dropdown-menu-right">
+                <div class="dropdown-menu dropdown-menu-end">
                     <h6 class="dropdown-header">SNMP Actions</h6>
                     <a class="dropdown-item {{ !request()->is( 'switch-port/op-status/*' ) ?: 'active' }} {{ $s->active ?: 'a-disabled' }}" href="{{ route( "switch-port@list-op-status", [ "switch" => $s->id ] ) }}">
                         Live Port States
@@ -42,10 +42,10 @@
         @endif
 
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {!! $data[ 'params'][ "switch" ] ? e( $data[ 'params'][ "switches" ][ $data[ 'params'][ "switch" ]->id ][ 'name' ] )  : "All Switches" !!}
             </button>
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ $data[ 'params'][ "switch" ] ?: "active" }}" href="{{ route( "switch-port@list" , [ "switch" => 0 ] ) }}">
                     All Switches
                 </a>

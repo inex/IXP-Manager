@@ -96,7 +96,6 @@
 
             btn_populate.attr( "disabled", "disabled" );
             $( '#error-message' ).remove();
-            $( '.form-group' ).removeClass( 'has-success' );
 
             $.ajax( url )
                 .done( function( response ) {

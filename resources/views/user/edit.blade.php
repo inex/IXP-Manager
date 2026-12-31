@@ -12,7 +12,7 @@
     Users  / {{ $isAdd ? 'Create' : 'Edit' }}@endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/users/">
             Documentation
         </a>
@@ -89,7 +89,7 @@
                             <div id="extra-message"></div>
 
                             <table class="table table-striped mt-4 collapse">
-                                <thead class="thead-dark">
+                                <thead class="table-light">
                                     <tr>
                                         <th>
                                             {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
@@ -103,7 +103,7 @@
                                         <th>
                                             Action
 
-                                            <a id="add-c2u-btn" class="btn btn-white btn-sm ml-2" href="{{ route( "customer-to-user@create" , [ "email" => $user->email ] ) }}">
+                                            <a id="add-c2u-btn" class="btn btn-white btn-sm ms-2" href="{{ route( "customer-to-user@create" , [ "email" => $user->email ] ) }}">
                                                 <i class="fa fa-plus"></i>
                                             </a>
                                         </th>
@@ -190,11 +190,11 @@
                         <div class="text-center">
                             <i class="fa fa-exclamation-triangle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12 d-flex">
-                            <b class="mr-auto my-auto">
+                        <div class="flex-grow-1 ms-3 d-flex">
+                            <b class="me-auto my-auto">
                                 If you are sure you want to delete the user:
                             </b>
-                            <a class="btn btn-danger mr-4 btn-delete btn-delete-user" id="btn-delete-{{ $user->id }}" data-object-id='{{ $user->id }}' data-nb-c2u="{{ $user->customers()->count() }}" href="{{ route( 'user@delete', [ 'u' => $user->id ] ) }}" title="Delete">
+                            <a class="btn btn-danger me-4 btn-delete btn-delete-user" id="btn-delete-{{ $user->id }}" data-object-id='{{ $user->id }}' data-nb-c2u="{{ $user->customers()->count() }}" href="{{ route( 'user@delete', [ 'u' => $user->id ] ) }}" title="Delete">
                                 Delete User
                             </a>
                         </div>
@@ -207,7 +207,7 @@
                     <div class="text-center">
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         <p>
                             In previous versions of <b>IXP Manager</b>, administrators had the facility to set a user's password. This
                             has been removed as we believe it to be bad practice - only a user should know their own password. User's

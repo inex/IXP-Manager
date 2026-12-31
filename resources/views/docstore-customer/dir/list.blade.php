@@ -20,26 +20,26 @@
 
 @section( 'page-header-postamble' )
     @if( $check && $isSuperUser )
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
 
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-c-dir@list', [ 'cust' => $cust ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Root Directory"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Root Directory"
             >
                 <i class="fa fa-home"></i>
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-c-dir@create', [ 'cust' => $cust, 'parent_dir_id' => $dir->id ?? null] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Create Directory"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Directory"
             >
                 <i class="fa fa-plus"></i> <i class="fa fa-folder"></i>
             </a>
 
             <a id="add-file" class="btn btn-white" href="{{ route('docstore-c-file@upload', [ 'cust' => $cust, 'docstore_customer_directory_id' => $dir ? $dir->id : null ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Upload File"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Upload File"
             >
                 <i class="fa fa-plus"></i> <i class="fa fa-file"></i>
             </a>
@@ -143,10 +143,10 @@
                         <td class="{{ $i ? '' : 'top' }} meta">
                             @if( $check && $isSuperUser )
                                 <div class="dropdown">
-                                    <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         &middot;&middot;&middot;
                                     </button>
-                                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item" href="{{ route( "docstore-c-dir@edit", [ 'cust' => $cust, 'dir' => $subdir[ 'id' ] ] ) }}">
                                           Edit
                                         </a>
@@ -172,7 +172,7 @@
                         <td class="{{ $i ? '' : 'tw:border-t-2' }} tw:px-4 tw:w-auto">
                             <a href="{{ route($file->isViewable() ? 'docstore-c-file@view' : 'docstore-c-file@download', [ 'cust' => $cust, 'file' => $file->id ] ) }}"
                                 @if( trim( $file->description ) )
-                                    data-toggle="tooltip" data-placement="top" data-html="true" title="{{ clean( @\parsedown( $file->description ) ) }}"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title="{{ clean( @\parsedown( $file->description ) ) }}"
                                 @endif>{{ $file->name }}
                             </a>
                         </td>
@@ -193,10 +193,10 @@
 
                         <td class="{{ $i ? '' : 'tw:border-t-2' }} meta">
                             <div class="dropdown">
-                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     &middot;&middot;&middot;
                                 </button>
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                     @if( $file->isViewable() )
                                         <a class="dropdown-item" href="{{ route( 'docstore-c-file@download', [ 'cust' => $cust, 'file' => $file->id] ) }}">Download</a>
                                     @endif

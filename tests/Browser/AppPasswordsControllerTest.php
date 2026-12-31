@@ -78,7 +78,7 @@ class AppPasswordsControllerTest extends DuskTestCase
                 ->assertSee( "NB: this is the only time you will be able to see this password." );
 
             // 2. Fetch the app password as displayed on the page, use that to assert contents of AppPassword
-            $element = $browser->element(".alert-dismissible code");
+            $element = $browser->element(".alert code");
             $this->assertNotNull($element, "could not locate a code section inside an alert - did we change how we show it to the user?");
 
             $locatedAppPassword = $element->getText();

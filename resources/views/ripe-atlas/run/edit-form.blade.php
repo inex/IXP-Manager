@@ -30,11 +30,16 @@
 
         <div id="scheduled_at_area" class="collapse">
             {!! Former::date( 'scheduled_date' )
-                ->label( ' ' )
+                ->label( 'Date' )
                 ->placeholder( '' )
                 ->type( "date" )
-                ->append( Former::date( 'scheduled_time' )->label( '' )->type( "time" )->class( 'ml-2' )->disabled( !$data[ 'params'][ 'preAddForm'] ) )
-                ->blockHelp( "On what date/time the ATLAS run action will start" )
+                ->blockHelp( "On what date the ATLAS run action will start" )
+                ->disabled( !$data[ 'params'][ 'preAddForm'] ) !!}
+
+            {!! Former::date( 'scheduled_time' )
+                ->label( 'Time' )
+                ->type( "time" )
+                ->blockHelp( "At what time the ATLAS run action will start" )
                 ->disabled( !$data[ 'params'][ 'preAddForm'] ) !!}
         </div>
 
@@ -55,7 +60,7 @@
                 ->value( $data[ 'params' ][ 'scheduled_time' ] ) !!}
 
             <table id="list-port" class="table">
-                <thead class="thead-dark border-0">
+                <thead class="table-light border-0">
                     <tr>
                         <th class="d-flex border-bottom-0" colspan="3">
                             <div class="tw:mr-2 tw:mt-1">
@@ -76,7 +81,7 @@
                         <tr>
                             @foreach( $data[ 'params'][ 'custs'] as $c )
                                 <td>
-                                    <input type="checkbox" {!! !old( 'selected_custs' ) && $count <= 10 ? "checked" : "" !!} {{ old( 'selected_custs' ) && in_array( $c[ 'id' ], old( 'selected_custs' ) ) ? "checked" : "" }} class="cust-checkbox mr-2" name="selected_custs[{{ $c[ "id" ] }}]" id="custs-{{ $c[ "id" ] }}" value="{{ $c[ "id" ] }}" />
+                                    <input type="checkbox" {!! !old( 'selected_custs' ) && $count <= 10 ? "checked" : "" !!} {{ old( 'selected_custs' ) && in_array( $c[ 'id' ], old( 'selected_custs' ) ) ? "checked" : "" }} class="cust-checkbox me-2" name="selected_custs[{{ $c[ "id" ] }}]" id="custs-{{ $c[ "id" ] }}" value="{{ $c[ "id" ] }}" />
 
                                     <span class="label-cust cursor-pointer">
                                             {{ $c[ "name"] }}

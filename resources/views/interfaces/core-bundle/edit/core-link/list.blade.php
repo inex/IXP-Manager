@@ -26,7 +26,7 @@
                             <span class="tw:font-mono">{{ $cb->switchSideX( true )->name }}</span>
                             <input type="hidden" value="{{ $cb->switchSideX( true )->id }}" id="switch-a">
                         @else
-                            <span class="badge badge-warning">Multiple</span>
+                            <span class="badge text-bg-warning">Multiple</span>
                         @endif
                     </td>
                     <td>
@@ -35,14 +35,14 @@
                             <span class="tw:font-mono">{{ $cb->switchSideX( false )->name }}</span>
                             <input type="hidden" value="{{ $cb->switchSideX( false )->id }}" id="switch-b">
                         @else
-                            <span class="badge badge-warning">Multiple</span>
+                            <span class="badge text-bg-warning">Multiple</span>
                         @endif
                     </td>
                 </tr>
             </table>
 
             <table id="table-core-link" class="table table-bordered table-striped table-responsive-ixp-no-header" width="100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Number

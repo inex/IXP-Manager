@@ -11,8 +11,8 @@
         </a>
     @endif
 
-    <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
-    <ul class="dropdown-menu dropdown-menu-right">
+    <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+    <ul class="dropdown-menu dropdown-menu-end">
         <a class="dropdown-item" href="{{ route( 'switch@list',          [ 'infra' => $row[ 'id' ] ] ) }}">
             View Switches
         </a>

@@ -45,24 +45,24 @@ System Validation
 
     <template id="validation-template">
         <!-- validation-info-button attr title -->
-        <!-- validation-info-button attr data-content -->
+        <!-- validation-info-button attr data-bs-content -->
         <!-- validation-title -->
         <!-- validation-link -->
 
         <div class="validation-wrapper col-12 tw:mb-4">
             <h1 class="head-set tw:font-semibold tw:text-base tw:border-b-1 tw:h-8 tw:leading-8 tw:text-gray-900 tw:mb-0 tw:mt-3 tw:border-gray-600 tw:overflow-hidden">
                 <button type="button" class="validation-info-button tw:mr-1 tw:rounded tw:bg-white tw:text-gray-700 tw:hover:bg-gray-50 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                        data-toggle="popover" title="" data-content="" tabIndex="0"
+                        data-bs-toggle="popover" title="" data-bs-content="" tabIndex="0"
                 >
                     <i class="fa fa-info" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="validation-failure-button tw:hidden tw:mr-1 tw:rounded tw:bg-red-500 tw:text-gray-300 tw:hover:bg-red-300 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                        data-toggle="popover" title="" data-content="" tabIndex="0"
+                        data-bs-toggle="popover" title="" data-bs-content="" tabIndex="0"
                 >
                     <i class="fa fa-exclamation" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="validation-timeout-button tw:hidden tw:mr-1 tw:rounded tw:bg-orange-500 tw:text-gray-300 tw:hover:bg-orange-300 tw:hover:border-gray-800 tw:border-2 tw:border-gray-600 tw:w-6 tw:h-6 tw:leading-5"
-                        data-toggle="popover" title="Validation timed out" data-content="The timeout was reached before results could be reported" tabIndex="0"
+                        data-bs-toggle="popover" title="Validation timed out" data-bs-content="The timeout was reached before results could be reported" tabIndex="0"
                 >
                     <!-- if updating font awesome this could become fa-clock-rotate-left -->
                     <i class="fa fa-history" aria-hidden="true"></i>
@@ -177,7 +177,7 @@ System Validation
             method: 'GET',
             dataType: 'json',
             success: function(taskData) {
-                validationContainer.find('[data-toggle="popover"]').popover('dispose');
+                validationContainer.find('[data-bs-toggle="popover"]').popover('dispose');
 
                 // Clear container for fresh data
                 validationContainer.empty();
@@ -227,7 +227,7 @@ System Validation
                 validationContainer.html('<div class="alert alert-danger col-12">Failed to load jobs. Please try again.</div>');
             },
             complete: function() {
-                validationContainer.find('[data-toggle="popover"]').popover({
+                validationContainer.find('[data-bs-toggle="popover"]').popover({
                     trigger: 'focus'
                 });
             }
@@ -239,7 +239,7 @@ System Validation
         validationClone
             .find('.validation-info-button')
             .attr("title", validationData.name)
-            .attr("data-content", validationData.description);
+            .attr("data-bs-content", validationData.description);
 
         validationClone.find('.validation-title').text(validationData.name);
 
@@ -247,7 +247,7 @@ System Validation
             validationClone.find(".validation-failure-button")
                 .removeClass("tw:hidden")
                 .attr("title", "An exception occurred while running the validation")
-                .attr("data-content", "Uncaught " + validationData['failure']['exception'] + ' at ' + validationData['failure']['file'] + ':' + validationData['failure']['line'] + ": " + validationData['failure']['message']);
+                .attr("data-bs-content", "Uncaught " + validationData['failure']['exception'] + ' at ' + validationData['failure']['file'] + ':' + validationData['failure']['line'] + ": " + validationData['failure']['message']);
         }
         if (validationData.is_timedout) {
             validationClone.find(".validation-timeout-button").removeClass("tw:hidden");

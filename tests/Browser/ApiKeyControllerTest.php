@@ -84,7 +84,7 @@ class ApiKeyControllerTest extends DuskTestCase
             // 2. Check the api key
             $this->assertInstanceOf( ApiKey::class, $apiKey );
 
-            $element = $browser->element(".alert-dismissible code");
+            $element = $browser->element(".alert code");
             $this->assertNotNull($element, "could not locate a code section inside an alert - did we change how we show it to the user?");
             $locatedApiKey = $element->getText();
 

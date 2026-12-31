@@ -43,22 +43,14 @@
         <div class="col-md-12">
             {!! AlertContainer::html() !!}
 
-            <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
+            <div id="filter-row" class="ixp-filters">
                 <div class="navbar-header">
-                    <a class="navbar-brand">P2P Graphs</a>
+                    <a class="ixp-filters-title">P2P Graphs</a>
                 </div>
-
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <form class="navbar-form navbar-left form-inline d-block d-lg-flex" action="{{ route( 'statistics@p2ps', [ 'customer' => $c->id ] ) }}" method="post">
-                        <ul class="navbar-nav">
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-<!--                                    <label for="select_network" class="col-sm-4 col-lg-3">Interface:</label>-->
-                                    <select id="select_network" aria-label="VLAN Interface" name="svli" class="form-control">
+                    <form action="{{ route( 'statistics@p2ps', [ 'customer' => $c->id ] ) }}" method="post">
+                            <div class="ixp-filter">
+<!--                                    <label for="select_network">Interface:</label>-->
+                                    <select id="select_network" aria-label="VLAN Interface" name="svli" class="form-select">
                                         @foreach( $srcVlis as $vli )
                                                                                         <option value="{{ $vli->id }}" {{ ( $srcVli->id === $vli->id ) ? ' selected ' : '' }}  >
                                                 {{ $vli->vlan->name }}
@@ -66,40 +58,32 @@
                                             </option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-
+                            </div>
                             @if( $showGraphs )
-                                <li class="nav-item">
-                                    <div class="nav-link d-flex ">
-<!--                                        <label for="select_category" class="col-sm-4 col-lg-6">Category:</label>-->
-                                        <select id="select_category" aria-label="Category" name="category" class="form-control">
+                                <div class="ixp-filter">
+<!--                                        <label for="select_category">Category:</label>-->
+                                        <select id="select_category" aria-label="Category" name="category" class="form-select">
                                             @foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname )
                                                 <option value="{{ $cvalue }}" {{ ( $category === $cvalue ) ? ' selected ' : '' }}  >
                                                     {{ $cname }}
                                                 </option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                </li>
-
-                                <li class="nav-item">
-                                    <div class="nav-link d-flex ">
-<!--                                        <label for="select_period" class="col-sm-4 col-lg-6">Period:</label>-->
-                                        <select id="select_period" aria-label="Period" name="period" class="form-control">
+                                </div>
+                                <div class="ixp-filter">
+<!--                                        <label for="select_period">Period:</label>-->
+                                        <select id="select_period" aria-label="Period" name="period" class="form-select">
                                             @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname )
                                                 <option value="{{ $pvalue }}" {{ ( $period === $pvalue ) ? ' selected ' : '' }}  >
                                                     {{ $pname }}
                                                 </option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                </li>
+                                </div>
                             @endif
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-<!--                                    <label for="select_protocol" class="col-sm-4 col-lg-6">Protocol:</label>-->
-                                    <select id="select_protocol" aria-label="Protocol" name="protocol" class="form-control">
+                            <div class="ixp-filter">
+<!--                                    <label for="select_protocol">Protocol:</label>-->
+                                    <select id="select_protocol" aria-label="Protocol" name="protocol" class="form-select">
                                         @foreach( IXP\Services\Grapher\Graph::PROTOCOL_REAL_DESCS as $pvalue => $pname )
                                             @if( $srcVli->vlan->private || $srcVli->ipvxEnabled( $pvalue ) )
                                                 <option value="{{ $pvalue }}" {{ ( $protocol === $pvalue ) ? ' selected ' : '' }}  >
@@ -108,35 +92,28 @@
                                             @endif
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <select id="select_show_graphs" aria-label="Graphs toggle" name="show_graphs" class="form-control">
+                            </div>
+                            <div class="ixp-filter">
+                                    <select id="select_show_graphs" aria-label="Graphs toggle" name="show_graphs" class="form-select">
                                         <option value="show" {{ $showGraphs ? ' selected ' : '' }}  >Show Graphs</option>
                                         <option value="hide" {{ !$showGraphs ? ' selected ' : '' }}  >Hide Graphs</option>
                                     </select>
-                                </div>
-                            </li>
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <select id="select_order_by" aria-label="Order By" name="order_by" class="form-control">
+                            </div>
+                            <div class="ixp-filter">
+                                    <select id="select_order_by" aria-label="Order By" name="order_by" class="form-select">
                                         <option value="traffic" {{ ( $orderBy === 'traffic' ) ? ' selected ' : '' }}  >Order by Traffic</option>
                                         <option value="name"    {{ ( $orderBy !== 'traffic' ) ? ' selected ' : '' }}  >Order by Name</option>
                                     </select>
-                                </div>
-                            </li>
+                            </div>
                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                            <div class="float-right">
-                                <input class="btn btn-white  mr-2" type="submit" name="submit" value="Submit" />
+                            <div class="float-end">
+                                <input class="btn btn-white  me-2" type="submit" name="submit" value="Submit" />
                             </div>
-                            <div class="float-right">
-                                <a class="btn btn-white mr-2" href="{{ route( 'statistics@p2p-table', [ 'custid' => $c->id ] ) }}">Table</a>
+                            <div class="float-end">
+                                <a class="btn btn-white me-2" href="{{ route( 'statistics@p2p-table', [ 'custid' => $c->id ] ) }}">Table</a>
                             </div>
-                        </ul>
                     </form>
-                </div>
-            </nav>
+            </div>
         </div>
     </div>
 
@@ -156,9 +133,10 @@
         <div class="row">
 
             @if( $orderBy === 'traffic' )
-                <div class="alert alert-info mt-4 ml-4" role="alert">
+                <div class="col-12">
+                <div class="alert alert-info mt-4" role="alert">
                     <div class="d-flex align-items-center">
-                        <div class="mr-4 text-center">
+                        <div class="me-4 text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
                         <div>
@@ -168,7 +146,7 @@
                         </div>
                     </div>
                 </div>
-
+                </div>
             @endif
 
             <div class="col-md-6">
