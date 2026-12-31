@@ -36,6 +36,7 @@ use IXP\Models\VirtualInterface;
 use IXP\Models\VlanInterface;
 use IXP\Utils\Bgpq3;
 use Mockery;
+use RuntimeException;
 use Tests\TestCase;
 
 class UpdateIrrdbTest extends TestCase
@@ -142,5 +143,29 @@ class UpdateIrrdbTest extends TestCase
         $this->assertArrayHasKey('procTime', $jobResult);
         $this->assertArrayHasKey('msg', $jobResult);
         $this->assertArrayHasKey('found_at', $jobResult);
+    }
+
+    /**
+     * The page says that it is being updated for up to an hour, unless it is told otherwise.
+     */
+    public function testNoLongerUpdatingIfItFails(): void
+    {
+        $this->vli->ipv4enabled = true;
+        $this->vli->save();
+        $this->app->bind( IrrQuerier::class, function() {
+            $bgp = Mockery::mock( IrrQuerier::class );
+            $bgp->allows( [ 'setWhois' => $bgp, 'setSources' => $bgp ] );
+            $bgp->allows( 'getPrefixList' )->andThrow( new RuntimeException( 'bgpq3 failed' ) );
+            return $bgp;
+        } );
+
+        try {
+            UpdateIrrdb::dispatch( $this->customer, 'prefix', 4 );
+            $this->fail( 'It should have failed' );
+        } catch( RuntimeException $e ) {
+            $this->assertSame( 'bgpq3 failed', $e->getMessage() );
+        }
+        $this->assertFalse( \Cache::get( 'updating-irrdb-prefix-4-' . $this->customer->id, false ) );
+        $this->assertFalse( \Cache::get( 'updated-irrdb-prefix-4-' . $this->customer->id, false ) );
     }
 }

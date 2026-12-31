@@ -93,15 +93,7 @@ class IrrdbController extends Controller
      */
     public function list( IrrdbRequest $r, Customer $cust, string $type, int $protocol ) : View
     {
-        /** @var User $us */
-        $us = Auth::getUser();
-
         $irrdbList = IrrdbAggregator::forCustomerAndProtocol( $cust->id, $protocol, $type );
-
-        // are we busting the cache?
-        if( $r->reset_cache === "1"  && $us->isSuperUser() ) {
-            Cache::forget('updated-irrdb-' . $type . '-' . $cust->id );
-        }
 
         return view( 'irrdb/list' )->with([
             'irrdbList'         => $irrdbList,
