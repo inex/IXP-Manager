@@ -139,12 +139,12 @@ class CustomerNotesControllerTest extends DuskTestCase
 
             // delete the first one
             $browser->click( "#co-notes-table-row-{$note->id} .btn-delete-note" );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Close' )
-                ->waitUntilMissing( '.bootbox' );
+                ->waitUntilMissing( self::DIALOG );
             $this->assertTrue( $note->exists() );
             $browser->click( "#co-notes-table-row-{$note->id} .btn-delete-note" );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitUntilMissing( "#co-notes-table-row-{$note->id}" )
                 ->waitFor( "#co-notes-table-row-{$second->id}" );
@@ -334,10 +334,10 @@ class CustomerNotesControllerTest extends DuskTestCase
     private function submitRefused( Browser $browser, string $message ): void
     {
         $browser->click( '#co-notes-fadd' );
-        $this->waitForModal( $browser, '.bootbox' );
-        $browser->assertSeeIn( '.bootbox', $message )
-            ->click( '.bootbox .btn-primary' )
-            ->waitUntilMissing( '.bootbox' );
+        $this->waitForDialog( $browser );
+        $browser->assertSeeIn( self::DIALOG, $message )
+            ->click( self::DIALOG . ' .btn-primary' )
+            ->waitUntilMissing( self::DIALOG );
     }
 
     /**

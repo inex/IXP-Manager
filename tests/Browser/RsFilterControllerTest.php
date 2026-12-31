@@ -155,7 +155,7 @@ class RsFilterControllerTest extends DuskTestCase
         // Click Revert on the warning box, and confirm. No more staged changes, nothing in production.
         // CustomerPolicy::revertRsFilters
         $browser->click( "#form-revert #submit-revert" )
-            ->waitFor('.bootbox.modal')
+            ->waitFor(self::DIALOG)
             ->waitForText( 'Are you sure you want to revert your changes?' )
             ->click( "#submit-revert-confirm" )
             ->waitForLocation( "/rs-filtering/" . $customer->id )
@@ -181,7 +181,7 @@ class RsFilterControllerTest extends DuskTestCase
         // Click Commit on the warning box, and confirm. No more staged changes, 1 rule in production.
         // CustomerPolicy::commitRsFilter
         $browser->press( '#form-commit #submit-commit' )
-            ->waitFor( '.bootbox.modal' )
+            ->waitFor( self::DIALOG )
             ->waitForText( 'Are you sure you want to commit your changes to production?' )
             ->click( '#submit-commit-confirm' )
             ->waitForLocation( '/rs-filtering/' . $customer->id )
@@ -200,7 +200,7 @@ class RsFilterControllerTest extends DuskTestCase
         $rsFilter = RouteServerFilter::whereCustomerId( $customer->id )->orderBy( 'id', 'desc' )->first();
         // First test we can dismiss the dialog
         $browser->press( '#delete-rsf-' . $rsFilter->id )
-            ->waitFor( '.bootbox.modal' )
+            ->waitFor( self::DIALOG )
             ->waitForText( 'Do you want to delete this route server filter?' )
             ->press( "#delete-rsf-confirm" )
             ->waitForLocation( "/rs-filtering/" . $customer->id )

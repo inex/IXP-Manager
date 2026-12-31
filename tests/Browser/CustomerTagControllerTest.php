@@ -81,8 +81,8 @@ class CustomerTagControllerTest extends DuskTestCase
             $browser->visit( '/admin/customer-tag/list' )
                 ->waitFor( '#table-list_wrapper' )
                 ->click( "#d2f-list-delete-{$tag->id}" );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->assertSeeIn( '.bootbox', 'This tag will be removed from all customers tagged with it.' )
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'This tag will be removed from all customers tagged with it.' )
                 ->press( 'Delete' )
                 ->waitForText( 'Customer Tag deleted.' );
             $this->assertTags( [ 1 ], 5 );

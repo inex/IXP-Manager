@@ -95,7 +95,7 @@ class SflowReceiverControllerTest extends DuskTestCase
     private function deleteReceiver( Browser $browser, SflowReceiver $receiver ): void
     {
         $browser->click( "a[href$='/sflow-receiver/delete/{$receiver->id}']" );
-        $this->waitForModal( $browser, '.bootbox' );
+        $this->waitForDialog( $browser );
         $browser->press( 'Delete' )
             ->waitForText( 'Sflow receiver deleted.' );
     }

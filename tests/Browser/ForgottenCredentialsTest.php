@@ -85,10 +85,10 @@ class ForgottenCredentialsTest extends DuskTestCase
                 ->assertInputValue( 'username', 'imcustuser' )
                 ->assertInputValue( 'token', $token )
                 ->clickLink( 'Show password policy' );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->assertSeeIn( '.bootbox', 'Minimum length is 8 characters' )
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'Minimum length is 8 characters' )
                 ->press( 'Close' )
-                ->waitUntilMissing( '.bootbox' );
+                ->waitUntilMissing( self::DIALOG );
 
             // what is refused changes nothing, and what was typed is kept
             $passwords = [ 'password' => self::PASSWORD, 'password_confirmation' => self::PASSWORD ];

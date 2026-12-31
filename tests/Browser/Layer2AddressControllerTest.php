@@ -107,9 +107,9 @@ class Layer2AddressControllerTest extends DuskTestCase
                 ->waitFor( '#layer-2-interface-list' );
 
             $this->openPrompt( $browser );
-            $browser->type( '.bootbox-input-text', '00005e005301' )
-                ->click( '.bootbox-cancel' )
-                ->waitUntilMissing( '.bootbox-prompt' );
+            $browser->type( self::DIALOG_INPUT, '00005e005301' )
+                ->click( self::DIALOG_CANCEL )
+                ->waitUntilMissing( self::DIALOG );
             $this->assertMacs( [] );
 
             $this->addMac( $browser, '', 'Invalid or missing MAC addresses' );
@@ -121,9 +121,9 @@ class Layer2AddressControllerTest extends DuskTestCase
             $this->assertMacs( [ '00005e005301', '00005e005302', '00005e005303' ] );
 
             $browser->click( $this->deleteButton( '00005e005302' ) );
-            $this->waitForModal( $browser, '.bootbox-confirm' );
-            $browser->click( '.bootbox-cancel' )
-                ->waitUntilMissing( '.bootbox-confirm' );
+            $this->waitForDialog( $browser );
+            $browser->click( self::DIALOG_CANCEL )
+                ->waitUntilMissing( self::DIALOG );
             $this->assertMacs( [ '00005e005301', '00005e005302', '00005e005303' ] );
 
             $this->deleteMac( $browser, '00005e005302' );
@@ -192,14 +192,14 @@ class Layer2AddressControllerTest extends DuskTestCase
     private function openPrompt( Browser $browser ): void
     {
         $browser->click( '#add-l2a' );
-        $this->waitForModal( $browser, '.bootbox-prompt' );
+        $this->waitForDialog( $browser );
     }
 
     private function addMac( Browser $browser, string $mac, string $message ): void
     {
         $this->openPrompt( $browser );
-        $browser->type( '.bootbox-input-text', $mac )
-            ->waitForReload( fn( Browser $browser ) => $browser->click( '.bootbox-accept' ) )
+        $browser->type( self::DIALOG_INPUT, $mac )
+            ->waitForReload( fn( Browser $browser ) => $browser->click( self::DIALOG_ACCEPT ) )
             ->waitForText( $message )
             ->waitFor( '#layer-2-interface-list' );
     }
@@ -207,8 +207,8 @@ class Layer2AddressControllerTest extends DuskTestCase
     private function deleteMac( Browser $browser, string $mac ): void
     {
         $browser->click( $this->deleteButton( $mac ) );
-        $this->waitForModal( $browser, '.bootbox-confirm' );
-        $browser->waitForReload( fn( Browser $browser ) => $browser->click( '.bootbox-accept' ) )
+        $this->waitForDialog( $browser );
+        $browser->waitForReload( fn( Browser $browser ) => $browser->click( self::DIALOG_ACCEPT ) )
             ->waitForText( 'MAC address deleted.' )
             ->waitFor( '#layer-2-interface-list' );
     }

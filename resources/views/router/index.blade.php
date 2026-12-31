@@ -81,7 +81,7 @@
 
                                 @if( $router->isUpdating() )
 
-                                    <span class="badge {{ $router->isUpdateTakingLongerThanSeconds( 300 ) ? 'badge-danger' : 'badge-info' }}">
+                                    <span class="badge {{ $router->isUpdateTakingLongerThanSeconds( 300 ) ? 'badge-danger' : 'badge-info' }}" dusk="{{ $router->isUpdateTakingLongerThanSeconds( 300 ) ? 'update-overdue' : 'updating' }}">
                                         <i class="fa fa-spin fa-cog"></i>
                                     </span>
                                     {{ $router->last_update_started->diffForHumans() }}
