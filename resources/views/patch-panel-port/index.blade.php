@@ -155,7 +155,7 @@
                                     @endif
 
                                     @if( isset( \IXP\Models\PatchPanelPort::$CHARGEABLES[ $ppp->chargeable ] ) && $ppp->chargeable !== \IXP\Models\PatchPanelPort::CHARGEABLE_NO )
-                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="{{ \IXP\Models\PatchPanelPort::$CHARGEABLES[ $ppp->chargeable ] ?? 'Unknown' }}">{{ env( 'CURRENCY_HTML_ENTITY', '&euro;' ) }}</span>
+                                        <span class="badge text-bg-secondary" data-bs-toggle="tooltip" title="{{ \IXP\Models\PatchPanelPort::$CHARGEABLES[ $ppp->chargeable ] ?? 'Unknown' }}">{!! env( 'CURRENCY_HTML_ENTITY', '&euro;' ) !!}</span>
                                     @endif
 
                                     @if( $ppp->files > 0 )

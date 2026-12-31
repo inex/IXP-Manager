@@ -125,5 +125,6 @@ class EscapedPagesTest extends PagesTestCase
         // the tooltips of files are HTML themselves, so what is in them is escaped once more for the attribute
         $content = preg_replace( '/data-bs-html="true" title="[^"]*"/', '', $content );
         $this->assertStringNotContainsString( '&amp;lt;x-raw', $content, 'Data is escaped twice' );
+        $this->assertDoesNotMatchRegularExpression( '/&amp;(#\d+|[a-z]+);/i', $content, 'An HTML entity is escaped, and so is shown as text' );
     }
 }
