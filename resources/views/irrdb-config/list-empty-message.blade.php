@@ -4,7 +4,7 @@
             <i class="fa fa-question-circle fa-2x"></i>
         </div>
         <div class="col-sm-12">
-            <b>No IRRDB entries exist in the database.</b> <a href="<?= route( $t->feParams->route_prefix . '@create') ?>">Create one...</a>
+            <b>No IRRDB entries exist in the database.</b> <a href="{{ route( $feParams->route_prefix . '@create') }}">Create one...</a>
         </div>
     </div>
 </div>

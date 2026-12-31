@@ -1,9 +1,9 @@
-<?= app(\Illuminate\Foundation\Vite::class)(['resources/js/moment.js']) ?>
+{!! app(\Illuminate\Foundation\Vite::class)(['resources/js/moment.js']) !!}
 <script type="module">
-    const lgEnabled = <?= $t->lgEnabled ? 'true' : 'false' ?>;
+    const lgEnabled = {!! $lgEnabled ? 'true' : 'false' !!};
 
     let table = $('#router-list').on( 'init.dt', function () {
-        let handles   = <?= \Illuminate\Support\Js::encode( $t->routersWithApi ) ?>;
+        let handles   = {!! \Illuminate\Support\Js::encode( $routersWithApi ) !!};
         let versions  = { 'bird': {} };
 
         $('#fetched-total').text( handles.length );
@@ -15,7 +15,7 @@
             }
 
             $.ajax({
-                "url": "<?= url('api/v4/lg') ?>/" + handle + "/status",
+                "url": "{!! url('api/v4/lg') !!}/" + handle + "/status",
                 "type": "GET",
                 "timeout": 60000
             })
@@ -40,7 +40,7 @@
                      }
 
                     $.ajax({
-                        "url": "<?= url('api/v4/lg') ?>/" + handle + "/bgp-summary",
+                        "url": "{!! url('api/v4/lg') !!}/" + handle + "/bgp-summary",
                         "type": "GET",
                         "timeout": 60000
                     })

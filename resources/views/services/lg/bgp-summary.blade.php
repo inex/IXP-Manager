@@ -1,13 +1,11 @@
-<?php
-use Illuminate\Support\Js;
+@extends( 'services/lg/layout' )
 
-$this->layout('services/lg/layout')
-
-?>
-    <?php $this->section('title') ?>
+@use( 'Illuminate\Support\Js' )
+    @section( 'title' )
         <small>BGP Protocol Summary</small>
-    <?php $this->append() ?>
-<?php $this->section('content') ?>
+    @endsection
+@section( 'content' )
+    @parent
     <table class="table table-striped table-sm text-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary">
         <thead class="thead-dark">
             <tr>
@@ -38,70 +36,70 @@ $this->layout('services/lg/layout')
             </tr>
         </thead>
         <tbody>
-            <?php foreach( $t->content->protocols as $name => $p ): ?>
+            @foreach( $content->protocols as $name => $p )
 
-                <tr <?= $p->state === 'up' ? '' : 'class="warning"' ?>>
+                <tr {!! $p->state === 'up' ? '' : 'class="warning"' !!}>
                     <td class="pr-4">
-                        <?= $t->ee( $p->neighbor_address ) ?>
+                        {{ $p->neighbor_address }}
                     </td>
                     <td class="pr-4">
-                        <?= ( $p->description_short ?? false ) ? $t->ee( $p->description_short ) : $t->ee( $p->description ?? "" ) ?>
+                        {!! ( $p->description_short ?? false ) ? e( $p->description_short ) : e( $p->description ?? "" ) !!}
                     </td>
-                    <td class="text-right pr-4" data-order="<?= $p->neighbor_as ?>">
-                        <?= $t->asNumber( $p->neighbor_as, false ) ?>
+                    <td class="text-right pr-4" data-order="{{ $p->neighbor_as }}">
+                        {!! ViewHelper::asNumber( $p->neighbor_as, false ) !!}
                     </td>
                     <td>
-                        <a href="<?= route('lg::route-table', [ 'handle' => $t->lg->router()->handle, 'table' => $p->table ]) ?>">
-                            <?= $t->ee( $p->table ) ?>
+                        <a href="{{ route('lg::route-table', [ 'handle' => $lg->router()->handle, 'table' => $p->table ]) }}">
+                            {{ $p->table }}
                         </a>
                     </td>
-                    <?php if( isset($p->import_limit) and isset( $p->route_limit_at ) and $p->import_limit ): ?>
-                        <td class="text-right pr-4" data-order="<?= $p->import_limit ?>">
+                    @if( isset($p->import_limit) and isset( $p->route_limit_at ) and $p->import_limit )
+                        <td class="text-right pr-4" data-order="{{ $p->import_limit }}">
                             <span
-                                <?php if( ( (float)$p->route_limit_at / $p->import_limit ) >= .9 ): ?>
+                                @if( ( (float)$p->route_limit_at / $p->import_limit ) >= .9 )
                                     class="badge badge-danger"
-                                <?php elseif( ( (float)$p->route_limit_at / $p->import_limit ) >= .8 ): ?>
+                                @elseif( ( (float)$p->route_limit_at / $p->import_limit ) >= .8 )
                                     class="badge badge-warning"
-                                <?php endif; ?>
+                                @endif
                             >
-                                <?= $p->route_limit_at ?>/<?= $p->import_limit ?>
+                                {{ $p->route_limit_at }}/{{ $p->import_limit }}
                             </span>
-                    <?php else: ?>
+                    @else
                         <td class="text-right pr-4">
-                    <?php endif; ?>
+                    @endif
                     </td>
-                    <td class="text-right pr-4" data-order="<?= $p->state !== 'up' ? "-1" : $p->routes->imported ?>">
-                        <?php if( $p->state !== 'up' ): ?>
-                            <span class="badge badge-warning"><?= $t->ee( $p->bgp_state ) ?></span>
-                        <?php else: ?>
-                            <?php if( is_int( $p->routes->imported ) && is_int( $t->content->api->max_routes ) && $p->routes->imported < $t->content->api->max_routes ): ?>
-                                <a href="<?= route('lg::route-protocol', [ 'protocol' => $name, 'handle' => $t->lg->router()->handle ] ) ?>">
-                            <?php endif; ?>
-                            <?= $p->routes->imported ?>
-                            <?php if( is_int( $p->routes->imported ) && is_int( $t->content->api->max_routes ) && $p->routes->imported < $t->content->api->max_routes ): ?>
+                    <td class="text-right pr-4" data-order="{{ $p->state !== 'up' ? "-1" : $p->routes->imported }}">
+                        @if( $p->state !== 'up' )
+                            <span class="badge badge-warning">{{ $p->bgp_state }}</span>
+                        @else
+                            @if( is_int( $p->routes->imported ) && is_int( $content->api->max_routes ) && $p->routes->imported < $content->api->max_routes )
+                                <a href="{{ route('lg::route-protocol', [ 'protocol' => $name, 'handle' => $lg->router()->handle ] ) }}">
+                            @endif
+                            {{ $p->routes->imported }}
+                            @if( is_int( $p->routes->imported ) && is_int( $content->api->max_routes ) && $p->routes->imported < $content->api->max_routes )
                                 </a>
-                            <?php endif; ?>
-                        <?php endif; ?>
+                            @endif
+                        @endif
                     </td>
-                    <td class="text-right pr-4" data-order="<?= $p->state === 'up' ? $p->routes->exported : -1 ?>">
-                        <?php if( $p->state === 'up' ): ?>
-                            <?php if( is_int( $p->routes->exported ) && is_int( $t->content->api->max_routes ) && $p->routes->exported < $t->content->api->max_routes ): ?>
-                                <a href="<?= route('lg::route-export', [ 'protocol' => $name, 'handle' => $t->lg->router()->handle ] ) ?>">
-                            <?php endif; ?>
-                            <?= $p->routes->exported ?>
-                            <?php if( is_int( $p->routes->exported ) && is_int( $t->content->api->max_routes ) && $p->routes->exported < $t->content->api->max_routes ): ?>
+                    <td class="text-right pr-4" data-order="{{ $p->state === 'up' ? $p->routes->exported : -1 }}">
+                        @if( $p->state === 'up' )
+                            @if( is_int( $p->routes->exported ) && is_int( $content->api->max_routes ) && $p->routes->exported < $content->api->max_routes )
+                                <a href="{{ route('lg::route-export', [ 'protocol' => $name, 'handle' => $lg->router()->handle ] ) }}">
+                            @endif
+                            {{ $p->routes->exported }}
+                            @if( is_int( $p->routes->exported ) && is_int( $content->api->max_routes ) && $p->routes->exported < $content->api->max_routes )
                                 </a>
-                            <?php endif; ?>
-                        <?php endif; ?>
+                            @endif
+                        @endif
                     </td>
                     <td class="text-reset">
-                        <a class="btn btn-white btn-sm" style="font-size: 14px;" id="protocol_details-<?= $t->ee( $name , "attr" )?>"
-                            data-protocol="<?= $t->ee( $name, "attr" ) ?>" title="<?= $t->ee( $p->description, "attr" ) ?? "" ?>">
+                        <a class="btn btn-white btn-sm" style="font-size: 14px;" id="protocol_details-{!! ViewHelper::attr( $name ) !!}"
+                            data-protocol="{!! ViewHelper::attr( $name ) !!}" title="{!! ViewHelper::attr( $p->description ) ?? "" !!}">
                             Details
                         </a>
                     </td>
                 </tr>
-            <?php endforeach; ?>
+            @endforeach
         </tbody>
     </table>
 
@@ -150,9 +148,10 @@ $this->layout('services/lg/layout')
   </div>
 </div>
 
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('scripts') ?>
+@section( 'scripts' )
+    @parent
 
 <script type="module">
 
@@ -161,7 +160,7 @@ $this->layout('services/lg/layout')
         $(e.target).removeData('bs.modal');
     });
 
-    let protocols = <?= Js::from( $t->content->protocols ) ?>;
+    let protocols = {!! Js::from( $content->protocols ) !!};
     function spacifyNumber( n, s ) {
         return "" + ' '.repeat( s - n.length ) + "" + String(n);
     }
@@ -197,7 +196,7 @@ $this->layout('services/lg/layout')
         //     return;
         // }
         // $("#submit").prop('disabled', true);
-        //$.get('<?php //= url('/lg') . '/' . $t->ee( $t->lg->router()->handle, "js" ) ?>///route/' + encodeURIComponent($("#net").val().trim()) + '/' +
+        //$.get('{{-- = url('/lg') . '/' . $t->ee( $t->lg->router()->handle, "js" ) --}}///route/' + encodeURIComponent($("#net").val().trim()) + '/' +
         //         source + '/' + encodeURIComponent( $("#source").val() ), function(html) {
         //     $('#route-modal .modal-content').html(html);
         //     $('#route-modal').modal('show', {backdrop: 'static'});
@@ -267,4 +266,4 @@ $this->layout('services/lg/layout')
     });
 </script>
 
-<?php $this->append() ?>
+@endsection

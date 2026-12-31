@@ -6,7 +6,7 @@
     const dd_protocol               = $( "#protocol" );
 
     // the chosen prefixes, to show them again whenever their inputs are recreated
-    const prefixes = <?= \Illuminate\Support\Js::encode( $t->prefixes ) ?>;
+    const prefixes = {!! \Illuminate\Support\Js::encode( $prefixes ) !!};
     let chosenPeer = dd_peer.val();
 
     // the last request for each list, to ignore the answers to earlier ones
@@ -44,7 +44,7 @@
     function setCustomer() {
         const request = ++requests.peers;
 
-        let url = "<?= route( 'customer@byVlanAndProtocol' )?>";
+        let url = "{!! route( 'customer@byVlanAndProtocol' ) !!}";
         dd_peer.html( `<option value=''>Loading please wait</option>` ).trigger('change.select2');
 
         $.ajax( url , {
@@ -116,7 +116,7 @@
         requests.advertised++;
         // if protocol is not 'all', get the prefixes
         if( dd_protocol.val() !== '' ) {
-            getPrefixes( <?= $this->c->id ?>, 'advertised' );
+            getPrefixes( {!! $c->id !!}, 'advertised' );
         } else {
             // if protocol is 'all', create the prefix as input text and disable it
             $( '#area_advertised_prefix' ).html( `<input class="form-control action_prefixes" id="advertised_prefix" type="text" name="advertised_prefix" value="*">` )
@@ -135,7 +135,7 @@
      */
     function getPrefixes( custid, input_select ) {
         const request = requests[ input_select ];
-        let url = "<?= route( 'irrdb-prefix@by-customer-and-protocol' )?>";
+        let url = "{!! route( 'irrdb-prefix@by-customer-and-protocol' ) !!}";
         $.ajax( url , {
             data: {
                 custid:     custid,

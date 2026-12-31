@@ -1,71 +1,64 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' )
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    <?= $t->rsf ? 'Edit ' : 'Create ' ?> Route Server Filter <?= Auth::getUser()->isSuperUser() ? ' for ' . $t->ee( $t->c->name ) : '' ?>
+@section( 'page-header-preamble' )
+    {{ $rsf ? 'Edit ' : 'Create ' }} Route Server Filter {!! Auth::getUser()->isSuperUser() ? ' for ' . e( $c->name ) : '' !!}
 
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <a class="btn btn-white" href="<?= route ('rs-filter@list', [ "cust" => $t->c->id ] ) ?>" title="list">
+        <a class="btn btn-white" href="{{ route ('rs-filter@list', [ "cust" => $c->id ] ) }}" title="list">
             <span class="fa fa-list"></span>
         </a>
-        <?php if( $t->rsf ): ?>
-            <a class="btn btn-white" href="<?= route('rs-filter@view', [ "rsf" => $t->rsf->id ] ) ?>" title="view route serve filter">
+        @if( $rsf )
+            <a class="btn btn-white" href="{{ route('rs-filter@view', [ "rsf" => $rsf->id ] ) }}" title="view route serve filter">
                 <i class="fa fa-eye"></i>
             </a>
-        <?php endif; ?>
+        @endif
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-body">
-                    <?= Former::open()
-                        ->method( $t->rsf ? 'PUT' : 'POST' )
-                        ->action( $t->rsf ? route( 'rs-filter@update' , [ 'rsf' => $t->rsf->id ] ) : route( 'rs-filter@store' ) )
+                    {!! Former::open()
+                        ->method( $rsf ? 'PUT' : 'POST' )
+                        ->action( $rsf ? route( 'rs-filter@update' , [ 'rsf' => $rsf->id ] ) : route( 'rs-filter@store' ) )
                         ->customInputWidthClass( 'col-lg-4 col-md-6 col-sm-6' )
                         ->customLabelWidthClass( 'col-sm-4 col-md-4 col-lg-3' )
-                        ->actionButtonsCustomClass( "grey-box");
-                    ?>
+                        ->actionButtonsCustomClass( "grey-box") !!}
 
-                    <?= Former::select( 'peer_id' )
+                    {!! Former::select( 'peer_id' )
                         ->label( 'Peer' )
-                        ->fromQuery( $t->peers, function ( $model ) use ( $t ) { return $t->ee( $model->name ); })
+                        ->fromQuery( $peers, fn(  $model  ) => e( $model->name ))
                         ->placeholder( 'Choose a Peer' )
                         ->addClass( 'chzn-select' )
-                        ->blockHelp( 'A route server filter can apply to all peers or you can specify a specific peer by selecting the network name in the dropdown.' )
-                    ?>
+                        ->blockHelp( 'A route server filter can apply to all peers or you can specify a specific peer by selecting the network name in the dropdown.' ) !!}
 
-                    <?= Former::select( 'vlan_id' )
+                    {!! Former::select( 'vlan_id' )
                         ->label( 'LAN' )
                         ->option( 'all' )
-                        ->fromQuery( $t->vlans, function ( $model ) use ( $t ) { return $t->ee( $model->name ); })
+                        ->fromQuery( $vlans, fn(  $model  ) => e( $model->name ))
                         ->placeholder( 'Choose a Lan' )
                         ->addClass( 'chzn-select' )
-                        ->blockHelp( 'A route server filter can apply to the above peer(s) on a specific peering LAN or all peering LANs.' )
-                    ?>
+                        ->blockHelp( 'A route server filter can apply to the above peer(s) on a specific peering LAN or all peering LANs.' ) !!}
 
-                    <?= Former::select( 'protocol' )
+                    {!! Former::select( 'protocol' )
                         ->label( 'Protocol' )
-                        ->fromQuery( [ null => 'All' ] + $t->protocols )
+                        ->fromQuery( [ null => 'All' ] + $protocols )
                         ->placeholder( 'Choose the protocol' )
                         ->addClass( 'chzn-select' )
-                        ->blockHelp( 'A route server filter can apply to both IPv4 and IPv6 or just a specific protocol.' )
-                    ?>
+                        ->blockHelp( 'A route server filter can apply to both IPv4 and IPv6 or just a specific protocol.' ) !!}
 
                     <div class="form-group row">
                         <label for="advertised_prefix" class="control-label col-sm-4 col-md-4 col-lg-3">Advertise Prefix</label>
                         <div class="col-lg-4 col-md-6 col-sm-6">
                             <div id="area_advertised_prefix"></div>
-                            <?php if(  $t->errors->has( 'advertised_prefix' ) ): ?>
-                                <div class="invalid-feedback d-block"><?= $t->errors->first('advertised_prefix') ?></div>
-                            <?php endif; ?>
+                            @if( $errors->has( 'advertised_prefix' ) )
+                                <div class="invalid-feedback d-block">{{ $errors->first('advertised_prefix') }}</div>
+                            @endif
                             <small class="form-text text-muted former-help-text">
                                 This rule can apply to every prefix you advertise (<code>*</code>) or you can select
                                 a specific prefix here. If you require the rule to apply to multiple specific prefixes, you
@@ -76,21 +69,20 @@
                         </div>
                     </div>
 
-                    <?= Former::select( 'action_advertise' )
+                    {!! Former::select( 'action_advertise' )
                         ->label( 'Advertise Action' )
                         ->fromQuery( \IXP\Models\RouteServerFilter::$ADVERTISE_ACTION_TEXT )
                         ->placeholder( 'Choose advertise action' )
                         ->addClass( 'chzn-select' )
-                        ->blockHelp( 'Please see below for an explanation of the possible actions.' )
-                    ?>
+                        ->blockHelp( 'Please see below for an explanation of the possible actions.' ) !!}
 
                     <div class="form-group row">
                         <label for="received_prefix" class="control-label col-sm-4 col-md-4 col-lg-3">Received Prefix</label>
                         <div class="col-lg-4 col-md-6 col-sm-6" >
                             <div id="area_received_prefix"></div>
-                            <?php if(  $t->errors->has( 'received_prefix' ) ): ?>
-                                <div class="invalid-feedback d-block"><?= $t->errors->first('received_prefix') ?></div>
-                            <?php endif; ?>
+                            @if( $errors->has( 'received_prefix' ) )
+                                <div class="invalid-feedback d-block">{{ $errors->first('received_prefix') }}</div>
+                            @endif
                             <small class="form-text text-muted former-help-text">
                               This rule can apply to every prefix you receive (<code>*</code>) from the above peer(s)
                               or you can select a specific prefix here. See above (received prefix) help text for more
@@ -99,28 +91,24 @@
                         </div>
                     </div>
 
-                    <?= Former::select( 'action_receive' )
+                    {!! Former::select( 'action_receive' )
                         ->label( 'Receive Action' )
                         ->fromQuery( \IXP\Models\RouteServerFilter::$RECEIVE_ACTION_TEXT )
                         ->placeholder( 'Choose receive action' )
                         ->addClass( 'chzn-select' )
-                        ->blockHelp( 'Please see below for an explanation of the possible actions.' )
+                        ->blockHelp( 'Please see below for an explanation of the possible actions.' ) !!}
 
-                    ?>
-
-                    <?= Former::hidden( 'custid' )
+                    {!! Former::hidden( 'custid' )
                         ->id( 'custid' )
-                        ->value( $t->rsf ? $t->rsf->customer->id : $t->c->id )
-                    ?>
+                        ->value( $rsf ? $rsf->customer->id : $c->id ) !!}
 
-                    <?= Former::actions(
-                        Former::primary_submit( $t->rsf ? 'Save Changes' : 'Create' )->class( "mb-2 mb-sm-0" ),
-                        Former::secondary_link( 'Cancel' )->href(  route( 'rs-filter@list', [ "cust" => $t->rsf ? $t->rsf->customer->id : $t->c->id ] ) )->class( "mb-2 mb-sm-0" ),
+                    {!! Former::actions(
+                        Former::primary_submit( $rsf ? 'Save Changes' : 'Create' )->class( "mb-2 mb-sm-0" ),
+                        Former::secondary_link( 'Cancel' )->href(  route( 'rs-filter@list', [ "cust" => $rsf ? $rsf->customer->id : $c->id ] ) )->class( "mb-2 mb-sm-0" ),
                         Former::success_button( 'Help' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" )
-                    );
-                    ?>
+                    ) !!}
 
-                    <?= Former::close() ?>
+                    {!! Former::close() !!}
                 </div>
             </div>
         </div>
@@ -172,8 +160,8 @@
             </div>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'rs-filter/js/edit' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'rs-filter/js/edit' )
+@endsection

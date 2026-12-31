@@ -1,28 +1,25 @@
 <div class="card">
     <div class="card-body">
-        <?= Former::open()->method( $t->data['params']['isAdd'] ? 'POST' : 'PUT' )
+        {!! Former::open()->method( $data['params']['isAdd'] ? 'POST' : 'PUT' )
             ->id( 'form' )
-            ->action( $t->data['params']['isAdd'] ? route( $t->feParams->route_prefix . '@store' ) : route($t->feParams->route_prefix . '@update', [ 'id' => $t->data[ 'params'][ 'object']->id ] ) )
+            ->action( $data['params']['isAdd'] ? route( $feParams->route_prefix . '@store' ) : route($feParams->route_prefix . '@update', [ 'id' => $data[ 'params'][ 'object']->id ] ) )
             ->customInputWidthClass( 'col-lg-3 col-md-4 col-sm-6' )
             ->customLabelWidthClass( 'col-lg-2 col-sm-3' )
-            ->actionButtonsCustomClass( "grey-box")
-        ?>
+            ->actionButtonsCustomClass( "grey-box") !!}
 
-        <?= Former::text( 'host' )
+        {!! Former::text( 'host' )
             ->label( 'Host' )
             ->blockHelp( "The IRRDB server. Usually <code>whois.radb.net</code> but we have also used "
                 . "<code>whois.ripe.net</code>, "
                 . "<code>whois.lacnic.net</code>, "
                 . "<code>whois.apnic.net</code> and "
                 . "<code>rr.level3.net</code> in specific cases."
-            );
-        ?>
+            ) !!}
 
-        <?= Former::text( 'source' )
+        {!! Former::text( 'source' )
             ->label( 'Source' )
             ->blockHelp( "A comma-separated lists of IRRDB dataset source(s) to use. E.g. bgpq3 recommend <code>RADB,RIPE,APNIC</code>.<br><br>"
-                . "A set of supported datasets supported by RADB <a href='http://www.radb.net/query/?advanced_query=1'>can be found here</a>." );
-        ?>
+                . "A set of supported datasets supported by RADB <a href='http://www.radb.net/query/?advanced_query=1'>can be found here</a>." ) !!}
 
         <div class="form-group col-sm-8">
             <div class="col-lg-offset-2 col-sm-offset-2">
@@ -40,12 +37,11 @@
 
                     <div class="tab-content card-body">
                         <div role="tabpanel" class="tab-pane show active" id="body">
-                            <?= Former::textarea( 'notes' )
+                            {!! Former::textarea( 'notes' )
                                 ->id( 'notes' )
                                 ->label( '' )
                                 ->rows( 20 )
-                                ->blockHelp( "" )
-                            ?>
+                                ->blockHelp( "" ) !!}
                         </div>
                         <div role="tabpanel" class="tab-pane" id="preview">
                             <div class="bg-light p-4 well-preview">
@@ -57,13 +53,12 @@
             </div>
         </div>
 
-        <?= Former::actions(
-            Former::primary_submit( $t->data['params']['isAdd'] ? 'Create' : 'Save Changes' )->class( "mb-2 mb-sm-0" ),
-            Former::secondary_link( 'Cancel' )->href( route( $t->feParams->route_prefix . '@list') )->class( "mb-2 mb-sm-0" ),
+        {!! Former::actions(
+            Former::primary_submit( $data['params']['isAdd'] ? 'Create' : 'Save Changes' )->class( "mb-2 mb-sm-0" ),
+            Former::secondary_link( 'Cancel' )->href( route( $feParams->route_prefix . '@list') )->class( "mb-2 mb-sm-0" ),
             Former::success_button( 'Help' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" )
-        );
-        ?>
+        ) !!}
 
-        <?= Former::close() ?>
+        {!! Former::close() !!}
     </div>
 </div>

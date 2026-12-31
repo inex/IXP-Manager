@@ -1,32 +1,30 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-    $rsf = $t->rsf; /** @var $rsf \IXP\Models\RouteServerFilter */
+@extends( 'layouts/ixpv4' )
+
+@php
     $isSuperUser = Auth::getUser()->isSuperUser();
-?>
+@endphp
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    Route Server Filter / <?= $t->ee( $rsf->id ) ?>
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    Route Server Filter / {{ $rsf->id }}@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <a class="btn btn-white" id="list-customer-rsf" href="<?= route ('rs-filter@list', [ "cust" => $rsf->customer_id ] ) ?>" title="list">
+        <a class="btn btn-white" id="list-customer-rsf" href="{{ route ('rs-filter@list', [ "cust" => $rsf->customer_id ] ) }}" title="list">
             <span class="fa fa-list"></span>
         </a>
 
-        <?php if( !Auth::getUser()->isCustUser() ): ?>
-            <a class="btn btn-white" id="create-rsf" href="<?= route ('rs-filter@create', [ "cust" => $rsf->customer_id ] ) ?>" title="create">
+        @if( !Auth::getUser()->isCustUser() )
+            <a class="btn btn-white" id="create-rsf" href="{{ route ('rs-filter@create', [ "cust" => $rsf->customer_id ] ) }}" title="create">
                 <span class="fa fa-plus"></span>
             </a>
-            <a class="btn btn-white" id="edit-rsf" href="<?= route ('rs-filter@edit' , [ 'rsf' => $rsf->id ] ) ?>" title="edit">
+            <a class="btn btn-white" id="edit-rsf" href="{{ route ('rs-filter@edit' , [ 'rsf' => $rsf->id ] ) }}" title="edit">
                 <span class="fa fa-pencil"></span>
             </a>
-        <?php endif; ?>
+        @endif
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
@@ -34,11 +32,11 @@
                     <div class="mr-auto">
                         Details
                     </div>
-                    <?php if( $isSuperUser && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\RouteServerFilter::class, 'logSubject') ): ?>
-                        <a class="btn btn-white btn-sm" href="<?= route( 'log@list', [ 'model' => 'RouteServerFilter' , 'model_id' => $rsf->id ] ) ?>">
+                    @if( $isSuperUser && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\RouteServerFilter::class, 'logSubject') )
+                        <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'RouteServerFilter' , 'model_id' => $rsf->id ] ) }}">
                             View logs
                         </a>
-                    <?php endif; ?>
+                    @endif
                 </div>
                 <div class="card-body row">
                     <div class="col-lg-6 col-md-12">
@@ -50,21 +48,21 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?php if( $isSuperUser ): ?>
-                                        <?php if( $rsf->peer ): ?>
-                                            <a href="<?= route( "customer@overview" , [ 'cust' => $rsf->peer_id ] )?> ">
-                                                <?= $t->ee( $rsf->peer->name )?>
+                                    @if( $isSuperUser )
+                                        @if( $rsf->peer )
+                                            <a href="{{ route( "customer@overview" , [ 'cust' => $rsf->peer_id ] ) }} ">
+                                                {{ $rsf->peer->name }}
                                             </a>
-                                        <?php else: ?>
+                                        @else
                                             All Peers
-                                        <?php endif; ?>
-                                    <?php else: ?>
-                                        <?php if( $rsf->peer ): ?>
-                                            <?= $t->ee( $rsf->peer->name )?>
-                                        <?php else: ?>
+                                        @endif
+                                    @else
+                                        @if( $rsf->peer )
+                                            {{ $rsf->peer->name }}
+                                        @else
                                             All Peers
-                                        <?php endif; ?>
-                                    <?php endif; ?>
+                                        @endif
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -74,13 +72,13 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?php if( $isSuperUser ): ?>
-                                        <a href="<?= route( "customer@overview" , [ 'cust' => $rsf->customer_id ] )?> ">
-                                            <?= $t->ee( $rsf->customer->name )?>
+                                    @if( $isSuperUser )
+                                        <a href="{{ route( "customer@overview" , [ 'cust' => $rsf->customer_id ] ) }} ">
+                                            {{ $rsf->customer->name }}
                                         </a>
-                                    <?php else: ?>
-                                        <?= $t->ee( $rsf->customer->name )?>
-                                    <?php endif; ?>
+                                    @else
+                                        {{ $rsf->customer->name }}
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -90,17 +88,17 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?php if( $t->rsf->vlan ): ?>
-                                        <?php if( $isSuperUser ): ?>
-                                            <a href="<?= route( "vlan@view" , [ "id" => $rsf->vlan_id ] )?> ">
-                                                <?= $t->ee( $rsf->vlan->name ) ?>
+                                    @if( $rsf->vlan )
+                                        @if( $isSuperUser )
+                                            <a href="{{ route( "vlan@view" , [ "id" => $rsf->vlan_id ] ) }} ">
+                                                {{ $rsf->vlan->name }}
                                             </a>
-                                        <?php else: ?>
-                                            <?= $t->ee( $rsf->vlan->name ) ?>
-                                        <?php endif; ?>
-                                    <?php else: ?>
+                                        @else
+                                            {{ $rsf->vlan->name }}
+                                        @endif
+                                    @else
                                         All LAN's
-                                    <?php endif; ?>
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -110,7 +108,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $rsf->protocol()?>
+                                    {{ $rsf->protocol() }}
                                 </td>
                             </tr>
                             <tr>
@@ -120,7 +118,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->received_prefix ?? '*' ) ?>
+                                    {{ $rsf->received_prefix ?? '*' }}
                                 </td>
                             </tr>
                             <tr>
@@ -130,7 +128,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->advertised_prefix ?? '*' ) ?>
+                                    {{ $rsf->advertised_prefix ?? '*' }}
                                 </td>
                             </tr>
                             <tr>
@@ -140,7 +138,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->created_at ) ?>
+                                    {{ $rsf->created_at }}
                                 </td>
                             </tr>
                             <tr>
@@ -150,7 +148,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->updated_at ) ?>
+                                    {{ $rsf->updated_at }}
                                 </td>
                             </tr>
                         </table>
@@ -164,7 +162,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $rsf->actionAdvertise() ?>
+                                    {{ $rsf->actionAdvertise() }}
                                 </td>
                             </tr>
                             <tr>
@@ -174,7 +172,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $rsf->actionReceive() ?>
+                                    {{ $rsf->actionReceive() }}
                                 </td>
                             </tr>
                             <tr>
@@ -184,7 +182,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $rsf->enabled ? "Yes" : "No" ?>
+                                    {{ $rsf->enabled ? "Yes" : "No" }}
                                 </td>
                             </tr>
                             <tr>
@@ -194,7 +192,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $rsf->order_by ?>
+                                    {{ $rsf->order_by }}
                                 </td>
                             </tr>
                             <tr>
@@ -204,7 +202,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->live ) ?>
+                                    {{ $rsf->live }}
                                 </td>
                             </tr>
                         </table>
@@ -213,4 +211,4 @@
             </div>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection

@@ -1,16 +1,17 @@
-<?php $this->layout('services/lg/layout') ?>
+@extends( 'services/lg/layout' )
 
-<?php $this->section('title') ?>
-    <small>Routes for <?= $t->ee( ucwords( $t->source ) ) ?> <code><?= $t->ee( $t->name ) ?></code></small>
-<?php $this->append() ?>
+@section( 'title' )
+    <small>Routes for {{ ucwords( $source ) }} <code>{{ $name }}</code></small>
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
+    @parent
 
     <div class="card mb-4">
         <div class="card-body">
-            <?php if( $t->source ?? false ): ?>
-                <b>Routes <?= $t->source === 'export to protocol' ? 'exported to protocol' : 'from ' . $t->ee( $t->source ) ?>: <code><?= $t->ee( $t->name ) ?></code>.</b>
-            <?php endif; ?>
+            @if( $source ?? false )
+                <b>Routes {!! $source === 'export to protocol' ? 'exported to protocol' : 'from ' . e( $source ) !!}: <code>{{ $name }}</code>.</b>
+            @endif
             
             <b>Key:</b> <span class="badge badge-success">P</span>
             - Primary / active route.
@@ -44,90 +45,93 @@
             </tr>
         </thead>
         <tbody>
-            <?php foreach( $t->content->routes as $r ): ?>
-                <?php
+            @foreach( $content->routes as $r )
+                @php
                     // any blocked routes?
                     $blocked = false;
                     if( isset( $r->bgp->large_communities ) ) {
                         foreach( $r->bgp->large_communities as $lc ) {
-                            if( $lc[0] == $t->lg->router()->asn && $lc[1] == 1101 ) {
+                            if( $lc[0] == $lg->router()->asn && $lc[1] == 1101 ) {
                                 $blocked = true;
                                 break;
                             }
                         }
                     }
-                ?>
+                @endphp
 
                 <tr>
                     <td>
-                        <?php
+                        @php
                             // need to split the ip/netmask so we don't urlencode() the '/' between them:
                             list( $ip, $mask ) = explode( '/', $r->network );
-                        ?>
-                        <a href="<?= route('lg::network-route-table', [
-                                'handle' => $t->lg->router()->handle,
+                        @endphp
+                        <a href="{{ route('lg::network-route-table', [
+                                'handle' => $lg->router()->handle,
                                 'net' => $ip,
                                 'mask' => $mask,
-                                'table' => "master".((int)$t->lg->router()->software === \IXP\Models\Router::SOFTWARE_BIRD2 ? $t->lg->router()->protocol()[-1] : '')
-                        ] ) ?>"
+                                'table' => "master".((int)$lg->router()->software === \IXP\Models\Router::SOFTWARE_BIRD2 ? $lg->router()->protocol()[-1] : '')
+                        ] ) }}"
                            data-toggle="modal" data-target="#route-modal">
-                            <?= $t->ee( $r->network ) ?>
+                            {{ $r->network }}
                         </a>
                     </td>
                     <td>
-                        <?= $t->ee( $r->gateway ) ?>
+                        {{ $r->gateway }}
                     </td>
                     <td>
-                        <?php if( $r->primary ): ?>
+                        @if( $r->primary )
                             <span class="badge badge-success">P</span>
-                        <?php else: ?>
+                        @else
                             <span class="badge badge-warning">N</span>
-                        <?php endif; ?>
+                        @endif
                     </td>
-                    <td><?= $t->ee( $r->metric ) ?></td>
+                    <td>{{ $r->metric }}</td>
                     <td>
                         <span class="badge badge-secondary">
-                            <?php if( isset( $r->bgp->communities ) ): ?>
-                                <?= count( $r->bgp->communities ) ?>
-                            <?php else: ?>
+                            @if( isset( $r->bgp->communities ) )
+                                {{ count( $r->bgp->communities ) }}
+                            @else
                                 0
-                            <?php endif; ?>
+                            @endif
                         </span>
 
-                        <?php if( isset( $r->bgp->large_communities ) ): ?>
+                        @if( isset( $r->bgp->large_communities ) )
                             <span class="badge badge-secondary">LC:
-                                <?= count( $r->bgp->large_communities ) ?>
+                                {{ count( $r->bgp->large_communities ) }}
                             </span>
 
-                            <?= !$blocked ? '' : '<i class="fa fa-exclamation-triangle"></i>' ?>
-                        <?php endif; ?>
+                            {!! !$blocked ? '' : '<i class="fa fa-exclamation-triangle"></i>' !!}
+                        @endif
                     </td>
                     <td>
-                        <?php if( isset( $r->bgp->as_path ) ): ?>
-                            <?php foreach( $r->bgp->as_path as $asp ): ?>
-                                <?= $t->asNumber( $asp, false ) ?>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
+                        @if( isset( $r->bgp->as_path ) )
+                            @foreach( $r->bgp->as_path as $asp )
+                                {!! ViewHelper::asNumber( $asp, false ) !!}
+                            @endforeach
+                        @endif
                     </td>
                     <td>
-                        <?php
-                        // Determine URL and the param used to indicate the name to lookup
-                        if ($t->source === "export to protocol" || $t->source === "export"):
-                            $routeName = "lg::network-route-export";
-                            $source = "protocol";
-                        else:
-                            $routeName = "lg::network-route-" . $t->source;
-                            $source = $t->source;
-                        endif;
-
-                        [$net, $mask] = explode('/',$r->network);
-                        ?>
+                        {{-- Determine URL and the param used to indicate the name to lookup --}}
+                        @if( $source === "export to protocol" || $source === "export" )
+                            @php
+                                $routeName = "lg::network-route-export";
+                                $routeSource = "protocol";
+                            @endphp
+                        @else
+                            @php
+                                $routeName = "lg::network-route-" . $source;
+                                $routeSource = $source;
+                            @endphp
+                        @endif
+                        @php
+                            [$net, $mask] = explode('/',$r->network);
+                        @endphp
                         <a class="btn btn-white btn-sm" style="font-size: 14px;" data-toggle="modal"
-                            href="<?= route( $routeName, [ 'handle' => $t->lg->router()->handle, 'net' => $net, 'mask' => $mask, $source => $t->name ] ) ?>"
+                            href="{{ route( $routeName, [ 'handle' => $lg->router()->handle, 'net' => $net, 'mask' => $mask, $routeSource => $name ] ) }}"
                             data-target="#route-modal">Details</a>
                     </td>
                 </tr>
-            <?php endforeach; ?>
+            @endforeach
         </tbody>
     </table>
 
@@ -137,9 +141,10 @@
         </div>
       </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('scripts') ?>
+@section( 'scripts' )
+    @parent
     <script type="module">
         $('#routes').removeClass( 'display' ).addClass( 'table' );
 
@@ -175,4 +180,4 @@
 
     </script>
 
-<?php $this->append() ?>
+@endsection

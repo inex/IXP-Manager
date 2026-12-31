@@ -1,19 +1,15 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Route Server Filtering :: Customers with Filters
-<?php $this->append() ?>
+@endsection
 
-
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-md-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
 
-            <?php if( $t->customers->count() ): ?>
+            @if( $customers->count() )
                 <table id='table-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
                     <thead class="thead-dark">
                         <tr>
@@ -26,25 +22,24 @@
                         </tr>
                     <thead>
                     <tbody>
-                        <?php foreach( $t->customers as $c ):
-                            /** @var $c \IXP\Models\Customer */?>
-                            <tr>
+                        @foreach( $customers as $c )
+                                                        <tr>
                                 <td>
-                                    <a href="<?= route( 'customer@overview', [ 'cust' => $c->id ] ) ?>">
-                                        <?= $t->ee( $c->name ) ?>
+                                    <a href="{{ route( 'customer@overview', [ 'cust' => $c->id ] ) }}">
+                                        {{ $c->name }}
                                     </a>
                                 </td>
                                 <td>
-                                    <a href="<?= route( 'rs-filter@list', [ 'cust' => $c->id ] ) ?>">
-                                        <?= $t->ee( $c->prod_rules ) ?>
+                                    <a href="{{ route( 'rs-filter@list', [ 'cust' => $c->id ] ) }}">
+                                        {{ $c->prod_rules }}
                                     </a>
                                 </td>
 
                             </tr>
-                        <?php endforeach;?>
+                        @endforeach
                     <tbody>
                 </table>
-            <?php else: ?>
+            @else
                 <div class="alert alert-info mt-4" role="alert">
                     <div class="d-flex align-items-center">
                         <div class="text-center">
@@ -57,13 +52,12 @@
                         </div>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
         </div>
     </div>
 
+@endsection
 
-<?php $this->append() ?>
-
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'rs-filter/js/list' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'rs-filter/js/list' )
+@endsection

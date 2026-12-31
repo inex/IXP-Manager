@@ -1,17 +1,17 @@
 <div class="modal-header">
     <h4 class="modal-title" id="myModalLabel">
-        Route Details - <code><?= $t->ee( $t->net ) ?></code>
-        <?php if( $t->source === 'table' ): ?>
-            in table <code><?= $t->ee( $t->name ) ?></code>
-        <?php else: ?>
-            as received from protocol <code><?= $t->ee( $t->name ) ?></code>
-        <?php endif; ?>
+        Route Details - <code>{{ $net }}</code>
+        @if( $source === 'table' )
+            in table <code>{{ $name }}</code>
+        @else
+            as received from protocol <code>{{ $name }}</code>
+        @endif
     </h4>
     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
 </div>
 <div class="modal-body">
-    <?php if( isset( $t->content->routes ) ): ?>
-        <?php foreach( $t->content->routes as $r ): ?>
+    @if( isset( $content->routes ) )
+        @foreach( $content->routes as $r )
           <table class="table table-striped text-monospace" style="font-size: 14px;">
               <tbody>
                   <tr>
@@ -19,7 +19,7 @@
                           <b>Network</b>
                       </td>
                       <td>
-                          <?= $t->ee( $r->network ) ?>
+                          {{ $r->network }}
                       </td>
                   </tr>
                   <tr>
@@ -27,17 +27,17 @@
                           <b>Gateway</b>
                       </td>
                       <td>
-                          <?= $t->ee( $r->gateway ) ?>
+                          {{ $r->gateway }}
                           &nbsp;&nbsp;
-                          <?php if( $r->primary ): ?>
+                          @if( $r->primary )
                               <span class="badge badge-success">
                                   PRIMARY
                               </span>
-                          <?php else: ?>
+                          @else
                               <span class="badge badge-warning">
                                   NOT PRIMARY
                               </span>
-                          <?php endif; ?>
+                          @endif
                       </td>
                   </tr>
                   <tr>
@@ -45,7 +45,7 @@
                           <b>From Protocol</b>
                       </td>
                       <td>
-                          <?= $t->ee( $r->from_protocol ) ?>
+                          {{ $r->from_protocol }}
                       </td>
                   </tr>
                   <tr>
@@ -53,7 +53,7 @@
                           <b>Age</b>
                       </td>
                       <td>
-                          <?= isset( $r->age ) && $r->age ? date( "Y-m-d H:i:s", strtotime( $r->age ) ) : '' ?>
+                          {{ isset( $r->age ) && $r->age ? date( "Y-m-d H:i:s", strtotime( $r->age ) ) : '' }}
                       </td>
                   </tr>
                   <tr>
@@ -61,7 +61,7 @@
                           <b>Metric</b>
                       </td>
                       <td>
-                          <?= $t->ee( $r->metric ) ?>
+                          {{ $r->metric }}
                       </td>
                   </tr>
                   <tr>
@@ -69,111 +69,111 @@
                           <b>Type</b>
                       </td>
                       <td>
-                          <?= implode( ' ', $r->type ) ?>
+                          {{ implode( ' ', $r->type ) }}
                       </td>
                   </tr>
-                  <?php if (isset( $r->bgp->as_path )): ?>
+                  @if( isset( $r->bgp->as_path ) )
                       <tr>
                           <td>
                               <b>BGP :: AS Path</b>
                           </td>
                           <td>
-                              <?= implode( ' ', $r->bgp->as_path ) ?>
+                              {{ implode( ' ', $r->bgp->as_path ) }}
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->next_hop )): ?>
+                  @endif
+                  @if( isset( $r->bgp->next_hop ) )
                       <tr>
                           <td>
                               <b>BGP :: Next Hop</b>
                           </td>
                           <td>
-                              <?= $r->bgp->next_hop ?>
+                              {{ $r->bgp->next_hop }}
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->med )): ?>
+                  @endif
+                  @if( isset( $r->bgp->med ) )
                       <tr>
                           <td>
                               <b>BGP :: MED</b>
                           </td>
                           <td>
-                              <?= $r->bgp->med ?>
+                              {{ $r->bgp->med }}
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->local_pref )): ?>
+                  @endif
+                  @if( isset( $r->bgp->local_pref ) )
                       <tr>
                           <td>
                               <b>BGP :: Local Pref</b>
                           </td>
                           <td>
-                              <?= $r->bgp->local_pref ?>
+                              {{ $r->bgp->local_pref }}
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->atomic_aggr )): ?>
+                  @endif
+                  @if( isset( $r->bgp->atomic_aggr ) )
                       <tr>
                           <td>
                               <b>BGP :: Atomic Aggr</b>
                           </td>
                           <td>
-                              <?= $r->bgp->atomic_aggr ?>
+                              {{ $r->bgp->atomic_aggr }}
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->aggregator )): ?>
+                  @endif
+                  @if( isset( $r->bgp->aggregator ) )
                       <tr>
                           <td>
                               <b>BGP :: Aggregator</b>
                           </td>
                           <td>
-                              <?= $r->bgp->aggregator ?>
+                              {{ $r->bgp->aggregator }}
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->communities )): ?>
+                  @endif
+                  @if( isset( $r->bgp->communities ) )
                       <tr>
                           <td>
                               <b>BGP :: Communities</b>
                           </td>
                           <td>
-                              <?php foreach( $r->bgp->communities as $c ): ?>
-                                  <tt><?= implode(':',$c) ?></tt>
+                              @foreach( $r->bgp->communities as $c )
+                                  <tt>{{ implode(':',$c) }}</tt>
     
-                                  <?php if( $cinfo = $t->bird()->translateBgpCommunity( implode(':',$c) ) ): ?>
-                                      <span class="badge badge-<?= $cinfo[1] ?>"><?= $cinfo[0] ?></span>
-                                  <?php endif; ?>
+                                  @if( $cinfo = BirdHelper::translateBgpCommunity( implode(':',$c) ) )
+                                      <span class="badge badge-{{ $cinfo[1] }}">{{ $cinfo[0] }}</span>
+                                  @endif
                                   <br>
-                              <?php endforeach; ?>
+                              @endforeach
                           </td>
                       </tr>
-                  <?php endif; ?>
-                  <?php if (isset( $r->bgp->large_communities )): ?>
+                  @endif
+                  @if( isset( $r->bgp->large_communities ) )
                       <tr>
                           <td>
                               <b>BGP :: Large Communities</b>
                           </td>
                           <td>
-                              <?php foreach( $r->bgp->large_communities as $c ): ?>
-                                  <tt><?= implode(':',$c) ?></tt>
+                              @foreach( $r->bgp->large_communities as $c )
+                                  <tt>{{ implode(':',$c) }}</tt>
     
-                                  <?php if( $t->lg->router()->asn === $c[0] ): ?>
-                                      <?php if( $lcinfo = $t->bird()->translateBgpFilteringLargeCommunity( ':' . $c[1] . ':' . $c[2] ) ): ?>
-                                          <span class="badge badge-<?= $lcinfo[1] ?>"><?= $lcinfo[0] ?></span>
-                                      <?php endif; ?>
-                                  <?php endif; ?>
+                                  @if( $lg->router()->asn === $c[0] )
+                                      @if( $lcinfo = BirdHelper::translateBgpFilteringLargeCommunity( ':' . $c[1] . ':' . $c[2] ) )
+                                          <span class="badge badge-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
+                                      @endif
+                                  @endif
     
                                   <br>
-                              <?php endforeach; ?>
+                              @endforeach
                           </td>
                       </tr>
-                  <?php endif; ?>
+                  @endif
               </tbody>
           </table>
         <br><br>
-        <?php endforeach; ?>
-    <?php endif; ?>
+        @endforeach
+    @endif
 </div>
 <div class="modal-footer">
     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

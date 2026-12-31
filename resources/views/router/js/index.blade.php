@@ -21,14 +21,13 @@
         .on( 'click', '.btn-pause', pauseRouterUpdates )
         .on( 'click', '.btn-delete', deleteRouter );
 
-
     function deleteRouter( e ) {
         e.preventDefault();
         let url = this.href;
 
         let html = `<form id="form-delete" method="POST" action="${url}">
                         <div>Do you want to delete this router?</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                         <input type="hidden" name="_method" value="delete" />
                     </form>`;
 
@@ -55,14 +54,13 @@
         });
     }
 
-
     function pauseRouterUpdates( e ) {
         e.preventDefault();
         let url = this.href;
 
         let html = `<form id="form-pause" method="POST" action="${url}">
                         <div>Do you want to pause this router from automatic updates?</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                     </form>`;
 
         bootbox.dialog({
@@ -88,15 +86,13 @@
         });
     }
 
-
-
     function resumeRouterUpdates( e ) {
         e.preventDefault();
         let url = this.href;
 
         let html = `<form id="form-resume" method="POST" action="${url}">
                         <div>Do you want to resume automatic updates for this router?</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                     </form>`;
 
         bootbox.dialog({
@@ -122,8 +118,6 @@
         });
     }
 
-
-
     function resetRouterTimestamp( e ) {
         e.preventDefault();
         let url = this.href;
@@ -132,7 +126,7 @@
                         <div>Do you want to reset the update timestamps for this router?</div>
                         <br>
                         <div>This is typically something you may need to do when an update script fails or you have corrected an issue.</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                     </form>`;
 
         bootbox.dialog({

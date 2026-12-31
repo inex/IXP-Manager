@@ -4,7 +4,7 @@
         let url = this.href;
         let html = `<form id="form-delete" method="POST" action="${url}">
                         <div>Do you want to delete this route server filter?</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                         <input type="hidden" name="_method" value="delete" />
                     </form>`;
 
@@ -68,7 +68,7 @@
 
         let html = `<div>
                 Are you sure you want to commit your changes to production?<br>
-                <?= $t->ee( $t->ee( config( 'ixp_fe.rs-filters.ttl' ), 'html' ), 'js' ) ?>
+                {!! ViewHelper::js( e( config( 'ixp_fe.rs-filters.ttl' ) ) ) !!}
             </div>`;
 
         bootbox.dialog({

@@ -1,6 +1,5 @@
 <script type="module">
 
-
     let tableList = $( '#ixpDataTable' );
 
     tableList.dataTable({

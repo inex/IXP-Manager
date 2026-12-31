@@ -2,8 +2,8 @@
     const dd_source   = $( '#source' );
     const btn_submit  = $( '#submit' );
 
-    let tables    = <?= json_encode( $t->content->symbols->{'routing table'} ) ?>.sort();
-    let protocols = <?= json_encode( $t->content->symbols->protocol ) ?>.sort();
+    let tables    = {!! json_encode( $content->symbols->{'routing table'} ) !!}.sort();
+    let protocols = {!! json_encode( $content->symbols->protocol ) !!}.sort();
     let source    = 'table';
 
     btn_submit.on( 'click', function( e ) {
@@ -22,7 +22,7 @@
             masklen = 128;
         }
 
-        $.get('<?= url('lg/' . $t->ee( $t->lg->router()->handle, "js" )  . '/route') ?>/' + encodeURIComponent( net ) + '/' +
+        $.get('{!! url('lg/' . ViewHelper::js( $lg->router()->handle )  . '/route') !!}/' + encodeURIComponent( net ) + '/' +
             encodeURIComponent( masklen ) + '/' +
             source + '/' + encodeURIComponent( dd_source.val() ), function( html ) {
                 $( '#route-modal .modal-content' ).html( html );
@@ -49,7 +49,7 @@
             });
 
             if( $(this).val() === "table" ) {
-                $( "#source" ).val('master<?= $t->lg->router()->protocol() ?>');
+                $( "#source" ).val('master{!! $lg->router()->protocol() !!}');
             }
         }
     });
@@ -58,6 +58,6 @@
         tables.forEach( function(e){
             dd_source.append( `<option value="${e}">${e}</option>` );
         });
-        dd_source.val( 'master<?= $t->lg->router()->protocol() ?>' );
+        dd_source.val( 'master{!! $lg->router()->protocol() !!}' );
     });
 </script>

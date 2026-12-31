@@ -1,26 +1,23 @@
-<?php
-  /** @var Foil\Template\Template $t */
-  $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Router / Live Status
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/routers/">
             Documentation
         </a>
-        <a class="btn btn-white" href="<?= route('router@create') ?>">
+        <a class="btn btn-white" href="{{ route('router@create') }}">
             <span class="fa fa-plus"></span>
         </a>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('content') ?>
-    <?= $t->alerts() ?>
-    <?php if( !$t->lgEnabled ): ?>
+@section( 'content' )
+    {!! AlertContainer::html() !!}
+    @if( !$lgEnabled )
         <div class="alert alert-warning" role="alert">
             <div class="d-flex align-items-center">
                 <div class="text-center">
@@ -35,7 +32,7 @@
                 </div>
             </div>
         </div>
-    <?php else: ?>
+    @else
         <div class="alert alert-info mt-4" role="alert">
             <div class="d-flex align-items-center">
                 <div class="text-center">
@@ -93,46 +90,45 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach( $t->routers as $router ):
-                    /** @var IXP\Models\Router $router */ ?>
-                    <tr>
+                @foreach( $routers as $router )
+                                        <tr>
                         <td>
-                            <?php if( !config( 'ixp_fe.frontend.disabled.lg' ) ): ?>
-                                <a href="<?= route( "lg::bgp-sum", [ 'handle' => $router->handle ] ) ?>">
-                            <?php endif; ?>
-                                <?= $t->ee( $router->handle ) ?>
-                            <?= config( 'ixp_fe.frontend.disabled.lg' ) ?: '</a>' ?>
+                            @if( !config( 'ixp_fe.frontend.disabled.lg' ) )
+                                <a href="{{ route( "lg::bgp-sum", [ 'handle' => $router->handle ] ) }}">
+                            @endif
+                                {{ $router->handle }}
+                            {!! config( 'ixp_fe.frontend.disabled.lg' ) ?: '</a>' !!}
                         </td>
                         <td>
-                            <?= $t->ee( $router->shortname ) ?>
+                            {{ $router->shortname }}
                         </td>
                         <td>
-                            <?= $t->ee( $router->router_id ) ?>
+                            {{ $router->router_id }}
                         </td>
                         <td>
-                            <?= $router->software() ?>
+                            {{ $router->software() }}
                         </td>
 
-                        <td id="<?= $t->ee( $router->handle, "attr" ) ?>-version">
-                            <?php if( $router->api && $router->api_type ): ?>
+                        <td id="{!! ViewHelper::attr( $router->handle ) !!}-version">
+                            @if( $router->api && $router->api_type )
                                 <i class="fa fa-spinner fa-spin fa-fw"></i>
-                            <?php else: ?>
+                            @else
                                 <em>No API access.</em>
-                            <?php endif; ?>
+                            @endif
                         </td>
 
-                        <td id="<?= $t->ee( $router->handle, "attr" ) ?>-api-version"></td>
-                        <td id="<?= $t->ee( $router->handle, "attr" ) ?>-bgp-sessions"></td>
-                        <td id="<?= $t->ee( $router->handle, "attr" ) ?>-bgp-sessions-up"></td>
-                        <td id="<?= $t->ee( $router->handle, "attr" ) ?>-last-updated"></td>
-                        <td id="<?= $t->ee( $router->handle, "attr" ) ?>-last-reboot"></td>
+                        <td id="{!! ViewHelper::attr( $router->handle ) !!}-api-version"></td>
+                        <td id="{!! ViewHelper::attr( $router->handle ) !!}-bgp-sessions"></td>
+                        <td id="{!! ViewHelper::attr( $router->handle ) !!}-bgp-sessions-up"></td>
+                        <td id="{!! ViewHelper::attr( $router->handle ) !!}-last-updated"></td>
+                        <td id="{!! ViewHelper::attr( $router->handle ) !!}-last-reboot"></td>
                     </tr>
-                <?php endforeach;?>
+                @endforeach
             </tbody>
         </table>
-    <?php endif; ?>
-<?php $this->append() ?>
+    @endif
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'router/js/status' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'router/js/status' )
+@endsection
