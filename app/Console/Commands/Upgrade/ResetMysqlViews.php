@@ -23,6 +23,7 @@ namespace IXP\Console\Commands\Upgrade;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use IXP\Console\Commands\Command as IXPCommand;
 /**
  * Reset MYSQL views
@@ -56,7 +57,7 @@ class ResetMysqlViews extends IXPCommand
      */
     public function handle(): int
     {
-        DB::unprepared( resolve( 'Foil\Engine' )->render( 'database/views.foil.sql' ) );
+        DB::unprepared( File::get( resource_path( 'views/database/views.sql' ) ) );
 
         $sql = <<<END_SQL
 CREATE TRIGGER bgp_sessions_update AFTER INSERT ON `bgpsessiondata` FOR EACH ROW
