@@ -29,15 +29,18 @@ A snapshot difference is a failure. Either fix the template, or, if the change i
 Work one area (one controller or feature's views) at a time, one commit per area.
 
 1. **Check coverage first.** Find every template in the area (`find resources/views/<area> -name '*.foil.php'`) and every place it is rendered: `view( '...' )` in controllers, `$t->insert( '...' )` in other templates, the frontend CRUD base views (`EloquentController::resolveTemplate()` checks `{feParams->viewFolderName}/{tpl}`, then `frontend/{tpl}`), mailables, Artisan commands and skins. If a template is not exercised by a snapshot case, **add a case first**, in `tests/Http/ViewSnapshot/pages.php` (and seed data in `database/seeders/Tests/ViewSnapshotDataSeeder.php` if needed), and generate its snapshot **from the Foil version** before converting. A template you cannot cover (e.g. it needs SNMP) must be listed as uncovered in the commit message.
-2. **Convert** the templates (mapping below), and **delete** the `.foil.php` file. If both `x.foil.php` and `x.blade.php` exist, Laravel renders the Foil one (the `foil.php` extension is registered first), so a leftover file silently hides the conversion.
+2. **Convert** the templates (mapping below), and **delete** the `.foil.php` file. A leftover Foil file is no longer used by Laravel, but would mislead whoever reads or skins it.
 3. **Run** the snapshot tests for the area (`./vendor/bin/phpunit tests/Http/ViewSnapshotTest.php --filter '<url fragment>'`), then the whole of `ViewSnapshotTest`, `EscapingViewSnapshotTest` and `SkinViewSnapshotTest`, and the area's Dusk test if there is one and Dusk is available.
 4. **Record** the commit: the exact paths to stage and a draft commit message (see `AGENTS.md`); never commit yourself.
 
 ### What can include what during the transition
 
-- Blade can include and extend Foil views: `@include( 'x' )` finds `x.foil.php` through Laravel's view finder and renders it with the Foil engine. A Foil partial rendered this way gets the parent's variables as `$t->name`.
-- **Foil cannot include Blade.** `$t->insert( 'x' )` only finds `x.foil.php`. So convert a partial only after every template that inserts it has been converted, or keep the partial in Foil until then. Shared partials and layouts are converted last.
-- A Blade page needs a Blade layout. Until the Foil layout is removed, the Blade and Foil versions of a layout must produce identical HTML; change both or neither.
+- **Blade can include Foil**: `@include( 'x' )` finds `x.foil.php` and gives it the page's variables as `$t->name`.
+- **Foil can insert Blade**: `$t->insert( 'x' )` and `insertif()` find templates as Laravel does, in the skin and then in the defaults, whichever of the two they are (`IXP\Utils\Foil\Template`). So templates can be converted in any order, and an IXP's own Foil page can still insert a partial that is now Blade.
+- **A layout is needed in both** for as long as Foil pages use it: `layouts/ixpv4` has a `.foil.php` and a `.blade.php`, which `tests/Http/BladeLayoutTest.php` compares for every kind of user. Change both or neither. In every other case, delete the Foil file.
+- If a directory has both, Laravel (`view()`, `@include`, `@extends` and Foil's `insert()`) uses the Blade one, and only Foil's own `layout()` uses the Foil one.
+- A Blade page whose layout is a Foil template in an IXP's skin still works: `IXP\Services\FoilEngine` gives the page's sections to it.
+- A Foil **partial** that a Blade page includes cannot add to the page's sections. Convert a partial that does so together with its page.
 
 ## Construct mapping
 
@@ -45,20 +48,20 @@ Work one area (one controller or feature's views) at a time, one commit per area
 |:--|:--|:--|
 | `<?php $this->layout( 'layouts/ixpv4' ) ?>` | `@extends( 'layouts/ixpv4' )` | Must be the first line. |
 | `<?php $this->section( 'content' ) ?> ... <?php $this->stop() ?>` / `replace()` | `@section( 'content' ) ... @endsection` | Replaces the layout's default content. |
-| `<?php $this->section( 'scripts' ) ?> ... <?php $this->append() ?>` | `@section( 'scripts' ) @parent ... @endsection` | Foil's append puts the layout's default **before** the page's content; check the snapshot. |
+| `<?php $this->section( 'scripts' ) ?> ... <?php $this->append() ?>` | `@section( 'scripts' ) ... @endsection` | The layouts have no default content, so `@parent` is not needed. If a page has two sections of the same name, Foil outputs both but Blade only the first: merge them. |
 | In a layout: `<?php $this->section( 'x' ) ?>default<?php $this->stop() ?>` | `@section( 'x' )default@show` | Or `@yield( 'x' )` when there is no default. |
 | `<?= $t->insert( 'x', [ 'a' => 1 ] ) ?>` | `@include( 'x', [ 'a' => 1 ] )` | Both pass the parent's variables too. |
 | `<?= $t->insertif( 'x' ) ?>` | `@includeIf( 'x' )` | |
 | `$t->name` / `$this->name` | `$name` | Every variable the controller passes. |
 | `isset( $t->name )` | `isset( $name )` | Foil's `strict_variables` throws on an undefined `$t->name`, so templates test with `isset()`. Keep the same test; do not switch to `??` or `@isset` unless output is identical. |
 | `<?= $t->ee( $x ) ?>` | `{{ $x }}` | Same `htmlspecialchars()` flags as Laravel's `e()`. |
-| `<?= $t->ee( $x, 'js' ) ?>`, `<?= $t->ee( $x, 'attr' ) ?>` | the shared escaping helper | Foil's js/attr strategies differ from `e()`. Use the helper added in the groundwork step, never `{{ }}`. |
+| `<?= $t->ee( $x, 'js' ) ?>`, `<?= $t->ee( $x, 'attr' ) ?>` | `{!! ViewHelper::js( $x ) !!}`, `{!! ViewHelper::attr( $x ) !!}` | The same output as Foil. Never `{{ }}`, which would escape it again. `ee( ee( $x, 'html' ), 'js' )` is `ViewHelper::js( e( $x ) )`. |
 | `<?= $x ?>` (raw) | `{!! $x !!}` or `{{ $x }}` | See escaping below. |
 | `<?php if( ... ): ?> ... <?php endif; ?>` | `@if( ... ) ... @endif` | Likewise `foreach`, `for`, `while`, `else`, `elseif`. |
 | `<?php /* PHP */ ?>` | `@php ... @endphp` | Prefer moving logic into the controller only if output is unchanged and the task allows it; otherwise keep it. |
-| `<?= $t->alerts() ?>` | the alerts component/helper from the groundwork step | |
-| `$t->asNumber()`, `$t->scaleBits()`, `$t->softwrap()`, `$t->resellerMode()`, ... (Foil `IXP` extension) | the plain helper class from the groundwork step | Same functions, callable from Blade and Foil. |
-| `$t->bird()` (Foil `Bird` extension), `$t->grapher()` | the service/helper from the groundwork step | |
+| `<?= $t->alerts() ?>` | `{!! AlertContainer::html() !!}` | |
+| `$t->asNumber()`, `$t->scaleBits()`, `$t->softwrap()`, `$t->resellerMode()`, ... | `ViewHelper::asNumber()`, ... | The same functions, in `IXP\Utils\View\ViewHelper`. `asNumber()` and `whoisPrefix()` return HTML, so use `{!! !!}`. |
+| `$t->bird()->x()`, `$t->grapher()->x()` | `BirdHelper::x()`, `GrapherHelper::x()` | In `IXP\Utils\View`. `GrapherHelper::scale()` returns `&nbsp;`, so use `{!! !!}`. |
 | `<?= csrf_field() ?>`, `<?= route( ... ) ?>`, `<?= config( ... ) ?>` | `@csrf` is fine only if output is identical; otherwise `{!! csrf_field() !!}`, `{{ route( ... ) }}` | Laravel helpers work unchanged. |
 
 ### Escaping in HTML views
@@ -91,7 +94,6 @@ IXP operators override templates by placing files with the same path under `reso
 
 - [ ] Every template in the area had snapshot coverage before conversion, or the gap is stated in the commit.
 - [ ] The `.foil.php` files are deleted; no view was renamed.
-- [ ] No Foil template inserts a template that is now Blade.
 - [ ] `ViewSnapshotTest`, `EscapingViewSnapshotTest` and `SkinViewSnapshotTest` pass with no snapshot changed, or each changed snapshot is intended and explained.
 - [ ] Generated configuration uses `{!! !!}` only, and its byte-for-byte snapshots are unchanged.
 - [ ] No markup, CSS class, JavaScript or behaviour change beyond the conversion.

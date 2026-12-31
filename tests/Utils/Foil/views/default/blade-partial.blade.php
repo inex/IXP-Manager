@@ -1,0 +1,1 @@
+blade {{ $name }} {{ $extra ?? '-' }} @include( 'sub/foil-partial' )

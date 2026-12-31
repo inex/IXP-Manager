@@ -1,0 +1,1 @@
+<skin><?= $t->ee( $t->name ) ?>|<?php $this->section( 'content' ) ?>default content<?php $this->stop() ?>|<?php $this->section( 'scripts' ) ?>default script <?php $this->stop() ?>|<?php $this->section( 'unused' ) ?>unused<?php $this->stop() ?></skin>
