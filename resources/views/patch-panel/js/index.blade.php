@@ -1,5 +1,5 @@
 <script type="module">
-    let cabinets        = <?= \Illuminate\Support\Js::encode( $t->cabinets ) ?>;
+    let cabinets        = {!! \Illuminate\Support\Js::encode( $cabinets ) !!};
     let locations_dd    = $('#adv-search-select-locations');
 
     $( document ).ready( function() {
@@ -55,7 +55,7 @@
                 .append( $( '<input>', {
                     type: 'hidden',
                     name: '_token',
-                    value: '<?= csrf_token() ?>'
+                    value: '{!! csrf_token() !!}'
                 }) )
                 .appendTo( 'body' )
                 .submit();
@@ -85,7 +85,7 @@
                 <form id="form-change-pp-status" method="POST" action="${url}">
                     <div>${prompt}</div>
                     <input type="hidden" name="active" value="${setActive}">
-                    <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                    <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                     <input type="hidden" name="_method" value="patch" />
                 </form>`;
 

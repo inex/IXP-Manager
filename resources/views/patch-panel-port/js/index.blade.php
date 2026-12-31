@@ -2,10 +2,10 @@
 
     let pagination = true;
 
-    <?php if( $t->pp || isset( $t->data()['summary'] )): ?>
+    @if( $pp || isset( $summary ) )
         // unless we have a single patch panel in which case we disable:
         pagination = false;
-    <?php endif; ?>
+    @endif
 
     //////////////////////////////////////////////////////////////////////////////////////
     // action bindings:

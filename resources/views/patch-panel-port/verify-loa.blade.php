@@ -1,14 +1,11 @@
-<?php $this->layout( 'layouts/ixpv4' );
-    /** @var object $t */
-    $ppp = $t->ppp; /** @var $ppp \IXP\Models\PatchPanelPort */
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Letter of Authority (LoA) - Verification System
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'content' ) ?>
-    <?php if( $ppp->loa_code !== $t->loaCode ): ?>
+@section( 'content' )
+    @if( $ppp->loa_code !== $loaCode )
         <div class="alert alert-danger" role="alert">
             <div class="d-flex align-items-center">
                 <div class="text-center">
@@ -20,7 +17,7 @@
                 </div>
             </div>
         </div>
-    <?php elseif( $ppp->loa_code === $t->loaCode ): ?>
+    @elseif( $ppp->loa_code === $loaCode )
         <div class="alert alert-success" role="alert">
             <div class="d-flex align-items-center">
                 <div class="text-center">
@@ -28,7 +25,7 @@
                 </div>
                 <div class="col-sm-12">
                     <b>Verification Succeeded!</b> This is a valid LoA for a new cross connect
-                    where our circuit ID is <?= $t->ee( $ppp->circuitReference() ) ?>.
+                    where our circuit ID is {{ $ppp->circuitReference() }}.
                     Please proceed with this cross connect installation with the following details.
                 </div>
             </div>
@@ -45,7 +42,7 @@
                           <b>Facility:</b>
                         </td>
                         <td>
-                            <?= $t->ee( $ppp->patchPanel->cabinet->location->name ) ?>
+                            {{ $ppp->patchPanel->cabinet->location->name }}
                         </td>
                     </tr>
                     <tr>
@@ -54,7 +51,7 @@
                           <b>Rack:</b>
                         </td>
                         <td>
-                            <?= $t->ee( $ppp->patchPanel->cabinet->colocation ) ?>
+                            {{ $ppp->patchPanel->cabinet->colocation }}
                         </td>
                     </tr>
                     <tr>
@@ -63,7 +60,7 @@
                           <b>Patch Panel:</b>
                         </td>
                         <td>
-                            <?= $t->ee( $ppp->patchPanel->colo_reference ) ?>
+                            {{ $ppp->patchPanel->colo_reference }}
                         </td>
                     </tr>
                     <tr>
@@ -72,7 +69,7 @@
                           <b>Type:</b>
                         </td>
                         <td>
-                            <?= $t->ee( $ppp->patchPanel->cableType() ) ?> / <?= $t->ee( $ppp->patchPanel->connectorType() ) ?>
+                            {{ $ppp->patchPanel->cableType() }} / {{ $ppp->patchPanel->connectorType() }}
                         </td>
                     </tr>
                     <tr>
@@ -81,7 +78,7 @@
                           <b>Port:</b>
                         </td>
                         <td>
-                            <?= $t->ee( $ppp->name() ) ?>
+                            {{ $ppp->name() }}
                         </td>
                     </tr>
                 </table>
@@ -96,18 +93,18 @@
                 of the new circuit.
             </h5>
         </blockquote>
-    <?php else: ?>
+    @else
         <div class="alert alert-warning">
             <b>Verification Warning!</b>
             <b>Contact us before proceeding with this cross connect installation!</b>
         </div>
-    <?php endif; ?>
+    @endif
 
     <div class="card bg-light mt-4">
         <div class="card-body">
             <h5>Contact Details</h5>
             If you need to contact us, please use the <em>Support</em> link above or email us on
-            <?= env( 'IDENTITY_SUPPORT_EMAIL' ) ?> or call us on <?= env( 'IDENTITY_SUPPORT_PHONE' ) ?>.
+            {{ env( 'IDENTITY_SUPPORT_EMAIL' ) }} or call us on {{ env( 'IDENTITY_SUPPORT_PHONE' ) }}.
         </div>
     </div>
-<?php $this->append() ?>
+@endsection

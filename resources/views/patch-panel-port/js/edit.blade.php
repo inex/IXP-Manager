@@ -12,10 +12,9 @@
     const btn_reset_switch  = $( '#reset-switch' );
     const btn_set_today     = $( '.btn-today' );
 
-
     let publicNotes     = $( '#notes' );
     let privateNotes    = $( '#private_notes' );
-    let notesIntro = "### <?= date( "Y-m-d" ) . ' - ' . $t->ee( Auth::getUser()->username ) ?> \n\n\n\n";
+    let notesIntro = "### {!! date( "Y-m-d" ) . ' - ' . e( Auth::getUser()->username ) !!} \n\n\n\n";
 
     //////////////////////////////////////////////////////////////////////////////////////
     // action bindings:
@@ -24,7 +23,7 @@
         /**
          * Display the duplex ports area if this is a duplex port
          */
-        if( <?= (int)$t->hasDuplex ?> || cb_duplex.is(":checked") ){
+        if( {!! (int)$hasDuplex !!} || cb_duplex.is(":checked") ){
             cb_duplex.prop('checked', true);
             div_duplex_port.show();
         }
@@ -55,7 +54,7 @@
      */
     cb_duplex.change( function(){
         if( this.checked ){
-            let pppid = <?= $t->ppp->id ?> + 1;
+            let pppid = {!! $ppp->id !!} + 1;
 
             if( $( `#partner_port option[value='${pppid}']` ).length > 0 ) {
                 dd_partner_port.val( pppid )
@@ -75,16 +74,16 @@
      * and check if the switch port has a physical interface set and with the possibility to change the status of the physical interface
      */
     dd_switch_port.change( function() {
-        <?php if( !$t->prewired ): ?>
+        @if( !$prewired )
           setCustomer();
-        <?php endif; ?>
+        @endif
 
-        <?php if( $t->allocating ): ?>
+        @if( $allocating )
             $( '#pi_status' ).val('').trigger('change.select2');
 
             if( dd_switch_port.val() !== '' ) {
                 let spid  = dd_switch_port.val();
-                let url   = "<?= url( '/admin/api/v4/switch-port' ) ?>/" + spid + "/physical-interface";
+                let url   = "{!! url( '/admin/api/v4/switch-port' ) !!}/" + spid + "/physical-interface";
 
                 $.ajax( url )
                 .done( function( data ) {
@@ -100,7 +99,7 @@
                     throw `Error running ajax query for ${url}`;
                 })
             }
-        <?php endif; ?>
+        @endif
     });
 
     /**
@@ -111,7 +110,7 @@
         dd_switch_port.html(`<option value=''>Choose a Switch Port</option>`).trigger('change.select2');
 
         let cid = dd_customer.val();
-        let url = "<?= url('/admin/api/v4/customer')?>/" + cid + "/switches";
+        let url = "{!! url('/admin/api/v4/customer') !!}/" + cid + "/switches";
 
         $.ajax( url , {
             data: {
@@ -157,9 +156,9 @@
         e.preventDefault();
         let options = `<option value=''> Choose a Switch</option>`;
 
-        <?php foreach ( $t->switches as $switch ): ?>
-            options += `<option value='<?= $switch->id ?>'><?= $t->ee( $switch->name ) ?></option>`;
-        <?php endforeach; ?>
+        @foreach( $switches as $switch )
+            options += `<option value='{!! $switch->id !!}'>{{ $switch->name }}</option>`;
+        @endforeach
 
         dd_switch.html( options ).trigger('change.select2');
         dd_switch_port.html(`<option value=''> Choose a Switch Port</option>`).trigger('change.select2');
@@ -173,12 +172,11 @@
         div_status_area.hide();
     });
 
-
     //////////////////////////////////////////////////////////////////////////////////////
     // functions:
     btn_set_today.click( function( e ) {
         e.preventDefault();
-        $( '#' + $( this ).attr( 'data-parent-id' ) ).val( '<?= now()->format( 'Y-m-d' ) ?>');
+        $( '#' + $( this ).attr( 'data-parent-id' ) ).val( '{!! now()->format( 'Y-m-d' ) !!}');
     });
 
     /**
@@ -187,7 +185,7 @@
     function setSwitchPort() {
         let datas, url;
         let switchId  = dd_switch.val();
-        let sptypes    = <?= json_encode( \IXP\Models\SwitchPort::$TYPES ) ?> ;
+        let sptypes    = {!! json_encode( \IXP\Models\SwitchPort::$TYPES ) !!} ;
 
         if( !switchId ) {
             dd_switch_port.html( "<option value=\"\">Choose a Switch Port</option>" ).trigger( "change.select2" );
@@ -201,30 +199,30 @@
 
         dd_switch_port.html( `<option value=''>Loading please wait</option>` ).trigger('change.select2');
 
-        <?php if ( $t->prewired ): ?>
-            url = "<?= url( '/admin/api/v4/switch' )?>/" + switchId + "/switch-port-prewired";
+        @if( $prewired )
+            url = "{!! url( '/admin/api/v4/switch' ) !!}/" + switchId + "/switch-port-prewired";
             datas = {
                 switchId: switchId,
                 spId: dd_switch_port.val()
             };
-        <?php else: ?>
-            url = "<?= url( '/admin/api/v4/switch' )?>/" + switchId + "/switch-port-for-ppp";
+        @else
+            url = "{!! url( '/admin/api/v4/switch' ) !!}/" + switchId + "/switch-port-for-ppp";
             datas = {
                 switchId: switchId,
                 custId: dd_customer.val(),
                 spId: dd_switch_port.val()
             };
-        <?php endif; ?>
+        @endif
 
-        <?php if( $t->ppp->switchPort ) : ?>
+        @if( $ppp->switchPort )
             // if we edit a ppp and this ppp has a switch port set
             // we keep the value in order tu use them later
-            currentSId = <?= $t->ppp->switchPort->switchid ?>;
-            currentSpId = <?= $t->ppp->switch_port_id ?>;
+            currentSId = {!! $ppp->switchPort->switchid !!};
+            currentSpId = {!! $ppp->switch_port_id !!};
 
             // create the option for the switch port dropdown
-            spOption =  `<option value='<?= $t->ppp->switch_port_id ?>' > <?= $t->ee( $t->ppp->switchPort->name ) ?> ( <?= $t->ppp->switchPort->type() ?> ) </option>`;
-        <?php endif; ?>
+            spOption =  `<option value='{!! $ppp->switch_port_id !!}' > {{ $ppp->switchPort->name }} ( {!! $ppp->switchPort->type() !!} ) </option>`;
+        @endif
         console.log( currentSId , spOptionset);
 
         $.ajax( url , {
@@ -310,7 +308,7 @@
             let option = '';
             dd_customer.html( `<option value=''>Loading please wait</option>` ).trigger('change.select2');
 
-            $.ajax( "<?= url( '/admin/api/v4/switch-port' ) ?>/" + switchPortId + "/customer" )
+            $.ajax( "{!! url( '/admin/api/v4/switch-port' ) !!}/" + switchPortId + "/customer" )
             .done( function( data ) {
                 if( data.customer[ 'nb' ] > 0 ) {
                     option = `<option value='${data.customer[ 'id']}'>${htmlEntities(data.customer[ 'name'])}</option>`;
@@ -331,12 +329,12 @@
      * reset the customer dropdown
      */
     function resetCustomer() {
-        let userType = "<?= $t->ee( $t->ee( config( 'ixp_fe.lang.customer.one' ), "html" ), "js" ) ?>";
+        let userType = "{!! ViewHelper::js( e( config( 'ixp_fe.lang.customer.one' ) ) ) !!}";
         let options = `<option value='' disabled selected> Choose a ${userType}</option>`;
 
-        <?php foreach ( $t->customers as $c ): ?>
-            options += `<option value='<?= $c->id ?>'><?= $t->ee( $c->name ) ?></option>`;
-        <?php endforeach; ?>
+        @foreach( $customers as $c )
+            options += `<option value='{!! $c->id !!}'>{{ $c->name }}</option>`;
+        @endforeach
         dd_customer.html( options ).trigger('change.select2');
 
         if( dd_switch.val() && !dd_switch_port.val() ){

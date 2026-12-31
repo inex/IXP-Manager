@@ -1,29 +1,24 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-    $pp = $t->pp; /** @var $pp \IXP\Models\PatchPanel */
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    Patch Panels / View : <?= $pp->id.' '. $t->ee( $pp->name )?> <?php if( !$pp->active ): ?>[Inactive]<?php endif; ?>
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    Patch Panels / View : {!! $pp->id.' '. e( $pp->name ) !!} {{ !$pp->active ? '[Inactive]' : '' }}@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <a class="btn btn-white" href="<?= route('patch-panel@list' ) ?>" title="Patch panel list">
+        <a class="btn btn-white" href="{{ route('patch-panel@list' ) }}" title="Patch panel list">
             <i class="fa fa-table-list"></i>
         </a>
-        <a class="btn btn-white" href="<?= route ('patch-panel@edit' , [ 'pp' => $pp->id ] ) ?>" title="Edit">
+        <a class="btn btn-white" href="{{ route ('patch-panel@edit' , [ 'pp' => $pp->id ] ) }}" title="Edit">
             <i class="fa fa-pencil"></i>
         </a>
-        <a class="btn btn-white" href="<?= route('patch-panel-port@list-for-patch-panel' ,  [ 'pp' => $pp->id ]  ) ?>" title="Ports list">
+        <a class="btn btn-white" href="{{ route('patch-panel-port@list-for-patch-panel' ,  [ 'pp' => $pp->id ]  ) }}" title="Ports list">
             <i class="fa fa-th"></i>
         </a>
     </div>
 
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
@@ -32,11 +27,11 @@
                         Details
                     </div>
 
-                    <?php if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PatchPanel::class, 'logSubject') ): ?>
-                        <a class="btn btn-white btn-sm" href="<?= route( 'log@list', [ 'model' => 'PatchPanel' , 'model_id' => $pp->id ] ) ?>">
+                    @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PatchPanel::class, 'logSubject') )
+                        <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'PatchPanel' , 'model_id' => $pp->id ] ) }}">
                             View logs
                         </a>
-                    <?php endif; ?>
+                    @endif
                 </div>
                 <div class="card-body row">
                     <div class="col-lg-6 col-md-12">
@@ -48,8 +43,8 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <a href="<?= route('patch-panel-port@list-for-patch-panel' ,  [ 'pp' => $pp->id ]  ) ?>">
-                                        <?= $t->ee( $pp->name ) ?>
+                                    <a href="{{ route('patch-panel-port@list-for-patch-panel' ,  [ 'pp' => $pp->id ]  ) }}">
+                                        {{ $pp->name }}
                                     </a>
                                 </td>
                             </tr>
@@ -60,7 +55,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $pp->colo_reference )?>
+                                    {{ $pp->colo_reference }}
                                 </td>
                             </tr>
                             <tr>
@@ -70,8 +65,8 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <a href="<?= route( 'rack@view', [ 'id' => $pp->cabinet_id ] ) ?>">
-                                        <?= $t->ee( $pp->cabinet->name ) ?>
+                                    <a href="{{ route( 'rack@view', [ 'id' => $pp->cabinet_id ] ) }}">
+                                        {{ $pp->cabinet->name }}
                                     </a>
                                 </td>
                             </tr>
@@ -82,7 +77,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->cableType() ?>
+                                    {{ $pp->cableType() }}
                                 </td>
                             </tr>
                             <tr>
@@ -92,7 +87,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->connectorType()?>
+                                    {{ $pp->connectorType() }}
                                 </td>
                             </tr>
                             <tr>
@@ -102,28 +97,28 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?php
+                                    @php
                                         $duplex                     = $pp->hasDuplexPort();
                                         $availableForUsePortCount   = $pp->availableForUsePortCount();
                                         $portCount                  = $pp->patchPanelPorts->count();
                                         $totalDivide                = $pp->availableOnTotalPort( $availableForUsePortCount, $portCount,true );
                                         $total                      = $pp->availableOnTotalPort( $availableForUsePortCount, $portCount,false );
-                                    ?>
-                                    <a href="<?= route ( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $pp->id ] ) ?>">
-                                    <span title="" class="badge badge-<?= $pp->cssClassPortCount( $portCount, $availableForUsePortCount ) ?>">
-                                            <?php if( $duplex ): ?>
-                                                <?= $totalDivide ?>
-                                            <?php else: ?>
-                                                <?= $total ?>
-                                            <?php endif; ?>
+                                    @endphp
+                                    <a href="{{ route ( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $pp->id ] ) }}">
+                                    <span title="" class="badge badge-{{ $pp->cssClassPortCount( $portCount, $availableForUsePortCount ) }}">
+                                            @if( $duplex )
+                                                {{ $totalDivide }}
+                                            @else
+                                                {{ $total }}
+                                            @endif
                                         </span>
 
-                                        <?php if( $duplex ): ?>
+                                        @if( $duplex )
                                             &nbsp;
                                             <span class="badge badge-info">
-                                                <?= $total ?>
+                                                {{ $total }}
                                             </span>
-                                        <?php endif; ?>
+                                        @endif
                                     </a>
                                 </td>
                             </tr>
@@ -134,7 +129,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->chargeable() ?> <em>(default for ports)</em>
+                                    {{ $pp->chargeable() }} <em>(default for ports)</em>
                                 </td>
                             </tr>
                             <tr>
@@ -144,7 +139,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->coloPpType() ?>
+                                    {{ $pp->coloPpType() }}
                                 </td>
                             </tr>
                             <tr>
@@ -154,7 +149,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->created_at ?>
+                                    {{ $pp->created_at }}
                                 </td>
                             </tr>
                             <tr>
@@ -164,7 +159,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->updated_at ?>
+                                    {{ $pp->updated_at }}
                                 </td>
                             </tr>
                         </table>
@@ -179,7 +174,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->installation_date ?? 'Unknown' ?>
+                                    {{ $pp->installation_date ?? 'Unknown' }}
                                 </td>
                             </tr>
                             <tr>
@@ -189,7 +184,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->active ? 'Yes' : 'No' ?>
+                                    {{ $pp->active ? 'Yes' : 'No' }}
                                 </td>
                             </tr>
                             <tr>
@@ -199,7 +194,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->mountedAt() ?>
+                                    {{ $pp->mountedAt() }}
                                 </td>
                             </tr>
                             <tr>
@@ -209,7 +204,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $pp->u_position ?>
+                                    {{ $pp->u_position }}
                                 </td>
                             </tr>
                             <tr>
@@ -219,7 +214,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= clean( @parsedown( $pp->locationDescription() ) ) ?>
+                                    {!! clean( @\parsedown( $pp->locationDescription() ) ) !!}
                                 </td>
                             </tr>
                             <tr>
@@ -229,7 +224,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= clean( @parsedown( $pp->location_notes ) ) ?>
+                                    {!! clean( @\parsedown( $pp->location_notes ) ) !!}
                                 </td>
                             </tr>
                         </table>
@@ -238,4 +233,4 @@
             </div>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection

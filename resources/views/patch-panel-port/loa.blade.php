@@ -1,10 +1,7 @@
-<?php
-    $ppp = $t->ppp; /** @var $ppp \IXP\Models\PatchPanelPort*/
-?>
 <html>
     <head>
         <title>
-            LoA - <?= $ppp->circuitReference() ?> - <?= now()->format('Y-m-d' ) ?>
+            LoA - {{ $ppp->circuitReference() }} - {{ now()->format('Y-m-d' ) }}
         </title>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     </head>
@@ -20,13 +17,13 @@
                     A Town<br>
                     PostCode, Country<br>
                     <br>
-                    <?= now()->format( "F d, Y" ) ?>
+                    {{ now()->format( "F d, Y" ) }}
                 </td>
             </tr>
         </table>
 
         <h2>
-            Letter of Authority (LoA) - Our Reference:</b> <?= $ppp->circuitReference() ?>
+            Letter of Authority (LoA) - Our Reference:</b> {{ $ppp->circuitReference() }}
         </h2>
         <hr>
         <blockquote>
@@ -42,7 +39,7 @@
             To whom it may concern,
         </p>
         <p>
-            With this letter, <?= env( 'IDENTITY_LEGALNAME' ) ?> hereby authorises <?= $ppp->customer->name ?>
+            With this letter, {{ env( 'IDENTITY_LEGALNAME' ) }} hereby authorises {{ $ppp->customer->name }}
             and / or its agents to order a connection to the following demarcation point:
         </p>
         <p>
@@ -53,7 +50,7 @@
                       <b>Facility:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->cabinet->location->name ) ?>
+                        {{ $ppp->patchPanel->cabinet->location->name }}
                     </td>
                 </tr>
                 <tr>
@@ -62,7 +59,7 @@
                       <b>Rack:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->cabinet->colocation ) ?>
+                        {{ $ppp->patchPanel->cabinet->colocation }}
                     </td>
                 </tr>
                 <tr>
@@ -71,7 +68,7 @@
                       <b>Patch Panel:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->colo_reference ) ?>
+                        {{ $ppp->patchPanel->colo_reference }}
                     </td>
                 </tr>
                 <tr>
@@ -80,7 +77,7 @@
                       <b>Type:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->patchPanel->cableType() ) ?> / <?= $t->ee( $ppp->patchPanel->connectorType() ) ?>
+                        {{ $ppp->patchPanel->cableType() }} / {{ $ppp->patchPanel->connectorType() }}
                     </td>
                 </tr>
                 <tr>
@@ -89,7 +86,7 @@
                       <b>Port:</b>
                     </td>
                     <td>
-                        <?= $t->ee( $ppp->name() ) ?>
+                        {{ $ppp->name() }}
                     </td>
                 </tr>
             </table>
@@ -98,11 +95,11 @@
         <p>
             This authority is limited to the provisioning for the purpose of the initial installation, and will expire
             60 days from the date of issue (above left). This LoA does not oblige
-            <?= env( 'IDENTITY_LEGALNAME' ) ?>  to pay any fees or charges associated with such cross-connect services.
+            {{ env( 'IDENTITY_LEGALNAME' ) }}  to pay any fees or charges associated with such cross-connect services.
         </p>
         <p>
-            The <?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?> agrees that should the applicable service to which this LoA was issued be requested
-            to be cancelled at any time during service, the <?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?> must prior to contract cease date arrange
+            The {{ config( 'ixp_fe.lang.customer.one' ) }} agrees that should the applicable service to which this LoA was issued be requested
+            to be cancelled at any time during service, the {{ config( 'ixp_fe.lang.customer.one' ) }} must prior to contract cease date arrange
             to have the associated cross connects decommissioned from the equipment / ports and accept any associated
             disconnection costs where applicable.
         </p>
@@ -110,8 +107,8 @@
             Should you have any questions or concerns regarding this Letter of Authority, please contact our NOC
             via the details below. <em>We generate our LoA's via our provisioning system. Each LoA can be individually
             authenticated by clicking on the following unique link:</em><br><br>
-            &nbsp;&nbsp;&nbsp;&nbsp;<a target="_blank" href="<?= route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) ?>"
-                ><?= route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) ?></a>
+            &nbsp;&nbsp;&nbsp;&nbsp;<a target="_blank" href="{{ route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) }}"
+                >{{ route ( 'patch-panel-port-loa@verify' , [ 'ppp' => $ppp->id , 'code' => $ppp->loa_code ] ) }}</a>
         </p>
         <p>
             IXP user: skin this template and insert your company legal information and contact details.

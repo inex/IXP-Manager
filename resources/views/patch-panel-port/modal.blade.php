@@ -15,9 +15,9 @@
                     <label>Update Physical Port State To: </label>
                     <div class="col-md-6">
                         <select title="Physical Interface States" id="notes-modal-body-pi-status" class="chzn-select">
-                            <?php foreach( \IXP\Models\PhysicalInterface::$STATES as $i => $s ): ?>
-                                <option value="<?= $i ?>"><?= $s ?></option>
-                            <?php endforeach; ?>
+                            @foreach( \IXP\Models\PhysicalInterface::$STATES as $i => $s )
+                                <option value="{{ $i }}">{{ $s }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>

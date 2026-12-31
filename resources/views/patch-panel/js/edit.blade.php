@@ -25,7 +25,7 @@
                 .append( $( '<input>', {
                     type: 'hidden',
                     name: '_token',
-                    value: '<?= csrf_token() ?>'
+                    value: '{!! csrf_token() !!}'
                 }) )
                 .appendTo( 'body' )
                 .submit();
@@ -34,7 +34,7 @@
         /**
          * set the today date on click on the today button
          */
-        $( "#date-today" ).click( () => { $( "#installation_date" ).val( '<?= date( "Y-m-d" ) ?>' ) } );
+        $( "#date-today" ).click( () => { $( "#installation_date" ).val( '{!! date( "Y-m-d" ) !!}' ) } );
 
         /**
          * set the colo_reference in empty input by the name input value

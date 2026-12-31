@@ -1,83 +1,86 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    use IXP\Models\PatchPanelPort;
+@extends( 'layouts/ixpv4' )
 
-    $this->layout( 'layouts/ixpv4' );
-    $ppp = $this->ppp; /** @var $ppp PatchPanelPort */
+@use( 'IXP\Models\PatchPanelPort' )
+@php
     $isSuperUser = Auth::getUser()->isSuperUser();
     $nbSlave = $ppp->duplexSlavePorts()->count();
-?>
+@endphp
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    Patch Panel Port / Cross Connect - <?= $t->ee( $ppp->patchPanel->name ) ?> <?php if( !$ppp->patchPanel->active ): ?>[Inactive]<?php endif; ?> :: <?= $t->ee( $ppp->name() ) ?>
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    Patch Panel Port / Cross Connect - {{ $ppp->patchPanel->name }} {{ !$ppp->patchPanel->active ? '[Inactive]' : '' }} :: {{ $ppp->name() }}@endsection
 
-
-<?php if( $isSuperUser ): ?>
-    <?php $this->section( 'page-header-postamble' ) ?>
+@if( $isSuperUser )
+    @section( 'page-header-postamble' )
         <div class="btn-group btn-group-sm" role="group">
-            <a class="btn btn-white extra-action" href="<?= route('patch-panel-port@edit' , [ "ppp" => $ppp->id ] ) ?>" title="edit">
+            <a class="btn btn-white extra-action" href="{{ route('patch-panel-port@edit' , [ "ppp" => $ppp->id ] ) }}" title="edit">
                 <span class="fa fa-pencil"></span>
             </a>
 
-            <?= $t->insert( 'patch-panel-port/action-dd', [
+            @include( 'patch-panel-port/action-dd', [
                     'ppp' => $ppp, 'btnClass' => 'btn-group-sm',
                     'tpl' => 'view', 'prefix' => $ppp->patchPanel->port_prefix,
                     'nbSlave' => $nbSlave,
                     'slaveName' => $nbSlave ? $ppp->duplexSlavePorts[ 0 ]->name() : '',
-                    'isSuperUser' => $isSuperUser ] ); ?>
+                    'isSuperUser' => $isSuperUser ] )
 
-            <a class="btn btn-white" href="<?= route('patch-panel-port@list-for-patch-panel' , [ "pp" => $ppp->patch_panel_id ] ) ?>" title="list">
+            <a class="btn btn-white" href="{{ route('patch-panel-port@list-for-patch-panel' , [ "pp" => $ppp->patch_panel_id ] ) }}" title="list">
                 <span class="fa fa-table-list"></span>
             </a>
         </div>
-    <?php $this->append() ?>
-<?php endif; ?>
+    @endsection
+@endif
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
             <div class="card mt-4">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">
-                        <?php foreach ( $t->listHistory as $history ):
-                            /** @var PatchPanelPort $history */
-                            $current = get_class( $history ) === PatchPanelPort::class;
-                        ?>
+                        @foreach( $listHistory as $history )
+                            @php
+                                /** @var PatchPanelPort $history */
+                                $current = get_class( $history ) === PatchPanelPort::class;
+                            @endphp
                             <li class="nav-item">
-                                <a href="#ppp-<?= $current ? '' : 'history-' ?><?= $history->id ?>" data-toggle="tab" class="nav-link <?php if( $current ): ?> active current-ppp<?php endif; ?>" >
-                                    <?php if( $current ): ?>Current<?php else: ?> <?= $t->ee( $history->ceased_at ) ?> <?php endif; ?>
+                                <a href="#ppp-{{ $current ? '' : 'history-' }}{{ $history->id }}" data-toggle="tab" class="nav-link {{ $current ? ' active current-ppp' : '' }}" >
+                                    @if( $current )Current @else {{ $history->ceased_at }} @endif
                                 </a>
                             </li>
 
-                            <?php if( !$isSuperUser ){ break; /* no history for non-admins */ } ?>
+                            @php
+                                if( !$isSuperUser ){ break; /* no history for non-admins */ }
+                            @endphp
 
-                        <?php endforeach; ?>
+                        @endforeach
                     </ul>
                 </div>
 
                 <div class="card-body">
                     <div class="tab-content">
-                        <?php foreach ( $t->listHistory as $history ):
-                            /** @var PatchPanelPort $history */
-                            $duplexMasterPort   = $history->duplexMasterPort;
-                            $duplexSlavePort    = $history->duplexSlavePorts;
+                        @foreach( $listHistory as $history )
+                            @php
+                                /** @var PatchPanelPort $history */
+                                $duplexMasterPort   = $history->duplexMasterPort;
+                                $duplexSlavePort    = $history->duplexSlavePorts;
 
-                            $current = get_class( $history ) === PatchPanelPort::class;
-                            if( $current ):
-                                $pp = $history->patchPanel;
-                            else:
-                                $pp = $history->patchPanelPort->patchPanel;
-                            endif;
+                                $current = get_class( $history ) === PatchPanelPort::class;
+                            @endphp
+                            @if( $current )
+                                @php
+                                    $pp = $history->patchPanel;
+                                @endphp
+                            @else
+                                @php
+                                    $pp = $history->patchPanelPort->patchPanel;
+                                @endphp
+                            @endif
 
-                            ?>
-
-                            <div class="tab-pane fade <?php if( $current ) { ?> active show <?php } ?>" id="ppp-<?= $current ? '' : 'history-' ?><?= $history->id ?>">
+                            <div class="tab-pane fade {{ $current ? 'active show' : '' }}" id="ppp-{{ $current ? '' : 'history-' }}{{ $history->id }}">
                                 <div class="row">
                                     <div class="col-lg-6 col-md-12">
                                         <table class="table_view_info">
-                                            <?php if( !$current && ( $duplexMasterPort || $duplexSlavePort ) ): ?>
+                                            @if( !$current && ( $duplexMasterPort || $duplexSlavePort ) )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -86,14 +89,14 @@
                                                     </td>
                                                     <td>
                                                         Was part of duplex port with
-                                                        <?php if( $duplexMasterPort ) { ?>
-                                                            <?= $t->ee( $duplexMasterPort->patchPanel->name )?>
-                                                        <?php } else { ?>
-                                                            <?= $t->ee( $duplexSlavePort->patchPanel->name )?>
-                                                        <?php } ?>
+                                                        @if( $duplexMasterPort )
+                                                            {{ $duplexMasterPort->patchPanel->name }}
+                                                        @else
+                                                            {{ $duplexSlavePort->patchPanel->name }}
+                                                        @endif
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
                                             <tr>
                                                 <td>
                                                     <b>
@@ -101,10 +104,10 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= clean( @parsedown( $history->description ) ) ?>
+                                                    {!! clean( @\parsedown( $history->description ) ) !!}
                                                 </td>
                                             </tr>
-                                            <?php if( $current ): ?>
+                                            @if( $current )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -112,10 +115,10 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->circuitReference() ) ?>
+                                                        {{ $history->circuitReference() }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
                                             <tr>
                                                 <td>
                                                     <b>
@@ -123,23 +126,23 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?php if( $current ): ?>
-                                                        <?php if( $isSuperUser ): ?>
-                                                            <a href="<?= route( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $history->patch_panel_id ] ) ?>" >
-                                                                <?= $t->ee( $history->patchPanel->name ) ?>
+                                                    @if( $current )
+                                                        @if( $isSuperUser )
+                                                            <a href="{{ route( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $history->patch_panel_id ] ) }}" >
+                                                                {{ $history->patchPanel->name }}
                                                             </a>
-                                                        <?php else: ?>
-                                                            <?= $t->ee( $history->patchPanel->name ) ?>
-                                                        <?php endif; ?>
-                                                    <?php else: ?>
-                                                        <?php if( $isSuperUser ): ?>
-                                                            <a href="<?= route( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $history->patchPanelPort->patchPanel->id ] ) ?>" >
-                                                                <?= $t->ee( $history->patchPanelPort->patchPanel->name ) ?>
+                                                        @else
+                                                            {{ $history->patchPanel->name }}
+                                                        @endif
+                                                    @else
+                                                        @if( $isSuperUser )
+                                                            <a href="{{ route( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $history->patchPanelPort->patchPanel->id ] ) }}" >
+                                                                {{ $history->patchPanelPort->patchPanel->name }}
                                                             </a>
-                                                        <?php else: ?>
-                                                            <?= $t->ee( $history->patchPanelPort->patchPanel->name ) ?>
-                                                        <?php endif; ?>
-                                                    <?php endif; ?>
+                                                        @else
+                                                            {{ $history->patchPanelPort->patchPanel->name }}
+                                                        @endif
+                                                    @endif
                                                 </td>
                                             </tr>
                                             <tr>
@@ -149,12 +152,12 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $ppp->name() ) ?>
+                                                    {{ $ppp->name() }}
                                                 </td>
                                             </tr>
 
-                                        <?php if( $current ): ?>
-                                            <?php if( $history->switchPort ): ?>
+                                        @if( $current )
+                                            @if( $history->switchPort )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -162,11 +165,11 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->switchPort->switcher->name ) ?> :: <?= $t->ee( $history->switchPort->name ) ?>
+                                                        {{ $history->switchPort->switcher->name }} :: {{ $history->switchPort->name }}
                                                         </td>
                                                     </tr>
-                                                <?php endif; ?>
-                                            <?php else: ?>
+                                                @endif
+                                            @else
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -174,35 +177,35 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->switchport )?>
+                                                        {{ $history->switchport }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
-                                                <?php if( $history->customer ): ?>
+                                                @if( $history->customer )
                                                     <tr>
                                                         <td>
                                                             <b>
-                                                                <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>:
+                                                                {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}:
                                                             </b>
                                                         </td>
                                                         <td>
-                                                            <?php if( !$current ): ?>
-                                                                <?= $t->ee( $history->customer ) ?>
-                                                            <?php else: ?>
-                                                                <?php if( $isSuperUser ): ?>
-                                                                    <a href="<?= route( 'customer@overview' , [ 'cust' => $history->customer_id ] ) ?>" >
-                                                                        <?= $t->ee( $history->customer->name ) ?>
+                                                            @if( !$current )
+                                                                {{ $history->customer }}
+                                                            @else
+                                                                @if( $isSuperUser )
+                                                                    <a href="{{ route( 'customer@overview' , [ 'cust' => $history->customer_id ] ) }}" >
+                                                                        {{ $history->customer->name }}
                                                                     </a>
-                                                                <?php else: ?>
-                                                                    <?= $t->ee( $history->customer->name ) ?>
-                                                                <?php endif; ?>
-                                                            <?php endif; ?>
+                                                                @else
+                                                                    {{ $history->customer->name }}
+                                                                @endif
+                                                            @endif
                                                         </td>
                                                     </tr>
-                                                <?php endif; ?>
+                                                @endif
 
-                                                <?php if( $current ): ?>
+                                                @if( $current )
                                                     <tr>
                                                         <td>
                                                             <b>
@@ -210,87 +213,87 @@
                                                             </b>
                                                         </td>
                                                         <td>
-                                                            <div class="float-left my-2 badge badge-<?= PatchPanelPort::stateCssClass( $history->state, $isSuperUser ) ?>">
-                                                                <?= $t->ee( $history->states() ) ?>
+                                                            <div class="float-left my-2 badge badge-{{ PatchPanelPort::stateCssClass( $history->state, $isSuperUser ) }}">
+                                                                {{ $history->states() }}
                                                             </div>
 
-                                                                <?php if( $isSuperUser ): ?>
+                                                                @if( $isSuperUser )
                                                                     <div class="float-right dropdown btn-group-sm ml-2">
                                                                         <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                                                                             Change State
                                                                         </button>
                                                                         <div class="dropdown-menu" aria-labelledby="dropdownMenu1">
-                                                                            <?php if( $ppp->stateAvailable() || $ppp->stateReserved() || $ppp->statePrewired() || $ppp->stateOther() ): ?>
-                                                                                <a class="dropdown-item" id="allocate-<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@edit-allocate' , [ 'ppp' => $ppp->id ] ) ?>">
+                                                                            @if( $ppp->stateAvailable() || $ppp->stateReserved() || $ppp->statePrewired() || $ppp->stateOther() )
+                                                                                <a class="dropdown-item" id="allocate-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@edit-allocate' , [ 'ppp' => $ppp->id ] ) }}">
                                                                                     Allocate
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->stateAvailable() ): ?>
-                                                                                <a class="dropdown-item" id="prewired-<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@edit-prewired' , [ 'ppp' => $ppp->id ] ) ?>">
+                                                                            @if( $ppp->stateAvailable() )
+                                                                                <a class="dropdown-item" id="prewired-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@edit-prewired' , [ 'ppp' => $ppp->id ] ) }}">
                                                                                     Set Prewired
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->statePrewired() ): ?>
-                                                                                <a class="dropdown-item btn-change-status" id="prewired-<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
+                                                                            @if( $ppp->statePrewired() )
+                                                                                <a class="dropdown-item btn-change-status" id="prewired-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Unset Prewired
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->stateOther() ): ?>
-                                                                                <a class="dropdown-item btn-change-status" id="other-<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
+                                                                            @if( $ppp->stateOther() )
+                                                                                <a class="dropdown-item btn-change-status" id="other-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Set Available
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->stateAvailable() ): ?>
-                                                                                <a class="dropdown-item btn-change-status" id="reserved-<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) ?>">
+                                                                            @if( $ppp->stateAvailable() )
+                                                                                <a class="dropdown-item btn-change-status" id="reserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
                                                                                     Mark as Reserved
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->stateReserved() ): ?>
-                                                                                <a class="dropdown-item btn-change-status" id="unreserved-<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) ?>">
+                                                                            @if( $ppp->stateReserved() )
+                                                                                <a class="dropdown-item btn-change-status" id="unreserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Unreserve
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $t->ppp->stateAwaitingXConnect() ): ?>
-                                                                                <a class="dropdown-item btn-set-connected" data-object-id="<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_CONNECTED ] ) ?>">
+                                                                            @if( $ppp->stateAwaitingXConnect() )
+                                                                                <a class="dropdown-item btn-set-connected" data-object-id="{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_CONNECTED ] ) }}">
                                                                                     Set Connected
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->stateAwaitingXConnect() || $ppp->stateConnected() ): ?>
-                                                                                <a class="dropdown-item btn-request-cease" data-object-id="<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AWAITING_CEASE ] ) ?>">
+                                                                            @if( $ppp->stateAwaitingXConnect() || $ppp->stateConnected() )
+                                                                                <a class="dropdown-item btn-request-cease" data-object-id="{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AWAITING_CEASE ] ) }}">
                                                                                     Set Awaiting Cease
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <?php if( $ppp->stateAwaitingXConnect() || $ppp->stateConnected() || $t->ppp->stateAwaitingCease() ): ?>
-                                                                                <a class="dropdown-item btn-set-ceased" data-object-id="<?= $ppp->id ?>" href="<?= route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_CEASED ] ) ?>">
+                                                                            @if( $ppp->stateAwaitingXConnect() || $ppp->stateConnected() || $ppp->stateAwaitingCease() )
+                                                                                <a class="dropdown-item btn-set-ceased" data-object-id="{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_CEASED ] ) }}">
                                                                                     Set Ceased
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
                                                                         </div>
                                                                     </div>
-                                                                <?php endif; /* isSuperUser() */ ?>
+                                                                @endif
                                                         </td>
                                                     </tr>
-                                                    <?php if( !config( 'ixp_fe.frontend.disabled.logs' ) && $isSuperUser && method_exists( \IXP\Models\PatchPanelPort::class, 'logSubject') ): ?>
+                                                    @if( !config( 'ixp_fe.frontend.disabled.logs' ) && $isSuperUser && method_exists( \IXP\Models\PatchPanelPort::class, 'logSubject') )
                                                         <tr>
                                                             <td></td>
                                                             <td>
-                                                                <a class="btn btn-white btn-sm" href="<?= route( 'log@list', [ 'model' => 'PatchPanelPort' , 'model_id' => $ppp->id ] ) ?>">
+                                                                <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'PatchPanelPort' , 'model_id' => $ppp->id ] ) }}">
                                                                     View logs
                                                                 </a>
                                                             </td>
                                                         </tr>
-                                                    <?php endif; ?>
-                                                <?php endif; ?>
+                                                    @endif
+                                                @endif
 
-                                            <?php if( $current && ( $isSuperUser || $history->stateAwaitingXConnect() ) && $ppp->customer ): ?>
+                                            @if( $current && ( $isSuperUser || $history->stateAwaitingXConnect() ) && $ppp->customer )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -298,15 +301,15 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <a class="btn btn-white btn-sm" href="<?= route( 'patch-panel-port-loa@download' , [ 'ppp' => $history->id ] ) ?>">
+                                                        <a class="btn btn-white btn-sm" href="{{ route( 'patch-panel-port-loa@download' , [ 'ppp' => $history->id ] ) }}">
                                                             Download
                                                         </a>
-                                                        <a class="btn btn-white btn-sm" target="_blank" href="<?= route( 'patch-panel-port-loa@view' , [ 'ppp' => $history->id ] ) ?>">
+                                                        <a class="btn btn-white btn-sm" target="_blank" href="{{ route( 'patch-panel-port-loa@view' , [ 'ppp' => $history->id ] ) }}">
                                                             View
                                                         </a>
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
                                             <tr>
                                                 <td>
@@ -315,7 +318,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->colo_circuit_ref ) ?>
+                                                    {{ $history->colo_circuit_ref }}
                                                 </td>
                                             </tr>
                                             <tr>
@@ -325,7 +328,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->colo_billing_ref ) ?>
+                                                    {{ $history->colo_billing_ref }}
                                                 </td>
                                             </tr>
                                             <tr>
@@ -335,7 +338,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->created_at ) ?>
+                                                    {{ $history->created_at }}
                                                 </td>
                                             </tr>
                                             <tr>
@@ -345,7 +348,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->updated_at ) ?>
+                                                    {{ $history->updated_at }}
                                                 </td>
                                             </tr>
                                         </table>
@@ -354,7 +357,7 @@
                                     <div class="col-lg-6 col-md-12">
                                         <table class="table_view_info">
 
-                                            <?php if( $isSuperUser ): ?>
+                                            @if( $isSuperUser )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -362,10 +365,10 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->ticket_ref )?>
+                                                        {{ $history->ticket_ref }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
                                             <tr>
                                                 <td>
@@ -374,11 +377,11 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->assigned_at ) ?>
+                                                    {{ $history->assigned_at }}
                                                 </td>
                                             </tr>
 
-                                            <?php if( $history->connected_at ): ?>
+                                            @if( $history->connected_at )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -386,12 +389,12 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->connected_at ) ?>
+                                                        {{ $history->connected_at }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
-                                            <?php if( $history->cease_requested_at ): ?>
+                                            @if( $history->cease_requested_at )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -399,12 +402,12 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->cease_requested_at ) ?>
+                                                        {{ $history->cease_requested_at }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
-                                            <?php if( $history->ceased_at ): ?>
+                                            @if( $history->ceased_at )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -412,12 +415,12 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $t->ee( $history->ceased_at ) ?>
+                                                        {{ $history->ceased_at }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
-                                            <?php if( $isSuperUser ): ?>
+                                            @if( $isSuperUser )
                                                 <tr>
                                                     <td>
                                                         <b>
@@ -425,10 +428,10 @@
                                                         </b>
                                                     </td>
                                                     <td>
-                                                        <?= $history->internal_use ? 'Yes' : 'No' ?>
+                                                        {{ $history->internal_use ? 'Yes' : 'No' }}
                                                     </td>
                                                 </tr>
-                                            <?php endif; ?>
+                                            @endif
 
                                             <tr>
                                                 <td>
@@ -437,7 +440,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->chargeable() ) ?>
+                                                    {{ $history->chargeable() }}
                                                 </td>
                                             </tr>
 
@@ -448,7 +451,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $history->ownedBy() ) ?>
+                                                    {{ $history->ownedBy() }}
                                                 </td>
                                             </tr>
 
@@ -459,7 +462,7 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?= $t->ee( $pp->cabinet->name ) ?>
+                                                    {{ $pp->cabinet->name }}
                                                 </td>
                                             </tr>
 
@@ -470,9 +473,9 @@
                                                     </b>
                                                 </td>
                                                 <td>
-                                                    <?php if ( $pp ): ?>
-                                                        <?= $t->ee( $pp->cabinet->location->name ) ?>
-                                                    <?php endif; ?>
+                                                    @if( $pp )
+                                                        {{ $pp->cabinet->location->name }}
+                                                    @endif
                                                 </td>
                                             </tr>
                                         </table>
@@ -480,19 +483,19 @@
                                 </div> <!-- row -->
 
                                 <div class="row">
-                                    <?php if( $isSuperUser ): ?>
+                                    @if( $isSuperUser )
                                         <div class="col-lg-6 col-md-12 mt-4 mt-lg-0">
                                             <div class="card">
                                                 <div class="card-header">
                                                     Public Notes:
-                                                    <?php if( $current ): ?>
-                                                        <a class="btn btn-white btn-sm pull-right btn-edit-notes" data-notes-target="#public-note-tab" data-object-id="<?= $ppp->id ?>" href="<?= url()->current(); ?>" title="edit note" >
+                                                    @if( $current )
+                                                        <a class="btn btn-white btn-sm pull-right btn-edit-notes" data-notes-target="#public-note-tab" data-object-id="{{ $ppp->id }}" href="{{ url()->current() }}" title="edit note" >
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
-                                                    <?php endif; ?>
+                                                    @endif
                                                 </div>
                                                 <div class="card-body" id="public-note-display">
-                                                    <?= clean( @parsedown( $history->notes ) ) ?>
+                                                    {!! clean( @\parsedown( $history->notes ) ) !!}
                                                 </div>
                                             </div>
                                         </div>
@@ -500,57 +503,60 @@
                                             <div class="card">
                                                 <div class="card-header">
                                                         Private Notes:
-                                                    <?php if( $current ): ?>
-                                                        <a class="btn btn-white btn-sm pull-right btn-edit-notes" data-notes-target="#private-note-tab" data-object-id="<?= $ppp->id ?>" href="<?= url()->current(); ?>" title="edit note" >
+                                                    @if( $current )
+                                                        <a class="btn btn-white btn-sm pull-right btn-edit-notes" data-notes-target="#private-note-tab" data-object-id="{{ $ppp->id }}" href="{{ url()->current() }}" title="edit note" >
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
-                                                    <?php endif; ?>
+                                                    @endif
                                                 </div>
                                                 <div class="card-body" id="private-note-display">
-                                                    <?= clean( @parsedown( $history->private_notes ) ) ?>
+                                                    {!! clean( @\parsedown( $history->private_notes ) ) !!}
                                                 </div>
                                             </div>
                                         </div>
-                                    <?php else: ?>
+                                    @else
                                         <div class="col-sm-12">
-                                            <?php if ( $history->notes ): ?>
+                                            @if( $history->notes )
                                                 <div class="card">
                                                     <div class="card-header">
                                                         Notes:
                                                     </div>
                                                     <div class="card-body">
-                                                        <?= clean( @parsedown( $history->notes ) ) ?>
+                                                        {!! clean( @\parsedown( $history->notes ) ) !!}
                                                     </div>
                                                 </div>
-                                            <?php endif; ?>
+                                            @endif
                                         </div>
-                                    <?php endif; ?>
+                                    @endif
                                 </div>
 
                                 <div class="row">
-                                    <?php if( $current ):
+                                    @if( $current )
+                                        @php
                                             $listFile = $history->patchPanelPortFiles;
                                             $isHistory = false;
-                                        else:
+                                        @endphp
+                                    @else
+                                        @php
                                             $listFile = $history->patchPanelPortHistoryFiles;
                                             $isHistory = true;
-                                        endif;
-                                    ?>
+                                        @endphp
+                                    @endif
 
                                     <div class="col-sm-12 mt-4">
                                         <div class="card">
                                             <div class="card-header d-flex">
                                                     Attached Files
-                                                <?php if( $current ): ?>
-                                                    <?php if( Auth::getUser()->isSuperUser() ): ?>
-                                                        <a class="btn btn-white btn-sm ml-auto btn-upload-file" href="<?= route( 'patch-panel-port-file@upload', [ 'ppp' => $ppp->id ] ) ?>" >
+                                                @if( $current )
+                                                    @if( Auth::getUser()->isSuperUser() )
+                                                        <a class="btn btn-white btn-sm ml-auto btn-upload-file" href="{{ route( 'patch-panel-port-file@upload', [ 'ppp' => $ppp->id ] ) }}" >
                                                             <i class="fa fa-upload"></i>
                                                         </a>
-                                                    <?php endif; ?>
-                                                <?php endif; ?>
+                                                    @endif
+                                                @endif
                                             </div>
                                             <div class="card-body">
-                                                <?php if( $listFile->count() > 0 ): ?>
+                                                @if( $listFile->count() > 0 )
                                                     <table class="table table-bordered table-striped table-responsive-ixp-no-header w-100">
                                                         <thead class="thead-dark">
                                                             <tr>
@@ -575,75 +581,77 @@
                                                             </tr>
                                                         </thead>
 
-                                                        <?php foreach ( $listFile as $file ):?>
-                                                            <?php if( $isSuperUser || !$file->is_private ): ?>
-                                                                <tr id="file_row_<?=$file->id?>">
+                                                        @foreach( $listFile as $file )
+                                                            @if( $isSuperUser || !$file->is_private )
+                                                                <tr id="file_row_{{ $file->id }}">
                                                                     <td class="d-flex">
                                                                         <div class="mr-auto">
-                                                                            <?= $t->ee( $file->nameTruncated() ) ?>
+                                                                            {{ $file->nameTruncated() }}
                                                                         </div>
                                                                         <div>
-                                                                            <i id="file-private-state-<?= $file->id ?>"
-                                                                               class="pull-right fa fa-<?= $file->is_private ? 'lock' : 'unlock' ?> fa-lg"></i>
+                                                                            <i id="file-private-state-{{ $file->id }}"
+                                                                               class="pull-right fa fa-{{ $file->is_private ? 'lock' : 'unlock' }} fa-lg"></i>
                                                                         </div>
                                                                     </td>
                                                                     <td>
-                                                                        <?= $t->ee( $file->sizeFormated() ) ?>
+                                                                        {{ $file->sizeFormated() }}
                                                                     </td>
                                                                     <td>
-                                                                        <i title='<?= $t->ee( $file->type, "attr" ) ?>' class='fa <?= $file->typeAsIcon()?> fa-lg'></i>
+                                                                        <i title='{!! ViewHelper::attr( $file->type ) !!}' class='fa {{ $file->typeAsIcon() }} fa-lg'></i>
                                                                     </td>
                                                                     <td>
-                                                                        <?= $t->ee( $file->uploaded_at ) ?>
+                                                                        {{ $file->uploaded_at }}
                                                                     </td>
                                                                     <td>
-                                                                        <?= $t->ee( $file->uploaded_by ) ?>
+                                                                        {{ $file->uploaded_by }}
                                                                     </td>
                                                                     <td>
                                                                         <div class="btn-group btn-group-sm" role="group">
-                                                                            <?php if( $isSuperUser ): ?>
-                                                                                <a class="btn btn-white file-toggle-private" data-object-id="<?= $file->id ?>" href="<?= route( $isHistory ? 'patch-panel-port-history-file@toggle-privacy' : 'patch-panel-port-file@toggle-privacy', [ 'file' => $file->id ] ) ?>" title="Toggle Public / Private">
-                                                                                    <i id="file-toggle-private-i-<?= $file->id ?>" class="fa fa-<?= $file->is_private ? 'unlock' : 'lock' ?>"></i>
+                                                                            @if( $isSuperUser )
+                                                                                <a class="btn btn-white file-toggle-private" data-object-id="{{ $file->id }}" href="{{ route( $isHistory ? 'patch-panel-port-history-file@toggle-privacy' : 'patch-panel-port-file@toggle-privacy', [ 'file' => $file->id ] ) }}" title="Toggle Public / Private">
+                                                                                    <i id="file-toggle-private-i-{{ $file->id }}" class="fa fa-{{ $file->is_private ? 'unlock' : 'lock' }}"></i>
                                                                                 </a>
-                                                                            <?php endif; ?>
+                                                                            @endif
 
-                                                                            <a class="btn btn-white" target="_blank" href="<?= route($isHistory ? 'patch-panel-port-history-file@download' : 'patch-panel-port-file@download' , [ 'file' => $file->id ] ) ?>" title="Download">
+                                                                            <a class="btn btn-white" target="_blank" href="{{ route($isHistory ? 'patch-panel-port-history-file@download' : 'patch-panel-port-file@download' , [ 'file' => $file->id ] ) }}" title="Download">
                                                                                 <i class="fa fa-download"></i>
                                                                             </a>
 
-                                                                            <?php if( $isSuperUser ): ?>
-                                                                                <a class='btn btn-white btn-delete-file' data-object-id='<?=$file->id?>' href="<?= route( $isHistory ? 'patch-panel-port-history-file@delete' : 'patch-panel-port-file@delete', [ 'file' => $file->id ] ) ?>" title="Delete">
+                                                                            @if( $isSuperUser )
+                                                                                <a class='btn btn-white btn-delete-file' data-object-id='{{ $file->id }}' href="{{ route( $isHistory ? 'patch-panel-port-history-file@delete' : 'patch-panel-port-file@delete', [ 'file' => $file->id ] ) }}" title="Delete">
                                                                                     <i class="fa fa-trash"></i>
                                                                                 </a>
-                                                                                <?php if( !$isHistory && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PatchPanelPortFile::class, 'logSubject') ): ?>
-                                                                                    <a class="btn btn-white btn-sm" href="<?= route( 'log@list', [ 'model' => 'PatchPanelPortFile' , 'model_id' => $file->id ] ) ?>">
+                                                                                @if( !$isHistory && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PatchPanelPortFile::class, 'logSubject') )
+                                                                                    <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'PatchPanelPortFile' , 'model_id' => $file->id ] ) }}">
                                                                                         <i class="fa fa-list"></i>
                                                                                     </a>
-                                                                                <?php endif; ?>
-                                                                            <?php endif; ?>
+                                                                                @endif
+                                                                            @endif
                                                                         </div>
                                                                     </td>
                                                                 </tr>
-                                                            <?php endif; ?>
-                                                        <?php endforeach; ?>
+                                                            @endif
+                                                        @endforeach
                                                     </table>
-                                                <?php endif; ?>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
                                 </div> <!-- row -->
                             </div>
-                            <?php if( !$isSuperUser ){ break; /* no history for non-admins */ } ?>
-                        <?php endforeach; ?>
+                            @php
+                                if( !$isSuperUser ){ break; /* no history for non-admins */ }
+                            @endphp
+                        @endforeach
                     </div>
                 </div>
             </div>
-            <?= $t->insert( 'patch-panel-port/modal' ); ?>
+            @include( 'patch-panel-port/modal' )
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('scripts') ?>
-    <?= $t->insert( 'patch-panel-port/js/action-dd' ); ?>
-    <?= $t->insert( 'patch-panel-port/js/view' ); ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'patch-panel-port/js/action-dd' )
+    @include( 'patch-panel-port/js/view' )
+@endsection

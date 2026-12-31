@@ -63,7 +63,7 @@
         let url = $( this ).attr( 'href');
         let html = `<form id="form-delete-file" method="POST" action="${url}">
                         <div>Do you really want to delete this file?</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                         <input type="hidden" name="_method" value="delete" />
                     </form>`;
 

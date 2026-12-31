@@ -1,52 +1,40 @@
-<?php
-    /** @var object $t */
+@extends( 'layouts/ixpv4' )
 
-use IXP\Models\PatchPanelPort;
+@use( 'IXP\Models\PatchPanelPort' )
 
-$this->layout( 'layouts/ixpv4' );
-    $ppp = $t->ppp; /** @var $ppp PatchPanelPort */
-?>
-
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     Patch Panel Port
     /
-    Email : <?= $t->ee( $ppp->name() )?>
-<?php $this->append() ?>
+    Email : {{ $ppp->name() }}@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="col-sm-12">
-        <?= $t->alerts() ?>
+        {!! AlertContainer::html() !!}
 
-        <?= Former::open()->method( 'POST' )
-            ->action( route ( 'patch-panel-port-email@send' , [ 'ppp' =>  $ppp->id , 'type' => $t->emailType  ] ) )
-            ->actionButtonsCustomClass( "grey-box");
-        ?>
-        <?= Former::text( 'email_to' )
+        {!! Former::open()->method( 'POST' )
+            ->action( route ( 'patch-panel-port-email@send' , [ 'ppp' =>  $ppp->id , 'type' => $emailType  ] ) )
+            ->actionButtonsCustomClass( "grey-box") !!}
+        {!! Former::text( 'email_to' )
             ->label( 'To' )
-            ->required();
-        ?>
+            ->required() !!}
 
-        <?= Former::text( 'email_cc' )
-            ->label( 'CC' );
-        ?>
+        {!! Former::text( 'email_cc' )
+            ->label( 'CC' ) !!}
 
-        <?= Former::text( 'email_bcc' )
-            ->label( 'BCC' );
-        ?>
+        {!! Former::text( 'email_bcc' )
+            ->label( 'BCC' ) !!}
 
-        <?= Former::text( 'email_subject' )
+        {!! Former::text( 'email_subject' )
             ->label( 'Subject' )
-            ->required();
-        ?>
+            ->required() !!}
 
-        <?php if( $t->emailType !== PatchPanelPort::EMAIL_LOA ): ?>
-            <?= Former::checkbox( 'loa' )
+        @if( $emailType !== PatchPanelPort::EMAIL_LOA )
+            {!! Former::checkbox( 'loa' )
                 ->label( 'Attach LoA as a PDF' )
-                ->check( $t->emailType === PatchPanelPort::EMAIL_CONNECT || $t->emailType === PatchPanelPort::EMAIL_LOA )
+                ->check( $emailType === PatchPanelPort::EMAIL_CONNECT || $emailType === PatchPanelPort::EMAIL_LOA )
                 ->value( 1 )
-                ->inline()
-            ?>
-        <?php endif; ?>
+                ->inline() !!}
+        @endif
 
         <div class="col-lg-offset-2 col-sm-offset-2">
             <div class="card mt-4">
@@ -63,7 +51,7 @@ $this->layout( 'layouts/ixpv4' );
 
                 <div class="tab-content card-body">
                     <div role="tabpanel" class="tab-pane show active" id="body">
-                        <textarea class="form-control" style="font-family:monospace;" rows="30" id="email_text" name="email_text"><?= old( 'email_text' ) === null ? $t->body : $t->ee( old( 'email_text' ) ) ?></textarea>
+                        <textarea class="form-control" style="font-family:monospace;" rows="30" id="email_text" name="email_text">{!! old( 'email_text' ) === null ? $body : e( old( 'email_text' ) ) !!}</textarea>
                     </div>
                     <div role="tabpanel" class="tab-pane" id="preview">
                         <div class="bg-light p-4 well-preview">
@@ -74,25 +62,22 @@ $this->layout( 'layouts/ixpv4' );
             </div>
         </div>
 
-        <?= Former::actions(
+        {!! Former::actions(
             Former::primary_submit( 'Send Email' ),
             Former::secondary_link( 'Cancel' )->href( route ( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $ppp->patch_panel_id ] ) )
-        );
-        ?>
+        ) !!}
 
-        <?= Former::hidden( 'emailType' )
-            ->value( $t->emailType )
-        ?>
+        {!! Former::hidden( 'emailType' )
+            ->value( $emailType ) !!}
 
-        <?= Former::hidden( 'patch_panel_port_id' )
-            ->value( $ppp->id )
-        ?>
-        <?= Former::close() ?>
+        {!! Former::hidden( 'patch_panel_port_id' )
+            ->value( $ppp->id ) !!}
+        {!! Former::close() !!}
 
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
 
     <script type="module">
 
@@ -117,4 +102,4 @@ $this->layout( 'layouts/ixpv4' );
         }
     </script>
 
-<?php $this->append() ?>
+@endsection

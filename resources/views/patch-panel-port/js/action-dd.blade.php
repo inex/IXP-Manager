@@ -1,4 +1,4 @@
-<?= app(\Illuminate\Foundation\Vite::class)(['resources/js/jquery-fileuploader.js']) ?>
+{!! app(\Illuminate\Foundation\Vite::class)(['resources/js/jquery-fileuploader.js']) !!}
 <script type="module">
 
     //////////////////////////////////////////////////////////////////////////////////////
@@ -11,7 +11,7 @@
     const note_modal_body_div_colo_ref  = $( '#notes-modal-body-div-colo-ref' );
     const note_modal_body_div_pi_status = $( '#notes-modal-body-div-pi-status' );
 
-    let notesIntro = "### <?= date("Y-m-d" ) . ' - ' . Auth::getUser()->username ?> \n\n\n";
+    let notesIntro = "### {!! date("Y-m-d" ) . ' - ' . Auth::getUser()->username !!} \n\n\n";
 
     //////////////////////////////////////////////////////////////////////////////////////
     // action bindings:
@@ -23,7 +23,6 @@
         e.stopPropagation();
         e.preventDefault();
     });
-
 
     function unbindEvent(){
         $( ".dropdown-submenu a.submenu").unbind( "click" );
@@ -74,7 +73,7 @@
                         <div>Do you really want to delete this port?</div></br>
                         <div>WARNING: Deletion is permanent and will remove the port from the patch panel including all history and files.</div>
                         <div>${extra_message}</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                         <input type="hidden" name="_method" value="delete" />
                     </form>`;
 
@@ -116,7 +115,7 @@
                         <div>The slave port (${htmlEntities(slavePort)}) will be removed from the master port (${htmlEntities(masterPort)})
                         and marked as available. If you want to split the other way (${htmlEntities(slavePort)} as master),
                         split now and then use the move function on (${htmlEntities(masterPort)}) afterwards.</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                         <input type="hidden" name="_method" value="put" />
                     </form>`;
 
@@ -157,7 +156,7 @@
             .append( $( '<input>', {
                 type: 'hidden',
                 name: '_token',
-                value: '<?= csrf_token() ?>'
+                value: '{!! csrf_token() !!}'
             }) )
             .appendTo( 'body' )
             .submit();
@@ -186,7 +185,7 @@
      * Calls an API endpoint on IXP Manager to get patch panel port details
      */
     function ajaxGetPatchPanelPort( pppid, action, url, handleData ) {
-        return $.ajax( "<?= url('admin/api/v4/patch-panel-port/deep') ?>/" + pppid )
+        return $.ajax( "{!! url('admin/api/v4/patch-panel-port/deep') !!}/" + pppid )
             .done( function( data ) {
                 handleData( data, action, url );
             })
@@ -213,7 +212,7 @@
         note_modal_body_div_colo_ref.hide();
 
         let options = '<option value="0"></option>\n';
-        $.each( <?= json_encode( \IXP\Models\PhysicalInterface::$STATES ) ?> , function ( i, elem) {
+        $.each( {!! json_encode( \IXP\Models\PhysicalInterface::$STATES ) !!} , function ( i, elem) {
             options += `<option value="${i}">${elem}</option>\n`;
         });
 
@@ -326,7 +325,7 @@
     }
 
     function setNotes( ppp, action, url ){
-        $.ajax( "<?= url('admin/patch-panel-port/notes')?>/" + ppp.id, {
+        $.ajax( "{!! url('admin/patch-panel-port/notes') !!}/" + ppp.id, {
             data: {
                 pppId: ppp.id,
                 notes: $( '#notes-modal-body-public-notes' ).val(),
@@ -368,7 +367,7 @@
                             </a>
                             <br/>
                             <span class="tw:text-xs">
-                                (max size <?= $t->maxFileUploadSize() ?>)
+                                (max size {!! ViewHelper::maxFileUploadSize() !!})
                             </span>
                             <input type="file" class="tw:hidden" name="file" multiple />
                         </div>
@@ -504,7 +503,7 @@
     function deleteFile( e ) {
         let pppfid = $( this ).attr( 'data-object-id' );
 
-        $.ajax( "<?= url('admin/patch-panel-port/file/delete/') ?>/" + pppfid, {
+        $.ajax( "{!! url('admin/patch-panel-port/file/delete/') !!}/" + pppfid, {
             type : 'delete',
             data: {
                 jsonResponse: 1,
@@ -527,7 +526,7 @@
     function toggleFilePrivacy( e ) {
         let pppfid = $( this ).attr( 'data-object-id' );
 
-        $.ajax( "<?= url('admin/patch-panel-port/file/toggle-privacy') ?>/" + pppfid ,{
+        $.ajax( "{!! url('admin/patch-panel-port/file/toggle-privacy') !!}/" + pppfid ,{
             type: 'POST'
         })
             .done( function( data ) {
