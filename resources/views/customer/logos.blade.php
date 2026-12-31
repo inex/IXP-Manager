@@ -15,19 +15,19 @@
 @section( 'content' )
     <div class="row">
         <div class="col-md-12">
-            <div id="customer-logos-display" class="row content-center">
+            <div id="customer-logos-display" class="row g-3">
                 @foreach( $customers as $cust )
-                    <a class="mx-2 col-lg-3 col-sm-6 my-2 tw:bg-white rounded-t-lg border tw:border-gray-400 p-4 justify-center tw:shadow-md tw:hover:bg-grey-lighter text-center" href="{{ route( "logo@manage" , [ "id" => $cust->id ] ) }}">
-                        <div>
-                            <div class="tw:h-24 {{ request('bg') ? 'tw:bg-gray-200' : '' }}">
-                                <img class="img-fluid mx-auto" src="{{ url( 'logos/'.$cust->logo->shardedPath() ) }}" />
+                    <div class="col-sm-6 col-lg-4 col-xxl-3">
+                        <a class="card card-body h-100 text-center" href="{{ route( "logo@manage" , [ "id" => $cust->id ] ) }}">
+                            <div class="ixp-logo {{ request('bg') ? 'bg-secondary-subtle' : '' }}">
+                                <img class="img-fluid" src="{{ url( 'logos/'.$cust->logo->shardedPath() ) }}" alt="">
                             </div>
-                            <hr class="tw:mt-4 tw:mb-2">
+                            <hr>
                             <h5>
                                 {{ $cust->name }}
                             </h5>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
                 @endforeach
             </div>
         </div>

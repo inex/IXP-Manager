@@ -1,6 +1,6 @@
 <div class="col-12">
     <h4>Recent Members</h4>
-    <div class="mb-4 tw:text-sm">
+    <div class="mb-4 small">
         Our five most recent members are listed below.
 
         @if( !$c->typeAssociate() )
@@ -14,7 +14,7 @@
                 <th>
                     Name
                 </th>
-                <th class="tw:text-right">
+                <th class="text-end">
                     AS Number
                 </th>
                 <th>
@@ -30,7 +30,7 @@
                             {{ $recent->name }}
                         </a>
                     </td>
-                    <td class="tw:text-right tw:font-mono">
+                    <td class="text-end font-monospace">
                         {!! ViewHelper::asNumber( $recent->autsys ) !!}
                     </td>
                     <td>

@@ -74,7 +74,7 @@
                             <td>
 
                                 @if( $router->pause_updates )
-                                    <a class="badge text-bg-warning tw:mr-2 btn-resume" id="btn-resume-badge-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume">
+                                    <a class="badge text-bg-warning me-2 btn-resume" id="btn-resume-badge-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume">
                                         <i class="fa fa-pause"></i>
                                     </a>
                                 @endif

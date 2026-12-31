@@ -157,7 +157,7 @@
                                 {{ $dvli->virtualInterface->customer->getFormattedName() }}
                             </a>
                             @if( $orderBy === 'traffic' && $dvli->total_traffic )
-                                <span class="tw:tabular-nums">({{ \IXP\IXP::scaleBytes( $dvli->total_traffic, 1 ) }})</span>
+                                <span class="ixp-number">({{ \IXP\IXP::scaleBytes( $dvli->total_traffic, 1 ) }})</span>
                             @endif
                         </li>
 

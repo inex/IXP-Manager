@@ -1,5 +1,5 @@
 @if( $data['session_token'] === null )
-    <div class="alert alert-info tw:mb-8" role="alert">
+    <div class="alert alert-info mb-4" role="alert">
         <b>Active sessions</b> are only login sessions that had <em>Remember me</em> checked. Your current session was
         <b>not</b> initiated with <em>Remember me</em> checked.
     </div>

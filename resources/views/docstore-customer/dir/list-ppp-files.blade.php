@@ -30,19 +30,19 @@
 @section( 'content' )
     {!! AlertContainer::html() !!}
     <div class="docstore">
-        <table class="tw:mt-8">
+        <table class="mt-4">
             <tbody>
                 @php
                     $i = 0;
                 @endphp
                 @foreach( $files as $file )
 
-                    <tr class="">
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} icon"></td>
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} icon">
-                            <i class="fa fa-lg fa-file tw:inline-block tw:w-full"></i>
+                    <tr>
+                        <td class="{{ $i ? '' : 'top' }} icon"></td>
+                        <td class="{{ $i ? '' : 'top' }} icon">
+                            <i class="fa fa-lg fa-file d-inline-block w-100"></i>
                         </td>
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} tw:px-4 tw:w-auto">
+                        <td class="{{ $i ? '' : 'top' }} px-3">
                             @if( $history )
                                 <a href="{{ route('patch-panel-port@view', [ 'ppp' => $file->patchPanelPortHistory->patchPanelPort->id ] ) . '#ppp-' . $file->patch_panel_port_history_id }}">
                                     {{ $file->name }}
@@ -55,9 +55,9 @@
                                 <em>({{ $file->patchPanelPort->patchPanel->name }})</em>
                             @endif
                         </td>
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} meta">
+                        <td class="{{ $i ? '' : 'top' }} meta">
                             <div class="dropdown">
-                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <button class="btn btn-light btn-sm my-0 py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     &middot;&middot;&middot;
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">

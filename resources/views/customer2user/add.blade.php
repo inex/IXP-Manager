@@ -79,7 +79,7 @@
                             <tr>
                                 <td>
                                     {!! Former::radios( 'user-' . $user->id )
-                                        ->class( 'radio-button tw:ml-4' )
+                                        ->class( 'radio-button ms-3' )
                                         ->label( '' )
                                         ->value( $user->id )
                                         ->id( 'user-' . $user->id ) !!}

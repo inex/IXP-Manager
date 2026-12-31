@@ -21,7 +21,7 @@
             </div>
         @endif
 
-        <div class="row tw:p-4 m-1 tw:shadow-md tw:border-1 tw:border-grey-light tw:rounded-sm">
+        <div class="row">
             <div class="col-lg-6">
             <table class="table table-borderless table-sm">
                 <tbody>
@@ -98,7 +98,7 @@
                                     @if( $c->routeServerClient() && $c->irrdbFiltered() )
                                         (<a href="{{ route( "irrdb@list", [ "cust" => $c->id, "type" => 'prefix', "protocol" => $c->isIPvXEnabled( 4) ? 4 : 6 ] ) }}">entries</a>)
 
-                                        <a type="button" class="tw:ml-2 tw:rounded tw:bg-white tw:px-2 tw:py-1 tw:text-xs tw:font-semibold tw:text-gray-900 tw:shadow-sm tw:ring-1 tw:ring-inset tw:ring-gray-300 tw:hover:bg-gray-50"
+                                        <a type="button" class="btn btn-white btn-sm py-0 ms-2"
                                             href="{{ route( 'diagnostics@irrdb', $c ) }}"
                                         >
                                             <i class="fa fa-wrench" aria-hidden="true"></i>
@@ -119,7 +119,7 @@
                                             }
                                         @endphp
                                         Last updated:
-                                            {!! $lastUpdatedWarn ? '<span class="tw:inline-flex tw:items-center tw:rounded-md tw:ml-2  tw:px-2 tw:py-1 tw:text-xs tw:font-medium tw:bg-yellow-50 -text-yellow-800 tw:ring-yellow-600/20">' : '' !!}
+                                            {!! $lastUpdatedWarn ? '<span class="badge text-bg-warning ms-2">' : '' !!}
                                             {{ $lastUpdated }}
                                             {!! $lastUpdatedWarn ? '</span>' : '' !!}
                                     @endif

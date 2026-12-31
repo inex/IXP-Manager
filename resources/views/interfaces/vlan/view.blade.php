@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
-                <div class="card-header tw:flex">
+                <div class="card-header d-flex">
                     <div class="me-auto">
                         Details
                     </div>

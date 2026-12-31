@@ -47,7 +47,7 @@
                     <b>Bad news!</b> We found {{ count( $filteredPrefixes ) }} prefix(es) that are currently being filtered.
                 </p>
 
-                <p class="tw:my-6">
+                <p class="my-4">
                     These are listed below with the reason for the filtering and the route server where filtering has been applied.
                 </p>
 
@@ -67,7 +67,7 @@
                             @endphp
                             <tr>
                                 <td>
-                                  <span class="tw:font-mono">
+                                  <span class="font-monospace">
                                       {!! ViewHelper::whoisPrefix( $network ) !!}
                                   </span>
                                 </td>
@@ -84,7 +84,7 @@
                                 <td>
                                     @foreach( $detail['routers'] as $handle => $protocol )
                                         <a href="{{ route( 'lg::route-protocol', [ 'handle' => $handle, 'protocol' => $protocol ] ) }}" target="_ixpm_lg">
-                                            <span class="tw:inline-block tw:bg-grey-lighter tw:rounded-full tw:px-3 tw:py-1 tw:text-sm tw:mr-2 tw:my-1">
+                                            <span class="badge rounded-pill text-bg-light border me-2 my-1">
                                                 {{ $handle }}
                                             </span>
                                         </a>
@@ -95,7 +95,7 @@
                     </tbody>
                 </table>
 
-                <div class="alert alert-info tw:text-xs tw:mt-16">
+                <div class="alert alert-info small mt-5">
                     <p>
                         Note that we cache this information for 15 minutes. The above prefix(es) were found at
                         {{ $found_at->format('H:i:s') }} and will not be refreshed until {{ $found_at->addMinutes(15)->format('H:i:s') }}.

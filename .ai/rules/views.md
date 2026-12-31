@@ -18,7 +18,7 @@ Write templates in Blade. The only Foil (`*.foil.php`) templates left are two la
 `tests/Http/PagesTest.php` checks that every page loads, `EscapedPagesTest.php` that every page escapes its data, and `tests/Browser/PagesTest.php` that every page works in a browser. A new GET route must be added to `tests/Http/Pages/pages.php`, as a page or as an exclusion with a reason.
 
 ## Bootstrap 5, on any screen
-Pages use Bootstrap 5.3. Its settings, and so our colours and sizes, are in `resources/scss/ixp/_variables.scss`, and our own classes are beside it (`btn-white`, `ixp-filters`, `well`). Tailwind (`tw:`) is being removed, so do not add any. Every page must fit a screen from 500 pixels wide, which `tests/Browser/PagesTest.php` checks: put wide tables in `table-responsive`, let rows of buttons wrap (`d-flex flex-wrap gap-2`), and avoid fixed widths. After a change to `resources/scss` or `resources/js`, run `npm run build`: its output in `public/build` is committed.
+Pages use Bootstrap 5.3. Its settings, and so our colours and sizes, are in `resources/scss/ixp/_variables.scss`, and our own classes are beside it (`btn-white`, `ixp-filters`, `well`). There is no Tailwind. Every page must fit a screen from 500 pixels wide, which `tests/Browser/PagesTest.php` checks: put wide tables in `table-responsive`, let rows of buttons wrap (`d-flex flex-wrap gap-2`), and avoid fixed widths. After a change to `resources/scss` or `resources/js`, run `npm run build`: its output in `public/build` is committed.
 
 ## Generated configuration is not HTML
 Templates under `api/` and `services/grapher/` generate router, monitoring and other configuration. Never HTML-escape their output (in Blade, use `{!! !!}`, never `{{ }}`), and check whitespace: it is compared byte for byte.

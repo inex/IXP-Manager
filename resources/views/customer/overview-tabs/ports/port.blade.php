@@ -254,7 +254,7 @@
                                             </b>
                                         </td>
                                         <td>
-                                            <span class="tw:font-mono">
+                                            <span class="font-monospace">
                                                 {{ $v6->address }}@if( isset( $netInfo[ $vlanid ][ 6 ][ 'masklen' ] ) )/{{ $netInfo[ $vlanid ][ 6 ][ "masklen" ] }}@endif
                                             </span>
                                         </td>
@@ -263,7 +263,7 @@
                                         </td>
                                         <td>
                                             @if( $vli->ipv6bgpmd5secret )
-                                                <span class="tw:font-mono">
+                                                <span class="font-monospace">
                                                     {{ $vli->ipv6bgpmd5secret }}
                                                 </span>
                                             @else
@@ -281,7 +281,7 @@
                                             </b>
                                         </td>
                                         <td>
-                                            <span class="tw:font-mono">
+                                            <span class="font-monospace">
                                                 {{ $v4->address }}@if( isset( $netInfo[ $vlanid ][ 4 ][ 'masklen' ] ) )/{{ $netInfo[ $vlanid ][ 4 ][ "masklen" ] }}@endif
                                             </span>
                                         </td>
@@ -290,7 +290,7 @@
                                         </td>
                                         <td>
                                             @if( $vli->ipv4bgpmd5secret )
-                                                <span class="tw:font-mono">
+                                                <span class="font-monospace">
                                                     {{ $vli->ipv4bgpmd5secret }}
                                                 </span>
                                             @else
@@ -315,7 +315,7 @@
                                     </td>
                                     <td>
                                         @foreach( $vli->layer2Addresses as $l2a )
-                                            <span class="tw:font-mono">
+                                            <span class="font-monospace">
                                                 {{ $l2a->macFormatted( ':' ) }}
                                             </span><br />
                                         @endforeach

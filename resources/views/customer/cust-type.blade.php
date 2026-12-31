@@ -4,7 +4,7 @@
 @endphp
 
 @if( $c->typeAssociate() )
-    <span class="badge text-bg-warning tw:p-1">ASSOCIATE MEMBER</span>
+    <span class="badge text-bg-warning p-1">ASSOCIATE MEMBER</span>
 @elseif( $c->typeProBono() )
     <span class="badge text-bg-info">PROBONO MEMBER</span>
 @elseif( $c->typeInternal() )

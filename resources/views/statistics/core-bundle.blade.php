@@ -30,7 +30,7 @@
                             </div>
                     </form>
                 </div>
-                <div class="float-end tw:text-gray-600">
+                <div class="float-end text-secondary">
                     {{ $cb->typeText() }},
                     {{ $cb->switchSideX( $graph->side() === 'a' )->name }} -
                     {{ $cb->switchSideX( $graph->side() !== 'a' )->name }},
@@ -74,7 +74,7 @@
 
             <div class="row">
                 @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname )
-                    <div class="col-sm-12 col-lg-6 tw:mb-8">
+                    <div class="col-sm-12 col-lg-6 mb-4">
                         <div class="card">
                             <div class="card-header d-flex">
                                 <h3 class="me-auto">
@@ -121,7 +121,7 @@
         </div>
     @endif
 
-    <div class="alert alert-info mb-4 tw:mt-16" role="alert">
+    <div class="alert alert-info mb-4 mt-5" role="alert">
         <div class="d-flex align-items-center">
             <div class="text-center"><i class="fa fa-info-circle fa-2x "></i></div>
             <div class="flex-grow-1 ms-3">

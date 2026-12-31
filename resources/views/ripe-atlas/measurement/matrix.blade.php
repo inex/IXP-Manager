@@ -30,7 +30,7 @@
 
                     </th>
                     @foreach( $custs as $c )
-                                                <th id="" class="th-hover cell-hover cell-y-{{ $c->autsys }} cell-hover-{{ $c->autsys }} tw:leading-tight tw:text-sm tw:text-center" data-cust-asn="{{ $c->autsys }}">
+                                                <th id="" class="th-hover cell-hover cell-y-{{ $c->autsys }} cell-hover-{{ $c->autsys }} small text-center" data-cust-asn="{{ $c->autsys }}">
                             @php
                                 $asn = sprintf( $asnStringFormat, $c->autsys );
                             @endphp
@@ -50,27 +50,26 @@
                     @endforeach
                 </tr>
                 </thead>
-                <tbody id="" class="">
+                <tbody id="">
                 @foreach( $custs as $custSource )
                     <tr class="atlas-matrix-tr">
 
-                        <td id="" class="tw:p-0  tw:whitespace-no-wrap ps-2 pe-2 cell-x-{{ $custSource->autsys }} cell-hover border-end-0 cell-hover-{{ $custSource->autsys }}" data-cust-asn="{{ $custSource->autsys }}">
+                        <td id="" class="p-0 text-nowrap ps-2 pe-2 cell-x-{{ $custSource->autsys }} cell-hover border-end-0 cell-hover-{{ $custSource->autsys }}" data-cust-asn="{{ $custSource->autsys }}">
                             {{ $custSource[ "abbreviatedName" ] }}
                         </td>
 
-                        <td class="tw:p-0 tw:whitespace-no-wrap text-end cell-x-{{ $custSource->autsys }} border-start-0 border-start-0 cell-hover cell-hover-{{ $custSource->autsys }} pe-2" data-cust-asn="{{ $custSource->autsys }}">
+                        <td class="p-0 text-nowrap text-end cell-x-{{ $custSource->autsys }} border-start-0 border-start-0 cell-hover cell-hover-{{ $custSource->autsys }} pe-2" data-cust-asn="{{ $custSource->autsys }}">
                             {{ $custSource->autsys }}
                         </td>
 
                         @foreach( $custs as $custDest )
 
-                            <td class="tw:p-0 tw:w-6 tw:whitespace-no-wrap atlas-matrix-td td-hover td-x-{{ $custSource->autsys }} td-y-{{ $custDest->autsys }}
-                                @if( $custSource->id !== $custDest->id )
-                                    bg-primary
-                                @else
-                                    bg-white
-                                @endif
-                                " data-asn-x="{{ $custSource->autsys }}" data-asn-y="{{ $custDest->autsys }}" >
+                            <td class="p-0 text-nowrap atlas-matrix-td td-hover td-x-{{ $custSource->autsys }} td-y-{{ $custDest->autsys }}
+ @if( $custSource->id !== $custDest->id )
+ bg-primary
+ @else
+ bg-white
+ @endif" data-asn-x="{{ $custSource->autsys }}" data-asn-y="{{ $custDest->autsys }}" >
                             </td>
                         @endforeach
                     </tr>

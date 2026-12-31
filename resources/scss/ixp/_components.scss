@@ -64,3 +64,18 @@ blockquote:not(.blockquote) {
 .btn-toolbar .btn-group { flex-wrap: wrap; }
 
 .btn-group .btn { white-space: nowrap; }
+
+// Columns of numbers: every digit has the same width
+.ixp-number { font-variant-numeric: slashed-zero lining-nums tabular-nums; }
+
+// A short form, such as to log in, and the logo above it
+.ixp-narrow { width: 100%; max-width: 24rem; margin-inline: auto; }
+
+.ixp-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 6rem;
+
+    img { max-height: 100%; }
+}

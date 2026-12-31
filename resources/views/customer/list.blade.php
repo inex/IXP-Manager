@@ -95,7 +95,7 @@
 
 @section( 'content' )
     {!! AlertContainer::html() !!}
-        <table id='customer-list' class="table collapse table-striped no-wrap responsive tw:shadow-md w-100" >
+        <table id='customer-list' class="table collapse table-striped no-wrap responsive shadow-sm w-100" >
             <thead class="table-light">
                 <tr>
                     <th>

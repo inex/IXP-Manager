@@ -1,5 +1,5 @@
-<div class="tw:max-w-lg">
-    <h3 class="tw:mb-8">
+<div class="col-lg-8">
+    <h3 class="mb-4">
       Welcome to the {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Document Store!
     </h3>
 

@@ -124,7 +124,7 @@
                     </thead>
                     <tbody>
                         @foreach( $rsFilters as $index => $rsf )
-                                                        <tr class="{{ $rsf->enabled ?: 'tw:italic tw:line-through' }}">
+                                                        <tr class="{{ $rsf->enabled ?: 'fst-italic text-decoration-line-through' }}">
                                 <td>
                                     @if( $isSuperUser )
                                         @if( $rsf->peer )
@@ -277,7 +277,7 @@
                         </thead>
                         <tbody>
                         @foreach( $rsFiltersProd as $index => $rsf )
-                                                        <tr class="{{ $rsf->enabled ?: 'tw:italic' }}">
+                                                        <tr class="{{ $rsf->enabled ?: 'fst-italic' }}">
                                 <td>
                                     @if( $isSuperUser )
                                         @if( $rsf->peer )

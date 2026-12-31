@@ -131,7 +131,7 @@ IXP Manager Settings
                                     } // switch type
                                 @endphp
                                 @if( isset( $param["help"] ) && $param["help"] !== '' )
-                                        <div class="small"><i class="fa fa-info-circle tw:text-blue-600"></i> {!! $param["help"] !!}</div>
+                                        <div class="small"><i class="fa fa-info-circle text-primary"></i> {!! $param["help"] !!}</div>
                                     @endif
                             </div>
                             @endforeach

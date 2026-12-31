@@ -29,7 +29,7 @@
             @foreach( $results['aonly'] as $asn => $details )
 
                 <tr>
-                    <td>{{ $details['name'] }} <a class="tw:text-gray-500 tw:text-xs tw:border-1 tw:border-gray-500 tw:rounded-md tw:ml-4" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td>
+                    <td>{{ $details['name'] }} <a class="badge border text-secondary ms-2" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td>
                     <td>{!! ViewHelper::asNumber( $asn ) !!}</td>
                     <td>{{ ViewHelper::scaleSpeed( $details['speed'] ) }}</td>
                 </tr>
@@ -57,7 +57,7 @@
         @foreach( $results['bonly'] as $asn => $details )
 
             <tr>
-                <td>{{ $details['name'] }} <a class="tw:text-gray-500 tw:text-xs tw:border-1 tw:border-gray-500 tw:rounded-md tw:ml-4" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
+                <td>{{ $details['name'] }} <a class="badge border text-secondary ms-2" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
                 <td>{!! ViewHelper::asNumber( $asn ) !!}</td>
                 <td>{{ ViewHelper::scaleSpeed( $details['speed'] ) }}</td>
             </tr>
@@ -86,7 +86,7 @@
         @foreach( $results['shared'] as $asn => $details )
 
             <tr>
-                <td>{{ $details['name'] }} <a class="tw:text-gray-500 tw:text-xs tw:border-1 tw:border-gray-500 tw:rounded-md tw:ml-4" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
+                <td>{{ $details['name'] }} <a class="badge border text-secondary ms-2" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
                 <td>{!! ViewHelper::asNumber( $asn ) !!}</td>
                 <td>{{ ViewHelper::scaleSpeed( $details['aspeed'] ) }}</td>
                 <td>{{ ViewHelper::scaleSpeed( $details['bspeed'] ) }}</td>

@@ -27,10 +27,10 @@
                 <thead class="table-light">
                     <tr>
                         <th>{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}</th>
-                        <th class="tw:text-center">V4 Prefixes</th>
-                        <th class="tw:text-center">V6 Prefixes</th>
-                        <th class="tw:text-center">V4 ASNs</th>
-                        <th class="tw:text-center">V6 ASNs</th>
+                        <th class="text-center">V4 Prefixes</th>
+                        <th class="text-center">V6 Prefixes</th>
+                        <th class="text-center">V4 ASNs</th>
+                        <th class="text-center">V6 ASNs</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -45,7 +45,7 @@
 
                             @foreach( [ 'prefix_v4', 'prefix_v6', 'asn_v4', 'asn_v6' ] as $type )
 
-                                <td class="tw:text-center"
+                                <td class="text-center"
                                         data-sort="{{ !$c->isIPvXEnabled( substr( $type, -1 ) ) ? -1000 : $c?->irrdbUpdateLog?->$type?->timestamp ?? 0 }}">
 
                                     @if( !$c->isIPvXEnabled( substr( $type, -1 ) ) )
@@ -66,7 +66,7 @@
 
                                         @else
 
-                                            <span class="tw:tabular-nums" title="{{ $c->irrdbUpdateLog->$type->format('Y-m-d H:i') }}">
+                                            <span class="ixp-number" title="{{ $c->irrdbUpdateLog->$type->format('Y-m-d H:i') }}">
                                                 {{ $c->irrdbUpdateLog->$type->diffForHumans() }}
                                             </span>
 

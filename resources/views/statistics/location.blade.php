@@ -50,7 +50,7 @@
         </div>
     </div>
 
-    <div class="alert alert-info mb-4 tw:mt-16" role="alert">
+    <div class="alert alert-info mb-4 mt-5" role="alert">
         <div class="d-flex align-items-center">
             <div class="text-center"><i class="fa fa-info-circle fa-2x "></i></div>
             <div class="flex-grow-1 ms-3">

@@ -36,7 +36,7 @@
                         </div>
 
                         @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\CoreBundle::class, 'logSubject') )
-                            <div class="">
+                            <div>
                                 <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'CoreBundle' , 'model_id' => $cb->id ] ) }}">
                                     View logs
                                 </a>
@@ -147,7 +147,7 @@
             @include( 'interfaces/core-bundle/edit/core-link/form' )
 
             <!-- Delete Core Bundle area -->
-            <div class="alert alert-warning tw:mt-8" role="alert">
+            <div class="alert alert-warning mt-4" role="alert">
                 <div class="d-flex align-items-center">
                     <div class="text-center">
                         <i class="fa fa-exclamation-triangle"></i>

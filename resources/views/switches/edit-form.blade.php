@@ -52,7 +52,7 @@
                                 </optgroup>
                             @endforeach
                         </select>
-                        <small class="form-text text-muted former-help-text tw:collapse">
+                        <small class="form-text text-muted former-help-text">
                             The rack / cabinet where this switch is located.
                         </small>
                     </div>

@@ -115,7 +115,7 @@
                                                     </b>
                                                 </td>
                                                 @if( $new )
-                                                    <td class="{{ isset( $changed[ $key ] ) ? 'tw:bg-gray-500': '' }} ">
+                                                    <td class="{{ isset( $changed[ $key ] ) ? 'bg-warning-subtle': '' }} ">
                                                         {{ $new[ $key ] }}
                                                     </td>
                                                 @endif

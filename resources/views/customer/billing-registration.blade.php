@@ -44,7 +44,7 @@
                 <div class="row">
                     <div class="col-lg-6 col-md-12">
                         <h3>Registration Details</h3>
-                        <hr class="tw:mb-6">
+                        <hr class="mb-4">
 
                         {!! Former::text( 'registeredName' )
                             ->label( 'Registered Name' )
@@ -131,7 +131,7 @@
                     @if( ViewHelper::isBilledByIXP( $c ) )
                         <div class="col-lg-6 col-md-12 full-member-details">
                             <h3>Billing Details</h3>
-                            <hr class="tw:mb-6">
+                            <hr class="mb-4">
 
                             {!! Former::text( 'billingContactName' )
                                 ->label( 'Contact' )

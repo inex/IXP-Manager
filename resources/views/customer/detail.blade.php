@@ -24,36 +24,36 @@
 @section( 'content' )
     <div class="row">
         <div class="col-lg-12">
-            <div class="tw:bg-gray-100 shadow-sm tw:p-6">
+            <div class="card card-body bg-light">
                 <div class="row">
                     <div class="{{ ViewHelper::logoManagementEnabled() && ( $logo = $c->logo ) ? "col-md-9 col-lg-8" : "col-12" }}">
                         <h3>
                             {{ $c->getFormattedName() }}
-                            <span class="tw:text-sm">@include( 'customer/cust-type', [ 'cust' => $c ] )</span>
+                            <span class="small">@include( 'customer/cust-type', [ 'cust' => $c ] )</span>
                         </h3>
 
-                        <p class="tw:mt-2">
+                        <p class="mt-2">
                             <a href="{!! ViewHelper::attr( $c->corpwww ) !!}" target="_blank">
                                 {{ ViewHelper::nakedUrl( $c->corpwww ?? '' ) }}
                             </a>
 
-                            <span class="tw:text-gray-600">
+                            <span class="text-secondary">
                                 - joined {{ \Carbon\Carbon::parse( $c->datejoin )->format('Y') }}
                             </span>
                         </p>
 
                         @if( !$c->typeAssociate() )
-                            <p class="tw:mt-6">
+                            <p class="mt-4">
                                 @if( $c->in_manrs )
-                                    <a href="https://www.manrs.org/" target="_blank" class="tw:hover:no-underline">
-                                        <span class="tw:inline-block tw:border-1 tw:border-green-500 tw:p-1 tw:rounded-full tw:text-green-500 tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-3">
+                                    <a href="https://www.manrs.org/" target="_blank" class="text-decoration-none">
+                                        <span class="badge rounded-pill border border-success text-success text-uppercase me-2">
                                             MANRS
                                         </span>
                                     </a>
                                 @endif
 
                                 @if( $c->peeringpolicy !== \IXP\Models\Customer::PEERING_POLICY_OPEN )
-                                    <span class="tw:inline-block tw:border-1 tw:border-gray-600 tw:p-1 tw:rounded-full tw:text-gray-600 tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-3">
+                                    <span class="badge rounded-pill border border-secondary text-secondary text-uppercase me-2">
                                         {{ $c->peeringpolicy }}
                                     </span>
                                 @endif
@@ -62,22 +62,22 @@
                     </div>
 
                     @if( ViewHelper::logoManagementEnabled() && ( $logo = $c->logo ) )
-                        <div class="col-md-3 col-lg-4 col-12 tw:mt-6 tw:md:mt-0 tw:text-center align-self-center">
-                            <img class="img-fluid tw:lg:inline-block tw:align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
+                        <div class="col-md-3 col-lg-4 col-12 mt-4 mt-md-0 text-center align-self-center">
+                            <img class="img-fluid align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
                         </div>
                     @endif
                 </div>
             </div>
 
             @if( Auth::check() && !$c->typeAssociate() )
-                <div class="row tw:mt-6 tw:mx-4">
-                    <div class="col-12 tw:border-1 tw:border-grey-light tw:p-4 tw:text-gray-700 ">
+                <div class="card mt-4">
+                    <div class="card-body">
                         @if( filter_var( $c->peeringemail, FILTER_VALIDATE_EMAIL ) )
                             <div class="row">
-                                <div class="col-12 col-md-3 tw:text-center tw:md:text-right">
-                                    <span class="tw:font-bold tw:mr-4">Peering&nbsp;Email:</span>
+                                <div class="col-12 col-md-3 text-center text-md-end">
+                                    <span class="fw-bold me-3">Peering&nbsp;Email:</span>
                                 </div>
-                                <div class="col-12 col-md-9 tw:text-center tw:md:text-left">
+                                <div class="col-12 col-md-9 text-center text-md-start">
                                     <a href="mailto:{!! ViewHelper::attr( $c->peeringemail ) !!}">
                                         {{ $c->peeringemail }}
                                     </a>
@@ -86,10 +86,10 @@
                         @endif
 
                         <div class="row">
-                            <div class="col-12 col-md-3 tw:text-center tw:md:text-right">
-                                <span class="tw:font-bold  tw:mr-4">NOC&nbsp;Contact:</span>
+                            <div class="col-12 col-md-3 text-center text-md-end">
+                                <span class="fw-bold me-3">NOC&nbsp;Contact:</span>
                             </div>
-                            <div class="col-12 col-md-9 tw:text-center tw:md:text-left">
+                            <div class="col-12 col-md-9 text-center text-md-start">
                                 @if( filter_var( $c->nocemail, FILTER_VALIDATE_EMAIL ) )
                                     <a href="mailto:{!! ViewHelper::attr( $c->nocemail ) !!}">
                                         {{ $c->nocemail }}
@@ -110,12 +110,12 @@
 
                         @if( strlen( $c->peeringmacro ?? "" ) )
                             <div class="row">
-                                <div class="col-12 col-md-3 tw:text-center tw:md:text-right">
-                                    <span class="tw:font-bold tw:mr-4">
+                                <div class="col-12 col-md-3 text-center text-md-end">
+                                    <span class="fw-bold me-3">
                                       Peering&nbsp;Macro:
                                     </span>
                                 </div>
-                                <div class="col-12 col-md-9 tw:text-center tw:md:text-left">
+                                <div class="col-12 col-md-9 text-center text-md-start">
                                     {{ $c->peeringmacro }}
 
                                     @if( strlen( $c->peeringmacrov6 ?? "" ) && $c->peeringmacrov6 !== $c->peeringmacro )
@@ -128,7 +128,7 @@
                 </div>
             @endif
 
-            <div class="row tw:mt-6">
+            <div class="row mt-4">
                 @php
                     $countVi = 1;
                 @endphp
@@ -136,26 +136,26 @@
                     @continue( $vi->physicalInterfaces()->connected()->doesntExist()
                         || !$vi->physicalInterfaces()->first()->switchport->typePeering() )
                     <div class="col-12 col-md-6 col-xl-4 mt-4">
-                        <div class="tw:max-w-sm tw:rounded-sm tw:overflow-hidden tw:shadow-lg">
-                            <div class="tw:px-6 tw:py-6">
-                                <div class="tw:font-bold tw:text-xl tw:mb-2">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="fw-bold fs-4 mb-2">
                                     @if( $infra = $vi->physicalInterfaces[ 0 ]->switchPort->switcher->infrastructureModel )
                                         {{ $infra->name }}
                                     @else
                                       '<em>Unknown Infrastructure</em>'
                                     @endif
 
-                                    <span class="tw:block tw:float-right tw:ml-6 tw:text-lg tw:font-semibold">
+                                    <span class="d-block float-end ms-4 fs-5 fw-semibold">
                                         {{ ViewHelper::scaleBits( $vi->speed() * 1000 * 1000, 0 ) }}
                                     </span>
 
                                 </div>
 
                                 @if( $pi = $vi->physicalInterfaces[ 0 ] )
-                                                                        <p class="tw:text-grey-dark tw:text-sm">
+                                    <p class="text-secondary small">
                                         Location
                                     </p>
-                                    <p class="tw:text-grey-darker tw:text-base">
+                                    <p class="text-secondary">
                                         {{ $pi->switchPort->switcher->cabinet->location->name }}
                                     </p>
                                 @endif
@@ -167,11 +167,11 @@
                                             @continue
                                         @endif
 
-                                        <p class="tw:text-grey-dark tw:text-sm">
+                                        <p class="text-secondary small">
                                             {!! $vi->numberPublicVlans() > 1 ? e( $vli->vlan->name ) : 'IP Addresses' !!}
                                         </p>
 
-                                        <p class="tw:text-grey-darker tw:text-base">
+                                        <p class="text-secondary">
                                             @if( $vli->ipv6enabled && $vli->ipv6address )
                                                 {{ $vli->ipv6address->address }}
                                                 <br>
@@ -192,7 +192,7 @@
                                 @endif
                             </div>
 
-                            <div class="tw:px-6 tw:pb-8">
+                            <div class="card-body flex-grow-0">
                                 @if( $vlis )
                                     @foreach( $vlis as $vli )
                                         @if( $vli->vlan->private )
@@ -201,9 +201,9 @@
 
                                         @if( !in_array( $c->autsys , $rsasns, true ) )
                                             @if( $vli->rsclient )
-                                                <span class="tw:inline-block tw:border-1 tw:border-green-500 tw:p-1 tw:rounded-full tw:text-green-dark  tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2">
+                                                <span class="badge rounded-pill border border-success text-success text-uppercase me-2">
                                             @else
-                                                <span class="tw:inline-block tw:border-1 tw:border-red-lighter tw:p-1 tw:rounded-full tw:text-red-lighter tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2">
+                                                <span class="badge rounded-pill border border-danger text-danger text-uppercase me-2">
                                             @endif
                                                 Route Server
                                             </span>
@@ -211,9 +211,9 @@
 
                                         @if( $c->autsys !== 112 )
                                             @if( $vli->as112client )
-                                                <span class="tw:inline-block tw:border-1 tw:border-green-500 tw:p-1 tw:rounded-full tw:text-green-dark  tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2">
+                                                <span class="badge rounded-pill border border-success text-success text-uppercase me-2">
                                             @else
-                                                <span class="tw:inline-block tw:border-1 tw:border-red-lighter tw:p-1 tw:rounded-full tw:text-red-lighter tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2">
+                                                <span class="badge rounded-pill border border-danger text-danger text-uppercase me-2">
                                             @endif
                                                 AS112
                                             </span>

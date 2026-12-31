@@ -116,27 +116,27 @@
 
 @section( 'content' )
     {!! AlertContainer::html() !!}
-    <div class="tw:bg-white shadow-sm tw:p-6">
+    <div class="card card-body">
         <div class="row">
             <div class="{{ ViewHelper::logoManagementEnabled() && $logo  ? "col-md-9 col-lg-7" : "col-12" }}">
                 <h3>
                     {{ $c->getFormattedName() }}
-                    <span class="tw:text-sm">
+                    <span class="small">
                         @include( 'customer/cust-type', [ 'cust' => $c ] )
                     </span>
                 </h3>
 
-                <p class="tw:mt-2">
+                <p class="mt-2">
                     @if( $c->corpwww )
                         <a href="{!! ViewHelper::attr( $c->corpwww ) !!}" target="_blank">
                             {{ ViewHelper::nakedUrl( $c->corpwww ) }}
                         </a>
-                        <span class="tw:text-gray-600">
+                        <span class="text-secondary">
                             -
                         </span>
                     @endif
 
-                    <span class="tw:text-gray-600">
+                    <span class="text-secondary">
                          joined {{ \Carbon\Carbon::parse( $c->datejoin )->format('Y') }}
                         @if( $r = $c->resellerObject )
                            - resold via <a href="{{ route( "customer@overview" , [ 'cust' => $r->id ] ) }}">{{ $r->abbreviatedName }}</a>
@@ -144,11 +144,11 @@
                     </span>
                 </p>
 
-                <p class="tw:mt-6">
+                <p class="mt-4">
                     @if( !$c->typeAssociate() )
                         @if( $c->in_manrs )
-                            <a href="https://www.manrs.org/" target="_blank" class="tw:hover:no-underline">
-                                <span class="tw:inline-block tw:border-1 tw:border-green-500 tw:rounded-full tw:text-green-500 tw:font-semibold tw:uppercase tw:text-xs tw:px-3 tw:py-1 tw:mr-3">
+                            <a href="https://www.manrs.org/" target="_blank" class="text-decoration-none">
+                                <span class="badge rounded-pill border border-success text-success text-uppercase me-2">
                                     MANRS
                                 </span>
                             </a>
@@ -162,11 +162,11 @@
                             </span>
                         @endforeach
 
-                        <a class="btn btn-white btn-sm tw:rounded-full tw:text-xs" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
+                        <a class="btn btn-white btn-sm rounded-pill small" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
                             Edit tags...
                         </a>
                     @elseif( \IXP\Models\CustomerTag::all()->count() )
-                        <a class="btn btn-white btn-sm tw:rounded-full tw:border-gray-500 tw:text-gray-500 tw:text-xs" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
+                        <a class="btn btn-white btn-sm rounded-pill" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
                             Add tags...
                         </a>
                     @endif
@@ -174,8 +174,8 @@
             </div>
 
             @if( ViewHelper::logoManagementEnabled() && $logo )
-                <div class="col-md-3 col-lg-5 col-12 tw:mt-6 tw:md:mt-0 tw:text-center align-self-center">
-                    <img class="img-fluid tw:lg:inline-block tw:align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
+                <div class="col-md-3 col-lg-5 col-12 mt-4 mt-md-0 text-center align-self-center">
+                    <img class="img-fluid align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
                 </div>
             @endif
         </div>
@@ -356,7 +356,7 @@
                 </div>
 
                 <div id="peers" class="tab-pane peers-tab fade {{ ( $tab === 'peers' ) ? ' active show ' : '' }}">
-                    <p class="tw:text-center">
+                    <p class="text-center">
                         <br/>
                         <b>Data loading please wait...</b>
                     </p>

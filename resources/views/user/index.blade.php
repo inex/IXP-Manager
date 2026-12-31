@@ -202,8 +202,8 @@
         </div>
     </div>
 
-    <div class="tw:mt-16 tw:border-2 tw:border-gray-400 tw:rounded-lg">
-        <p class="tw:p-6 tw:m-0">
+    <div class="card mt-5">
+        <p class="card-body mb-0">
             <b>Privileges:</b> CU - Cust User; CA - Cust Admin; SU - Super User.<br>
             <b>Flags:</b> <span class="badge text-bg-success">2FA</span> - Two-factor authentication is enabled; <span class="badge text-bg-success">OAuth</span> - user created via PeeringDB OAuth; <span class="badge text-bg-danger"><i class="fa fa-lock"></i>PW</span> - user's login is throttled due to recent failed password attempts; <span class="badge text-bg-danger"><i class="fa fa-lock"></i>2FA</span> - user's 2FA is locked because of {{ config('auth.lockout.two_factor_attempts') }} failed attempts. <br>
             <b>Disabled Users:</b> - identified with <span class="badge text-bg-danger">X</span> badge beside username.

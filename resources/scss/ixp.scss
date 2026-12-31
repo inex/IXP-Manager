@@ -16,9 +16,3 @@
 @import 'ixp/tables';
 @import 'ixp/filters';
 @import 'ixp/pages';
-
-// Tailwind is being replaced by Bootstrap. Until that is done, this has its utilities only, all with the prefix "tw:".
-// They must be last, so that they win over the above.
-@import 'tailwindcss/theme';
-@import 'tailwindcss/utilities';
-@config "../../tailwind.config.js";

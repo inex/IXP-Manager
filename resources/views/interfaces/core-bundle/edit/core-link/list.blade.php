@@ -5,7 +5,7 @@
             Core Links
 
             @if( $cb->sameSwitchForEachPIFromCL( true ) && $cb->sameSwitchForEachPIFromCL( false ) )
-                <button id='btn-create-cl' type='button' class='btn-sm btn btn-white tw:float-right' href="#" title="Add Core link">
+                <button id='btn-create-cl' type='button' class='btn-sm btn btn-white float-end' href="#" title="Add Core link">
                     <span class="fa fa-plus"></span>
                 </button>
             @endif
@@ -18,12 +18,12 @@
                 ->customInputWidthClass( 'col-sm-10' )
                 ->actionButtonsCustomClass( "grey-box") !!}
 
-            <table id="" class="table table-bordered tw:mt-6">
+            <table id="" class="table table-bordered mt-4">
                 <tr class="active">
                     <td>
                         <strong>Switch A:</strong>
                         @if( $cb->sameSwitchForEachPIFromCL( true ) )
-                            <span class="tw:font-mono">{{ $cb->switchSideX( true )->name }}</span>
+                            <span class="font-monospace">{{ $cb->switchSideX( true )->name }}</span>
                             <input type="hidden" value="{{ $cb->switchSideX( true )->id }}" id="switch-a">
                         @else
                             <span class="badge text-bg-warning">Multiple</span>
@@ -32,7 +32,7 @@
                     <td>
                         <strong>Switch B:</strong>
                         @if( $cb->sameSwitchForEachPIFromCL( false ) )
-                            <span class="tw:font-mono">{{ $cb->switchSideX( false )->name }}</span>
+                            <span class="font-monospace">{{ $cb->switchSideX( false )->name }}</span>
                             <input type="hidden" value="{{ $cb->switchSideX( false )->id }}" id="switch-b">
                         @else
                             <span class="badge text-bg-warning">Multiple</span>

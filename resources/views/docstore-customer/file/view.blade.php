@@ -8,7 +8,7 @@
     @endif
 
     Document Store
-    :: <a class="tw:font-normal" href="{{ route( 'docstore-c-dir@list', [ 'cust' => $cust, 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
+    :: <a class="fw-normal" href="{{ route( 'docstore-c-dir@list', [ 'cust' => $cust, 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
 @endsection
 
 @section( 'page-header-postamble' )
@@ -24,11 +24,11 @@
         <div class="col-md-12">
             {!! AlertContainer::html() !!}
 
-            <h3 class="tw:mt-4">
+            <h3 class="mt-3">
               Viewing File: {{ $file->name }}
             </h3>
 
-            <div class="tw:mt-8 tw:border-1 tw:p-5 tw:rounded-lg tw:border-gray-200 tw:bg-gray-100 tw:text-black">
+            <div class="mt-4 border p-3 rounded bg-light text-body">
                 @if( strtolower( $file->extension() ) === 'md' )
                     {!! clean( @\parsedown( $content ) ) !!}
                 @else

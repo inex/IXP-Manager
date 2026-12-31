@@ -63,11 +63,11 @@
                     <tr>
                         <th>{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}</th>
                         <th>Switch</th>
-                        <th class="tw:text-center">Ports</th>
-                        <th class="tw:text-center">Capacity</th>
-                        <th class="tw:text-center">In</th>
-                        <th class="tw:text-center">Out</th>
-                        <th class="tw:text-center">Utilization (%)</th>
+                        <th class="text-center">Ports</th>
+                        <th class="text-center">Capacity</th>
+                        <th class="text-center">In</th>
+                        <th class="text-center">Out</th>
+                        <th class="text-center">Utilization (%)</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -82,19 +82,19 @@
                             <td>
                                 {{ $td[ 'switch' ] }}
                             </td>
-                            <td class="tw:text-center">
+                            <td class="text-center">
                                 {{ $td[ 'num_ports_in_lag' ] }}
                             </td>
-                            <td class="tw:text-center">
+                            <td class="text-center">
                                 {{ $td[ 'vi_speed' ] * 1000000 }}
                             </td>
-                            <td class="tw:text-center {!! $td[ 'max_in' ] < $td[ 'max_out' ] ? '' : 'tw:font-bold' !!}">
+                            <td class="text-center {!! $td[ 'max_in' ] < $td[ 'max_out' ] ? '' : 'fw-bold' !!}">
                                 {{ $td[ 'max_in' ] }}
                             </td>
-                            <td class="tw:text-center {{ $td[ 'max_in' ] > $td[ 'max_out' ] ? '' : 'tw:font-bold' }}">
+                            <td class="text-center {{ $td[ 'max_in' ] > $td[ 'max_out' ] ? '' : 'fw-bold' }}">
                                 {{ $td[ 'max_out' ] }}
                             </td>
-                            <td class="tw:text-center">
+                            <td class="text-center">
                                 @if( $td[ 'util' ] >= 90 )
                                     <span class="badge text-bg-danger">
                                         {{ $td[ 'util' ] }}

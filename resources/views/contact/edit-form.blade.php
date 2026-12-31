@@ -123,7 +123,7 @@
                             <table class="table table-borderless">
                                 @foreach( $data[ 'params'][ "allGroups" ] as $gname => $gvalue )
                                     @if( $gname !== "ROLE" && config('contact_group.types.' . $gname ) )
-                                        <tr class="tw:border-b-1 tw:border-b-solid tw:border-b-gray-200">
+                                        <tr class="border-bottom">
                                             <td>
                                                 <label for="mayauthorize" class="col-form-label col-lg-2 col-sm-4" style="display: grid">&nbsp;{{ $gname }}&nbsp;</label>
                                             </td>

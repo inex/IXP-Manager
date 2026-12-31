@@ -417,9 +417,9 @@
                     <a href="{{ route( 'horizon.index' ) }}" class="nav-link" target="_ixpm_horizon">
                         Laravel Horizon
                         @if( \IXP\Utils\Horizon::status() === \IXP\Utils\Horizon::STATUS_INACTIVE )
-                            <span class="tw:text-red-500"><i class="fa fa-exclamation-triangle"></i></span>
+                            <span class="text-danger"><i class="fa fa-exclamation-triangle"></i></span>
                         @elseif( \IXP\Utils\Horizon::status() === \IXP\Utils\Horizon::STATUS_PAUSED )
-                            <span class="tw:text-orange-500"><i class="fa fa-pause"></i></span>
+                            <span class="text-warning"><i class="fa fa-pause"></i></span>
                         @endif
                     </a>
                 </li>
