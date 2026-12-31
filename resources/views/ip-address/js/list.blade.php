@@ -2,7 +2,7 @@
     //////////////////////////////////////////////////////////////////////////////////////
     // we'll need these handles to html elements in a few places:
 
-    const protocol  = "<?= $t->ee( $t->protocol , 'js' ) ?>";
+    const protocol  = "{!! ViewHelper::js( $protocol ) !!}";
     const table     = $( '#ip-address-list' );
 
     $(document).ready( function() {
@@ -23,7 +23,7 @@
 
     $( "#vlan" ).select2({ placeholder: "Select a VLAN..." }).on( 'change', function(e) {
         let vlan = this.value;
-        window.location = "<?= url( 'admin/ip-address/list' ) ?>/"+ protocol + '/' + vlan;
+        window.location = "{!! url( 'admin/ip-address/list' ) !!}/"+ protocol + '/' + vlan;
     });
 
     /**
@@ -34,7 +34,7 @@
         let url = this.href;
         let html = `<form id="form-delete" method="POST" action="${url}">
                         <div>Do you really want to delete this IP address?</div>
-                        <input type="hidden" name="_token" value="<?= csrf_token() ?>">
+                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
                         <input type="hidden" name="protocol" value="${protocol}">
                         <input type="hidden" name="_method" value="delete" />
                     </form>`;

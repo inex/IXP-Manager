@@ -21,18 +21,18 @@
     $(document).ready(function() {
         $( "#notes" ).parent().removeClass().addClass( "col-sm-12" )
 
-        $.ajax( "<?= url('ix-f/ixp') ?>" )
+        $.ajax( "{!! url('ix-f/ixp') !!}" )
             .done( function( data ) {
                 let selectedixp, selectNow;
                 let options = `<option value=''>Choose the matching IX-F IXP...</option>\n`;
 
-                <?php if( $t->data[ 'params'][ 'object' ] && $t->data[ 'params'][ 'object' ]->ixf_ix_id ): ?>
-                    selectedixp = <?= $t->data[ 'params'][ 'object' ]->ixf_ix_id ?>;
-                <?php elseif( Request::old('ixf_ix_id' ) ): ?>
-                    selectedixp = <?= (int)Request::old( 'ixf_ix_id' ) ?>;
-                <?php else: ?>
+                @if( $data[ 'params'][ 'object' ] && $data[ 'params'][ 'object' ]->ixf_ix_id )
+                    selectedixp = {!! $data[ 'params'][ 'object' ]->ixf_ix_id !!};
+                @elseif( Request::old('ixf_ix_id' ) )
+                    selectedixp = {!! (int)Request::old( 'ixf_ix_id' ) !!};
+                @else
                     selectedixp = false;
-                <?php endif; ?>
+                @endif
                 $.each( data, function ( i, ixp ) {
                     selectNow = '';
                     if( selectedixp === parseInt(ixp.ixf_id) ){
@@ -46,10 +46,10 @@
             })
             .fail( function() {
                 dd_ixp.prop( 'disabled', true );
-                <?php if( !$t->data[ 'params' ][ 'isAdd' ] && $t->data[ 'params'][ 'object']->ixf_ix_id ): ?>
-                    errorOption = `<option value="<?= $t->data[ 'params'][ 'object']->ixf_ix_id ?>"> IX-F IXP ID: <?= $t->data[ 'params'][ 'object']->ixf_ix_id ?></option>` ;
+                @if( !$data[ 'params' ][ 'isAdd' ] && $data[ 'params'][ 'object']->ixf_ix_id )
+                    errorOption = `<option value="{!! $data[ 'params'][ 'object']->ixf_ix_id !!}"> IX-F IXP ID: {!! $data[ 'params'][ 'object']->ixf_ix_id !!}</option>` ;
                     dd_ixp.prop( 'disabled', false );
-                <?php endif; ?>
+                @endif
                 dd_ixp.html( errorOption );
 
                 $( '#form' ).prepend( `<div class="alert alert-danger" role="alert"> We could not load the list of IXPs from IX-F.
@@ -66,19 +66,18 @@
                 }
             });
 
-
-        $.ajax( "<?= url('peeringdb/ix') ?>" )
+        $.ajax( "{!! url('peeringdb/ix') !!}" )
             .done( function( data ) {
                 let selectedpdb, selectNow;
                 let options = `<option value=''>Choose the matching PeeringDB IXP...</option>\n`;
 
-                <?php if( $t->data[ 'params'][ 'object' ] && $t->data[ 'params'][ 'object' ]->peeringdb_ix_id ): ?>
-                    selectedpdb = <?= $t->data[ 'params'][ 'object' ]->peeringdb_ix_id ?>;
-                <?php elseif( Request::old('peeringdb_ix_id' ) ): ?>
-                    selectedpdb = <?= (int)Request::old( 'peeringdb_ix_id' ) ?>;
-                <?php else: ?>
+                @if( $data[ 'params'][ 'object' ] && $data[ 'params'][ 'object' ]->peeringdb_ix_id )
+                    selectedpdb = {!! $data[ 'params'][ 'object' ]->peeringdb_ix_id !!};
+                @elseif( Request::old('peeringdb_ix_id' ) )
+                    selectedpdb = {!! (int)Request::old( 'peeringdb_ix_id' ) !!};
+                @else
                     selectedpdb = false;
-                <?php endif; ?>
+                @endif
 
                 $.each( data, function ( i, ixp ) {
                     selectNow = '';
@@ -92,10 +91,10 @@
             })
             .fail( function() {
                 dd_pdb.prop( 'disabled', true );
-                <?php if( !$t->data[ 'params' ][ 'isAdd' ] && $t->data[ 'params'][ 'object']->peeringdb_ix_id ): ?>
-                    errorOption = `<option value="<?= $t->data[ 'params'][ 'object']->peeringdb_ix_id ?>"> PeeringDB IXP ID: <?= $t->data[ 'params'][ 'object']->peeringdb_ix_id ?></option>` ;
+                @if( !$data[ 'params' ][ 'isAdd' ] && $data[ 'params'][ 'object']->peeringdb_ix_id )
+                    errorOption = `<option value="{!! $data[ 'params'][ 'object']->peeringdb_ix_id !!}"> PeeringDB IXP ID: {!! $data[ 'params'][ 'object']->peeringdb_ix_id !!}</option>` ;
                     dd_pdb.prop( 'disabled', false );
-                <?php endif; ?>
+                @endif
                 dd_pdb.html( errorOption );
 
                 $( '#form' ).prepend( `<div class="alert alert-danger" role="alert"> We could not load the list of IXPs from PeeringDB.

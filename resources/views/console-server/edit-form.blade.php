@@ -1,65 +1,53 @@
-<?php
-
-use IXP\Models\Cabinet;
-use IXP\Models\Vendor;
-
-?>
+@use( 'IXP\Models\Cabinet' )
+@use( 'IXP\Models\Vendor' )
 <div class="card">
     <div class="card-body">
-        <?= Former::open()->method(  $t->data['params']['isAdd'] ? 'POST' : 'PUT'  )
+        {!! Former::open()->method(  $data['params']['isAdd'] ? 'POST' : 'PUT'  )
             ->id( 'form' )
-            ->action( $t->data['params']['isAdd'] ? route( $t->feParams->route_prefix . '@store' ) : route($t->feParams->route_prefix . '@update', [ 'id' => $t->data[ 'params'][ 'object']->id ] ) )
+            ->action( $data['params']['isAdd'] ? route( $feParams->route_prefix . '@store' ) : route($feParams->route_prefix . '@update', [ 'id' => $data[ 'params'][ 'object']->id ] ) )
             ->customInputWidthClass( 'col-lg-4 col-sm-6' )
             ->customLabelWidthClass( 'col-lg-2 col-sm-3' )
-            ->actionButtonsCustomClass( "grey-box")
-        ?>
+            ->actionButtonsCustomClass( "grey-box") !!}
 
-        <?= Former::text( 'name' )
+        {!! Former::text( 'name' )
             ->label( 'Name' )
-            ->blockHelp( "The name of the console server. Typically you should use the host part of the hostname." );
-        ?>
+            ->blockHelp( "The name of the console server. Typically you should use the host part of the hostname." ) !!}
 
-        <?= Former::text( 'hostname' )
+        {!! Former::text( 'hostname' )
             ->label( 'Hostname' )
-            ->blockHelp( "The hostname of the console server. This should be in DNS and should be resolvable." );
-        ?>
+            ->blockHelp( "The hostname of the console server. This should be in DNS and should be resolvable." ) !!}
 
-        <?= Former::select( 'cabinet_id' )
+        {!! Former::select( 'cabinet_id' )
             ->id( 'cabinet' )
             ->label( 'Rack' )
             ->addClass( 'chzn-select' )
             ->placeholder( 'Choose a rack' )
-            ->fromQuery( $t->data[ 'params'][ 'cabinets' ], fn (Cabinet $model) => $t->ee( $model->name ) )
-            ->blockHelp( "The rack where the console server is located." );
-        ?>
+            ->fromQuery( $data[ 'params'][ 'cabinets' ], fn (Cabinet $model) => e( $model->name ) )
+            ->blockHelp( "The rack where the console server is located." ) !!}
 
-        <?= Former::select( 'vendor_id' )
+        {!! Former::select( 'vendor_id' )
             ->id( 'vendor' )
             ->placeholder( 'Choose a vendor' )
-            ->fromQuery( $t->data[ 'params'][ 'vendors' ], fn (Vendor $model) => $t->ee( $model->name ) )
+            ->fromQuery( $data[ 'params'][ 'vendors' ], fn (Vendor $model) => e( $model->name ) )
             ->addClass( 'chzn-select' )
             ->label( 'Vendor' )
             ->blockHelp( "If the vendor is not listed here, you can "
-                . '<a href="' . route( 'vendor@create' ) . '">add them by clicking here</a>.' );
-        ?>
+                . '<a href="' . route( 'vendor@create' ) . '">add them by clicking here</a>.' ) !!}
 
-        <?= Former::text( 'model' )
+        {!! Former::text( 'model' )
             ->label( 'Model' )
-            ->blockHelp( "The model of the console server." );
-        ?>
+            ->blockHelp( "The model of the console server." ) !!}
 
-        <?= Former::text( 'serialNumber' )
+        {!! Former::text( 'serialNumber' )
             ->label( 'Serial Number' )
-            ->blockHelp( "The serial number of the console server." );
-        ?>
+            ->blockHelp( "The serial number of the console server." ) !!}
 
-        <?= Former::checkbox( 'active' )
+        {!! Former::checkbox( 'active' )
             ->label( '&nbsp;' )
             ->text( 'Active' )
             ->value( 1 )
             ->inline()
-            ->blockHelp( "Marking a console inactive will exclude it from, for example, Nagios configuration generation." );
-        ?>
+            ->blockHelp( "Marking a console inactive will exclude it from, for example, Nagios configuration generation." ) !!}
 
         <div class="form-group col-lg-8 col-sm-12">
             <div class="col-lg-offset-2 col-sm-offset-2">
@@ -77,11 +65,10 @@ use IXP\Models\Vendor;
 
                     <div class="tab-content card-body">
                         <div role="tabpanel" class="tab-pane show active" id="body">
-                            <?= Former::textarea( 'notes' )
+                            {!! Former::textarea( 'notes' )
                                 ->id( 'notes' )
                                 ->label( '' )
-                                ->rows( 15 )
-                            ?>
+                                ->rows( 15 ) !!}
                         </div>
                         <div role="tabpanel" class="tab-pane" id="preview">
                             <div class="bg-light p-4 well-preview">
@@ -93,12 +80,12 @@ use IXP\Models\Vendor;
             </div>
         </div>
 
-        <?= Former::actions(
-            Former::primary_submit( $t->data['params']['isAdd'] ? 'Create' : 'Save Changes' )->id( 'btn-submit' )->class( "mb-2 mb-sm-0"),
-            Former::secondary_link( 'Cancel' )->href( route($t->feParams->route_prefix.'@list') )->class( "mb-2 mb-sm-0"),
+        {!! Former::actions(
+            Former::primary_submit( $data['params']['isAdd'] ? 'Create' : 'Save Changes' )->id( 'btn-submit' )->class( "mb-2 mb-sm-0"),
+            Former::secondary_link( 'Cancel' )->href( route($feParams->route_prefix.'@list') )->class( "mb-2 mb-sm-0"),
             Former::success_button( 'Help' )->id( 'help-btn' )->class( "mb-2 mb-sm-0")
-        ); ?>
+        ) !!}
 
-        <?= Former::close() ?>
+        {!! Former::close() !!}
     </div>
 </div>

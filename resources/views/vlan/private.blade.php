@@ -1,18 +1,15 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    <?=  $t->feParams->pagetitle  ?> / Private VLAN Details
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    {{ $feParams->pagetitle }} / Private VLAN Details
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
 
-            <?php if( $t->data[ 'params'][ 'infra' ] ): ?>
+            @if( $data[ 'params'][ 'infra' ] )
                 <div class="alert alert-info mt-4" role="alert">
                     <div class="d-flex align-items-center">
                         <div class="text-center">
@@ -21,15 +18,15 @@
                         <div class="col-sm-12 d-flex">
                             <div class=" mr-auto">
                                 Only showing
-                                VLANs for: <b><?=  $t->ee( $t->data[ 'params'][ 'infra' ]->name ) ?></b>.
+                                VLANs for: <b>{{ $data[ 'params'][ 'infra' ]->name }}</b>.
                             </div>
-                            <a href="<?= route( $t->feParams->route_prefix . '@list' ) ?>" class='btn btn-sm btn-info'>
+                            <a href="{{ route( $feParams->route_prefix . '@list' ) }}" class='btn btn-sm btn-info'>
                                 Show All VLANs
                             </a>
                         </div>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
 
             <table id="table-list" class="table collapse table-striped w-100">
                 <thead class="thead-dark">
@@ -55,47 +52,46 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach( $t->data[ 'rows' ] as $idx => $row ): ?>
+                    @foreach( $data[ 'rows' ] as $idx => $row )
                         <tr>
                             <td>
-                                <?= $t->ee( $row[ 'name' ] ) ?>
+                                {{ $row[ 'name' ] }}
                             </td>
                             <td>
-                                <?= $t->ee( $row[ 'number' ] ) ?>
+                                {{ $row[ 'number' ] }}
                             </td>
                             <td>
-                                <?= $t->ee( $row[ 'infrastructure' ]->name ) ?>
+                                {{ $row[ 'infrastructure' ]->name }}
                             </td>
                             <td>
-                                <?php foreach( $row->vlanInterfaces as $vli ):
-                                    /** @var $vli \IXP\Models\VlanInterface */?>
-                                    <a href="<?= route( "customer@overview" , [ 'cust' => $vli->virtualInterface->custid ] ) ?>">
-                                        <?= $t->ee( $vli->virtualInterface->customer->name ) ?>
+                                @foreach( $row->vlanInterfaces as $vli )
+                                                                        <a href="{{ route( "customer@overview" , [ 'cust' => $vli->virtualInterface->custid ] ) }}">
+                                        {{ $vli->virtualInterface->customer->name }}
                                     </a>
-                                    (<a href=" <?= route( 'virtual-interface@edit', [ 'vi' => $vli->virtualinterfaceid ] ) ?>">
+                                    (<a href=" {{ route( 'virtual-interface@edit', [ 'vi' => $vli->virtualinterfaceid ] ) }}">
                                         interface details
                                     </a>)<br />
-                                <?php endforeach; ?>
+                                @endforeach
                             </td>
                             <td>
-                                <?php foreach( $row->vlanInterfaces as $vli ): ?>
-                                    <?= !$vli->virtualInterface->physicalInterfaces->count() ?: $t->ee( $vli->virtualInterface->physicalInterfaces[ 0 ]->switchPort->switcher->cabinet->location->name ) ?><br />
-                                <?php endforeach; ?>
+                                @foreach( $row->vlanInterfaces as $vli )
+                                    {!! !$vli->virtualInterface->physicalInterfaces->count() ?: e( $vli->virtualInterface->physicalInterfaces[ 0 ]->switchPort->switcher->cabinet->location->name ) !!}<br />
+                                @endforeach
                             </td>
                             <td>
-                                <?php foreach( $row->vlanInterfaces as $vli ): ?>
-                                    <?= !$vli->virtualInterface->physicalInterfaces->count() ?: $t->ee( $vli->virtualInterface->physicalInterfaces[ 0 ]->switchPort->switcher->name ) ?><br />
-                                <?php endforeach; ?>
+                                @foreach( $row->vlanInterfaces as $vli )
+                                    {!! !$vli->virtualInterface->physicalInterfaces->count() ?: e( $vli->virtualInterface->physicalInterfaces[ 0 ]->switchPort->switcher->name ) !!}<br />
+                                @endforeach
                             </td>
                         </tr>
-                    <?php endforeach; ?>
+                    @endforeach
                 </tbody>
             </table>
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
+@section( 'scripts' )
     <script type="module">
         $( document ).ready( function() {
             $('#table-list').dataTable( {
@@ -109,4 +105,4 @@
             } ).show();
         });
     </script>
-<?php $this->append() ?>
+@endsection

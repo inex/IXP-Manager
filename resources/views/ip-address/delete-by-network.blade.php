@@ -1,47 +1,41 @@
-<?php
-  $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
+@section( 'page-header-preamble' )
     VLANs
     /
     Delete Free IP Addresses
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'content' ) ?>
+@section( 'content' )
     <div class="row">
         <div class="col-md-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
             <div class="card">
                 <div class="card-header">
-                    <h3>Delete Free IP Addresses for VLAN: <?= $t->ee( $t->vlan->name ) ?></h3>
+                    <h3>Delete Free IP Addresses for VLAN: {{ $vlan->name }}</h3>
                 </div>
 
                 <div class="card-body row">
                     <div class="col-md-6">
-                        <?= Former::open()->method( 'post' )
-                            ->action( route( 'ip-address@delete-by-network', [ "vlan" => $t->vlan->id ] ) )
+                        {!! Former::open()->method( 'post' )
+                            ->action( route( 'ip-address@delete-by-network', [ "vlan" => $vlan->id ] ) )
                             ->actionButtonsCustomClass( "grey-box")
                             ->customInputWidthClass( 'col-lg-8 col-sm-6' )
-                            ->customLabelWidthClass( 'col-lg-4 col-sm-4' )
-                        ?>
+                            ->customLabelWidthClass( 'col-lg-4 col-sm-4' ) !!}
 
-                        <?= Former::text( 'network' )
+                        {!! Former::text( 'network' )
                             ->label("Network")
                             ->id( 'network' )
-                            ->data_original( $t->ee( $t->network, "attr" ) )
+                            ->data_original( $network ? ViewHelper::attr( $network ) : false )
                             ->placeholder( '2a01:db8::/124 | 192.0.2.0/28' )
-                            ->blockHelp( 'Enter a subnet is CIDR format.' )
-                        ?>
+                            ->blockHelp( 'Enter a subnet is CIDR format.' ) !!}
 
-                        <?=
-                        Former::actions(
+                        {!! Former::actions(
                             Former::primary_submit( 'Find Free Addresses' )->class( "mb-2 mb-lg-0"),
-                            Former::secondary_link( 'Cancel' )->href( route( 'ip-address@list', [ 'protocol' => 6, 'vlanid' => $t->vlan->id ] ) )->class( "mb-2 mb-lg-0")
-                        )->class( "text-center" );
-                        ?>
+                            Former::secondary_link( 'Cancel' )->href( route( 'ip-address@list', [ 'protocol' => 6, 'vlanid' => $vlan->id ] ) )->class( "mb-2 mb-lg-0")
+                        )->class( "text-center" ) !!}
 
-                        <?= Former::close() ?>
+                        {!! Former::close() !!}
                     </div>
 
                     <div class="col-md-6 mt-4 mt-md-0">
@@ -59,7 +53,7 @@
                 </div>
             </div>
 
-            <?php if( count( $t->ips ) ): ?>
+            @if( count( $ips ) )
                 <div class="card mt-4">
                     <div class="card-header">
                         <h3>List of Free IP Addresses To Be Deleted</h3>
@@ -77,16 +71,16 @@
                             </thead>
 
                             <tbody>
-                                <?php foreach( $t->ips->chunk( 3 ) as $row ): ?>
+                                @foreach( $ips->chunk( 3 ) as $row )
                                     <tr>
-                                        <?php foreach( $row as $ip ): ?>
+                                        @foreach( $row as $ip )
                                             <td>
-                                                <?= $t->ee( $ip->address ) ?>
+                                                {{ $ip->address }}
                                             </td>
-                                        <?php endforeach; ?>
-                                        <?= str_repeat( '<td></td>', 3 - count( $row ) ) ?>
+                                        @endforeach
+                                        {!! str_repeat( '<td></td>', 3 - count( $row ) ) !!}
                                     </tr>
-                                <?php endforeach; ?>
+                                @endforeach
                             </tbody>
 
                         </table>
@@ -108,11 +102,11 @@
                         </div>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'ip-address/js/delete-by-network.foil.php' ) ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'ip-address/js/delete-by-network' )
+@endsection

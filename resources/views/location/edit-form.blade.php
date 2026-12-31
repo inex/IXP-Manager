@@ -1,60 +1,52 @@
 <div class="card col-sm-12">
     <div class="card-body">
-        <?= Former::open()->method( $t->data['params']['isAdd'] ? 'POST' : 'PUT' )
+        {!! Former::open()->method( $data['params']['isAdd'] ? 'POST' : 'PUT' )
             ->id( 'form' )
-            ->action( $t->data['params']['isAdd'] ? route( $t->feParams->route_prefix . '@store' ) : route($t->feParams->route_prefix . '@update', [ 'id' => $t->data[ 'params'][ 'object']->id ] ) )
+            ->action( $data['params']['isAdd'] ? route( $feParams->route_prefix . '@store' ) : route($feParams->route_prefix . '@update', [ 'id' => $data[ 'params'][ 'object']->id ] ) )
             ->customInputWidthClass( 'col-lg-4 col-md-5 col-sm-5' )
             ->customLabelWidthClass( 'col-lg-2 col-sm-3' )
-            ->actionButtonsCustomClass( "grey-box")
-        ?>
+            ->actionButtonsCustomClass( "grey-box") !!}
 
-        <?= Former::text( 'name' )
+        {!! Former::text( 'name' )
             ->label( 'Name' )
-            ->blockHelp( "The name of the data centre / facility / point of presence (PoP)." );
-        ?>
+            ->blockHelp( "The name of the data centre / facility / point of presence (PoP)." ) !!}
 
-        <?= Former::text( 'shortname' )
+        {!! Former::text( 'shortname' )
             ->label( 'Shortname' )
-            ->blockHelp( "A short name, ideally less than 10 characters, that can be substituted for the full name above where space is constrained." );
-        ?>
+            ->blockHelp( "A short name, ideally less than 10 characters, that can be substituted for the full name above where space is constrained." ) !!}
 
-        <?= Former::text( 'tag' )
+        {!! Former::text( 'tag' )
             ->label( 'Tag' )
-            ->blockHelp( "Typically a lower case, 3-4 letter identifier. For example, INEX uses tags as part of our switch hostname to identify its facility." );
-        ?>
+            ->blockHelp( "Typically a lower case, 3-4 letter identifier. For example, INEX uses tags as part of our switch hostname to identify its facility." ) !!}
 
-        <?= Former::select( 'pdb_facility_id' )
+        {!! Former::select( 'pdb_facility_id' )
             ->id( 'pdb_facility_id' )
             ->label( 'PeeringDB Facility' )
             ->placeholder( 'Please wait, loading...' )
             ->blockHelp( "If listed, identify the facility from PeeringDB's facility list. If it is not listed here and you believe it should be, "
                 . "then please contact PeeringDB directly. Note also that IXP Manager caches this data for a number of hours - so an "
-                . "<code>artisan cache:clear</code> is required if you get your facility listed and IXP Manager still does not have it." );
-        ?>
+                . "<code>artisan cache:clear</code> is required if you get your facility listed and IXP Manager still does not have it." ) !!}
 
-        <?= Former::textarea( 'address' )
+        {!! Former::textarea( 'address' )
             ->label( 'Address' )
             ->rows( 5 )
             ->style( 'width:100%' )
-            ->blockHelp( '' );
-        ?>
+            ->blockHelp( '' ) !!}
 
-        <?= Former::text( 'city' )
+        {!! Former::text( 'city' )
             ->label( 'City' )
             ->blockHelp( "The city is shown in the <a
                 href=\"https://docs.ixpmanager.org/latest/features/ixf-export/\">IX-F Member
-                Export</a> for each switch that is attached to this facility." );
-        ?>
+                Export</a> for each switch that is attached to this facility." ) !!}
 
-        <?= Former::select( 'country' )
+        {!! Former::select( 'country' )
             ->label( 'Country' )
-            ->fromQuery( $t->data[ 'params'][ 'countries' ], 'name', 'iso_3166_2' )
+            ->fromQuery( $data[ 'params'][ 'countries' ], 'name', 'iso_3166_2' )
             ->placeholder( 'Choose a country' )
             ->addClass( 'chzn-select' )
             ->blockHelp( 'The country is shown in the <a
                 href="https://docs.ixpmanager.org/latest/features/ixf-export/">IX-F Member
-                Export</a> for each switch that is attached to this facility.' );
-        ?>
+                Export</a> for each switch that is attached to this facility.' ) !!}
 
         <div class="row mt-4">
             <div class="col-lg-6 col-md-12">
@@ -64,20 +56,17 @@
                             NOC Details
                         </h3>
                         <hr>
-                        <?= Former::text( 'nocphone' )
+                        {!! Former::text( 'nocphone' )
                             ->label( 'Phone' )
-                            ->blockHelp( "" );
-                        ?>
+                            ->blockHelp( "" ) !!}
 
-                        <?= Former::text( 'nocfax' )
+                        {!! Former::text( 'nocfax' )
                             ->label( 'Fax' )
-                            ->blockHelp( "" );
-                        ?>
+                            ->blockHelp( "" ) !!}
 
-                        <?= Former::text( 'nocemail' )
+                        {!! Former::text( 'nocemail' )
                             ->label( 'E-mail' )
-                            ->blockHelp( "" );
-                        ?>
+                            ->blockHelp( "" ) !!}
                     </div>
                 </div>
             </div>
@@ -90,20 +79,17 @@
                         </h3>
                         <hr>
 
-                        <?= Former::text( 'officephone' )
+                        {!! Former::text( 'officephone' )
                             ->label( 'Phone' )
-                            ->blockHelp( "" );
-                        ?>
+                            ->blockHelp( "" ) !!}
 
-                        <?= Former::text( 'officefax' )
+                        {!! Former::text( 'officefax' )
                             ->label( 'Fax' )
-                            ->blockHelp( "" );
-                        ?>
+                            ->blockHelp( "" ) !!}
 
-                        <?= Former::text( 'officeemail' )
+                        {!! Former::text( 'officeemail' )
                             ->label( 'E-mail' )
-                            ->blockHelp( "" );
-                        ?>
+                            ->blockHelp( "" ) !!}
                     </div>
                 </div>
             </div>
@@ -125,12 +111,11 @@
 
                     <div class="tab-content card-body">
                         <div role="tabpanel" class="tab-pane show active" id="body">
-                            <?= Former::textarea( 'notes' )
+                            {!! Former::textarea( 'notes' )
                                 ->id( 'notes' )
                                 ->label( '' )
                                 ->rows( 15 )
-                                ->blockHelp( "This field supports Markdown..." )
-                            ?>
+                                ->blockHelp( "This field supports Markdown..." ) !!}
                         </div>
                         <div role="tabpanel" class="tab-pane" id="preview">
                             <div class="bg-light p-4 well-preview">
@@ -142,13 +127,12 @@
             </div>
         </div>
 
-        <?= Former::actions(
-            Former::primary_submit( $t->data['params']['isAdd'] ? 'Create' : 'Save Changes' )->id( 'btn-submit' )->disabled( true )->class( "mb-2 mb-sm-0" ),
-            Former::secondary_link( 'Cancel' )->href( route( $t->feParams->route_prefix . '@list') )->class( "mb-2 mb-sm-0" ),
+        {!! Former::actions(
+            Former::primary_submit( $data['params']['isAdd'] ? 'Create' : 'Save Changes' )->id( 'btn-submit' )->disabled( true )->class( "mb-2 mb-sm-0" ),
+            Former::secondary_link( 'Cancel' )->href( route( $feParams->route_prefix . '@list') )->class( "mb-2 mb-sm-0" ),
             Former::success_button( 'Help' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" )
-        );
-        ?>
+        ) !!}
 
-        <?= Former::close() ?>
+        {!! Former::close() !!}
     </div>
 </div>

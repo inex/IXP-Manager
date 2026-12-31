@@ -1,5 +1,5 @@
 <script type="module">
-  <?php if( $t->protocol === 6 ): ?>
+  @if( $protocol === 6 )
       let cb_decimal  = $('#decimal' );
       let cb_overflow = $('#div-overflow');
 
@@ -10,5 +10,5 @@
               cb_overflow.hide();
           }
       }).trigger( 'change' );
-  <?php endif; ?>
+  @endif
 </script>

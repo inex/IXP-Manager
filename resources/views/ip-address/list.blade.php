@@ -1,28 +1,25 @@
-<?php
-    /** @var Foil\Template\Template $t */
-    $this->layout( 'layouts/ixpv4' );
-?>
+@extends( 'layouts/ixpv4' )
 
-<?php $this->section( 'page-header-preamble' ) ?>
-    IPv<?= $t->ee( $t->protocol ) ?> Addresses
-<?php $this->append() ?>
+@section( 'page-header-preamble' )
+    IPv{{ $protocol }} Addresses
+@endsection
 
-<?php $this->section( 'page-header-postamble' ) ?>
+@section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <?php if( count( $t->vlans ) ): ?>
-            <a class="btn btn-white" href="<?= route ('ip-address@create', [ 'protocol' => $t->protocol ]) ?>">
+        @if( count( $vlans ) )
+            <a class="btn btn-white" href="{{ route ('ip-address@create', [ 'protocol' => $protocol ]) }}">
                 <span class="fa fa-plus"></span>
             </a>
-        <?php endif; ?>
+        @endif
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section('content') ?>
+@section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <?= $t->alerts() ?>
+            {!! AlertContainer::html() !!}
 
-            <?php if( $t->vlans->isEmpty() ): ?>
+            @if( $vlans->isEmpty() )
                 <div class="alert alert-info" role="alert">
                     <div class="d-flex align-items-center">
                         <div class="text-center">
@@ -30,11 +27,11 @@
                         </div>
                         <div class="col-sm-12">
                             <b>No VLAN exists and so you cannot add IP addresses yet.</b>
-                            Start by <a href="<?= route('vlan@list') ?>">adding a VLAN</a>.
+                            Start by <a href="{{ route('vlan@list') }}">adding a VLAN</a>.
                         </div>
                     </div>
                 </div>
-            <?php else: ?>
+            @else
                 <div class="card mb-4 bg-light">
                     <div class="card-body">
                         <div class="form-inline">
@@ -45,41 +42,41 @@
                                 <div class="col-sm-10">
                                     <select id="vlan" name="vlan" class="form-control tw:min-w-full">
                                         <option></option>
-                                        <?php foreach( $t->vlans as $v ): ?>
-                                            <option value="<?= $v->id ?>" <?= $t->vlan && $v->id === $t->vlan->id ? 'selected' : '' ?>><?= $t->ee( $v->name ) ?></option>
-                                        <?php endforeach; ?>
+                                        @foreach( $vlans as $v )
+                                            <option value="{{ $v->id }}" {{ $vlan && $v->id === $vlan->id ? 'selected' : '' }}>{{ $v->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
 
-                            <?php if( $t->vlan ): ?>
+                            @if( $vlan )
                                 <div class="btn-group btn-group-sm">
-                                    <a class="btn btn-white" href="<?= route( 'ip-address@list', [ 'vlanid' => $t->vlan->id, 'protocol' => ( $t->protocol === 4 ? 6 : 4 ) ] ) ?>">
-                                        Switch to IPv<?= $t->protocol === 4 ? 6 : 4 ?>
+                                    <a class="btn btn-white" href="{{ route( 'ip-address@list', [ 'vlanid' => $vlan->id, 'protocol' => ( $protocol === 4 ? 6 : 4 ) ] ) }}">
+                                        Switch to IPv{{ $protocol === 4 ? 6 : 4 }}
                                     </a>
 
-                                    <a class="btn btn-white" href="<?= route ('ip-address@create', [ 'protocol' => $t->protocol, 'vlan' => $t->vlan->id  ]) ?>">
+                                    <a class="btn btn-white" href="{{ route ('ip-address@create', [ 'protocol' => $protocol, 'vlan' => $vlan->id  ]) }}">
                                         <span class="fa fa-plus"></span>
                                     </a>
 
-                                    <a class="btn btn-danger" href="<?= route ('ip-address@delete-by-network', [ 'vlan' => $t->vlan->id ]) ?>">
+                                    <a class="btn btn-danger" href="{{ route ('ip-address@delete-by-network', [ 'vlan' => $vlan->id ]) }}">
                                         <span class="fa fa-trash"></span>
                                     </a>
                                 </div>
-                            <?php endif; ?>
+                            @endif
                         </div>
                     </div>
                 </div>
-            <?php endif; ?>
+            @endif
 
-            <?php if( !count( $t->ips ) ): ?>
-                <?php if( $t->vlan ): ?>
+            @if( !count( $ips ) )
+                @if( $vlan )
                     <p>
-                        There are no IPv<?= $t->ee( $t->protocol ) ?> addresses in this VLAN.
-                        <a href="<?= route ('ip-address@create', [ 'protocol' => $t->protocol, 'vlan' => $t->vlan->id ] ) ?>">Create some...</a>
+                        There are no IPv{{ $protocol }} addresses in this VLAN.
+                        <a href="{{ route ('ip-address@create', [ 'protocol' => $protocol, 'vlan' => $vlan->id ] ) }}">Create some...</a>
                     </p>
-                <?php endif; ?>
-            <?php else: ?>
+                @endif
+            @else
                 <table id='ip-address-list' class="table collapse table-stripped" width="100%">
                     <thead class="thead-dark">
                         <tr>
@@ -87,7 +84,7 @@
                                 IP Address
                             </th>
                             <th>
-                                <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) ?>
+                                {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
                             </th>
                             <th>
                                 Hostname
@@ -98,36 +95,36 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach( $t->ips as $ip ):?>
+                        @foreach( $ips as $ip )
                             <tr>
-                                <td data-order="<?= $t->ee( $ip[ 'aton' ] ) ?>">
-                                    <?= $t->ee( $ip[ 'address' ] ) ?>
+                                <td data-order="{{ $ip[ 'aton' ] }}">
+                                    {{ $ip[ 'address' ] }}
                                 </td>
                                 <td>
-                                    <?= $t->ee( $ip[ 'customer' ] ) ?>
+                                    {{ $ip[ 'customer' ] }}
                                 </td>
                                 <td>
-                                    <?= $t->ee( $ip[ 'hostname' ] ) ?>
+                                    {{ $ip[ 'hostname' ] }}
                                 </td>
                                 <td>
                                     <div class="btn-group btn-group-sm" role="group">
-                                        <a class="btn btn-white <?= $ip[ 'viid' ] ?: 'disabled' ?>" href="<?= $ip[ 'viid' ] ? route( 'virtual-interface@edit' , [ 'vi' => $ip[ 'viid' ] ] ) : '#' ?>" title="See interface">
+                                        <a class="btn btn-white {{ $ip[ 'viid' ] ?: 'disabled' }}" href="{{ $ip[ 'viid' ] ? route( 'virtual-interface@edit' , [ 'vi' => $ip[ 'viid' ] ] ) : '#' }}" title="See interface">
                                             <i class="fa fa-eye"></i>
                                         </a>
-                                        <a class="btn btn-white delete-ip <?= !$ip[ 'vliid' ] ?: 'disabled' ?>" href="<?= !$ip[ 'viid' ] ? route( "ip-address@delete" , [ 'id' => $ip[ 'id' ] ] ) : '#' ?>" title="Delete">
+                                        <a class="btn btn-white delete-ip {{ !$ip[ 'vliid' ] ?: 'disabled' }}" href="{{ !$ip[ 'viid' ] ? route( "ip-address@delete" , [ 'id' => $ip[ 'id' ] ] ) : '#' }}" title="Delete">
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </div>
                                 </td>
                             </tr>
-                        <?php endforeach;?>
+                        @endforeach
                     <tbody>
                 </table>
-            <?php endif;  /* !count( $t->ips ) */ ?>
+            @endif
         </div>
     </div>
-<?php $this->append() ?>
+@endsection
 
-<?php $this->section( 'scripts' ) ?>
-    <?= $t->insert( 'ip-address/js/list.foil.php' ) ?>
-<?php $this->append() ?>
+@section( 'scripts' )
+    @include( 'ip-address/js/list' )
+@endsection

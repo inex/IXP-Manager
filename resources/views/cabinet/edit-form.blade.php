@@ -1,57 +1,46 @@
-<?php
-
-use IXP\Models\Location;
-
-?>
+@use( 'IXP\Models\Location' )
 <div class="card col-sm-12">
     <div class="card-body">
-        <?= Former::open()->method( $t->data['params']['isAdd'] ? 'POST' : 'PUT' )
+        {!! Former::open()->method( $data['params']['isAdd'] ? 'POST' : 'PUT' )
             ->id( 'form' )
-            ->action( $t->data['params']['isAdd'] ? route( $t->feParams->route_prefix . '@store' ) : route($t->feParams->route_prefix . '@update', [ 'id' => $t->data[ 'params'][ 'object']->id ] ) )
+            ->action( $data['params']['isAdd'] ? route( $feParams->route_prefix . '@store' ) : route($feParams->route_prefix . '@update', [ 'id' => $data[ 'params'][ 'object']->id ] ) )
             ->customInputWidthClass( 'col-lg-4 col-md-5 col-sm-6' )
             ->customLabelWidthClass( 'col-lg-3 col-md-3 col-sm-4' )
-            ->actionButtonsCustomClass( "grey-box")
-        ?>
+            ->actionButtonsCustomClass( "grey-box") !!}
 
-        <?= Former::text( 'name' )
+        {!! Former::text( 'name' )
             ->label( 'Name' )
             ->blockHelp( "A rack name / reference. Usually as assigned by the data centre and the same as colocation reference below. You can also assign your own "
                 . "which has the advantage of surviving data centre acquisitions and renumbering! Should be a short all capital alphanumeric reference with dashes as "
-                . "necessary.");
-        ?>
+                . "necessary.") !!}
 
-        <?= Former::select( 'locationid' )
+        {!! Former::select( 'locationid' )
             ->id( 'location' )
             ->label( 'Facility' )
             ->placeholder( 'Select a facility' )
-            ->fromQuery( $t->data[ 'params'][ 'locations' ], function (Location $model) use ($t) { return $t->ee( $model->name ); } )
+            ->fromQuery( $data[ 'params'][ 'locations' ], fn( Location $model ) => e( $model->name ) )
             ->addClass( 'chzn-select' )
-            ->blockHelp( "Choose the facility where this rack resides." );
-        ?>
+            ->blockHelp( "Choose the facility where this rack resides." ) !!}
 
-        <?= Former::text( 'colocation' )
+        {!! Former::text( 'colocation' )
             ->label( 'Colocation Ref' )
             ->blockHelp( "The reference for this rack as provided by / is known to your co-location provider. In other words, if you ring up for remote hands, this is "
-                . "the rack reference you would give the remote engineer.");
-        ?>
+                . "the rack reference you would give the remote engineer.") !!}
 
-        <?= Former::text( 'type' )
+        {!! Former::text( 'type' )
             ->label( 'Type' )
-            ->blockHelp( "Free text - may allow you to manage different makes / models / half/full / owned/shared etc." );
-        ?>
+            ->blockHelp( "Free text - may allow you to manage different makes / models / half/full / owned/shared etc." ) !!}
 
-        <?= Former::number( 'height' )
+        {!! Former::number( 'height' )
             ->label( 'Height (U)' )
-            ->blockHelp( "The height of the rack in standard rack U(nits)." );
-        ?>
+            ->blockHelp( "The height of the rack in standard rack U(nits)." ) !!}
 
-        <?= Former::select( 'u_counts_from' )
+        {!! Former::select( 'u_counts_from' )
             ->label( "U's Count From")
             ->placeholder( 'Select an option' )
             ->fromQuery( \IXP\Models\Cabinet::$U_COUNTS_FROM )
             ->addClass( 'chzn-select' )
-            ->blockHelp( "Some racks have their U's labelled - please indicate if you count these from top to bottom or from bottom to top." );
-        ?>
+            ->blockHelp( "Some racks have their U's labelled - please indicate if you count these from top to bottom or from bottom to top." ) !!}
 
         <div class="form-group">
             <div class="col-lg-offset-2 col-lg-8">
@@ -69,12 +58,11 @@ use IXP\Models\Location;
 
                     <div class="tab-content card-body">
                         <div role="tabpanel" class="tab-pane show active" id="body">
-                            <?= Former::textarea( 'notes' )
+                            {!! Former::textarea( 'notes' )
                                 ->id( 'notes' )
                                 ->label( '' )
                                 ->rows( 20 )
-                                ->blockHelp( "" )
-                            ?>
+                                ->blockHelp( "" ) !!}
                         </div>
                         <div role="tabpanel" class="tab-pane" id="preview">
                             <div class="bg-light p-4 well-preview">
@@ -86,13 +74,12 @@ use IXP\Models\Location;
             </div>
         </div>
 
-        <?= Former::actions(
-            Former::primary_submit( $t->data['params']['isAdd'] ? 'Create' : 'Save Changes' )->class( "mb-2 mb-sm-0" ),
-            Former::secondary_link( 'Cancel' )->href( route ($t->feParams->route_prefix . '@list') )->class( "mb-2 mb-sm-0" ),
+        {!! Former::actions(
+            Former::primary_submit( $data['params']['isAdd'] ? 'Create' : 'Save Changes' )->class( "mb-2 mb-sm-0" ),
+            Former::secondary_link( 'Cancel' )->href( route ($feParams->route_prefix . '@list') )->class( "mb-2 mb-sm-0" ),
             Former::success_button( 'Help' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" )
-        );
-        ?>
+        ) !!}
 
-        <?= Former::close() ?>
+        {!! Former::close() !!}
     </div>
 </div>

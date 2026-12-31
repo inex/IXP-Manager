@@ -1,6 +1,4 @@
-<?php
-use Illuminate\Support\Js;
-?>
+@use( 'Illuminate\Support\Js' )
 <script type="module">
     const input_network   = $( '#network' );
     const originalNetwork = input_network.attr( 'data-original' );
@@ -27,11 +25,11 @@ use Illuminate\Support\Js;
             return;
         }
 
-        const form = $( '<form>', { id: 'delete-ips', method: 'POST', action: <?= Js::encode( route( 'ip-address@delete-by-network', [ 'vlan' => $t->vlan->id ] ) ) ?> } )
+        const form = $( '<form>', { id: 'delete-ips', method: 'POST', action: {!! Js::encode( route( 'ip-address@delete-by-network', [ 'vlan' => $vlan->id ] ) ) !!} } )
             .append( $( '<div>' ).text( 'Do you really want to delete these IP addresses?' ) )
             .append( $( '<input>', { type: 'hidden', name: 'network', value: originalNetwork } ) )
             .append( $( '<input>', { type: 'hidden', name: '_method', value: 'DELETE' } ) )
-            .append( $( '<input>', { type: 'hidden', name: '_token',  value: <?= Js::encode( csrf_token() ) ?> } ) );
+            .append( $( '<input>', { type: 'hidden', name: '_token',  value: {!! Js::encode( csrf_token() ) !!} } ) );
 
         bootbox.dialog({
             title: "Delete IP addresses",

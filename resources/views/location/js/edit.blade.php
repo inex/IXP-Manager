@@ -9,18 +9,18 @@
             allowClear: true
         });
 
-        $.ajax( "<?= url('peeringdb/fac') ?>" )
+        $.ajax( "{!! url('peeringdb/fac') !!}" )
             .done( function( data ) {
                 let selectedpdb, selectNow;
                 let options = `<option value=''>Choose the matching PeeringDB Facility...</option>\n`;
 
-                <?php if( $t->data[ 'params'][ 'object' ] && $t->data[ 'params'][ 'object' ]->pdb_facility_id ): ?>
-                    selectedpdb = <?= $t->data[ 'params'][ 'object' ]->pdb_facility_id ?>;
-                <?php elseif( Request::old('pdb_facility_id' ) ): ?>
-                    selectedpdb = <?= (int)Request::old( 'pdb_facility_id' ) ?>;
-                <?php else: ?>
+                @if( $data[ 'params'][ 'object' ] && $data[ 'params'][ 'object' ]->pdb_facility_id )
+                    selectedpdb = {!! $data[ 'params'][ 'object' ]->pdb_facility_id !!};
+                @elseif( Request::old('pdb_facility_id' ) )
+                    selectedpdb = {!! (int)Request::old( 'pdb_facility_id' ) !!};
+                @else
                     selectedpdb = false;
-                <?php endif; ?>
+                @endif
 
                 $.each( data, function ( i, pdb ) {
                     selectNow = '';
@@ -34,11 +34,11 @@
             })
             .fail( function() {
                 dd_pdb.prop( 'disabled', true );
-                <?php if( !$t->data[ 'params' ][ 'isAdd' ] && $t->data[ 'params'][ 'object']->pdb_facility_id ): ?>
+                @if( !$data[ 'params' ][ 'isAdd' ] && $data[ 'params'][ 'object']->pdb_facility_id )
                     errorOption = `<option value=''>Choose the matching PeeringDB facility...</option>\n`;
-                    errorOption += `<option selected="selected" value="<?= $t->data[ 'params'][ 'object']->pdb_facility_id ?>">PeeringDB ID: <?= $t->data[ 'params'][ 'object']->pdb_facility_id ?></option>` ;
+                    errorOption += `<option selected="selected" value="{!! $data[ 'params'][ 'object']->pdb_facility_id !!}">PeeringDB ID: {!! $data[ 'params'][ 'object']->pdb_facility_id !!}</option>` ;
                     dd_pdb.prop( 'disabled', false );
-                <?php endif; ?>
+                @endif
                 dd_pdb.html( errorOption );
 
                 $( '#form' ).prepend( `<div class="alert alert-danger" role="alert"> We could not load the list of facilities from PeeringDB.
