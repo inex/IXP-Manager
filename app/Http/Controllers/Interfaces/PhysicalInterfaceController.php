@@ -324,7 +324,7 @@ class PhysicalInterfaceController extends Common
      */
     public function delete( Request $r, PhysicalInterface $pi): RedirectResponse
     {
-        if( $_SERVER[ "HTTP_REFERER" ] === route( "physical-interface@list" ) ){
+        if( request()->headers->get( 'referer' ) === route( "physical-interface@list" ) ){
             $redirect = route( "physical-interface@list" );
         } else {
             $redirect = route( "virtual-interface@edit", [ "vi" => $pi->virtualinterfaceid ] );

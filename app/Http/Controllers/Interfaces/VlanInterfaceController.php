@@ -293,7 +293,7 @@ class VlanInterfaceController extends Common
 
         AlertContainer::push( 'VLAN Interface deleted.', Alert::SUCCESS );
 
-        if( $_SERVER[ "HTTP_REFERER" ] === route( 'vlan-interface@list' ) ) {
+        if( request()->headers->get( 'referer' ) === route( 'vlan-interface@list' ) ) {
             return redirect( route( 'vlan-interface@list' ) );
         }
         return redirect( route( 'virtual-interface@edit', [ 'vi' => $vli->virtualinterfaceid ] ) );
