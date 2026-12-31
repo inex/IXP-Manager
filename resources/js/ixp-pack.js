@@ -12,8 +12,6 @@ select2(window, $);
 $.fn.select2.defaults.set( 'theme', 'bootstrap-5' );
 $.fn.select2.defaults.set( 'width', '100%' );
 
-import 'jquery-knob';
-
 // Bootstrap: as jQuery is there, it also adds its jQuery functions, e.g. $( '#x' ).modal( 'show' )
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;

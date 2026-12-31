@@ -417,13 +417,15 @@
                     let tpl = $(`<li class="col-md-12 border-top position-relative p-2 ps-3">
                                     <div class="row info-area">
                                         <p class="info-text fw-bold col-md-8 me-auto">
-                                            ${data.files[0].name}
+                                            <span class="file-name"></span>
                                             <span class="d-block fw-normal text-secondary">
                                                 ${ixpFormatFileSize( data.files[ 0 ].size )}
                                             </span>
                                         </p>
                                     </div>
+                                    <div class="progress" role="progressbar" aria-label="Upload"><div class="progress-bar"></div></div>
                                 </li>`);
+                    tpl.find( '.file-name' ).text( data.files[ 0 ].name );
 
                     // Add the HTML to the UL element
                     data.context = tpl.appendTo( ul );
@@ -457,11 +459,9 @@
                     // Calculate the completion percentage of the upload
                     let progress = parseInt( data.loaded / data.total * 100, 10);
 
-                    // Update the hidden input field and trigger a change
-                    // so that the jQuery knob plugin knows to update the dial
-                    data.context.find( 'input' ).val( progress ).change();
-                    if( progress === 100 ){
-                        data.context.removeClass('working');
+                    data.context.find( '.progress-bar' ).css( 'width', `${progress}%` );
+                    if( progress === 100 ) {
+                        data.context.find( '.progress' ).remove();
                     }
                 },
 
@@ -473,7 +473,7 @@
                     }
 
                     // Something has gone wrong!
-                    data.context.addClass('error');
+                    data.context.find( '.progress' ).remove();
 
                     let error;
                     if (data.jqXHR.status > 0) {

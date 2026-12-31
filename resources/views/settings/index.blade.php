@@ -90,7 +90,7 @@ IXP Manager Settings
                                     $label = $param["name"];
 
                                     if( isset( $param["docs_url"] ) && $param["docs_url"] ) {
-                                        $label .= ' <a href="' . $param["docs_url"] . '" target="_blank"><i class="ms-2 fa fa-external-link"></i></a>';
+                                        $label .= ' <a href="' . $param["docs_url"] . '" target="_blank"><i class="ms-2 fa fa-up-right-from-square"></i></a>';
                                     }
 
                                     // value comes from config, not .env, as config() includes defaults and anything set in .env

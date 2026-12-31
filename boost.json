@@ -18,7 +18,6 @@
         "configuring-horizon",
         "socialite-development",
         "telescope-debugging",
-        "tailwindcss-development",
         "psalm-security-analysis",
         "update-ci-fixture",
         "writing-tests",
