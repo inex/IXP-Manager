@@ -1,4 +1,5 @@
-<?php /*
+@php
+/*
     MRTG Configuration Templates
 
     Please see: https://docs.ixpmanager.org/latest/grapher/mrtg/
@@ -8,4 +9,5 @@
     list to see if it can be achieved / incorporated.
 
     Skinning: https://docs.ixpmanager.org/latest/features/skinning/
-*/ ?>
+*/
+@endphp

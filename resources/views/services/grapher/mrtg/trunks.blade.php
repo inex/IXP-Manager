@@ -1,5 +1,4 @@
-<?php
-
+@php
     // MRTG Configuration Templates
     //
     // This is v4 maintaining legacy support for manual trunk graphs.
@@ -12,8 +11,7 @@
     // list to see if it can be achieved / incorporated.
     //
     // Skinning: https://docs.ixpmanager.org/latest/features/skinning/
-
-?>
+@endphp
 
 # Manually insert a bunch of definitions here for your IXP's trunk links
 # between switches.  There is really no way to be able to create a sane

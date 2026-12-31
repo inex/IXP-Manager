@@ -1,4 +1,5 @@
-<?php /*
+@php
+/*
     MRTG Configuration Templates
 
     Please see: https://docs.ixpmanager.org/latest/grapher/mrtg/
@@ -8,7 +9,7 @@
     list to see if it can be achieved / incorporated.
 
     Skinning: https://docs.ixpmanager.org/latest/features/skinning/ */
-?>
+@endphp
 
 #####################################################################################################################
 #####################################################################################################################
@@ -18,94 +19,87 @@
 ###
 ### MEMBER PORTS
 ###
-### Source:    <?php echo $this->path() . "\n"; ?>
+### Source:    {!! View::getFinder()->find( 'services/grapher/mrtg/member-ports' ) !!}
 ###
 #####################################################################################################################
 #####################################################################################################################
 #####################################################################################################################
 
-<?php
-    foreach( $t->data['custs'] as $c ):
-
-        $custmaxbytes = 0;
-?>
+@foreach( $data['custs'] as $c )
+@php
+    $custmaxbytes = 0;
+@endphp
 
 #####################################################################################################################
 #####################################################################################################################
 #####################################################################################################################
 ###
-### MEMBER PORT: <?= $c->getFormattedName() ?>
-###
+### MEMBER PORT: {!! $c->getFormattedName() !!}###
 
 
-<?php
+@continue( !isset( $data[ 'custports' ][ $c->id ] ) )
+@php // individual member ports: @endphp
+@foreach( $data[ 'custports' ][ $c->id ] as $piid )
+@php
+    $custmaxbytes += $data[ 'pis' ][ $piid ]->detectedSpeed() * 1000000 / 8;
+@endphp
 
-        if( !isset( $t->data[ 'custports' ][ $c->id ] ) ):
-            continue;
-        endif;
-
-        // individual member ports:
-        foreach( $t->data[ 'custports' ][ $c->id ] as $piid ):
-
-            $custmaxbytes += $t->data[ 'pis' ][ $piid ]->detectedSpeed() * 1000000 / 8;
-
-            echo $this->insert(
-                "services/grapher/mrtg/target", [
+@include( 'services/grapher/mrtg/target', [
                     'trafficTypes' => \IXP\Utils\Grapher\Mrtg::TRAFFIC_TYPES,
                     'mrtgPrefix'   => sprintf( "pi%05d", $piid ),
                     'portIds'      => [ $piid ],
-                    'data'         => $t->data,
-                    'graphTitle'   => sprintf( "%s -- %s -- %s -- %%s / second", $c->abbreviatedName, $t->data['pis'][$piid]->switchPort->name,
-                            $t->data['pis'][$piid]->switchPort->switcher->name
+                    'data'         => $data,
+                    'graphTitle'   => sprintf( "%s -- %s -- %s -- %%s / second", $c->abbreviatedName, $data['pis'][$piid]->switchPort->name,
+                            $data['pis'][$piid]->switchPort->switcher->name
                         ),
                     'directory'    => sprintf("members/%x/%05d/ints", $c->id % 16, $c->id ),
-                    'maxbytes'     => $t->data['pis'][$piid]->detectedSpeed() * 1000000 / 8, // Mbps * bps / to bytes
-                ]
-            ) . "\n\n\n";
+                    'maxbytes'     => $data['pis'][$piid]->detectedSpeed() * 1000000 / 8, // Mbps * bps / to bytes
+                ] )
 
-        endforeach;
 
-        // individual LAG aggregates
-        if( isset( $t->data['custlags'][$c->id] ) ):
 
-            foreach( $t->data['custlags'][$c->id] as $viid => $pis ):
+@endforeach
+@php // individual LAG aggregates @endphp
+@if( isset( $data['custlags'][$c->id] ) )
+@foreach( $data['custlags'][$c->id] as $viid => $pis )
+@php
+    $lagmaxbytes = 0;
+@endphp
+@foreach( $pis as $piid )
+@php
+    $lagmaxbytes += $data['pis'][$piid]->detectedSpeed() * 1000000 / 8;
+@endphp
+@endforeach
 
-                $lagmaxbytes = 0;
-                foreach( $pis as $piid ):
-                    $lagmaxbytes += $t->data['pis'][$piid]->detectedSpeed() * 1000000 / 8;
-                endforeach;
-
-                echo $this->insert(
-                    "services/grapher/mrtg/target", [
+@include( 'services/grapher/mrtg/target', [
                         'trafficTypes' => \IXP\Utils\Grapher\Mrtg::TRAFFIC_TYPES,
                         'mrtgPrefix'   => sprintf( "vi%05d", $viid ),
                         'portIds'      => $pis,
-                        'data'         => $t->data,
+                        'data'         => $data,
                         'graphTitle'   => sprintf( "%s -- LAG Aggregate %%s / second", $c->abbreviatedName ),
                         'directory'    => sprintf( "members/%x/%05d/lags", $c->id % 16, $c->id ),
                         'maxbytes'     => $lagmaxbytes,
-                    ]
-                ) . "\n\n\n";
+                    ] )
 
-            endforeach;
 
-        endif;
 
-        // overall aggregate
-        echo $this->insert(
-            "services/grapher/mrtg/target", [
+@endforeach
+@endif
+@php // overall aggregate @endphp
+
+@include( 'services/grapher/mrtg/target', [
                 'trafficTypes' => \IXP\Utils\Grapher\Mrtg::TRAFFIC_TYPES,
                 'mrtgPrefix'   => sprintf( "aggregate-%05d", $c->id ),
-                'portIds'      => $t->data['custports'][ $c->id ],
-                'data'         => $t->data,
+                'portIds'      => $data['custports'][ $c->id ],
+                'data'         => $data,
                 'graphTitle'   => sprintf( "%s -- IXP Total Aggregate -- %%s / second", $c->abbreviatedName ),
                 'directory'    => sprintf("members/%x/%05d", $c->id % 16, $c->id),
                 'maxbytes'     => $custmaxbytes,
-            ]
-        ) . "\n\n\n";
+            ] )
 
-    endforeach;
-?>
+
+
+@endforeach
 
 
 #####################################################################################################################

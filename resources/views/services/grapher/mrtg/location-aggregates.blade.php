@@ -1,4 +1,5 @@
-<?php /*
+@php
+/*
     MRTG Configuration Templates
 
     Please see: https://docs.ixpmanager.org/latest/grapher/mrtg/
@@ -8,7 +9,7 @@
     list to see if it can be achieved / incorporated.
 
     Skinning: https://docs.ixpmanager.org/latest/features/skinning/ */
-?>
+@endphp
 
 #####################################################################################################################
 #####################################################################################################################
@@ -18,33 +19,25 @@
 ###
 ### LOCATION AGGREGATE GRAPHS
 ###
-### Source:    <?php echo $this->path() . "\n"; ?>
+### Source:    {!! View::getFinder()->find( 'services/grapher/mrtg/location-aggregates' ) !!}
 ###
 #####################################################################################################################
 #####################################################################################################################
 #####################################################################################################################
 
-<?php
-    foreach( $t->data['locs'] as $locationid => $location ):
+@foreach( $data['locs'] as $locationid => $location )
+@continue( !isset( $data[ 'locports' ][ $location->id ] ) )
 
-        if( !isset( $t->data[ 'locports' ][ $location->id ] ) ):
-            continue;
-        endif;
-
-        echo $t->insert(
-            "services/grapher/mrtg/target", [
+@include( 'services/grapher/mrtg/target', [
                 'trafficTypes' => \IXP\Utils\Grapher\Mrtg::TRAFFIC_TYPES,
                 'mrtgPrefix'   => sprintf( "location-aggregate-%05d", $location->id ),
-                'portIds'      => $t->data[ 'locports' ][ $location->id ],
-                'data'         => $t->data,
+                'portIds'      => $data[ 'locports' ][ $location->id ],
+                'data'         => $data,
                 'graphTitle'   => sprintf( config('identity.orgname') . " - Peering %%s / second on %s", $location->name ),
                 'directory'    => sprintf( "locations/%03d", $locationid ),
-                'maxbytes'     => $t->data[ 'locports_maxbytes' ][ $locationid ],
-            ]
-        );
-
-    endforeach;
-?>
+                'maxbytes'     => $data[ 'locports_maxbytes' ][ $locationid ],
+            ] )
+@endforeach
 
 
 #####################################################################################################################

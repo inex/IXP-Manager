@@ -1,4 +1,5 @@
-<?php /*
+@php
+/*
     MRTG Configuration Templates
 
     Please see: https://docs.ixpmanager.org/latest/grapher/mrtg/
@@ -8,7 +9,7 @@
     list to see if it can be achieved / incorporated.
 
     Skinning: https://docs.ixpmanager.org/latest/features/skinning/ */
-?>
+@endphp
 
 #####################################################################################################################
 #####################################################################################################################
@@ -16,36 +17,41 @@
 ###
 ###
 ###
-### SWITCH AGGREGATE GRAPHS
+### AGGREGATE GRAPHS
 ###
-### Source:    <?php echo $this->path() . "\n"; ?>
+### Source:    {!! View::getFinder()->find( 'services/grapher/mrtg/aggregates' ) !!}
 ###
 #####################################################################################################################
 #####################################################################################################################
 #####################################################################################################################
 
-<?php
-    foreach( $t->data['sws'] as $switchid => $switch ):
+@foreach( $data[ 'infras' ] as $infraid => $infra )
+@continue( !isset( $data[ 'infraports' ][ $infra->id ] ) )
 
-        if( !isset( $t->data[ 'swports' ][ $switch->id ] ) ):
-            continue;
-        endif;
-
-        echo $t->insert(
-            "services/grapher/mrtg/target", [
+@include( 'services/grapher/mrtg/target', [
                 'trafficTypes' => \IXP\Utils\Grapher\Mrtg::TRAFFIC_TYPES,
-                'mrtgPrefix'   => sprintf( "switch-aggregate-%05d", $switch->id ),
-                'portIds'      => $t->data[ 'swports' ][ $switch->id ],
-                'data'         => $t->data,
-                'graphTitle'   => sprintf( config('identity.orgname') . " - Peering %%s / second on %s", $switch->name ),
-                'directory'    => sprintf( "switches/%03d", $switchid ),
-                'maxbytes'     => $t->data[ 'swports_maxbytes' ][ $switchid ],
-            ]
-        );
+                'mrtgPrefix'   => sprintf( "ixp%03d-infra%03d", 1, $infra->id ),
+                'portIds'      => $data['infraports'][ $infra->id ],
+                'data'         => $data,
+                'graphTitle'   => sprintf( config('identity.orgname') . " %%s / second on %s", $infra->name ),
+                'directory'    => sprintf( "infras/%03d", $infraid ),
+                'maxbytes'     => $data['infraports_maxbytes'][ $infraid ],
+            ] )
+@endforeach
 
-    endforeach;
-?>
 
+@if( isset( $data['ixpports'] ) )
+
+@include( 'services/grapher/mrtg/target', [
+                'trafficTypes' => \IXP\Utils\Grapher\Mrtg::TRAFFIC_TYPES,
+                'mrtgPrefix'   => sprintf( "ixp%03d", 1 ),
+                'portIds'      => $data['ixpports'],
+                'data'         => $data,
+                'graphTitle'   => sprintf( config('identity.orgname') . " - %%s / second" ),
+                'directory'    => sprintf( "ixp" ),
+                'maxbytes'     => $data['ixpports_maxbytes'],
+            ] )
+@endif
 
 #####################################################################################################################
 #####################################################################################################################
