@@ -12,22 +12,21 @@
 # you can't effect the changes you need with skinning, consider posting to the mailing
 # list to see if it can be achieved / incorporated.
 #
-<?php if( $t->vlanid ): ?>
-# Limited to VLAN ID: <?= $t->vlanid ?>
-<?php endif; ?>
+@if( $vlanid )
+# Limited to VLAN ID: {!! $vlanid !!}@endif
 #
-# Generated: <?= now()->format( 'Y-m-d H:i:s' ) . "\n" ?>
+# Generated: {!! now()->format( 'Y-m-d H:i:s' ) !!}
 #
 #
 # The following objects are used by inheritance here and need to be defined by your own configuration:
 #
-# 1. Host definition:    <?= $t->host_definition ?>;
-# 2. Service definition: <?= $t->service_definition ?>.
+# 1. Host definition:    {!! $host_definition !!};
+# 2. Service definition: {!! $service_definition !!}.
 #
 # You would create these yourself by creating a configuration file containing something like:
 #
 # define host {
-#     name                    <?= $t->host_definition . "\n" ?>
+#     name                    {!! $host_definition !!}
 #     check_command           check-host-alive
 #     check_period            24x7
 #     max_check_attempts      10
@@ -40,7 +39,7 @@
 #
 #
 # define service {
-#     name                    <?= $t->service_definition . "\n" ?>
+#     name                    {!! $service_definition !!}
 #     service_description     Bird BGP Service
 #     check_command           check_birdseye_daemon!$_HOSTAPIURL$
 #     check_period            24x7
@@ -55,33 +54,31 @@
 # }
 #
 
-<?php
+@php
     $hosts = [];
-    $hg_name  = 'bird-daemons'          . ( $t->vlanid ? ('-vlanid-' . $t->vlanid) : '' );
+    $hg_name  = 'bird-daemons'          . ( $vlanid ? ('-vlanid-' . $vlanid) : '' );
     /** @var  $d \IXP\Models\Router */
-foreach( $t->routers as $d ):
-
-    if( !$d->api ) {
-        continue;
-    }
-
+@endphp
+@foreach( $routers as $d )
+@continue( !$d->api )
+@php
     $hosts[] = "bird-{$d->handle}";
-?>
+@endphp
 
 define host     {
-        use                     <?= $t->host_definition . "\n" ?>
-        host_name               bird-<?= $d->handle . "\n" ?>
-        alias                   <?= $d->name . "\n" ?>
-        address                 <?= $d->mgmt_host . "\n" ?>
-        _apiurl                 <?= $d->api . "\n" ?>
+        use                     {!! $host_definition !!}
+        host_name               bird-{!! $d->handle !!}
+        alias                   {!! $d->name !!}
+        address                 {!! $d->mgmt_host !!}
+        _apiurl                 {!! $d->api !!}
 }
 
 define service     {
-    use                     <?= $t->service_definition . "\n" ?>
-    host_name               bird-<?= $d->handle . "\n" ?>
+    use                     {!! $service_definition !!}
+    host_name               bird-{!! $d->handle !!}
 }
 
-<?php endforeach; ?>
+@endforeach
 
 ###############################################################################################
 ###############################################################################################
@@ -90,12 +87,14 @@ define service     {
 ###############################################################################################
 ###############################################################################################
 
-<?php asort( $hosts ); ?>
+@php
+    asort( $hosts );
+@endphp
 
 define hostgroup {
-    hostgroup_name          <?= $hg_name . "\n" ?>
+    hostgroup_name          {!! $hg_name !!}
     alias                   Individual Bird Daemons
-    members                 <?php echo $t->softwrap( $hosts, 1, ', ', ', \\', 28 ) . "\n" ?>
+    members                 {!! ViewHelper::softwrap( $hosts, 1, ', ', ', \\', 28 ) !!}
 }
 
 

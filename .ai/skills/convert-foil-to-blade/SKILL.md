@@ -79,6 +79,10 @@ These are compared byte for byte, and a wrong byte can break a route server or m
 
 - **Never use `{{ }}`.** Use `{!! !!}` for every echo. HTML escaping would turn `<`, `>` and `&&` in BIRD filters, and `&` in names, into entities.
 - **Newlines after echoes differ.** Raw PHP drops the newline straight after `?>`; Blade keeps it after `{{ }}` and `{!! !!}`. Directive lines (`@if`, `@foreach`, `@endif`, `@php`) drop it like raw PHP. So a Foil line ending in `<?= $x ?>` joined onto the next line, and the same line in Blade does not. Rewrite the Blade so the output is identical (e.g. put the joined text on the same line), and prove it with the byte-for-byte snapshot or known-good test.
+- **Laravel trims whitespace from the start of every rendered Blade template**, included ones too; Foil does not. Put the blank lines and indentation that a template starts with before the `@include` in the template that includes it, or two lines may be joined.
+- **A template's own variables share their names with the page's.** `$t->protocol` and `$protocol` are two variables in Foil but one in Blade: rename the template's own.
+- Blade drops a `#!` at the very start of a template: write `{!! '#!' !!}`.
+- A directive needs a non-word character before it: `NAME@else` is not compiled, `{!! 'NAME' !!}@else` is.
 - Watch for text Blade would compile: `@` followed by a directive name (`@include`, `@if`, `@php`, ...) and `{{`, `{!!`, `{{--`. Escape it with `@@` or `@{{` if it must appear literally.
 
 ## Skins and external contracts

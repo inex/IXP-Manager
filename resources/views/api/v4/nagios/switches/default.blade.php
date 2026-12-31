@@ -12,19 +12,18 @@
 # you can't effect the changes you need with skinning, consider posting to the mailing
 # list to see if it can be achieved / incorporated.
 #
-# Infrastructure id: <?= $t->infra->id ?>; name: <?= $t->infra->name ?>.
+# Infrastructure id: {!! $infra->id !!}; name: {!! $infra->name !!}.
 #
-# Generated: <?= now()->format( 'Y-m-d H:i:s' ) . "\n" ?>
+# Generated: {!! now()->format( 'Y-m-d H:i:s' ) !!}
 #
 # The following objects are used by inheritance here and need to be defined by your own configuration:
 #
-# 1. Host definition:    <?= $t->host_definition ?>;
+# 1. Host definition:    {!! $host_definition !!};
 #
 # You would create these yourself by creating a configuration file containing something like:
 #
 # define host {
-#     name                    <?= $t->host_definition ?>
-
+#     name                    {!! $host_definition !!}
 #     check_command                   check-host-alive
 #     max_check_attempts              3               ; number of not 'UP' checks to register as hard
 #     check_interval                  5               ; time between checks
@@ -38,55 +37,49 @@
 # }
 
 
-<?php
-
+@php
     // some vars for later:
     $locations      = [];
     $vendors        = [];
     $all            = [];
 
     /** @var \IXP\Models\Switcher $s */
-    foreach( $t->switches as $s ):
+@endphp
+@foreach( $switches as $s )
+@php
+    if( !$s->active ) {
+        echo "\n\n## Skipping {$s->hostname} as it is disabled\n\n";
+        continue;
+    }
 
-        if( !$s->active ) {
-            echo "\n\n## Skipping {$s->hostname} as it is disabled\n\n";
-            continue;
-        }
+    $vendors[ $s->vendor->shortname ]['switches'][]           = $s->hostname;
+    $vendors[ $s->vendor->shortname ]['bymodel'][$s->model][] = $s->hostname;
 
-        $vendors[ $s->vendor->shortname ]['switches'][]           = $s->hostname;
-        $vendors[ $s->vendor->shortname ]['bymodel'][$s->model][] = $s->hostname;
-
-        $locations[ $s->cabinet->location->shortname ][] = $s->hostname;
-        $all[] = $s->hostname;
-
-?>
+    $locations[ $s->cabinet->location->shortname ][] = $s->hostname;
+    $all[] = $s->hostname;
+@endphp
 
 #
-# <?= $s->name ?> - <?= $s->cabinet->colocation ?>, <?= $s->cabinet->location->name ?>.
+# {!! $s->name !!} - {!! $s->cabinet->colocation !!}, {!! $s->cabinet->location->name !!}.
 #
 
-<?php if( $s->ipv4addr ): ?>
+@if( $s->ipv4addr )
 
 define host {
-    use                     <?= $t->host_definition ?>
-
-    host_name               <?= $s->hostname ?>
-
-    alias                   <?= $s->name ?>
-
-    address                 <?= $s->ipv4addr ?>
-
-    _DBID                   <?= $s->id ?>
-
+    use                     {!! $host_definition !!}
+    host_name               {!! $s->hostname !!}
+    alias                   {!! $s->name !!}
+    address                 {!! $s->ipv4addr !!}
+    _DBID                   {!! $s->id !!}
 }
 
-<?php else: ?>
+@else
 
-    # No IPv4 address for <?= $s->hostname ?> so excluding from monitoring.
+    # No IPv4 address for {!! $s->hostname !!} so excluding from monitoring.
 
-<?php endif; ?>
+@endif
 
-<?php endforeach; ?>
+@endforeach
 
 
 
@@ -106,19 +99,18 @@ define host {
 ###
 
 
-<?php foreach( $locations as $name => $switches ):
-    asort( $switches ); ?>
+@foreach( $locations as $name => $hosts )
+@php
+    asort( $hosts );
+@endphp
 
 define hostgroup {
-    hostgroup_name          ixp-switches-infraid-<?= $t->infra->id ?>-<?= strtolower( $name ) ?>
-
-    alias                   IXP Switches at <?= $name ?> on <?= $t->infra->name ?>
-
-    members                 <?= $t->softwrap( $switches, 1, ', ', ', \\', 28 ) ?>
-
+    hostgroup_name          ixp-switches-infraid-{!! $infra->id !!}-{!! strtolower( $name ) !!}
+    alias                   IXP Switches at {!! $name !!} on {!! $infra->name !!}
+    members                 {!! ViewHelper::softwrap( $hosts, 1, ', ', ', \\', 28 ) !!}
 }
 
-<?php endforeach; ?>
+@endforeach
 
 
 ###############################################################################################
@@ -128,14 +120,14 @@ define hostgroup {
 ###
 ###
 
-<?php asort( $all ); ?>
+@php
+    asort( $all );
+@endphp
 
 define hostgroup {
-    hostgroup_name          ixp-production-switches-infraid-<?= $t->infra->id ?>
-
-    alias                   IXP Production Switches on <?= $t->infra->name ?> (all on infraid-<?= $t->infra->id ?>)
-    members                 <?= $t->softwrap( $all, 1, ', ', ', \\', 28 ) ?>
-
+    hostgroup_name          ixp-production-switches-infraid-{!! $infra->id !!}
+    alias                   IXP Production Switches on {!! $infra->name !!} (all on infraid-{!! $infra->id !!})
+    members                 {!! ViewHelper::softwrap( $all, 1, ', ', ', \\', 28 ) !!}
 }
 
 
@@ -146,33 +138,32 @@ define hostgroup {
 ###
 ###
 
-<?php foreach( $vendors as $shortname => $v ):
-    asort( $v) ; ?>
+@foreach( $vendors as $shortname => $v )
+@php
+    asort( $v) ;
+@endphp
 
 
 ###############################################################################################
-### <?= $shortname ?>
-
-
-define hostgroup {
-    hostgroup_name          ixp-switches-infraid-<?= $t->infra->id ?>-<?= strtolower( $shortname ) ?>
-
-    alias                   IXP <?= $shortname ?> Switches
-    members                 <?= $t->softwrap( $v['switches'], 1, ', ', ', \\', 28 ) ?>
-
-}
-
-    <?php foreach( $v['bymodel'] as $model => $modelsws ):
-            asort( $modelsws ); ?>
+### {!! $shortname !!}
 
 define hostgroup {
-    hostgroup_name          ixp-switches-infraid-<?= $t->infra->id ?>-<?= strtolower( $shortname ) ?>-<?= preg_replace( "/[^0-9a-z\-]/", "", strtolower( $model ) ) ?>
-
-    alias                   IXP <?= $shortname ?> <?= $model ?> Switches
-    members                 <?= $t->softwrap( $modelsws, 1, ', ', ', \\', 28 ) ?>
-
+    hostgroup_name          ixp-switches-infraid-{!! $infra->id !!}-{!! strtolower( $shortname ) !!}
+    alias                   IXP {!! $shortname !!} Switches
+    members                 {!! ViewHelper::softwrap( $v['switches'], 1, ', ', ', \\', 28 ) !!}
 }
 
-    <?php endforeach; ?>
+    @foreach( $v['bymodel'] as $model => $modelsws )
+@php
+    asort( $modelsws );
+@endphp
 
-<?php endforeach; ?>
+define hostgroup {
+    hostgroup_name          ixp-switches-infraid-{!! $infra->id !!}-{!! strtolower( $shortname ) !!}-{!! preg_replace( "/[^0-9a-z\-]/", "", strtolower( $model ) ) !!}
+    alias                   IXP {!! $shortname !!} {!! $model !!} Switches
+    members                 {!! ViewHelper::softwrap( $modelsws, 1, ', ', ', \\', 28 ) !!}
+}
+
+    @endforeach
+
+@endforeach
