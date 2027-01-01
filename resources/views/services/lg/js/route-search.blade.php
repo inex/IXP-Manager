@@ -6,6 +6,9 @@
     let protocols = {!! json_encode( $content->symbols->protocol ) !!}.sort();
     let source    = 'table';
 
+    // Bird 2 has a master table for each protocol
+    const masterTable = [ 'master{!! substr( $lg->router()->protocol(), -1 ) !!}', 'master' ].find( table => tables.includes( table ) );
+
     btn_submit.on( 'click', function( e ) {
         e.preventDefault();
         let net     = $( "#net" ).val().trim();
@@ -49,8 +52,10 @@
             });
 
             if( $(this).val() === "table" ) {
-                $( "#source" ).val('master{!! $lg->router()->protocol() !!}');
+                dd_source.val( masterTable );
             }
+
+            dd_source.trigger( 'change' );
         }
     });
 
@@ -58,6 +63,6 @@
         tables.forEach( function(e){
             dd_source.append( `<option value="${e}">${e}</option>` );
         });
-        dd_source.val( 'master{!! $lg->router()->protocol() !!}' );
+        dd_source.val( masterTable ).trigger( 'change' );
     });
 </script>

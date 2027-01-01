@@ -194,6 +194,10 @@
              * A function to be called if the request fails.
              */
             error: function( jqXHR ) {
+                if( !jqXHR.responseJSON?.errors ) {
+                    return;
+                }
+
                 // manage the form error returned by laravel request
                 $.each( jqXHR.responseJSON.errors , function( index, value ) {
                     console.log( index + ": " + value );
@@ -242,7 +246,12 @@
                 }
 
             })
-            .fail( function() {
+            .fail( function( jqXHR ) {
+                if( jqXHR.responseJSON?.errors ) {
+                    return;
+                }
+
+                $( ".btn-footer-modal" ).removeAttr( 'disabled' ).removeClass( 'disabled' );
                 alert( "Error running ajax query for " + url );
                 throw new Error( "Error running ajax query for " + url );
             });

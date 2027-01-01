@@ -150,6 +150,7 @@
 
 @section( 'scripts' )
     @parent
+    @include( 'services/lg/js/datatables-ip-sort' )
 
 <script type="module">
 

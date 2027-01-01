@@ -60,7 +60,7 @@
                 @endphp
 
                 <tr>
-                    <td>
+                    <td data-order="{{ $r->network }}">
                         @php
                             // need to split the ip/netmask so we don't urlencode() the '/' between them:
                             list( $ip, $mask ) = explode( '/', $r->network );
@@ -145,6 +145,7 @@
 
 @section( 'scripts' )
     @parent
+    @include( 'services/lg/js/datatables-ip-sort' )
     <script type="module">
         $('#routes').removeClass( 'display' ).addClass( 'table' );
 
@@ -158,15 +159,12 @@
                     emptyTable: "No routes found",
                 },
                 columnDefs: [
-                    { type: 'ip-address', targets: 0 },
-                    { type: 'ip-address', targets: 0 },
-                    { type: 'int', targets: 0 },
-                    { type: 'string', targets: 0 }
+                    { type: 'ip-address', targets: 0 }
                 ]
             });
 
             $('body').on('click', '[data-bs-toggle="modal"]', function() {
-                $( $( this ).data( "target" )+' .modal-content').html( `
+                $( $( this ).data( "bs-target" )+' .modal-content').html( `
                     <div class="text-center">
                         <div class="spinner-border m-5" style="width: 5rem; height: 5rem;" role="status">
                             <span class="visually-hidden">Loading...</span>
@@ -174,7 +172,7 @@
                     </div>
                 ` );
 
-                $( $( this ).data( "target" ) + ' .modal-content').load( $( this ).attr( 'href' ) );
+                $( $( this ).data( "bs-target" ) + ' .modal-content').load( $( this ).attr( 'href' ) );
             });
         });
 

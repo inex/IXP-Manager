@@ -46,7 +46,7 @@
                 return false;
             });
 
-            $( "#co-notes-dialog" ).on( 'shown', function() {
+            $( "#co-notes-dialog" ).on( 'shown.bs.modal', function() {
                 $( "#co-notes-ftitle" ).focus();
             });
 

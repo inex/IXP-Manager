@@ -8,7 +8,6 @@
         let columnClicked, mouseLocked   = false;
 
         table.delegate( 'td', 'mouseover mouseout click', function( event ) {
-             console.log(this.id.indexOf( 'td-asn-' ))
              if( columnClicked ) return;
              if( this.id.indexOf( 'td-asn-' ) === 0   ) return;
              if( this.id.indexOf( 'td-name-' ) === 0  ) return;
@@ -126,6 +125,7 @@
          * Allow to filter result (Bilateral/Route server/All peering)
          */
         $( '[id|="peer-filter"]' ).on( "click", function( e ){
+            e.preventDefault();
             let filter = this.id.substr( this.id.lastIndexOf( '-' ) + 1 );
             $( "#ul-dd-peer a" ).removeClass( 'active' );
             $( 'td.bilateral-rs'    ).removeClass( 'peered' );
@@ -157,9 +157,7 @@
             }
 
             $( '#' + this.id ).addClass('active');
-            $( '#peer-btn-group' ).removeClass('open');
 
-            return false;
         });
     });
 </script>

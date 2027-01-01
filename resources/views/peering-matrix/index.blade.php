@@ -9,7 +9,7 @@
     <div class="btn-group btn-group-sm" role="group">
         <div class="btn-group btn-group-sm" id="peer-btn-group">
             <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                All peerings
+                <span id="peer-dd-text">All Peerings</span>
             </button>
             <div id="ul-dd-peer" class="dropdown-menu dropdown-menu-end">
                 <a id="peer-filter-all" href="#" class="dropdown-item active" >
