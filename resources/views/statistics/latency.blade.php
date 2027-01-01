@@ -36,7 +36,7 @@
                   Latency Graphs for {{ $vli->vlan->name }} on {{ $ip }}
                 </a>
                         @if( $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) )
-                            <form>
+                            <form data-ixp-go="{{ url( 'statistics/latency' ) }}/{{ $vli->id }}/{select_protocol}">
                                 <div class="ixp-filter">
                                         <label for="select_protocol">Protocol:</label>
                                         <select id="select_protocol" name="protocol" class="form-select">
@@ -118,18 +118,5 @@
                 </div>
             </div>
         </div>
-    @endif
-@endsection
-
-@section( 'scripts' )
-    @if( $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) )
-        <script type="module">
-            let base_route   = "{!! url( 'statistics/latency' ) . '/' . $vli->id !!}";
-            let dd_protocol = $('#select_protocol');
-
-            dd_protocol.change( function() {
-                window.location = `${base_route}/${dd_protocol.val()}`;
-            });
-        </script>
     @endif
 @endsection

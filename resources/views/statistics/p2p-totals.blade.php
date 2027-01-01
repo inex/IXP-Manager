@@ -37,7 +37,7 @@
                 <a class="ixp-filters-title" href="{{ route( "statistics@p2p-totals", ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) }}">
                     Graph Options:
                 </a>
-                    <form>
+                    <form data-ixp-go="{{ route( 'statistics@p2p-totals', [ 'srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id ] ) }}?protocol={form-select-protocol}&category={form-select-category}">
                             <div class="ixp-filter">
                                     <label for="form-select-protocol">Protocol:</label>
                                     <select id="form-select-protocol" name="protocol" class="form-select">
@@ -118,20 +118,4 @@
             </p>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        let base_route   = "{!! route( 'statistics@p2p-totals', ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) !!}";
-        let sel_category = $("#form-select-category");
-        let sel_protocol = $("#form-select-protocol");
-
-        function changeGraph() {
-            window.location = `${base_route}?protocol=${sel_protocol.val()}&category=${sel_category.val()}`;
-        }
-
-        sel_category.on(  'change', changeGraph );
-        sel_protocol.on( 'change', changeGraph );
-
-    </script>
 @endsection

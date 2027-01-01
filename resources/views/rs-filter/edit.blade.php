@@ -163,5 +163,13 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'rs-filter/js/edit' )
+    @include( 'layouts/page-script', [
+        'script' => 'rs-filter/edit',
+        'data'   => [
+            'customer'    => $c->id,
+            'prefixes'    => $prefixes,
+            'peersUrl'    => route( 'customer@byVlanAndProtocol' ),
+            'prefixesUrl' => route( 'irrdb-prefix@by-customer-and-protocol' ),
+        ],
+    ] )
 @endsection

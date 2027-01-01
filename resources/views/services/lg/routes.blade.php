@@ -71,7 +71,7 @@
                                 'mask' => $mask,
                                 'table' => "master".((int)$lg->router()->software === \IXP\Models\Router::SOFTWARE_BIRD2 ? $lg->router()->protocol()[-1] : '')
                         ] ) }}"
-                           data-bs-toggle="modal" data-bs-target="#route-modal">
+                           data-route-details>
                             {{ $r->network }}
                         </a>
                     </td>
@@ -126,9 +126,8 @@
                         @php
                             [$net, $mask] = explode('/',$r->network);
                         @endphp
-                        <a class="btn btn-white btn-sm" style="font-size: 14px;" data-bs-toggle="modal"
-                            href="{{ route( $routeName, [ 'handle' => $lg->router()->handle, 'net' => $net, 'mask' => $mask, $routeSource => $name ] ) }}"
-                            data-bs-target="#route-modal">Details</a>
+                        <a class="btn btn-white btn-sm" style="font-size: 14px;" data-route-details
+                            href="{{ route( $routeName, [ 'handle' => $lg->router()->handle, 'net' => $net, 'mask' => $mask, $routeSource => $name ] ) }}">Details</a>
                     </td>
                 </tr>
             @endforeach
@@ -145,22 +144,6 @@
 
 @section( 'scripts' )
     @parent
-    <script type="module">
-
-        $(document).ready(function() {
-            $('body').on('click', '[data-bs-toggle="modal"]', function() {
-                $( $( this ).data( "bs-target" )+' .modal-content').html( `
-                    <div class="text-center">
-                        <div class="spinner-border m-5" style="width: 5rem; height: 5rem;" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                ` );
-
-                $( $( this ).data( "bs-target" ) + ' .modal-content').load( $( this ).attr( 'href' ) );
-            });
-        });
-
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'lg/routes' ] )
 
 @endsection

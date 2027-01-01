@@ -11,7 +11,7 @@
                 <a class="ixp-filters-title" href="{{ route( "statistics@trunk" ) }}">
                     Graph Options:
                 </a>
-                        <form>
+                        <form data-ixp-go="{{ route( 'statistics@trunk' ) }}/{form-select-trunkid}/{form-select-category}">
                             <div class="ixp-filter">
                                     <label for="trunkid">Trunk:</label>
                                     <select id="form-select-trunkid" name="trunkid" class="form-select">
@@ -47,20 +47,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        let base_route   = "{!! route( 'statistics@trunk' ) !!}";
-        let sel_trunkid  = $("#form-select-trunkid");
-        let sel_category = $("#form-select-category");
-
-        function changeGraph() {
-            window.location = `${base_route}/${sel_trunkid.val()}/${sel_category.val()}`;
-        }
-
-        sel_trunkid.on(  'change', changeGraph );
-        sel_category.on( 'change', changeGraph );
-
-    </script>
 @endsection

@@ -13,7 +13,7 @@
                 <a class="ixp-filters-title" href="{{ route( "statistics@location" ) }}">
                     Graph Options:
                 </a>
-                        <form>
+                        <form data-ixp-go="{{ route( 'statistics@location' ) }}/{form-select-locationid}/{form-select-category}">
                             <div class="ixp-filter">
                                     <label for="locationid">Location:</label>
                                     <select id="form-select-locationid" name="locationid" class="form-select">
@@ -62,20 +62,4 @@
         </div>
     </div>
 
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        let base_route     = "{!! route( 'statistics@location' ) !!}";
-        let sel_locationid = $("#form-select-locationid");
-        let sel_category   = $("#form-select-category");
-
-        function changeGraph() {
-            window.location = `${base_route}/${sel_locationid.val()}/${sel_category.val()}`;
-        }
-
-        sel_locationid.on( 'change', changeGraph );
-        sel_category.on( 'change', changeGraph );
-
-    </script>
 @endsection

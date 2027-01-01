@@ -608,13 +608,21 @@ class RsFilterControllerTest extends DuskTestCase
 
             $this->edit( $browser, $filter );
             $browser->script( "
-                window.done = 0;
-                $( document ).ajaxStop( () => window.done++ );
-                $( '#vlan_id' ).val( '1' ).change();
-                $( '#vlan_id' ).val( '0' ).change();
-                $( '#vlan_id' ).val( '1' ).change();
+                const original = window.fetch;
+                window.requests = 0;
+                window.waiting  = 0;
+                window.fetch = ( ...request ) => {
+                    window.requests++;
+                    window.waiting++;
+                    return original( ...request ).finally( () => setTimeout( () => window.waiting--, 200 ) );
+                };
+                const vlan = document.querySelector( '#vlan_id' );
+                [ '1', '0', '1' ].forEach( value => {
+                    vlan.value = value;
+                    vlan.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+                } );
             " );
-            $browser->waitUntil( 'window.done > 0 && $.active === 0' )
+            $browser->waitUntil( 'window.requests > 3 && window.waiting === 0' )
                 ->assertSelected( 'peer_id', (string)self::PEER_WITHOUT_LIST )
                 ->assertInputValue( 'received_prefix', '192.0.2.0/24' );
             $this->save( $browser );

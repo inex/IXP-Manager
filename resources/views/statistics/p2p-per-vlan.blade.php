@@ -42,7 +42,7 @@
                 <a class="ixp-filters-title" href="{{ route( "statistics@p2p-per-vlan", ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) }}">
                     Graph Options:
                 </a>
-                    <form>
+                    <form data-ixp-go="{{ route( 'statistics@p2p-per-vlan', [ 'srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id ] ) }}?period={form-select-period}&protocol={form-select-protocol}&category={form-select-category}">
                             <div class="ixp-filter">
                                     <label for="form-select-protocol" >Protocol:</label>
                                     <select id="form-select-protocol" name="protocol" class="form-select">
@@ -118,22 +118,4 @@
             </p>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        let base_route   = "{!! route( 'statistics@p2p-per-vlan', ['srcCust' => $srcCustomer->id, 'dstCust' => $dstCustomer->id] ) !!}";
-        let sel_category = $("#form-select-category");
-        let sel_protocol = $("#form-select-protocol");
-        let sel_period   = $("#form-select-period");
-
-        function changeGraph() {
-            window.location = `${base_route}?period=${sel_period.val()}&protocol=${sel_protocol.val()}&category=${sel_category.val()}`;
-        }
-
-        sel_category.on( 'change', changeGraph );
-        sel_protocol.on( 'change', changeGraph );
-        sel_period.on( 'change', changeGraph );
-
-    </script>
 @endsection
