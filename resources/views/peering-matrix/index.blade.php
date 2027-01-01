@@ -65,7 +65,7 @@
 
 @section( 'content' )
     <div class="col-lg-12">
-        <table id="table-pm" class="pm-table collapse">
+        <table id="table-pm" class="pm-table">
             <colgroup id="cg-name"></colgroup>
             <colgroup id="cg-asn"></colgroup>
             @foreach( $custs as $x_as => $peers )
@@ -228,5 +228,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'peering-matrix/js/index' )
+    @include( 'layouts/page-script', [ 'script' => 'peering-matrix/index' ] )
 @endsection

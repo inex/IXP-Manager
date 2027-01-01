@@ -105,14 +105,10 @@ class PeeringManagerControllerTest extends DuskTestCase
                         ->click( '#modal-peering-notes-save' );
             } );
 
-            // this line is for Laravel Dusk only - model close not works without it
-            $browser->driver->executeScript("$('#modal-peering-request').removeClass('show').css({display:'none'});$('body').removeClass('modal-open');$('.modal-backdrop').remove();");
 
             $browser->waitForText( 'Peering notes updated for ' . $c[ "name" ])
                 ->press( 'Close' );
 
-            // the following line is for Laravel Dusk only - model close not works without it
-            $browser->driver->executeScript("$('.bootbox').removeClass('show').css({display:'none'});$('.modal-backdrop').remove();");
 
             // the following lines is for Laravel Dusk only - model reopen not works after manual close
             $browser->visit( '/dashboard' )
@@ -136,13 +132,9 @@ class PeeringManagerControllerTest extends DuskTestCase
                     ->click( '#modal-peering-request-marksent' );
             } );
 
-            // this line is for Laravel Dusk only - model close not works without it
-            $browser->driver->executeScript("$('#modal-peering-request').removeClass('show').css({display:'none'});$('body').removeClass('modal-open');$('.modal-backdrop').remove();");
 
             $browser->waitForText( "Peering request marked as sent in your Peering Manager." )
                 ->press( "Close" );
-            // the following line is for Laravel Dusk only - model close not works without it
-            $browser->driver->executeScript("$('.bootbox').removeClass('show').css({display:'none'});$('.modal-backdrop').remove();");
 
             // Check value in DB
             $pm->refresh();

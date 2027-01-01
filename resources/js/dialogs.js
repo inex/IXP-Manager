@@ -31,13 +31,12 @@ export function openDialog( { title, body, buttons = [ { label: 'Close', value: 
                 content,
                 footer ) ) );
 
-    let result = null, opened = false, choose;
+    let result = null, choose;
     const chosen = new Promise( resolve => choose = resolve );
     const close  = value => {
         choose( result = value ?? null );
 
-        // Bootstrap does not close a dialog that is still opening: someone who is quick must not have to click twice
-        opened ? modal.hide() : element.addEventListener( 'shown.bs.modal', () => modal.hide(), { once: true } );
+        closeModal( element );
     };
     cross.addEventListener( 'click', () => close( null ) );
 
@@ -63,11 +62,27 @@ export function openDialog( { title, body, buttons = [ { label: 'Close', value: 
         resolve( result );
     } ) );
 
-    element.addEventListener( 'shown.bs.modal', () => opened = true );
     element.addEventListener( 'shown.bs.modal', () => ( element.querySelector( '[autofocus]' ) ?? element.querySelector( '.ixp-dialog-accept' ) )?.focus() );
-    modal.show();
+    showModal( element );
 
     return { element, body: content, chosen, answer, close };
+}
+
+// Bootstrap does not close a dialog that is still opening, such as when the answer to a request is quick
+const opening = new WeakMap();
+
+/** Open a dialog that is part of the page */
+export function showModal( element ) {
+    if( !element.classList.contains( 'show' ) ) {
+        opening.set( element, new Promise( resolve => element.addEventListener( 'shown.bs.modal', resolve, { once: true } ) ) );
+        Modal.getOrCreateInstance( element ).show();
+    }
+}
+
+/** ... and close it */
+export async function closeModal( element ) {
+    await opening.get( element );
+    Modal.getInstance( element )?.hide();
 }
 
 /** Show a message, until it is closed */

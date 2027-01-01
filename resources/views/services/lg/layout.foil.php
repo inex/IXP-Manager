@@ -101,14 +101,3 @@
     <?= $t->alerts() ?>
 
 <?php $this->append() ?>
-
-<?php $this->section('scripts') ?>
-
-
-    <script type="module">
-        // http://stackoverflow.com/questions/12449890/reload-content-in-modal-twitter-bootstrap
-        $(document).on('hidden.bs.modal', function (e) {
-            $(e.target).removeData('bs.modal');
-        });
-    </script>
-<?php $this->append() ?>

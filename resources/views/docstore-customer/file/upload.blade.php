@@ -98,21 +98,5 @@
 @endsection
 
 @section( 'scripts' )
-    <script type="module">
-        @if( $file )
-            $( document ).ready( function() {
-                $('#uploadedFile').on( 'input', function( e ) {
-                    $('#sha256').removeAttr('disabled').val('');
-                });
-            });
-        @endif
-
-        $( document ).ready( function() {
-            $("#uploadedFile").on('input', function() {
-                if( $( "#name" ).val() === '' ) {
-                    $( "#name" ).val( this.files[0].name );
-                }
-            });
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'docstore/upload' ] )
 @endsection

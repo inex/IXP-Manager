@@ -287,7 +287,4 @@
         @include( $data[ 'view' ][ 'viewScript' ] )
     @endif
 
-    @if( isset( $data[ 'view' ][ 'common' ] ) )
-        @include( $data[ 'view' ][ 'common' ] )
-    @endif
 @endsection

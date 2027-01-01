@@ -345,9 +345,6 @@
         @include( $data[ 'view' ][ 'listScript' ] )
     @endif
 
-    @if( isset( $data[ 'view' ][ 'common' ] ) )
-        @include( $data[ 'view' ][ 'common' ] )
-    @endif
 
     @if( $data[ 'view' ][ 'listScriptExtra' ] )
         @include( $data[ 'view' ][ 'listScriptExtra' ] )

@@ -78,12 +78,8 @@
     </div>
 @endsection
 
-@section( 'scripts' )
-    <script type="module">
-        @if( $dir )
-            $(document).ready(function() {
-                $( "#parent_dir_id option[value=" + {!! $dir->id !!} +"]" ).attr( 'disabled','disabled' );
-            });
-        @endif
-    </script>
-@endsection
+@if( $dir )
+    @section( 'scripts' )
+        @include( 'layouts/page-script', [ 'script' => 'docstore/directory', 'data' => [ 'id' => $dir->id ] ] )
+    @endsection
+@endif

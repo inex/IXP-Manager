@@ -309,7 +309,6 @@ abstract class EloquentController extends Controller
         $this->data[ 'view' ][ 'listRowMenu']           = $this->resolveTemplate( 'list-row-menu',          false );
         $this->data[ 'view' ][ 'pageHeaderPreamble']    = $this->resolveTemplate( 'page-header-preamble',   false );
         $this->data[ 'view' ][ 'listScript' ]           = $this->resolveTemplate( 'js/list',                false );
-        $this->data[ 'view' ][ 'common' ]               = $this->resolveTemplate( 'js/common',              false );
     }
 
     /**
@@ -376,7 +375,6 @@ abstract class EloquentController extends Controller
         $this->data[ 'view' ][ 'viewPostamble']       = $this->resolveTemplate( 'view-postamble',     false );
         $this->data[ 'view' ][ 'viewRowOverride']     = $this->resolveTemplate( 'view-row-override',  false );
         $this->data[ 'view' ][ 'viewScript' ]         = $this->resolveTemplate( 'js/view',            false );
-        $this->data[ 'view' ][ 'common' ]             = $this->resolveTemplate( 'js/common',         false );
 
         $this->preView();
 

@@ -76,20 +76,20 @@
             <button id="d2f-more-options" type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
-                <a class="dropdown-item atlas-run-action {{ ( $row[ 'completed_at' ] || $row[ 'started_at' ] ) && $row[ 'nb_am_created' ] !== 0 ? 'disabled' : '' }}" name="atlas-run-measurements-run"
-                   href="{{ route( 'ripe-atlas/measurements@run-measurements' , [ 'atlasrun' => $row[ 'id' ] ] ) }}" title='Run atlas measurements' data-method='post' >
+                <a class="dropdown-item {{ ( $row[ 'completed_at' ] || $row[ 'started_at' ] ) && $row[ 'nb_am_created' ] !== 0 ? 'disabled' : '' }}" name="atlas-run-measurements-run"
+                   href="{{ route( 'ripe-atlas/measurements@run-measurements' , [ 'atlasrun' => $row[ 'id' ] ] ) }}" data-ixp-title="Run atlas measurements" data-ixp-confirm="Do you really want to run atlas measurements?" data-ixp-button="Submit" data-ixp-style="primary" data-ixp-method="post" >
                     Run Measurements
                 </a>
-                <a class="dropdown-item atlas-run-action {{ $row[ 'completed_at' ] || ( $row[ 'nb_am_created' ] === $row[ 'nb_am_stopped' ] && $row[ 'nb_am_created' ] !== 0  )? 'disabled' : '' }}" name="atlas-run-measurements-update" data-method='put'
-                   href="{{ route('ripe-atlas/measurements@update-measurements', [ 'atlasrun' => $row[ 'id' ] ] ) }}" title='Update atlas measurements' >
+                <a class="dropdown-item {{ $row[ 'completed_at' ] || ( $row[ 'nb_am_created' ] === $row[ 'nb_am_stopped' ] && $row[ 'nb_am_created' ] !== 0  )? 'disabled' : '' }}" name="atlas-run-measurements-update" data-ixp-method="put"
+                   href="{{ route('ripe-atlas/measurements@update-measurements', [ 'atlasrun' => $row[ 'id' ] ] ) }}" data-ixp-title="Update atlas measurements" data-ixp-confirm="Do you really want to update atlas measurements?" data-ixp-button="Submit" data-ixp-style="primary" >
                     Update Measurements
                 </a>
-                <a class="dropdown-item atlas-run-action" name="atlas-run-measurements-stop" href="{{ route( "ripe-atlas/measurements@stop-measurements" , [ 'atlasrun' => $row[ 'id' ] ] ) }} "
-                   data-method='put' title='Stop all atlas measurements' >
+                <a class="dropdown-item" name="atlas-run-measurements-stop" href="{{ route( "ripe-atlas/measurements@stop-measurements" , [ 'atlasrun' => $row[ 'id' ] ] ) }} "
+                   data-ixp-method="put" data-ixp-title="Stop all atlas measurements" data-ixp-confirm="Do you really want to stop all atlas measurements?" data-ixp-button="Submit" data-ixp-style="primary" >
                     Stop All Measurements
                 </a>
-                <a class="dropdown-item atlas-run-action {{ !$row[ 'completed_at' ] ?: 'disabled' }}" name="atlas-run-request-complete" href="{{ route( $feParams->route_prefix . "@complete-run", [ 'atlasrun' => $row[ 'id' ] ] ) }}"
-                   data-method='put' title='Complete atlas measurements'>
+                <a class="dropdown-item {{ !$row[ 'completed_at' ] ?: 'disabled' }}" name="atlas-run-request-complete" href="{{ route( $feParams->route_prefix . "@complete-run", [ 'atlasrun' => $row[ 'id' ] ] ) }}"
+                   data-ixp-method="put" data-ixp-title="Complete atlas measurements" data-ixp-confirm="Do you really want to complete atlas measurements?" data-ixp-button="Submit" data-ixp-style="primary">
                     Complete Request
                 </a>
             </ul>

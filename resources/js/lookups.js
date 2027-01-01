@@ -5,7 +5,7 @@
  */
 import { make, on } from './dom.js';
 import { openDialog, spinner } from './dialogs.js';
-import { request } from './requests.js';
+import { failed, request } from './requests.js';
 
 /**
  * Open a dialog, and fill it with what a request answers.
@@ -63,4 +63,21 @@ on( 'click', '[data-policy]', ( event, element ) => {
 on( 'click', '[data-ixp-show]', ( event, element ) => {
     event.preventDefault();
     openDialog( { title: element.dataset.ixpTitle ?? element.title, body: asText( element.dataset.ixpShow ), size: 'lg' } );
+} );
+
+// JSON in a list, which is long: <a class="json-view" data-type="DB" data-value="{...}"> or, if it is not "DB", the URL that has it
+on( 'click', '.json-view', async( event, { dataset: { type, value } } ) => {
+    event.preventDefault();
+    try {
+        const json = type === 'DB' ? value : ( await request( value ) ).response;
+        let text   = json;
+        try {
+            text = JSON.stringify( JSON.parse( json ), null, 2 );
+        } catch {
+            // it is not JSON: show what it is
+        }
+        openDialog( { title: 'View Json', body: make( 'pre', {}, text ), size: 'lg' } );
+    } catch( error ) {
+        failed( 'This could not be loaded. Please try again.', error );
+    }
 } );

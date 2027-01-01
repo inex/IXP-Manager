@@ -1,8 +1,8 @@
 /**
  * What can be done with a port of a patch panel, from the lists and from its own page.
  */
-import { Modal, Tab } from 'bootstrap';
-import { ask } from '../../dialogs.js';
+import { Tab } from 'bootstrap';
+import { ask, closeModal, showModal } from '../../dialogs.js';
 import { make, on, one, pageData, show } from '../../dom.js';
 import { setChoice } from '../../dropdowns.js';
 import { offerHeading } from '../../note-heading.js';
@@ -15,7 +15,6 @@ const ACTIONS = { 'btn-edit-notes': 'edit-notes', 'btn-set-connected': 'set-conn
 
 const field         = name => one( `#notes-modal-body-${name}` );
 const confirmButton = () => one( '#notes-modal-btn-confirm' );
-const modal         = () => Modal.getOrCreateInstance( one( '#notes-modal' ) );
 
 let current = null; // the port in the dialog, and what to do with it
 let stopHeadings = [];
@@ -51,7 +50,7 @@ on( 'click', Object.keys( ACTIONS ).map( name => `.${name}` ).join(), async( eve
     if( link.dataset.notesTarget ) {
         Tab.getOrCreateInstance( one( `#notes-modal a[href="${link.dataset.notesTarget}"]` ) ).show();
     }
-    modal().show();
+    showModal( one( '#notes-modal' ) );
 } );
 
 on( 'click', '#notes-modal-btn-confirm', async() => {
@@ -77,7 +76,7 @@ on( 'click', '#notes-modal-btn-confirm', async() => {
     } catch( error ) {
         failed( 'Could not update notes. API / AJAX / network error', error );
     }
-    modal().hide();
+    closeModal( one( '#notes-modal' ) );
     confirmButton().disabled = false;
 } );
 
