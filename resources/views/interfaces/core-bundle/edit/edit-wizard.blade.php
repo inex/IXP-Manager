@@ -167,6 +167,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/core-bundle/js/cb-functions' )
-    @include( 'interfaces/core-bundle/js/edit-wizard' )
+    @include( 'layouts/page-script', [ 'script' => 'core-bundle/edit' ] )
 @endsection
