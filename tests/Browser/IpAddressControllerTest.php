@@ -202,7 +202,7 @@ class IpAddressControllerTest extends DuskTestCase
                 $browser->type( 'network', 'something' ) // changed input, becomes disabled
                     ->assertPresent( 'a#delete.disabled' )
                     ->assertAttribute( 'a#delete', 'aria-disabled', 'true' )
-                    ->script( "$( '#delete' ).trigger( 'click' );" ); // ->click() raises an error when it's disabled so use script
+                    ->script( "document.querySelector( '#delete' ).click();" ); // ->click() raises an error when it's disabled so use script
                 $browser->pause(500)
                     ->assertDontSee('Do you really want to delete these IP addresses?');
 

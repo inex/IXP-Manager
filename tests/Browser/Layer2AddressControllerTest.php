@@ -154,6 +154,12 @@ class Layer2AddressControllerTest extends DuskTestCase
 
             $this->copyAll( $browser, '00005e005301', [ '00005e005301', '00:00:5e:00:53:01', '0000.5e00.5301', '00-00-5e-00-53-01' ], false );
 
+            // on a site without https, browsers have no navigator.clipboard
+            $browser->visit( '/admin/layer2-address/list' )
+                ->waitFor( '#table-list_wrapper' )
+                ->script( "window.ixpClipboard = navigator.clipboard; Object.defineProperty( navigator, 'clipboard', { value: undefined } );" );
+            $this->copyAll( $browser, '00005e005301', [ '00005e005301', '00:00:5e:00:53:01', '0000.5e00.5301', '00-00-5e-00-53-01' ], false );
+
             // the last choice is kept
             $browser->click( '.dt-paging .page-link.next' )
                 ->waitForText( '00005e005319' );
@@ -184,7 +190,7 @@ class Layer2AddressControllerTest extends DuskTestCase
         return Collection::make( [ 'mac', 'mac-comma', 'mac-dot', 'mac-dash' ] )
             ->map( function( string $button ) use ( $browser ): string {
                 $browser->click( '#btn-copy-' . $button );
-                return $browser->driver->executeAsyncScript( 'navigator.clipboard.readText().then( arguments[0], e => arguments[0]( String( e ) ) );' );
+                return $browser->driver->executeAsyncScript( '( window.ixpClipboard ?? navigator.clipboard ).readText().then( arguments[0], e => arguments[0]( String( e ) ) );' );
             } )
             ->all();
     }

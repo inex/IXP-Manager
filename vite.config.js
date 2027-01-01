@@ -4,9 +4,6 @@ import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
     base: './',
-    optimizeDeps: {
-        include: ['jquery', 'select2'],
-    },
     server: {
         cors: true, // Enables Access-Control-Allow-Origin headers
         host: 'localhost', // Ensures consistent IPv4/IPv6 resolution (or use '0.0.0.0' to listen on all interfaces)

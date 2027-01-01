@@ -2,8 +2,7 @@
  * Show a MAC address in its different formats, to copy one.
  */
 import { Modal, Tooltip } from 'bootstrap';
-import ClipboardJS from 'clipboard';
-import { all, on, one } from '../../dom.js';
+import { all, make, on, one } from '../../dom.js';
 
 const grouped = ( mac, size, separator ) => mac.match( new RegExp( `.{1,${size}}`, 'g' ) ).join( separator );
 const button  = () => one( '#notes-modal-btn-case' );
@@ -29,8 +28,27 @@ on( 'click', '#notes-modal-btn-case', () => {
     applyCase();
 } );
 
-new ClipboardJS( '.btn-copy' ).on( 'success', ( { trigger } ) => {
-    const tooltip = Tooltip.getOrCreateInstance( trigger, { title: 'Copied!', trigger: 'manual', placement: 'bottom' } );
+/** Browsers only have navigator.clipboard for sites with https */
+async function copy( text ) {
+    if( navigator.clipboard ) {
+        await navigator.clipboard.writeText( text );
+        return;
+    }
+
+    const area = make( 'textarea', { class: 'visually-hidden' } );
+    area.value = text;
+    ( one( '.modal.show' ) ?? document.body ).append( area ); // (an open dialog keeps the focus)
+    area.select();
+    document.execCommand( 'copy' );
+    area.remove();
+}
+
+on( 'click', '.btn-copy', async( event, button ) => {
+    event.preventDefault();
+    const { clipboardTarget: target, clipboardText: text } = button.dataset;
+    await copy( target ? one( target ).value : text );
+
+    const tooltip = Tooltip.getOrCreateInstance( button, { title: 'Copied!', trigger: 'manual', placement: 'bottom' } );
     tooltip.show();
     setTimeout( () => tooltip.hide(), 1000 );
 } );

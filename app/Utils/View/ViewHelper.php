@@ -309,7 +309,7 @@ class ViewHelper
     }
 
     /**
-     * Replaces an AS  Number with some JS magic to invoke a bootbox.
+     * A link that looks up an AS number, and shows what is known about it in a dialog.
      *
      * @param  int    $asn      The AS number
      * @param  bool   $addAs    Do we need to add AS?
@@ -326,7 +326,7 @@ class ViewHelper
     }
 
     /**
-     * Replaces an IP prefix with some JS magic to invoke a bootbox.
+     * A link that looks up an IP prefix, and shows what is known about it in a dialog.
      *
      * @param $prefix
      * @param bool $subnet

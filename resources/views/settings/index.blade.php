@@ -159,8 +159,9 @@ IXP Manager Settings
 </div>
 @endsection
 
-@if( app()->environment( 'testing' ) )
 @section( 'scripts' )
-    @include( 'settings/js/tests-delay-redirect' )
+    @include( 'layouts/page-script', [ 'script' => 'settings/index' ] )
+    @if( app()->environment( 'testing' ) )
+        @include( 'settings/js/tests-delay-redirect' )
+    @endif
 @endsection
-@endif

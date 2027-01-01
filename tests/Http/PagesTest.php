@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace Tests\Http;
 
 use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route as RouteFacade;
 use IXP\Models\Customer;
 use IXP\Models\PatchPanelPort;
@@ -160,6 +161,41 @@ class PagesTest extends PagesTestCase
 
         $this->assertSame( [], $missing,
             'Add these GET routes to tests/Http/Pages/pages.php, as pages or as exclusions with a reason' );
+    }
+
+    /**
+     * There is no jQuery, nor what was used with it. Skins may still have scripts that bring their own.
+     */
+    public function testNothingNeedsJquery(): void
+    {
+        $found = [];
+        foreach( [ ...File::allFiles( resource_path( 'views' ) ), ...File::allFiles( resource_path( 'js' ) ) ] as $file ) {
+            if( preg_match( '/(?<![\w$])\$\(|(?<![\w$])\$\.[a-z]|jQuery|bootbox|select2/', $file->getContents(), $match ) ) {
+                $found[ $file->getRelativePathname() ] = $match[ 0 ];
+            }
+        }
+
+        $this->assertSame( [], $found );
+    }
+
+    /**
+     * The scripts that templates load exist. (Other tests do not notice, as they run without the frontend build.)
+     */
+    public function testPageScriptsExist(): void
+    {
+        $used = [];
+        foreach( File::allFiles( resource_path( 'views' ) ) as $file ) {
+            preg_match_all( "/'script'\s*=>\s*'([^']+)'/", $file->getContents(), $matches );
+            array_push( $used, ...$matches[ 1 ] );
+        }
+
+        $this->assertNotEmpty( $used );
+        foreach( $used as $script ) {
+            $this->assertFileExists( resource_path( "js/pages/{$script}.js" ) );
+        }
+
+        $scripts = array_map( fn( $file ): string => substr( $file->getRelativePathname(), 0, -3 ), File::allFiles( resource_path( 'js/pages' ) ) );
+        $this->assertSame( [], array_values( array_diff( $scripts, $used ) ), 'These scripts are not used' );
     }
 
     /**
