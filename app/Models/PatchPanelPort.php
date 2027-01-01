@@ -677,7 +677,7 @@ class PatchPanelPort extends Model
             );
         }
 
-        foreach( $this->patchPanelPortFilesPublic as $file ) {
+        foreach( $this->patchPanelPortFiles()->get() as $file ) {
             PatchPanelPortHistoryFile::createFromFile( $file, $historyPort );
             $file->delete();
         }
