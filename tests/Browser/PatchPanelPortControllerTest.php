@@ -928,4 +928,26 @@ class PatchPanelPortControllerTest extends DuskTestCase
     {
         return $browser->script( "return [ ...document.querySelectorAll( '#{$select} option' ) ].map( o => o.value );" )[ 0 ];
     }
+
+    public function testUploadFails(): void
+    {
+        $pp  = $this->createPatchPanel();
+        $ppp = $this->port( $pp, 1 );
+        $this->allocate( $ppp );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $pp, $ppp ): void {
+            $this->fakeResponses( $browser, [ 'patch-panel-port/file/upload' => null ] );
+
+            $this->visitPorts( $browser, $pp->id );
+            $this->chooseAction( $browser, $ppp, 'Attach file...' );
+            $this->waitForDialog( $browser );
+            $browser->attach( '#upload input[type="file"]', __FILE__ )
+                ->waitForTextIn( '#upload-ul', 'Upload Error: Server Error (404)' )
+                ->assertSeeIn( '#upload-ul', basename( __FILE__ ) );
+            $this->assertSame( 0, PatchPanelPortFile::count() );
+
+            $browser->press( 'Close' )
+                ->waitUntilMissing( self::DIALOG );
+        }, [ '/no-such-page' ] );
+    }
 }

@@ -45,6 +45,7 @@ use Tests\Trait\CreatesPatchPanels;
 use Tests\Trait\FillsForms;
 use Tests\Trait\ModifiesEnv;
 use Laravel\Dusk\Browser;
+use IXP\Models\IrrdbConfig;
 
 /**
  * Test creating (associate and full members), editing and deleting customers, their billing and registration
@@ -870,6 +871,60 @@ class CustomerControllerTest extends DuskTestCase
                 ->waitForText( 'Welcome email sent.' )
                 ->assertPathIs( '/admin/customer/overview/5' );
             $this->assertSame( $customers, $this->rows( Customer::class ) );
+        } );
+    }
+
+    /**
+     * A new customer's details can be filled in from PeeringDB.
+     */
+    public function testPopulateFromPeeringDb(): void
+    {
+        $network = [
+            'name' => 'Example & Sons', 'asn' => 64496, 'website' => 'https://www.example.com/', 'irr_as_set' => 'AS-EXAMPLE', 'info_prefixes4' => 20, 'info_prefixes6' => 10,
+            'policy_general' => 'Selective', 'poc_set' => [ [ 'role' => 'Sales', 'phone' => '1', 'email' => 'sales@example.com' ], [ 'role' => 'NOC', 'phone' => '+353 20 910 1234', 'email' => 'noc@example.com' ] ],
+        ];
+        $source = IrrdbConfig::firstOrFail();
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $network, $source ): void {
+            $this->fakeResponses( $browser, [
+                'query-peeringdb/asn/64496' => [ 'net' => $network ],
+                'query-peeringdb/asn/64497' => [ 'net' => [ ...$network, 'policy_general' => 'Open', 'irr_as_set' => "{$source->source}::AS-OTHER" ] ],
+                'query-peeringdb/asn/64498' => [ 'net' => [ ...$network, 'irr_as_set' => 'NEWIRR::AS-NEW' ] ],
+                'query-peeringdb/asn/64499' => [ 'error' => 'No network with AS64499 found in PeeringDB' ],
+            ] );
+
+            $browser->visit( '/admin/customer/create' );
+            $populate = fn( int $asn ) => $browser->type( '#asn-search', (string)$asn )->click( '#btn-populate' );
+
+            $populate( 64496 );
+            $browser->waitUsing( 5, 100, fn(): bool => $browser->inputValue( 'name' ) === 'Example & Sons' )
+                ->assertInputValue( 'abbreviatedName', 'Example & Sons' )
+                ->assertInputValue( 'shortname', 'exampleson' )
+                ->assertInputValue( 'corpwww', 'https://www.example.com/' )
+                ->assertInputValue( 'autsys', '64496' )
+                ->assertInputValue( 'datejoin', now()->format( 'Y-m-d' ) )
+                ->assertInputValue( 'maxprefixes', '20' )
+                ->assertInputValue( 'maxprefixesv6', '10' )
+                ->assertInputValue( 'peeringmacro', 'AS-EXAMPLE' )
+                ->assertInputValue( 'nocphone', '+353 20 910 1234' )
+                ->assertInputValue( 'nocemail', 'noc@example.com' )
+                ->assertInputValue( 'peeringemail', 'noc@example.com' )
+                ->assertSelected( 'peeringpolicy', 'selective' );
+
+            // with the name of its IRRDB source
+            $populate( 64497 );
+            $browser->waitUsing( 5, 100, fn(): bool => $browser->inputValue( 'peeringmacro' ) === 'AS-OTHER' )
+                ->assertSelected( 'irrdb', (string)$source->id )
+                ->assertSelected( 'peeringpolicy', 'open' );
+
+            // a source that we do not have is added
+            $populate( 64498 );
+            $browser->waitUsing( 5, 100, fn(): bool => $browser->inputValue( 'peeringmacro' ) === 'AS-NEW' );
+            $new = IrrdbConfig::whereSource( 'NEWIRR' )->sole();
+            $browser->assertSelected( 'irrdb', (string)$new->id );
+
+            $populate( 64499 );
+            $browser->waitForTextIn( '#error-message', 'No network with AS64499 found in PeeringDB' );
         } );
     }
 }

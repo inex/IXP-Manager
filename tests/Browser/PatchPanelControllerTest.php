@@ -387,4 +387,22 @@ class PatchPanelControllerTest extends DuskTestCase
             $this->assertSame( $cabinet->name, trim( $browser->script( "return document.querySelector( '#adv-search-select-cabinets option[value=\"1\"]' ).textContent;" )[ 0 ] ) );
         } );
     }
+
+    /**
+     * The same menu is on the page to edit a patch panel.
+     */
+    public function testChangeUnusedPortsWhenEditing(): void
+    {
+        $pp = $this->createPatchPanel( 4 );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $pp ): void {
+            $browser->visit( route( 'patch-panel@edit', [ 'pp' => $pp->id ] ) )
+                ->click( '.extra-action.dropdown-toggle' )
+                ->clickAtXPath( "//a[normalize-space()='Change unused ports']" )
+                ->clickAtXPath( "//a[normalize-space()='Set duplex']" )
+                ->clickAtXPath( "//a[normalize-space()='Set duplex']/following-sibling::ul/a[normalize-space()='Duplex']" )
+                ->waitForText( '2 unused port pair(s) set as duplex.' );
+            $this->assertSame( 2, $pp->patchPanelPorts()->whereNotNull( 'duplex_master_id' )->count() );
+        } );
+    }
 }

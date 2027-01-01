@@ -221,4 +221,71 @@ class PeeringManagerControllerTest extends DuskTestCase
 
         $this->assertEquals( false, $status === "peered" ? $pm->peered : $pm->rejected );
     }
+
+    /**
+     * Send a peering request to a member, and first to oneself.
+     */
+    public function testSendPeeringRequest(): void
+    {
+        $this->browseAs( 'hecustadmin', function( Browser $browser ): void {
+            $dialog  = '#modal-peering-request';
+            $browser->visit( '/peering-manager' )->waitFor( '.peering-request' );
+            $peer    = (int)$browser->attribute( '.peering-request', 'data-object-id' );
+            $sent    = fn(): ?int => PeeringManager::wherePeerid( $peer )->first()?->emails_sent;
+            $name    = Customer::findOrFail( $peer )->name;
+            $open    = function() use ( $browser, $peer ): void {
+                $browser->waitFor( "#peering-request-{$peer}" )->click( "#peering-request-{$peer}" );
+            };
+            $success = function( string $message ) use ( $browser, $dialog ): void {
+                $browser->waitForTextIn( self::DIALOG, $message );
+                $this->waitForDialog( $browser );
+                $browser->click( self::DIALOG_ACCEPT )
+                    ->waitUntilMissing( self::DIALOG )
+                    ->waitUntilMissing( $dialog );
+            };
+
+            // mistakes are shown beside each field
+            $open();
+            $this->waitForModal( $browser, $dialog );
+            $browser->waitFor( "{$dialog} #to" )
+                ->assertSeeIn( '#peering-modal-label', 'Send Peering Request by Email' )
+                ->clear( '#subject' )
+                ->type( '#cc', 'not-an-address' )
+                ->click( '#modal-peering-request-sendtome' )
+                ->waitFor( "{$dialog} .invalid-feedback" );
+            $this->assertNull( $sent() );
+
+            $browser->type( '#subject', 'Peering?' )
+                ->clear( '#cc' )
+                ->click( '#modal-peering-request-sendtome' );
+            $success( 'Peering request sample sent to your own email address' );
+            $this->assertNull( $sent() );
+
+            $open();
+            $this->waitForModal( $browser, $dialog );
+            $browser->waitFor( "{$dialog} #to" )
+                ->click( '.tab-link-preview-note' )
+                ->waitForTextIn( "{$dialog} .well-preview", 'HEAnet' )
+                ->click( '#modal-peering-request-send' );
+            $success( "Peering request sent to {$name} Peering Team." );
+            $this->assertSame( 1, $sent() );
+
+            // asks before sending another so soon
+            $open();
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'You already sent one today' )
+                ->click( self::DIALOG_CANCEL )
+                ->waitUntilMissing( self::DIALOG )
+                ->assertMissing( $dialog );
+
+            $open();
+            $this->waitForDialog( $browser );
+            $browser->click( self::DIALOG_ACCEPT );
+            $this->waitForModal( $browser, $dialog );
+            $browser->waitFor( "{$dialog} #to" )
+                ->click( '#modal-peering-request-send' );
+            $success( "Peering request sent to {$name} Peering Team." );
+            $this->assertSame( 2, $sent() );
+        }, [ '422' ] );
+    }
 }

@@ -336,4 +336,17 @@ class ProfileControllerTest extends DuskTestCase
             $this->assertSame( $others, $this->rows( User::class, $user->id ) );
         } );
     }
+
+    public function testShowPasswordPolicy(): void
+    {
+        $this->browseAs( 'imcustuser', function( Browser $browser ): void {
+            $browser->visit( '/profile' )
+                ->click( '.btn-password-policy' );
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'Password Policy' );
+            $this->assertNotEmpty( $browser->elements( self::DIALOG . ' li' ) );
+            $browser->press( 'Close' )
+                ->waitUntilMissing( self::DIALOG );
+        } );
+    }
 }

@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 use IXP\Models\{
+    Customer,
     PhysicalInterface,
     VirtualInterface,
     VlanInterface
@@ -33,6 +34,7 @@ use IXP\Models\{
 use Laravel\Dusk\Browser;
 
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
 use Tests\Trait\ModifiesEnv;
 
 /**
@@ -47,6 +49,7 @@ use Tests\Trait\ModifiesEnv;
  */
 class VirtualInterfaceControllerTest extends DuskTestCase
 {
+    use FillsForms;
     use ModifiesEnv;
 
     /**
@@ -1170,4 +1173,80 @@ class VirtualInterfaceControllerTest extends DuskTestCase
         });
     }
 
+    /**
+     * Interfaces can be deleted from each of their lists.
+     */
+    public function testDeleteFromTheLists(): void
+    {
+        // those of a customer that is not active are orphaned
+        Customer::whereId( 2 )->update( [ 'status' => Customer::STATUS_SUSPENDED ] );
+        $orphan = VirtualInterface::create( [ 'custid' => 2 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $orphan ): void {
+            foreach( [
+                [ 'physical/list', 'physical', PhysicalInterface::class, 7, 'Physical Interface' ],
+                [ 'vlan/list', 'vlan', VlanInterface::class, 6, 'VLAN Interface' ],
+                [ 'virtual/list-orphaned', 'virtual', VirtualInterface::class, $orphan->id, 'Virtual Interface' ],
+                [ 'virtual/list', 'virtual', VirtualInterface::class, 1, 'Virtual Interface' ],
+            ] as [ $list, $type, $class, $id, $name ] ) {
+                $button = ".btn-delete[href$='/interfaces/{$type}/delete/{$id}']";
+                $rows   = $this->rows( $class, $id );
+
+                // closing the dialog changes nothing
+                $browser->visit( "/admin/interfaces/{$list}" )->waitFor( $button )->click( $button );
+                $this->waitForDialog( $browser );
+                $browser->assertSeeIn( self::DIALOG, "Do you really want to delete this {$name}?" )
+                    ->press( 'Close' )
+                    ->waitUntilMissing( self::DIALOG );
+                $this->assertModelExists( $class::findOrFail( $id ) );
+
+                $browser->click( $button );
+                $this->waitForDialog( $browser );
+                $browser->within( self::DIALOG, fn( Browser $dialog ) => $dialog->press( 'Delete' ) )
+                    ->waitUntilMissing( self::DIALOG )
+                    ->waitForText( 'deleted' );
+                $this->assertNull( $class::find( $id ) );
+                $this->assertSame( $rows, $this->rows( $class, $id ) );
+            }
+        } );
+    }
+
+    /**
+     * Warns if the chosen IP address is in use on another VLAN.
+     */
+    public function testAddressUsedOnAnotherVlan(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $this->fakeResponses( $browser, [ 'used-across-vlans' => [ [ 'vname' => 'Other <b id="injected">VLAN</b>', 'cabbreviatedname' => 'HEAnet' ] ] ] );
+            $browser->visit( '/admin/interfaces/vlan/edit/1' )
+                ->waitUntil( "document.querySelectorAll( '#ipv4address option' ).length > 2" )
+                ->assertMissing( '#alert-ipv4address' );
+
+            $address = $browser->script( "return [ ...document.querySelectorAll( '#ipv4address option' ) ].filter( o => o.value && !o.selected )[ 0 ].value;" )[ 0 ];
+            $browser->select( '#ipv4address', $address )
+                ->waitForTextIn( '#alert-ipv4address', "{$address} is in use by HEAnet on Other <b id=\"injected\">VLAN</b>" )
+                ->assertMissing( '#injected' );
+        } );
+    }
+
+    /**
+     * A physical interface of a resold customer can have a fanout port, whose details are only shown if so.
+     */
+    public function testFanoutOfAResoldCustomer(): void
+    {
+        $this->overrideEnv( [ 'IXP_RESELLER_ENABLED' => 'true' ] );
+        Customer::whereId( 2 )->update( [ 'isReseller' => true ] );
+        Customer::whereId( 5 )->update( [ 'reseller' => 2 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/interfaces/physical/edit/7/vintid/6' )
+                ->assertMissing( '#fanout-area' )
+                ->check( '#fanout' )
+                ->waitFor( '#fanout-area' )
+                ->assertInputValue( 'fanout-checked', '1' )
+                ->uncheck( '#fanout' )
+                ->waitUntilMissing( '#fanout-area' )
+                ->assertInputValue( 'fanout-checked', '0' );
+        } );
+    }
 }

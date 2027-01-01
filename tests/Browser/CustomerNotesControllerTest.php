@@ -347,4 +347,22 @@ class CustomerNotesControllerTest extends DuskTestCase
     {
         return User::whereUsername( $username )->firstOrFail()->prefs[ 'notes' ] ?? [];
     }
+
+    /**
+     * A note can be added with the keyboard only.
+     */
+    public function testTitleHasTheFocusAndEnterSaves(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $this->visitNotes( $browser );
+            $browser->click( '#co-notes-add-link' );
+            $this->waitForModal( $browser, '#co-notes-dialog' );
+            $browser->waitUntil( "document.activeElement.id === 'co-notes-ftitle'" )
+                ->type( 'note', self::NOTE )
+                ->type( 'title', self::TITLE )
+                ->waitForReload( fn( Browser $browser ) => $browser->keys( '#co-notes-ftitle', '{enter}' ) );
+
+            $this->assertRowMatches( [ 'customer_id' => self::CUSTOMER_ID, 'title' => self::TITLE, 'note' => self::NOTE ], CustomerNote::orderByDesc( 'id' )->firstOrFail() );
+        } );
+    }
 }

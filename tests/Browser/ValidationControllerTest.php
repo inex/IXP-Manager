@@ -91,6 +91,28 @@ class ValidationControllerTest extends DuskTestCase
             $this->assertCount(count($runners), $jobState->runners);
             $this->assertNotNull($jobState->finishedAt);
             $this->assertEquals(100.0, $jobState->progress);
+
+            // the buttons show and hide results by how severe they are
+            $browser->waitUntilMissing( '#loading-spinner' );
+            $visible = fn(): array => $browser->script( "return [ ...new Set( [ ...document.querySelectorAll( '.validation-result' ) ].filter( e => e.getClientRects().length ).map( e => e.dataset.severity ) ) ];" )[ 0 ];
+            $this->assertNotContains( 'info', $visible() );
+            $browser->click( '.severity-toggle[data-severity="info"]' );
+            $this->assertContains( 'info', $visible() );
+            $browser->click( '.severity-toggle[data-severity="info"]' );
+            $this->assertNotContains( 'info', $visible() );
+
+            // a result with more to say opens and closes when clicked
+            foreach( [ 'info', 'debug' ] as $severity ) {
+                $browser->click( ".severity-toggle[data-severity='{$severity}']" );
+            }
+            $more = $browser->script( "const e = [ ...document.querySelectorAll( '.validation-extra-content' ) ].find( e => e.textContent && e.closest( '.validation-wrapper' ).getClientRects().length ); if( e ) { e.id = 'with-more'; e.parentElement.querySelector( '.validation-header' ).id = 'more-header'; } return !!e;" )[ 0 ];
+            $this->assertTrue( $more );
+            $browser->scrollIntoView( '#more-header' )
+                ->assertMissing( '#with-more' )
+                ->click( '#more-header' )
+                ->assertVisible( '#with-more' )
+                ->click( '#more-header' )
+                ->assertMissing( '#with-more' );
         } );
     }
 }
