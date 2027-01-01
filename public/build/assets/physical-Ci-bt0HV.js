@@ -1,0 +1,1 @@
+import{o as e,s as n}from"./dom-DqhyWwyM.js";import{t}from"./interfaces-LJKw3Hho.js";t(n(`interfaces/physical`));var r=e(`#fanout`);if(r){let n=()=>e(`#fanout-checked`).value=+!!r.checked;r.addEventListener(`change`,n),n()}

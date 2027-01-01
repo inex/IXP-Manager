@@ -71,7 +71,7 @@ class ViewHelper
             }
         }
 
-        return self::scale( $max_size, 'bytes' );
+        return str_replace( '.00', '', self::scaleFilesize( (int)$max_size ) );
     }
 
     /**

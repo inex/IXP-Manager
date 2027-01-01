@@ -1,0 +1,1 @@
+import{o as e}from"./dom-DqhyWwyM.js";var t=e(`#private`),n=e(`#export_to_ixf`);t.checked&&(n.checked=!1,n.disabled=!0),t.addEventListener(`change`,()=>{n.checked=!t.checked,n.disabled=t.checked});

@@ -139,7 +139,7 @@
                     <ul>
                         <li class="nav-sub-menu-item {{ !request()->is( 'admin/console-server-connection/*' ) ?: 'active' }}" >
                             <a href="{{ route('console-server-connection@list' ) }}" class="nav-link">
-                                Console Server Connections
+                                Connections
                             </a>
                         </li>
                     </ul>
@@ -411,19 +411,6 @@
                     System Validation
                 </a>
             </li>
-
-            @if( Gate::allows( 'viewHorizon' ) && config( 'queue.default' ) === 'redis' )
-                <li>
-                    <a href="{{ route( 'horizon.index' ) }}" class="nav-link" target="_ixpm_horizon">
-                        Laravel Horizon
-                        @if( \IXP\Utils\Horizon::status() === \IXP\Utils\Horizon::STATUS_INACTIVE )
-                            <span class="text-danger"><i class="fa fa-exclamation-triangle"></i></span>
-                        @elseif( \IXP\Utils\Horizon::status() === \IXP\Utils\Horizon::STATUS_PAUSED )
-                            <span class="text-warning"><i class="fa fa-pause"></i></span>
-                        @endif
-                    </a>
-                </li>
-            @endif
 
             @if( Gate::allows( 'viewTelescope' ) && config( 'telescope.enabled' ) )
                 <li>

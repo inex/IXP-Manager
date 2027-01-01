@@ -1,0 +1,1 @@
+import{o as e,s as t}from"./dom-DqhyWwyM.js";import{r}from"./dropdowns-Cj1wA7wB.js";var n=e(`#parent_dir_id`),i=[...n.options].find(({value:e})=>e===String(t(`docstore/directory`).id));i&&(i.disabled=!0,r(n));

@@ -535,4 +535,48 @@ class DocstoreControllersTest extends DuskTestCase
             ->click( '.tab-link-body-note' )
             ->waitFor( '#description' );
     }
+
+    /**
+     * A file can be dropped on the form, or chosen with the button beside that.
+     */
+    public function testDropAFile(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $drop = fn( string $on, string ...$names ): array => $browser->script( '
+                const files = new DataTransfer();
+                ' . json_encode( $names ) . '.forEach( name => files.items.add( new File( [ "Dropped" ], name, { type: "text/plain" } ) ) );
+                const event = new DragEvent( "drop", { dataTransfer: files, bubbles: true, cancelable: true } );
+                document.querySelector( "' . $on . '" ).dispatchEvent( event );
+                return event.defaultPrevented;' );
+
+            $browser->visit( $this->url( false, 'dir@list', [ 'dir' => 1 ] ) )
+                ->click( 'a[href*="/file/upload"]' )
+                ->waitFor( '.droppable' )
+                ->assertSeeIn( '.droppable', 'Drop a file here, or' )
+                ->assertSeeIn( '.droppable', 'max size' )
+                ->assertMissing( '.ixp-chosen-file' );
+
+            // without a file, the form is refused and says why beside it
+            $this->fillForm( $browser, [ 'name' => 'no-file.txt' ] );
+            $browser->press( 'Upload' )->waitFor( '.droppable.is-invalid' )->assertVisible( '.droppable.is-invalid ~ .invalid-feedback' );
+            $this->fillForm( $browser, [ 'name' => '' ] );
+
+            // beside it, a file does not replace the page
+            $this->assertSame( [ true ], $drop( '#name', 'beside.txt' ) );
+            $browser->assertMissing( '.ixp-chosen-file' );
+
+            // only one file can be sent
+            $drop( '.droppable', 'dropped.txt', 'another.txt' );
+            $browser->waitForTextIn( '.ixp-chosen-file', 'dropped.txt' )
+                ->assertDontSeeIn( '.ixp-chosen-file', 'another.txt' )
+                ->assertInputValue( 'name', 'dropped.txt' )
+                ->assertMissing( '.droppable.is-invalid' )
+                ->press( 'Upload' )
+                ->waitForText( 'uploaded.' );
+
+            $file = DocstoreFile::withoutGlobalScopes()->orderByDesc( 'id' )->firstOrFail();
+            $this->assertSame( 'dropped.txt', $file->name );
+            $this->assertSame( 'Dropped', Storage::disk( 'docstore' )->get( $file->path ) );
+        } );
+    }
 }

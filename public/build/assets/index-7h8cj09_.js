@@ -1,0 +1,1 @@
+import{r as e}from"./bootstrap.esm-eewhtaIk.js";import{a as n,t}from"./dom-DqhyWwyM.js";n(`click`,`.table-router tbody tr`,(e,{dataset:n})=>window.location.href=n.href),t(`[data-bs-toggle="tab"], [data-bs-toggle="pill"]`).forEach(n=>n.addEventListener(`mouseenter`,()=>e.getOrCreateInstance(n).show()));

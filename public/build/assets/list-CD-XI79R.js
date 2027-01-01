@@ -1,0 +1,1 @@
+import{c as e,o as t,s as r}from"./dom-DqhyWwyM.js";import{n}from"./requests-BS7pprOQ.js";var{url:i,ids:a}=r(`infrastructure/list`);try{let r=await n(i);e(t(`#infra_reg_banner`),a.some(e=>!r.includes(e)))}catch(e){console.log(`Could not fetch the registered instances from www.ixpmanager.org`,e.message)}

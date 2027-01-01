@@ -48,7 +48,7 @@
         {!! Former::file( 'uploadedFile' )
             ->id( 'uploadedFile' )
             ->label( ( $file ? 'Replace' : 'Upload' ) . ' File' )
-            ->class( 'form-control border-0 shadow-none' )
+            ->dataIxpDrop( ViewHelper::maxFileUploadSize() )
             ->multiple( false )
             ->blockHelp( $file ? "You only need to choose a file here if you wish to replace the existing one. Do not select a file to edit other details but leave the current file in place."
                 : "Select the file you wish to upload." ) !!}

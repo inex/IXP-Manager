@@ -1,0 +1,1 @@
+import{o as e}from"./dom-DqhyWwyM.js";var t=e(`#network`),n=e(`#delete`);if(n){let e=()=>{let e=t.value.trim()!==t.dataset.original;n.classList.toggle(`disabled`,e),n.setAttribute(`aria-disabled`,e)};t.addEventListener(`input`,e),window.addEventListener(`pageshow`,e),e()}

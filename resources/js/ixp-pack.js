@@ -13,7 +13,8 @@ import * as forms from './forms.js';
 import * as lists from './lists.js';
 import * as menus from './menus.js';
 import * as requests from './requests.js';
+import * as uploads from './uploads.js';
 import './lookups.js';
 
 window.bootstrap = bootstrap;
-window.ixp       = { ...confirm, ...dialogs, ...dom, ...dropdowns, ...forms, ...lists, ...menus, ...requests };
+window.ixp       = { ...confirm, ...dialogs, ...dom, ...dropdowns, ...forms, ...lists, ...menus, ...requests, ...uploads };

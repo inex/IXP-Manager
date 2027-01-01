@@ -1,0 +1,1 @@
+import{a as e,o as n,t}from"./dom-DqhyWwyM.js";e(`click`,`#list-user tr`,(e,r)=>{let i=n(`input[type=radio]`,r);i&&(t(`#list-user input[type=radio]`).forEach(e=>e.checked=e===i),n(`#user_id`).value=i.value)});

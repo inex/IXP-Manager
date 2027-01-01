@@ -1,7 +1,7 @@
 /**
- * A dialog to upload files, by choosing them or by dropping them on it.
+ * Uploading files, by choosing them or by dropping them: in a form, and in a dialog.
  */
-import { make, one } from './dom.js';
+import { all, make, one } from './dom.js';
 import { openDialog } from './dialogs.js';
 import { token } from './requests.js';
 
@@ -95,3 +95,52 @@ export async function uploadFiles( { title, url, maxSize, actions } ) {
     await openDialog( { title, body: make( 'div', { id: 'upload' }, drop, list ), size: 'lg' } ).answer;
     closed.abort();
 }
+
+/**
+ * Show the file fields of forms as an area to drop a file on, with a button to choose one. The field itself is still there,
+ * and is sent with its form as usual. Add data-ixp-drop to the field, with the largest size as its value, if there is one:
+ *
+ *     Former::file( 'logo' )->dataIxpDrop( ViewHelper::maxFileUploadSize() )
+ */
+export function setUpFileFields( container = document ) {
+    all( 'input[type="file"][data-ixp-drop]', container ).filter( input => !input.closest( '.droppable' ) ).forEach( input => {
+        const browse = make( 'button', { type: 'button', class: 'btn btn-white btn-sm ms-2' }, make( 'i', { class: 'fa fa-upload' } ), ' Browse' );
+        const chosen = make( 'div', { class: 'ixp-chosen-file fw-bold text-body text-break mb-2 d-none', role: 'status' } );
+        const limit  = input.dataset.ixpDrop ? [ make( 'div', { class: 'small mt-2' }, `(max size ${input.dataset.ixpDrop})` ) ] : [];
+        const area   = make( 'div', { class: 'droppable mt-0' }, chosen, make( 'div', {}, 'Drop a file here, or', browse ), ...limit );
+
+        const showChosen = () => {
+            chosen.textContent = [ ...input.files ].map( file => `${file.name} (${size( file.size )})` ).join( ', ' );
+            chosen.classList.toggle( 'd-none', input.files.length === 0 );
+            if( input.files.length > 0 ) {
+                area.classList.remove( 'is-invalid' );
+            }
+        };
+
+        area.classList.toggle( 'is-invalid', input.classList.contains( 'is-invalid' ) ); // (shows the message after it)
+        input.replaceWith( area );
+        area.append( input );
+        input.className = 'visually-hidden';
+        input.tabIndex  = -1;     // (the button is there for the keyboard)
+        showChosen();             // the browser may have kept it, after going back
+
+        browse.addEventListener( 'click', () => input.click() );
+        input.addEventListener( 'change', showChosen );
+
+        area.addEventListener( 'dragover', () => area.classList.add( 'hover' ) );
+        [ 'dragleave', 'drop' ].forEach( type => area.addEventListener( type, () => area.classList.remove( 'hover' ) ) );
+        area.addEventListener( 'drop', event => {
+            const files = new DataTransfer();
+            [ ...event.dataTransfer.files ].slice( 0, input.multiple ? undefined : 1 ).forEach( file => files.items.add( file ) );
+            if( files.files.length > 0 ) {
+                input.files = files.files;
+                input.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+            }
+        } );
+
+        // a file that is dropped beside it must not replace the page, and what was entered
+        [ 'dragover', 'drop' ].forEach( type => document.addEventListener( type, event => event.preventDefault() ) );
+    } );
+}
+
+setUpFileFields();

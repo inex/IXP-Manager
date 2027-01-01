@@ -11,6 +11,8 @@ APP_KEY=base64:rsd9Ejasqsa9WVZNtsTfcykszTtaDwJJSA58ySjh5xQ=
 ## It is also used / required for sending emails via CLI scripts.
 ##
 APP_URL="http://localhost:8088"
+TRUSTED_HOSTS=127.0.0.1
+
 APP_NAME="Vagrant Dev Environment"
 
 ## See http://php.net/manual/en/timezones.php for a list of timezones:

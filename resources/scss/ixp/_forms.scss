@@ -57,4 +57,5 @@ label sup { color: var(--bs-danger); }
     text-align: center;
 
     &.hover { border-color: var(--bs-primary); background: var(--bs-gray-200); }
+    &.is-invalid { border-color: var(--bs-form-invalid-border-color); }
 }

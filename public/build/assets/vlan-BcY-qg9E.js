@@ -1,0 +1,1 @@
+import{o as e,s as t}from"./dom-DqhyWwyM.js";import{n}from"./interfaces-LJKw3Hho.js";n(t(`interfaces/vlan`).urls,{keepOriginal:e(`#duplicate`).value===`1`});

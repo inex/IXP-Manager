@@ -68,6 +68,7 @@
 
                     {!! Former::file( 'logo' )
                         ->label( 'Upload a PNG logo' )
+                        ->dataIxpDrop( ViewHelper::maxFileUploadSize() )
                         ->accept( 'png' ) !!}
 
                     {!! Former::actions(

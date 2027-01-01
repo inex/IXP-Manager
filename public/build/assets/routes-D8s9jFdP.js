@@ -1,0 +1,1 @@
+import{a as e}from"./dom-DqhyWwyM.js";import{t}from"./looking-glass-CIR5JEbq.js";e(`click`,`a[data-route-details]`,(e,{href:n})=>{e.preventDefault(),t(n)});

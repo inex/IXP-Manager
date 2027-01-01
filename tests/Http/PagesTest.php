@@ -95,7 +95,7 @@ class PagesTest extends PagesTestCase
                 $wrong[] = $url;
             }
 
-            // Horizon and Telescope have a target, and are not ours. PHP Info is not a page of ours either.
+            // Telescope has a target, and is not ours. PHP Info is not a page of ours either.
             foreach( $page->querySelectorAll( '#side-navbar li > a:not([target])' ) as $link ) {
                 $href = $link->getAttribute( 'href' );
 
@@ -216,7 +216,7 @@ class PagesTest extends PagesTestCase
     }
 
     /**
-     * Routes registered by packages (Horizon, Telescope, Ignition, ...) are not ours to test.
+     * Routes registered by packages (Telescope, Ignition, ...) are not ours to test.
      */
     private function isVendorRoute( Route $route ): bool
     {

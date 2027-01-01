@@ -1,0 +1,1 @@
+import{t}from"./dropdowns-Cj1wA7wB.js";import{a as e,o as n}from"./dom-DqhyWwyM.js";e(`click`,`#copy-address`,()=>{Object.entries({address1:`billingAddress1`,address2:`billingAddress2`,address3:`billingAddress3`,townCity:`billingTownCity`,postcode:`billingPostcode`}).forEach(([t,e])=>n(`#${e}`).value=n(`#${t}`).value),t(n(`#billingCountry`),n(`#country`).value)});
