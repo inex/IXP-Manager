@@ -22,10 +22,10 @@
         </div>
     </div>
 
-    <table class="table table-striped table-sm font-monospace"  style="font-size: 14px;" id="routes">
+    <table class="table table-striped table-sm font-monospace"  style="font-size: 14px;" id="routes" data-ixp-list data-paging="false" data-responsive="false" data-language='{ "emptyTable": "No routes found" }' >
         <thead class="table-light">
             <tr>
-                <th>
+                <th data-type="ip-address">
                     Network
                 </th>
                 <th>
@@ -145,24 +145,9 @@
 
 @section( 'scripts' )
     @parent
-    @include( 'services/lg/js/datatables-ip-sort' )
     <script type="module">
-        $('#routes').removeClass( 'display' ).addClass( 'table' );
 
         $(document).ready(function() {
-            $('#routes').DataTable({
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                paging: false,
-                order: [[ 0, "asc" ]],
-                language: {
-                    emptyTable: "No routes found",
-                },
-                columnDefs: [
-                    { type: 'ip-address', targets: 0 }
-                ]
-            });
-
             $('body').on('click', '[data-bs-toggle="modal"]', function() {
                 $( $( this ).data( "bs-target" )+' .modal-content').html( `
                     <div class="text-center">

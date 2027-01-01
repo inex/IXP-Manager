@@ -193,6 +193,10 @@ class LookingGlassTest extends DuskTestCase
      */
     private function assertColumn( Browser $browser, string $table, int $column, array $expected ): void
     {
-        $this->assertSame( $expected, $browser->script( "return [ ...document.querySelectorAll( '{$table} tbody tr td:nth-child({$column})' ) ].map( td => td.innerText.trim() );" )[ 0 ] );
+        $actual = fn(): array => $browser->script( "return [ ...document.querySelectorAll( '{$table} tbody tr td:nth-child({$column})' ) ].map( td => td.innerText.trim() );" )[ 0 ];
+        for( $i = 0; $i < 20 && $actual() !== $expected; $i++ ) {
+            $browser->pause( 50 ); // sorting takes a moment
+        }
+        $this->assertSame( $expected, $actual() );
     }
 }

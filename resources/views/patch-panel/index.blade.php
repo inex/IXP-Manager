@@ -88,7 +88,7 @@
                     </div>
                 </div>
             @else
-                <table id='patch-panel-list' class="table collapse table-striped table-responsive-ixp-with-header" width="100%">
+                <table id='patch-panel-list' class="table collapse table-striped" width="100%" data-ixp-list>
                     <thead class="table-light">
                         <tr>
                             <th>

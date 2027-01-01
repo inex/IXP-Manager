@@ -27,13 +27,13 @@
 @section( 'content' )
     <div class="row">
         <div class="col-sm-12">
-            <table id="list-port" class="collapse table table-striped table-bordered" width="100%">
+            <table id="list-port" class="collapse table table-striped table-bordered" width="100%" data-ixp-list data-page-length="100">
                 <thead class="table-light">
                     <tr>
-                        <th>
+                        <th data-visible="false">
                             ID
                         </th>
-                        <th>
+                        <th data-order-data="0">
                             Port Name
                         </th>
                         <th>
@@ -76,34 +76,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $( document ).ready( function() {
-
-            $('#list-port').show();
-
-            $('#list-port').dataTable({
-                responsive : true,
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                "columnDefs": [
-                    { "targets": [ 0 ], "visible": false },
-                    { "orderData": [ 0 ],    "targets": 1 },
-                ],
-                "order": [[ 0, "asc" ]],
-
-                "iDisplayLength": 100,
-                "aoColumns": [
-                    { "sWidth": "50px" },
-                    { "sWidth": "150px" },
-                    { "sWidth": "100px" },
-                    { "sWidth": "100px" },
-                    { "sWidth": "100px" }
-                ],
-            }).show();
-
-        });
-    </script>
 @endsection

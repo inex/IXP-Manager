@@ -15,7 +15,7 @@
 
     <h3>{{ count( $results['aonly'] ) }} Network(s) only at {{ request()->input( 'sourcea_dd' ) }}:</h3>
 
-    <table id="aonly" class="table table-striped table-responsive-ixp-with-header w-100">
+    <table id="aonly" class="table table-striped w-100">
         <thead class="table-light">
             <tr>
                 <th>Name</th>
@@ -43,7 +43,7 @@
     <br><br><br>
     <h3>{{ count( $results['bonly'] ) }} Network(s) only at {{ request()->input( 'sourceb_dd' ) }}:</h3>
 
-    <table id="bonly" class="table table-striped table-responsive-ixp-with-header w-100">
+    <table id="bonly" class="table table-striped w-100">
         <thead class="table-light">
         <tr>
             <th>Name</th>
@@ -71,7 +71,7 @@
     <br><br><br>
     <h3>{{ count( $results['shared'] ) }} Network(s) at both {{ request()->input( 'sourcea_dd' ) }} and {{ request()->input( 'sourceb_dd' ) }}:</h3>
 
-    <table id="shared" class="table table-striped table-responsive-ixp-with-header w-100">
+    <table id="shared" class="table table-striped w-100">
         <thead class="table-light">
             <tr>
                 <th>Name</th>

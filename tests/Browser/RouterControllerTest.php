@@ -412,7 +412,7 @@ class RouterControllerTest extends DuskTestCase
     {
         $browser->visit( '/admin/router/list' )
             ->waitFor( '#router-list_wrapper' )
-            ->type( 'dt-search-input', "\"{$router->peering_ip}\"" )
+            ->type( '.dt-search input', "\"{$router->peering_ip}\"" )
             ->waitUntil( "document.querySelectorAll( '#router-list tbody tr' ).length < 5" )
             ->assertVisible( "#router-list a[href$='/router/view/{$router->id}']" );
     }

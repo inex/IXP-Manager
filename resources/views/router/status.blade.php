@@ -54,7 +54,7 @@
             </p>
         </div>
 
-        <table id='router-list' class="table table-striped" width="100%">
+        <table id='router-list' class="table table-striped" width="100%" data-ixp-list data-paging="false">
             <thead class="table-light">
                 <tr>
                     <th>

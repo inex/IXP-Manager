@@ -58,15 +58,18 @@
                         </form>
             </div>
 
-            <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
+            @php
+                $unit = match( $category ) { 'pkts', 'errs', 'discs' => 'pps', 'bytes' => 'Bytes', default => 'bps' };
+            @endphp
+            <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%" data-ixp-list data-page-length="100" data-order='[[ 6, "desc" ]]' data-responsive="false">
                 <thead class="table-light">
                     <tr>
                         <th>{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}</th>
                         <th>Switch</th>
                         <th class="text-center">Ports</th>
-                        <th class="text-center">Capacity</th>
-                        <th class="text-center">In</th>
-                        <th class="text-center">Out</th>
+                        <th class="text-center" data-ixp-unit="bps" data-ixp-decimals="1">Capacity</th>
+                        <th class="text-center" data-ixp-unit="{{ $unit }}" data-ixp-decimals="1">In</th>
+                        <th class="text-center" data-ixp-unit="{{ $unit }}" data-ixp-decimals="1">Out</th>
                         <th class="text-center">Utilization (%)</th>
                         <th></th>
                     </tr>
@@ -139,8 +142,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'statistics/js/utilisation' )
 @endsection

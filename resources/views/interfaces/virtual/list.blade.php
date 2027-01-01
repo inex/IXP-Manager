@@ -26,7 +26,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table-vi' class="collapse table table-striped no-wrap table-responsive-ixp-with-header w-100">
+            <table id='table-vi' class="collapse table table-striped w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>

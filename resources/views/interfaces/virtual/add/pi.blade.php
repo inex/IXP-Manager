@@ -28,7 +28,7 @@
                 </div>
             @endif
 
-            <table id="table-pi" class="table table-striped table-responsive-ixp-no-header w-100">
+            <table id="table-pi" class="table table-striped w-100" data-ixp-list="plain">
                 <thead class="table-light">
                     <tr>
                         <th>

@@ -41,7 +41,7 @@
                 </tr>
             </table>
 
-            <table id="table-core-link" class="table table-bordered table-striped table-responsive-ixp-no-header" width="100%">
+            <table id="table-core-link" class="table table-bordered table-striped" width="100%" data-ixp-list="plain">
                 <thead class="table-light">
                     <tr>
                         <th>

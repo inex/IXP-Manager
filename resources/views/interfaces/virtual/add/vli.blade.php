@@ -16,7 +16,7 @@
     <div id="message-vli" class="col-md-12"></div>
     <div  class="col-md-12">
         @if( $vi->vlanInterfaces()->count() )
-            <table id="table-vli" class="table table-striped table-responsive-ixp-no-header w-100">
+            <table id="table-vli" class="table table-striped w-100" data-ixp-list="plain">
                 <thead class="table-light">
                     <tr>
                         <th>

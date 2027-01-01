@@ -1,5 +1,5 @@
 <div class="col-sm-12 mt-4">
-    <table id="peers-table" class="table peers-table table-striped w-100">
+    <table id="peers-table" class="table peers-table table-striped w-100" data-ixp-list>
         <thead class="table-light">
             <tr>
                 <th>
@@ -13,7 +13,7 @@
                         $vlanid = $vlan['number'];
                     @endphp
                     @if( isset( $peers[ "me" ][ 'vlan_interfaces' ][ $vlanid ] ) )
-                        <th>
+                        <th data-orderable="false">
                             {{ $vlan['name'] }}
                         </th>
                     @endif

@@ -6,28 +6,11 @@
     const btn_sendtome          = $( '#modal-peering-request-sendtome' );
     const btn_send              = $( '#modal-peering-request-send' );
     const btn_save_note         = $( '#modal-peering-notes-save' );
-    const table                 = $('.table');
 
     let notesIntro = "### {!! ViewHelper::js( date("Y-m-d" ) . ' - ' . Auth::getUser()->username ) !!} \n\n\n";
 
     $(document).ready( function() {
-        table.show();
 
-        table.DataTable( {
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            ordering: false,
-            searching: false,
-            paging:   false,
-            info:   false,
-        } );
-
-        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-            $($.fn.dataTable.tables( true ) ).DataTable()
-                .columns.adjust()
-                .responsive.recalc();
-        });
 
         $('[data-bs-toggle="tooltip"]').tooltip( { container: 'body' } );
 

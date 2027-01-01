@@ -3,23 +3,7 @@
     // we'll need these handles to html elements in a few places:
 
     const protocol  = "{!! ViewHelper::js( $protocol ) !!}";
-    const table     = $( '#ip-address-list' );
 
-    $(document).ready( function() {
-        table.show();
-
-        table.dataTable( {
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive : true,
-            "autoWidth": false,
-            pageLength: 50,
-            columnDefs: [
-            { responsivePriority: 1, targets: 0 },
-            { responsivePriority: 2, targets: -1 }
-        ],
-        });
-    });
 
     $( "#vlan" ).select2({ placeholder: "Select a VLAN..." }).on( 'change', function(e) {
         let vlan = this.value;

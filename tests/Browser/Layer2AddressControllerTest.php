@@ -155,7 +155,7 @@ class Layer2AddressControllerTest extends DuskTestCase
             $this->copyAll( $browser, '00005e005301', [ '00005e005301', '00:00:5e:00:53:01', '0000.5e00.5301', '00-00-5e-00-53-01' ], false );
 
             // the last choice is kept
-            $browser->click( '#table-list_paginate .paginate_button.next a' )
+            $browser->click( '.dt-paging .page-link.next' )
                 ->waitForText( '00005e005319' );
             $this->copyAll( $browser, '00005e005319', [ '00005e005319', '00:00:5e:00:53:19', '0000.5e00.5319', '00-00-5e-00-53-19' ], true );
         } );

@@ -2,7 +2,6 @@
     //////////////////////////////////////////////////////////////////////////////////////
     // we'll need these handles to html elements in a few places:
 
-    const table               = $( '.table-responsive-ixp-no-header' );
 
     $(document).ready(function() {
         let hash = window.location.hash;
@@ -13,21 +12,6 @@
             window.location.hash = this.hash;
         });
 
-        table.show();
-
-        table.DataTable({
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            ordering: false,
-            searching: false,
-            paging:   false,
-            info:   false,
-            columnDefs: [
-                { responsivePriority: 1, targets: 0 },
-                { responsivePriority: 2, targets: -1 },
-            ]
-        });
 
         // Hide actions if PPP history is selected
         $( '.nav-tabs li' ).click( function(){

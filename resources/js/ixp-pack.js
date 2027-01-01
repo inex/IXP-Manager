@@ -20,11 +20,11 @@ window.bootstrap = bootstrap;
 import bootbox from 'bootbox';
 window.bootbox = bootbox;
 
-// DataTables
-import 'datatables.net';
-import 'datatables.net-bs5';
-import 'datatables.net-responsive';
-import 'datatables.net-responsive-bs5';
+// Lists, with DataTables
+import * as lists from './lists.js';
+
+// What the scripts of pages can use
+window.ixp = { ...lists };
 
 // IXP Manager custom logic
 import './ixp-functions.js';

@@ -59,7 +59,13 @@
                 @endif
             @else
 
-                <table id="table-list" class="table collapse table-striped" width="100%">
+                @php
+                    // the first column is sorted unless another is asked for
+                    $shown = array_keys( array_filter( $feParams->listColumns, fn( $cconf ) => !is_array( $cconf ) || ( $cconf[ 'display' ] ?? true ) ) );
+                    $order = isset( $feParams->listOrderBy ) ? array_search( $feParams->listOrderBy, $shown, true ) : false;
+                @endphp
+                <table id="table-list" class="table collapse table-striped" width="100%" data-ixp-list
+                    data-order="{{ json_encode( [ $order === false ? [ 0, 'asc' ] : [ $order, strtolower( $feParams->listOrderByDir ?? 'asc' ) === 'desc' ? 'desc' : 'asc' ] ] ) }}">
                     @if( $data[ 'view' ]['listHeadOverride'] )
                         @include( $data[ 'view' ]['listHeadOverride'] )
                     @else
@@ -79,7 +85,7 @@
 
                                 @endforeach
                                 @if( !isset( $feParams->hideactioncolumn ) || !$feParams->hideactioncolumn )
-                                    <th>
+                                    <th data-orderable="false" data-searchable="false">
                                         Actions
                                     </th> <!-- actions column -->
                                 @endif

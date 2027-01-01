@@ -1,4 +1,4 @@
-<table class="w-100 table table-striped table-responsive-ixp collapse">
+<table class="w-100 table table-striped collapse" data-ixp-list="plain">
     <thead class="table-light">
         <tr>
             <th>

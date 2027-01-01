@@ -1,4 +1,4 @@
-<table class="w-100 table table-striped table-note {{ ( !$notes->count() ) ? 'collapse ' : '' }}" id="co-notes-table">
+<table class="w-100 table table-striped table-note {{ ( !$notes->count() ) ? 'collapse ' : '' }}" id="co-notes-table" data-ixp-list="plain">
     <thead class="table-light">
         <tr>
             <th>

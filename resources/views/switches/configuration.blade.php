@@ -110,10 +110,10 @@
                 </p>
             @endif
 
-            <table id="list-configuration" class="table table-striped table-bordered w-100">
+            <table id="list-configuration" class="table table-striped table-bordered w-100" data-ixp-list data-page-length="100" data-order='[[ 1, "asc" ]]' >
                 <thead class="table-light">
                     <tr>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             ID
                         </th>
                         <th>
@@ -125,10 +125,10 @@
                         <th>
                             Port
                         </th>
-                        <th>
+                        <th data-order-data="5">
                             Speed
                         </th>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             Raw Speed
                         </th>
                         <th>
@@ -222,37 +222,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $( document ).ready( function() {
-            $('#list-configuration').dataTable({
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                responsive : true,
-                "columnDefs": [
-                    { "targets": [ 0 ], "visible": false, "searchable": false },
-                    { "targets": [ 4 ], "orderData": 5 },
-                    { "targets": [ 5 ], "visible": false, "searchable": false }
-                ],
-                "order": [[ 1, "asc" ]],
-                "iDisplayLength": 100,
-                "aoColumns": [
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
-                    null
-                ],
-            }).show();
-        });
-    </script>
 @endsection

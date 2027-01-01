@@ -88,7 +88,7 @@
 
                             <div id="extra-message"></div>
 
-                            <table class="table table-striped mt-4 collapse">
+                            <table class="table table-striped mt-4 collapse" data-ixp-list="plain">
                                 <thead class="table-light">
                                     <tr>
                                         <th>

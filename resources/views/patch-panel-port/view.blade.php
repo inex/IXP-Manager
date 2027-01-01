@@ -557,7 +557,7 @@
                                             </div>
                                             <div class="card-body">
                                                 @if( $listFile->count() > 0 )
-                                                    <table class="table table-bordered table-striped table-responsive-ixp-no-header w-100">
+                                                    <table class="table table-bordered table-striped w-100" data-ixp-list="plain">
                                                         <thead class="table-light">
                                                             <tr>
                                                                 <th>

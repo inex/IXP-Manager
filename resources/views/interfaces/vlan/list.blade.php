@@ -8,7 +8,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table-vli' class="table table-striped table-responsive-ixp-with-header collapse w-100">
+            <table id='table-vli' class="table table-striped collapse w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>

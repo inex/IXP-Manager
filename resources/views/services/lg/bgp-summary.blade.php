@@ -6,10 +6,10 @@
     @endsection
 @section( 'content' )
     @parent
-    <table class="table table-striped table-sm font-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary">
+    <table class="table table-striped table-sm font-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary" data-ixp-list data-paging="false" data-order='[[ 2, "asc" ]]' data-language='{ "emptyTable": "No BGP sessions found" }' >
         <thead class="table-light">
             <tr>
-                <th>
+                <th data-type="ip-address">
                     Neighbor
                 </th>
                 <th>
@@ -18,7 +18,7 @@
                 <th class="text-end">
                     ASN&nbsp;
                 </th>
-                <th>
+                <th data-orderable="false">
                     Table
                 </th>
                 <th class="text-end">
@@ -150,7 +150,6 @@
 
 @section( 'scripts' )
     @parent
-    @include( 'services/lg/js/datatables-ip-sort' )
 
 <script type="module">
 
@@ -163,31 +162,7 @@
     function spacifyNumber( n, s ) {
         return "" + ' '.repeat( s - n.length ) + "" + String(n);
     }
-    $('#bgpsummary').removeClass( 'display' ).addClass('table');
 
-    $(document).ready(function() {
-
-        $('#bgpsummary').DataTable({
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            paging: false,
-            order: [[ 2, "asc" ]],
-            columnDefs: [
-                { type: 'ip-address', targets: [ 0 ] },
-                { type: 'string', targets: [ 1 ] },
-                { type: 'num', targets: [ 2 ] },
-                { type: 'string', targets: [ 3 ], "orderable": false },
-                { type: 'num', targets: [ 4 ] },
-                { type: 'num', targets: [ 5 ] },
-                { type: 'num', targets: [ 6 ] },
-                {},
-            ],
-            language: {
-                emptyTable: 'No BGP sessions found'
-            },
-        });
-    });
 
     // $('a[id|="sourceSelector"]').on( 'click', function(){
          // Unused JS?

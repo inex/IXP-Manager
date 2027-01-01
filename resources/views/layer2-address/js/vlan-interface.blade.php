@@ -2,12 +2,6 @@
     $( document ).ready( function() {
         $( "#list-area").show();
 
-        $( '#layer-2-interface-list' ).DataTable( {
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive : false,
-            "order": [[ 0, "asc" ]]
-        });
     });
 
     /**

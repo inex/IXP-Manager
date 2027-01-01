@@ -8,7 +8,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table' class="collapse table table-striped w-100">
+            <table id='table' class="collapse table table-striped w-100" data-ixp-list data-page-length="100">
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -26,16 +26,16 @@
                         <th>
                             Status
                         </th>
-                        <th>
+                        <th data-order-data="6">
                             Speed
                         </th>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             Raw Speed
                         </th>
-                        <th>
+                        <th data-order-data="8">
                             Rate Limit
                         </th>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             Raw Rate Limit
                         </th>
                         <th>

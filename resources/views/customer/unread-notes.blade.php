@@ -34,7 +34,7 @@
                 </div>
             </div>
             @if( count( $notes ) )
-                <table class="table table-striped table-responsive-ixp" id="list-table-notes" width="100%">
+                <table class="table table-striped" id="list-table-notes" width="100%" data-ixp-list="plain">
                     <thead class="table-light">
                         <tr>
                             <th>
@@ -64,20 +64,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $(document).ready( function() {
-            $('.table-responsive-ixp').dataTable( {
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                responsive: true,
-                ordering: false,
-                searching: false,
-                paging:   false,
-                info:   false,
-            } ).show();
-        });
-    </script>
 @endsection

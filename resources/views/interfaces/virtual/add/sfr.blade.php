@@ -16,7 +16,7 @@
 
         <div class="col-md-12 table">
             @if( $vi->sflowReceivers()->count() )
-                <table id="table-sflr" class="table table-striped table-responsive-ixp-no-header">
+                <table id="table-sflr" class="table table-striped" data-ixp-list="plain">
                     <thead class="table-light">
                         <tr>
                             <th>

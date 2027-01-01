@@ -4,7 +4,10 @@
     // the Swedish format is YYYY-MM-DD HH:mm:ss
     const formatDate = date => new Date( date ).toLocaleString( 'sv-SE' );
 
-    let table = $('#router-list').on( 'init.dt', function () {
+    // the list's own idea of what is in its cells, to sort and search them
+    const refreshList = () => new DataTable.Api( '#router-list' ).rows().invalidate().draw();
+
+    $( document ).ready( function () {
         let handles   = {!! \Illuminate\Support\Js::encode( $routersWithApi ) !!};
         let versions  = { 'bird': {} };
 
@@ -28,7 +31,7 @@
                     $('#' + handle + '-last-reboot').text( formatDate( data.status.last_reboot ) );
 
                     // reset datatables
-                    table.api().rows().invalidate().draw();
+                    refreshList();
 
                     let numFetched = $('#fetched');
                     numFetched.text( parseInt( numFetched.text() ) + 1) ;
@@ -61,7 +64,7 @@
                         $( '#' + handle + '-bgp-sessions-up' ).text( established );
 
                         // reset datatables
-                        table.api().rows().invalidate().draw();
+                        refreshList();
                     })
                     .fail(function () {
                         $( '#' + handle + '-bgp-sessions' ).html( '<i class="badge text-bg-danger">Error</i>' );
@@ -93,13 +96,6 @@
                     }
                 })
         }); // handles.forEach( function( handle, index ) {
-
-    }).dataTable({
-        stateSave: true,
-        stateDuration : DATATABLE_STATE_DURATION,
-        responsive: true,
-        // paging is disabled as it's complicated to update off screen cells with pagination
-        "paging": false
     });
 
 </script>

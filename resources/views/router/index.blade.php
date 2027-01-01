@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='router-list' class="table table-striped table-responsive-ixp-with-header w-100">
+            <table id='router-list' class="table table-striped w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>

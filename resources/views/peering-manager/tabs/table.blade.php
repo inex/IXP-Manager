@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-sm-12">
-        <table class="table table-bordered table-striped collapse" style="width: 100%">
+        <table class="table table-bordered table-striped collapse" style="width: 100%" data-ixp-list="plain">
             <thead class="table-light">
                 <tr>
                     <th>

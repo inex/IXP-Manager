@@ -5,22 +5,7 @@
         const btn_new_core_link  = $( '#btn-create-cl' );
         const div_message_new_cl = $( '#message-new-cl' );
         const div_core_link_area = $( '#core-links-area' );
-        const table              = $( '.table-responsive-ixp-no-header' );
         const subnet_input       = $( "#subnet" );
-
-        table.dataTable( {
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            ordering: false,
-            searching: false,
-            paging:   false,
-            info:   false,
-            columnDefs: [
-                { responsivePriority: 1, targets: 0 },
-                { responsivePriority: 2, targets: -1 }
-            ],
-        } ).show();
 
         $( ".subnet-cl" ).parent().removeClass().addClass( "col-sm-8" );
 

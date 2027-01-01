@@ -115,17 +115,3 @@
         </div>
     </div>
 @endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $( '.table' ).dataTable( {
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            ordering: false,
-            searching: false,
-            paging:   false,
-            info:   false,
-        } ).show();
-    </script>
-@endsection

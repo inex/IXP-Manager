@@ -31,7 +31,7 @@
             @endif
 
             <div id="list-area" class="collapse">
-                <table id='layer-2-interface-list' class="table table-striped w-100" data-searching="false" data-paging="false" data-ordering="false" data-info="false">
+                <table id='layer-2-interface-list' class="table table-striped w-100" data-searching="false" data-paging="false" data-ordering="false" data-info="false" data-ixp-list data-responsive="false">
                     <thead class="table-light">
                         <tr>
                             <th style="vertical-align: middle;">

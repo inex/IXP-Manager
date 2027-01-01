@@ -69,10 +69,10 @@
                     </p>
                 @endif
             @else
-                <table id='ip-address-list' class="table collapse table-striped" width="100%">
+                <table id='ip-address-list' class="table collapse table-striped" width="100%" data-ixp-list data-page-length="50">
                     <thead class="table-light">
                         <tr>
-                            <th>
+                            <th data-type="ip-address">
                                 IP Address
                             </th>
                             <th>

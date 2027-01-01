@@ -87,7 +87,7 @@
             @endif
 
             @if( $rsFilters->count() )
-                <table id='{{ $in_sync ? 'production-table-list' : 'staged-table-list' }}' class="table table-striped table-responsive-ixp-with-header" width="100%">
+                <table id='{{ $in_sync ? 'production-table-list' : 'staged-table-list' }}' class="table table-striped" width="100%">
                     <thead class="table-light">
                         <tr>
                             <th>
@@ -242,7 +242,7 @@
 
                 @if( $rsFiltersProd->count() )
                 {{-- / note - we name the ABOVE table production-table-list if the tables are in sync --}}
-                    <table id='production-table-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
+                    <table id='production-table-list' class="table table-striped" width="100%">
                         <thead class="table-light">
                         <tr>
                             <th>

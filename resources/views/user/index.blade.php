@@ -26,7 +26,7 @@
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
 
-            <table id='table-list' class=" table table-striped" width="100%">
+            <table id='table-list' class=" table table-striped" width="100%" {!! Auth::user()->isSuperUser() ? 'data-ixp-list' : 'data-ixp-list="plain"' !!} data-order='[[ 1, "asc" ]]'>
                 <thead class="table-light">
                     <tr>
                         <th>

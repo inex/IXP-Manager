@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table-cb' class="table collapse table-striped w-100">
+            <table id='table-cb' class="table collapse table-striped w-100" data-ixp-list data-page-length="100">
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -102,8 +102,4 @@
             </p>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'interfaces/core-bundle/js/list' )
 @endsection

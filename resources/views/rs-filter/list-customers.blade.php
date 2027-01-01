@@ -10,7 +10,7 @@
             {!! AlertContainer::html() !!}
 
             @if( $customers->count() )
-                <table id='table-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
+                <table id='table-list' class="table table-striped" width="100%">
                     <thead class="table-light">
                         <tr>
                             <th>

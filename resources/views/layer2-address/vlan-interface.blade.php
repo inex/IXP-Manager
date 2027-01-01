@@ -45,7 +45,7 @@
             <div id="message"></div>
 
             <div id="list-area" class="collapse">
-                <table id='layer-2-interface-list' class="table table-striped w-100">
+                <table id='layer-2-interface-list' class="table table-striped w-100" data-ixp-list data-responsive="false">
                     <thead class="table-light">
                         <tr>
                             <th>

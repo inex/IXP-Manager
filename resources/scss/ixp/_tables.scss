@@ -13,15 +13,25 @@ td a:not(.btn, .badge, .dropdown-item) { font-weight: 500; }
     td, th { vertical-align: top; padding-right: 1rem; overflow-wrap: anywhere; }
 }
 
-div.dataTables_wrapper {
-    // the controls above and below a list, which are floated otherwise
+div.dt-container {
+    // the controls above and below a list
     > .row { row-gap: .5rem; align-items: center; }
 
-    .dataTables_info { padding-top: 0; color: var(--bs-secondary-color); font-size: .9em; }
-    .dataTables_filter input { max-width: 100%; }
-}
+    > .row:first-child { margin-top: 0 !important; }
 
-// a list scrolls sideways by itself if it cannot be made narrow enough
-div.dataTables_wrapper > .row > .col-sm-12:has(> table.dataTable) { overflow-x: auto; }
-// ... but not if that would cut off a menu that opens from it
-div.dataTables_wrapper > .row > .col-sm-12:has(.dropdown-menu.show) { overflow: visible; }
+    .dt-info { padding-top: 0; color: var(--bs-secondary-color); font-size: .9em; }
+    .dt-search input { max-width: 100%; }
+
+    // a list scrolls sideways by itself if it cannot be made narrow enough
+    .dt-layout-table > div { overflow-x: auto; }
+
+    // ... but not if that would cut off a menu that opens from it
+    .dt-layout-table > div:has(.dropdown-menu.show) { overflow: visible; }
+
+    // numbers and dates are only on the right if we say so, with ixp-number
+    table.dataTable :is(th, td):is(.dt-type-numeric, .dt-type-date):not(.ixp-number) {
+        text-align: start;
+
+        div.dt-column-header { flex-direction: row; }
+    }
+}

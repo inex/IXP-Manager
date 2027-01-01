@@ -3,7 +3,7 @@
     $ppps = $results;
 @endphp
 
-<table class="table table-striped w-100">
+<table class="table table-striped w-100" data-ixp-list="plain">
     <thead class="table-light">
         <tr>
             <th>

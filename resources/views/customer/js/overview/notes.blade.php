@@ -1,23 +1,8 @@
 <script type="module">
     //////////////////////////////////////////////////////////////////////////////////////
     // we'll need these handles to html elements in a few places:
-    const table = $('.table-note' );
 
     $(document).ready(function(){
-        table.dataTable( {
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            ordering: false,
-            searching: false,
-            paging:   false,
-            info:   false,
-            columnDefs: [
-                { responsivePriority: 1, targets: 0 },
-                { responsivePriority: 2, targets: -1 }
-            ]
-        } ).show();
-
         @if( $isSuperUser )
             $( '.btn-create-note' ).click( function( e ){
                 e.preventDefault();

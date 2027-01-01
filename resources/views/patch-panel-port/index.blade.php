@@ -53,10 +53,10 @@
 
             <span id="message-ppp"></span>
 
-            <table id='table-ppp' class="collapse table table-striped" width="100%">
+            <table id='table-ppp' class="collapse table table-striped" width="100%" data-ixp-list data-ixp-forget-order {!! $pp || isset( $summary ) ? 'data-paging="false"' : '' !!}>
                 <thead class="table-light">
                     <tr>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             Id
                         </th>
                         <th>
