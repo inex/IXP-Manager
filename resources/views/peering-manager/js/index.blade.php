@@ -12,7 +12,6 @@
     $(document).ready( function() {
 
 
-        $('[data-bs-toggle="tooltip"]').tooltip( { container: 'body' } );
 
         //////////////////////////////////////////////////////////////////////////////////////
         // action bindings:

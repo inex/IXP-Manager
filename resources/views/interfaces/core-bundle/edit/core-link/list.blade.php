@@ -124,7 +124,7 @@
                             @endif
                             @if( $cb->coreLinks()->count() > 1 )
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a class="btn btn btn-white btn-delete-cl" id="btn-delete-cl-{{ $cl->id }}" href="{{ route( 'core-link@delete', [ 'cb' => $cb->id , 'cl' => $cl->id ] ) }}" title="Delete">
+                                    <a class="btn btn btn-white" id="btn-delete-cl-{{ $cl->id }}" href="{{ route( 'core-link@delete', [ 'cb' => $cb->id , 'cl' => $cl->id ] ) }}" title="Delete" data-ixp-confirm="Do you really want to delete this core link?" data-ixp-title="Delete core link">
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>

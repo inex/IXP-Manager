@@ -103,7 +103,7 @@
                                         <a class="btn btn-white {{ $ip[ 'viid' ] ?: 'disabled' }}" href="{{ $ip[ 'viid' ] ? route( 'virtual-interface@edit' , [ 'vi' => $ip[ 'viid' ] ] ) : '#' }}" title="See interface">
                                             <i class="fa fa-eye"></i>
                                         </a>
-                                        <a class="btn btn-white delete-ip {{ !$ip[ 'vliid' ] ?: 'disabled' }}" href="{{ !$ip[ 'viid' ] ? route( "ip-address@delete" , [ 'id' => $ip[ 'id' ] ] ) : '#' }}" title="Delete">
+                                        <a class="btn btn-white delete-ip {{ !$ip[ 'vliid' ] ?: 'disabled' }}" href="{{ !$ip[ 'viid' ] ? route( "ip-address@delete" , [ 'id' => $ip[ 'id' ] ] ) : '#' }}" title="Delete" data-ixp-confirm="Do you really want to delete this IP address?" data-ixp-title="Delete IP Address" data-ixp-fields='{ "protocol": "{{ $protocol }}" }'>
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </div>

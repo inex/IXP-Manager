@@ -319,7 +319,7 @@ class ViewHelper
     public static function asNumber( $asn, $addAs = true ): string
     {
         if( Auth::check() && $asn ) {
-            return '<a href="#ixpm-asnumber-' . $asn . '" onClick="ixpAsnumber( ' . $asn . ' ); return false;">' . ( $addAs ? 'AS' : '' ) . $asn . '</a>';
+            return '<a href="#ixpm-asnumber-' . $asn . '" data-ixp-asn="' . $asn . '">' . ( $addAs ? 'AS' : '' ) . $asn . '</a>';
         }
 
         return ( $addAs ? 'AS' : '' ) . $asn;
@@ -336,7 +336,7 @@ class ViewHelper
     public static function whoisPrefix( $prefix, $subnet = true ): string
     {
         if( Auth::check() && $prefix ) {
-            return '<a href="#ixpm-prefix-whois-' . md5($prefix) . '" onClick="ixpWhoisPrefix( \'' . $prefix . '\' , \'' . $subnet . '\'); return false;">' . $prefix . '</a>';
+            return '<a href="#ixpm-prefix-whois-' . md5($prefix) . '" data-ixp-prefix="' . e( $prefix, false ) . '">' . $prefix . '</a>';
         }
 
         return $prefix;

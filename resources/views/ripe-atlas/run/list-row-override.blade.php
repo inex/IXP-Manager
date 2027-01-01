@@ -69,7 +69,7 @@
                 <i class="fa fa-file-lines"></i>
             </a>
 
-            <a class="btn btn-white btn-2f-list-delete {{ $row[ 'completed_at' ] ?: 'disabled' }}" id='d2f-list-delete-{{ $row[ 'id' ] }}' href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ] ) }}" title="Delete">
+            <a class="btn btn-white {{ $row[ 'completed_at' ] ?: 'disabled' }}" id='d2f-list-delete-{{ $row[ 'id' ] }}' href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ] ) }}" title="Delete" data-ixp-confirm="Do you really want to delete this {{ $feParams->nameSingular }}?" data-ixp-title="Delete {{ $feParams->titleSingular }}">
                 <i class="fa fa-trash"></i>
             </a>
 

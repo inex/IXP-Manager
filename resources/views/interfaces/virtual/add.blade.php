@@ -72,6 +72,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/virtual/js/interface' )
     @include( 'interfaces/virtual/js/add' )
 @endsection

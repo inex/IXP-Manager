@@ -77,13 +77,13 @@ abstract class DuskTestCase extends BaseTestCase
     public static bool $leftDirtyDatabase = false;
 
     /** The dialog that asks a question or shows a message, and its parts: see waitForDialog(). */
-    protected const string DIALOG = '.bootbox';
+    protected const string DIALOG = ':is(.bootbox, .ixp-dialog)';
 
-    protected const string DIALOG_ACCEPT = '.bootbox .bootbox-accept';
+    protected const string DIALOG_ACCEPT = ':is(.bootbox-accept, .ixp-dialog-accept)';
 
-    protected const string DIALOG_CANCEL = '.bootbox .bootbox-cancel';
+    protected const string DIALOG_CANCEL = ':is(.bootbox-cancel, .ixp-dialog-cancel)';
 
-    protected const string DIALOG_INPUT = '.bootbox .bootbox-input-text';
+    protected const string DIALOG_INPUT = ':is(.bootbox-input-text, .ixp-dialog-input)';
 
     use CreatesApplication;
     use DatabaseTruncation;

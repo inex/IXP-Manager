@@ -156,7 +156,7 @@
                         <b class="me-auto my-auto">
                             Do you want to delete this core bundle?
                         </b>
-                        <a class="btn btn-warning me-4 btn-delete-cb" id="btn-delete-cb" href="{{ route( 'core-bundle@delete', [ 'cb' => $cb->id ] ) }}"  title="Delete">
+                        <a class="btn btn-warning me-4" id="btn-delete-cb" href="{{ route( 'core-bundle@delete', [ 'cb' => $cb->id ] ) }}"  title="Delete" data-ixp-confirm="Do you really want to delete this core bundle?" data-ixp-title="Delete core bundle">
                             Delete
                         </a>
                     </div>

@@ -41,36 +41,4 @@
             });
         });
     });
-
-    $( '.btn-delete-file' ).click( function( event ) {
-        event.preventDefault();
-        let url = $( this ).attr( 'href');
-        let html = `<form id="form-delete-file" method="POST" action="${url}">
-                        <div>Do you really want to delete this file?</div>
-                        <input type="hidden" name="_token" value="{!! csrf_token() !!}">
-                        <input type="hidden" name="_method" value="delete" />
-                    </form>`;
-
-        bootbox.dialog({
-            title: "Delete File",
-            message: html,
-            buttons: {
-                cancel: {
-                    label: 'Close',
-                    className: 'btn-secondary',
-                    callback: function () {
-                        $('.bootbox.modal').modal('hide');
-                        return false;
-                    }
-                },
-                submit: {
-                    label: 'Delete',
-                    className: 'btn-danger',
-                    callback: function () {
-                        $( '#form-delete-file' ).submit();
-                    }
-                },
-            }
-        });
-    });
 </script>

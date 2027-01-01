@@ -6,7 +6,6 @@
 
     const publicNotes                   = $('#notes-modal-body-public-notes' );
     const privateNotes                  = $('#notes-modal-body-private-notes' );
-    const toggle_potential_slave        = $('#toggle-potential-slaves' );
     const note_modal_intro              = $('#notes-modal-body-intro' );
     const note_modal_body_div_colo_ref  = $( '#notes-modal-body-div-colo-ref' );
     const note_modal_body_div_pi_status = $( '#notes-modal-body-div-pi-status' );
@@ -15,19 +14,6 @@
 
     //////////////////////////////////////////////////////////////////////////////////////
     // action bindings:
-
-    toggle_potential_slave.click( () => { $('.potential-slave').toggle(); } );
-
-    $('.dropdown-submenu a.submenu').on("click", function(e){
-        $( this) .next('ul').toggle();
-        e.stopPropagation();
-        e.preventDefault();
-    });
-
-    function unbindEvent(){
-        $( ".dropdown-submenu a.submenu").unbind( "click" );
-        toggle_potential_slave.unbind( "click" );
-    }
 
     $( '.btn-edit-notes' ).click( function(e) {
         e.preventDefault();

@@ -16,7 +16,6 @@
             e.preventDefault();
             div_advanced.slideToggle();
             btn_delete.slideToggle({
-                easing: "easeOutQuad",
                 start: function() {
                     jQuery(this).css('display','inline-flex');
                 }
@@ -28,29 +27,10 @@
         cb_lag_framing.trigger( 'change' );
 
         @if( $vi )
-            $( '.btn-delete-vi' ).click( function( e ){
-                e.preventDefault();
-                deletePopup( $( this ), 'vi');
-            });
-
-            $( '.btn-delete-pi' ).click( function( e ){
-                e.preventDefault();
-                deletePopup( $( this ), 'pi');
-            });
-
-            $( '.btn-delete-vli' ).click( function( e ) {
-                e.preventDefault();
-                deletePopup( $( this ), 'vli');
-            });
 
             $( '.btn-duplicate-vli' ).click( function(e) {
                 e.preventDefault();
                 duplicateVliPopup( $( this ).attr( 'data-object-id' ), {!! $vi->id !!} );
-            });
-
-            $( ".btn-delete-sflr" ).click( function(e) {
-                e.preventDefault();
-                deletePopup( $( this ), 'sflr');
             });
         @endif
 

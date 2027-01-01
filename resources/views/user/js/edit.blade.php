@@ -1,4 +1,3 @@
-@include( 'user/js/common' )
 
 <script type="module">
     $( document ).ready(function() {

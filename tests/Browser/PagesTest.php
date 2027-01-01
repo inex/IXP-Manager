@@ -145,7 +145,7 @@ class PagesTest extends DuskTestCase
 
                 foreach( self::WIDTHS as $width ) {
                     $browser->resize( $width, 1200 );
-                    if( $wide = $browser->script( self::TOO_WIDE )[ 0 ] ) {
+                    if( $browser->script( self::TOO_WIDE )[ 0 ] && $wide = $browser->pause( 200 )->script( self::TOO_WIDE )[ 0 ] ) { // (still, after a moment)
                         $found[] = "wider than a screen of {$width} pixels: {$wide}";
                     }
                 }

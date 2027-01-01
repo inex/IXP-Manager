@@ -65,7 +65,8 @@ class SharedScriptsTest extends DuskTestCase
             $browser->press( 'Close' )
                 ->waitUntilMissing( self::DIALOG );
 
-            $browser->script( "ixpWhoisPrefix( '192.0.2.0/24' );" );
+            $browser->script( "document.querySelector( 'main' ).insertAdjacentHTML( 'afterbegin', '<a href=\"#\" id=\"prefix\" data-ixp-prefix=\"192.0.2.0/24\">192.0.2.0/24</a>' );" );
+            $browser->click( '#prefix' );
             $this->waitForDialog( $browser );
             $browser->waitForTextIn( self::DIALOG, 'route: 192.0.2.0/24' )
                 ->press( 'Close' )

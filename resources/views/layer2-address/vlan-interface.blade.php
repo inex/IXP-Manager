@@ -79,7 +79,7 @@
                                         <a class="btn btn-white btn-view-l2a" id="view-l2a-{{ $l2a->id }}" data-object-mac="{!! ViewHelper::attr( $l2a->mac ) !!}" href="#" title="View">
                                             <i class="fa fa-eye"></i>
                                         </a>
-                                        <a class="btn btn-white btn-delete" data-object-id="{{ $l2a->id }}" href="{{ route( 'l2-address@delete' , [ 'l2a' => $l2a->id, 'showFeMessage' => true  ]  ) }}"  title="Delete">
+                                        <a class="btn btn-white" data-object-id="{{ $l2a->id }}" href="{{ route( 'l2-address@delete' , [ 'l2a' => $l2a->id, 'showFeMessage' => true  ]  ) }}"  title="Delete" data-ixp-confirm="Do you really want to delete this MAC Address?" data-ixp-title="Delete MAC Address" data-ixp-background>
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </div>

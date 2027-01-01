@@ -371,8 +371,6 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'customer/js/overview/users' )
-    @include( 'customer/js/overview/contacts' )
     @include( 'customer/js/overview/notes', [ 'isSuperUser' => $isSuperUser ] )
 
     <script type="module">

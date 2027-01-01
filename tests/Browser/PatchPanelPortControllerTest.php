@@ -534,7 +534,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
                     ->waitFor( "#file-private-state-{$file->id}.fa-lock" );
                 $this->assertTrue( (bool) $file->refresh()->is_private );
 
-                $browser->click( '.btn-delete-file' );
+                $browser->click( "[data-ixp-confirm][href$='/file/delete/{$file->id}']" );
                 $this->waitForDialog( $browser );
                 $browser->assertSee( 'Do you really want to delete this file?' )
                     ->press( 'Delete' )
@@ -817,7 +817,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
                 ->assertSee( 'public.txt' )
                 ->assertDontSee( 'private.txt' )
                 ->assertDontSee( 'Change State' )
-                ->assertMissing( '.btn-delete-file' )
+                ->assertMissing( "[data-ixp-confirm][href*='/file/delete/']" )
                 ->visit( route( 'patch-panel-port@view', $other ) )
                 ->assertSee( '404' )
                 ->assertDontSee( $other->circuitReference() );

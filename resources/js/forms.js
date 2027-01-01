@@ -1,0 +1,33 @@
+/**
+ * What the forms of many pages have in common.
+ */
+import { Tab } from 'bootstrap';
+import { all, on, one } from './dom.js';
+import { request } from './requests.js';
+
+// The Help button shows and hides the help of each field, and the instructions above the form
+on( 'click', '#help-btn', () => {
+    all( '.former-help-text' ).forEach( help => help.classList.toggle( 'ixp-show-help' ) );
+    one( '#instructions-alert' )?.classList.toggle( 'show' );
+} );
+
+// Notes are written in Markdown, and have a tab with a preview
+on( 'click', '.tab-link-body-note', ( event, link ) => {
+    event.preventDefault();
+    Tab.getOrCreateInstance( link ).show();
+} );
+
+on( 'click', '.tab-link-preview-note', async( event, link ) => {
+    event.preventDefault();
+    Tab.getOrCreateInstance( link ).show();
+
+    const card    = link.closest( '.card' );
+    const preview = one( '.well-preview', card );
+    try {
+        const { html } = await request( MARKDOWN_URL, { method: 'POST', data: { text: one( 'textarea', card ).value } } );
+        preview.innerHTML = html; // (the server removes anything that is not safe)
+    } catch( error ) {
+        console.error( error );
+        preview.textContent = 'Error!';
+    }
+} );

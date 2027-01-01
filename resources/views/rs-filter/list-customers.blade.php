@@ -57,7 +57,3 @@
     </div>
 
 @endsection
-
-@section( 'scripts' )
-    @include( 'rs-filter/js/list' )
-@endsection

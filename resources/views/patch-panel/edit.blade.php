@@ -41,7 +41,7 @@
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-l">
                                     @foreach( [ 'duplex' => 'Duplex', 'simplex' => 'Simplex' ] as $mode => $name )
-                                        <a class="dropdown-item btn-set-unused-ports" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-duplex', [ 'pp' => $pp->id, 'mode' => $mode ] ) }}">
+                                        <a class="dropdown-item" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-duplex', [ 'pp' => $pp->id, 'mode' => $mode ] ) }}" data-ixp-submit>
                                             {{ $name }}
                                         </a>
                                     @endforeach
@@ -60,7 +60,7 @@
                                     <ul class="dropdown-menu dropdown-menu-l">
                                         @foreach( PatchPanelPort::$INITIAL_PORT_STATES as $state => $name )
                                             @continue( $scope === 'reserved' && $state === PatchPanelPort::STATE_RESERVED )
-                                            <a class="dropdown-item btn-set-unused-ports" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-state', [ 'pp' => $pp->id, 'scope' => $scope, 'state' => $state ] ) }}">
+                                            <a class="dropdown-item" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-state', [ 'pp' => $pp->id, 'scope' => $scope, 'state' => $state ] ) }}" data-ixp-submit>
                                                 {{ $name }}
                                             </a>
                                         @endforeach

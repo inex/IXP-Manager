@@ -61,7 +61,7 @@ class Layer2AddressControllerTest extends DuskTestCase
                 ->click( "#ports a[href$='{$page}']" )
                 ->waitForLocation( $page )
                 ->waitFor( '#layer-2-interface-list' )
-                ->assertMissing( '.btn-delete' );
+                ->assertMissing( '[data-ixp-confirm]' );
 
             // add up to the most allowed, with what is refused changing nothing
             $this->addMac( $browser, 'nonsense', 'Invalid or missing MAC addresses' );
@@ -69,7 +69,7 @@ class Layer2AddressControllerTest extends DuskTestCase
             $this->assertMacs( [] );
             $this->addMac( $browser, '00:00:5E:00:53:01', 'MAC address created.' );
             $browser->assertSeeIn( '#layer-2-interface-list', '00:00:5e:00:53:01' )
-                ->assertMissing( '.btn-delete' );
+                ->assertMissing( '[data-ixp-confirm]' );
             $this->assertMacs( [ '00005e005301' ] );
 
             $this->addMac( $browser, '0000.5e00.5302', 'MAC address created.' );
@@ -80,7 +80,7 @@ class Layer2AddressControllerTest extends DuskTestCase
             // delete down to the fewest allowed
             $this->deleteMac( $browser, '00005e005301' );
             $browser->assertDontSeeIn( '#layer-2-interface-list', '00:00:5e:00:53:01' )
-                ->assertMissing( '.btn-delete' )
+                ->assertMissing( '[data-ixp-confirm]' )
                 ->assertVisible( '#add-l2a' );
             $this->assertMacs( [ '00005e005302' ] );
 
@@ -215,7 +215,7 @@ class Layer2AddressControllerTest extends DuskTestCase
 
     private function deleteButton( string $mac ): string
     {
-        return ".btn-delete[data-object-id='" . Layer2Address::where( [ 'mac' => $mac, 'vlan_interface_id' => self::VLI_ID ] )->firstOrFail()->id . "']";
+        return "[data-ixp-confirm][data-object-id='" . Layer2Address::where( [ 'mac' => $mac, 'vlan_interface_id' => self::VLI_ID ] )->firstOrFail()->id . "']";
     }
 
     private function assertMacs( array $macs ): void

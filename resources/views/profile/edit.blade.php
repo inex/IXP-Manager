@@ -24,7 +24,3 @@
         @include( 'profile/mailling-lists-form', [ 'mailingListSubscriptions' => $mailingListSubscriptions ] )
     </div>
 @endsection
-
-@section( 'scripts' )
-@include( 'profile/js/show-password-policy' )
-@endsection

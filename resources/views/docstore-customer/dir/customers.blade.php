@@ -35,7 +35,7 @@
                                     &middot;&middot;&middot;
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                                    <a class="dropdown-item btn-delete"  href="{{ route( 'docstore-c-dir@delete-for-customer', [ 'cust' => $file->customer ] ) }}">
+                                    <a class="dropdown-item"  href="{{ route( 'docstore-c-dir@delete-for-customer', [ 'cust' => $file->customer ] ) }}" data-ixp-confirm="Do you really want to purge this {{ config( 'ixp_fe.lang.customer.one' ) }}?" data-ixp-title="Delete {{ config( 'ixp_fe.lang.customer.one' ) }}" data-ixp-detail="All directories, subdirectories and all files for this {{ config( 'ixp_fe.lang.customer.one' ) }} will be deleted.">
                                       Purge
                                     </a>
                                 </div>
@@ -49,8 +49,4 @@
             </tbody>
         </table>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'docstore-customer/dir/js/customers' )
 @endsection

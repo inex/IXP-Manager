@@ -308,7 +308,7 @@ abstract class EloquentController extends Controller
         $this->data[ 'view' ][ 'listPostamble']         = $this->resolveTemplate( 'list-postamble',         false );
         $this->data[ 'view' ][ 'listRowMenu']           = $this->resolveTemplate( 'list-row-menu',          false );
         $this->data[ 'view' ][ 'pageHeaderPreamble']    = $this->resolveTemplate( 'page-header-preamble',   false );
-        $this->data[ 'view' ][ 'listScript' ]           = $this->resolveTemplate( 'js/list' );
+        $this->data[ 'view' ][ 'listScript' ]           = $this->resolveTemplate( 'js/list',                false );
         $this->data[ 'view' ][ 'common' ]               = $this->resolveTemplate( 'js/common',              false );
     }
 

@@ -29,40 +29,6 @@ $( document ).ready( function(){
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-
-    /**
-     * display / hide help sections on click on the help button
-     */
-    $( "#help-btn" ).click( function() {
-        $( ".former-help-text" ).toggle();
-        $( "#instructions-alert").toggle();
-    });
-
-    $('.tab-link-body-note').on( 'click', function(e) {
-        e.preventDefault();
-        $(this).tab('show');
-    });
-
-    $('.tab-link-preview-note').on( 'click', function(e) {
-        const well_div = $(this).closest('div').parent( 'div' ).find( ".well-preview" );
-        e.preventDefault();
-
-        $(this).tab('show');
-
-        $.ajax( MARKDOWN_URL, {
-            data: {
-                text: $(this).closest('div').parent( 'div' ).find( "textarea" ).val()
-            },
-            type: 'POST'
-        })
-        .done( function( data ) {
-            well_div.html( data.html );
-        })
-        .fail( function() {
-            well_div.html('Error!');
-        });
-    });
-
 });
 
 $.fn.setCursorPosition = function (pos) {

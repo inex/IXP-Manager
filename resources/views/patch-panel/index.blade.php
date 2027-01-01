@@ -188,7 +188,7 @@
                                                             </a>
                                                             <ul class="dropdown-menu dropdown-menu-l">
                                                                 @foreach( [ 'duplex' => 'Duplex', 'simplex' => 'Simplex' ] as $mode => $name )
-                                                                    <a class="dropdown-item btn-set-unused-ports" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-duplex', [ 'pp' => $pp->id, 'mode' => $mode ] ) }}">
+                                                                    <a class="dropdown-item" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-duplex', [ 'pp' => $pp->id, 'mode' => $mode ] ) }}" data-ixp-submit>
                                                                         {{ $name }}
                                                                     </a>
                                                                 @endforeach
@@ -207,7 +207,7 @@
                                                                 <ul class="dropdown-menu dropdown-menu-l">
                                                                     @foreach( PatchPanelPort::$INITIAL_PORT_STATES as $state => $name )
                                                                         @continue( $scope === 'reserved' && $state === PatchPanelPort::STATE_RESERVED )
-                                                                        <a class="dropdown-item btn-set-unused-ports" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-state', [ 'pp' => $pp->id, 'scope' => $scope, 'state' => $state ] ) }}">
+                                                                        <a class="dropdown-item" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-state', [ 'pp' => $pp->id, 'scope' => $scope, 'state' => $state ] ) }}" data-ixp-submit>
                                                                             {{ $name }}
                                                                         </a>
                                                                     @endforeach
@@ -219,9 +219,11 @@
 
                                                 <div class="dropdown-divider"></div>
                                                 @if( $pp->active )
-                                                    <a class="dropdown-item btn-change-status" id="list-deactivate-{{ $pp->id }}" href="{{ route( 'patch-panel@change-status', [ 'pp' => $pp->id ] ) }}" data-active="0">Make Inactive</a>
+                                                    <a class="dropdown-item" id="list-deactivate-{{ $pp->id }}" href="{{ route( 'patch-panel@change-status', [ 'pp' => $pp->id ] ) }}" data-ixp-method="patch" data-ixp-fields='{ "active": 0 }' data-ixp-button="Deactivate" data-ixp-title="Deactivate Patch Panel"
+                                                        data-ixp-confirm="Are you sure that you want to deactivate this Patch Panel? Its ports and associated data will still be retained, and can be reactivated later.">Make Inactive</a>
                                                 @else
-                                                    <a class="dropdown-item btn-change-status" id="list-reactivate-{{ $pp->id }}" href="{{ route( 'patch-panel@change-status', [ 'pp' => $pp->id ] ) }}" data-active="1">Reactivate</a>
+                                                    <a class="dropdown-item" id="list-reactivate-{{ $pp->id }}" href="{{ route( 'patch-panel@change-status', [ 'pp' => $pp->id ] ) }}" data-ixp-method="patch" data-ixp-fields='{ "active": 1 }' data-ixp-button="Reactivate" data-ixp-style="primary" data-ixp-title="Reactivate Patch Panel"
+                                                        data-ixp-confirm="Are you sure that you want to reactivate this Patch Panel?">Reactivate</a>
                                                     <a class="dropdown-item text-danger" id="list-expunge-{{ $pp->id }}" href="{{ route( 'patch-panel@expunge', [ 'pp' => $pp->id ] ) }}">Expunge</a>
                                                 @endif
                                             </ul>
@@ -238,5 +240,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'patch-panel/js/index' )
+    @include( 'layouts/page-script', [ 'script' => 'patch-panel/index', 'data' => [ 'racks' => $cabinets ] ] )
 @endsection

@@ -20,11 +20,19 @@ window.bootstrap = bootstrap;
 import bootbox from 'bootbox';
 window.bootbox = bootbox;
 
-// Lists, with DataTables
+// What all pages share, and what their own scripts can use
+import * as confirm from './confirm.js';
+import * as dialogs from './dialogs.js';
 import * as lists from './lists.js';
+import * as menus from './menus.js';
+import * as requests from './requests.js';
+import './forms.js';
+import './lookups.js';
 
-// What the scripts of pages can use
-window.ixp = { ...lists };
+window.ixp = { ...confirm, ...dialogs, ...lists, ...menus, ...requests };
+
+// The scripts that still use jQuery for requests
+$.ajaxSetup( { headers: { 'X-CSRF-TOKEN': document.querySelector( 'meta[name="csrf-token"]' )?.content } } );
 
 // IXP Manager custom logic
 import './ixp-functions.js';

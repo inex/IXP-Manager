@@ -1,3 +1,4 @@
+import { globSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
@@ -25,6 +26,7 @@ export default defineConfig({
                 'resources/js/ixp-pack.js',
                 'resources/js/jquery-fileuploader.js',
                 'resources/js/clipboard.js',
+                ...globSync( 'resources/js/pages/**/*.js' ), // the scripts of one page
             ],
             refresh: true,
         }),

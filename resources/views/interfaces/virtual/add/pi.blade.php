@@ -126,7 +126,8 @@
                                         <i class="fa fa-pencil"></i>
                                     </a>
 
-                                    <a class="btn btn-white btn-delete-pi" id="btn-delete-pi-{{ $pi->id }}" @if( ViewHelper::resellerMode() && ( $pi->peeringPhysicalInterface || $pi->fanoutPhysicalInterface ) ) data-related="1" @endif data-type="{{ $pi->switchPort->type }}" href="{{ route( 'physical-interface@delete', [ 'pi' => $pi->id ] ) }}" title="Delete Physical Interface">
+                                    <a class="btn btn-white" id="btn-delete-pi-{{ $pi->id }}" href="{{ route( 'physical-interface@delete', [ 'pi' => $pi->id ] ) }}" title="Delete Physical Interface"
+                                        @include( 'interfaces/common/confirm-delete', [ 'name' => 'Physical Interface', 'type' => $pi->switchPort->type, 'related' => ViewHelper::resellerMode() && ( $pi->peeringPhysicalInterface || $pi->fanoutPhysicalInterface ) ] )>
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>

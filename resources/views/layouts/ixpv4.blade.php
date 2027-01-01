@@ -109,7 +109,6 @@
                     });
                 @endif
 
-                $('[data-bs-toggle="tooltip"]').tooltip();
             });
         </script>
 

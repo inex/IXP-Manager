@@ -132,11 +132,13 @@
                                         <i class="fa fa-pencil"></i>
                                     </a>
                                     @if( $isSuperUser )
-                                        <a class="btn btn-white btn-delete" id="btn-delete-{{ $u[ 'id' ] }}" data-object-id='{{ $u[ 'id' ] }}' data-nb-c2u="{{ $u[ 'nbC2U' ] }}" href="{{ route( 'user@delete', [ 'u' => $u[ 'id' ] ] ) }}" title="Delete">
+                                        <a class="btn btn-white" id="btn-delete-{{ $u[ 'id' ] }}" href="{{ route( 'user@delete', [ 'u' => $u[ 'id' ] ] ) }}" title="Delete"
+                                            data-ixp-confirm="Are you sure you want to delete this user and its {{ $u[ 'nbC2U' ] }} {{ config( 'ixp_fe.lang.customer.one' ) }} links?" data-ixp-title="Delete User"
+                                            data-ixp-other="{{ json_encode( [ 'label' => 'See ' . config( 'ixp_fe.lang.customer.one' ) . ' links', 'href' => route( 'user@edit', [ 'u' => $u[ 'id' ] ] ) ] ) }}">
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     @else
-                                        <a class="btn btn-white btn-delete" id="btn-delete-{{ $u[ 'id' ] }}" data-object-id='{{ $nbC2u[ $u[ 'id' ] ][ 'nbC2U' ] > 1 ? $u[ 'c2uid' ] : $u[ 'id' ] }}' data-nb-c2u="{{ $nbC2u[ $u[ 'id' ] ][ 'nbC2U' ] }}" href="{{ $nbC2u[ $u[ 'id' ] ][ 'nbC2U' ] > 1 ? route( 'customer-to-user@delete' , [ 'c2u' => $u[ 'c2uid' ] ] ) : route('user@delete' , [ 'u' => $u[ 'id' ] ] ) }}" title="Delete">
+                                        <a class="btn btn-white" id="btn-delete-{{ $u[ 'id' ] }}" href="{{ $nbC2u[ $u[ 'id' ] ][ 'nbC2U' ] > 1 ? route( 'customer-to-user@delete' , [ 'c2u' => $u[ 'c2uid' ] ] ) : route('user@delete' , [ 'u' => $u[ 'id' ] ] ) }}" title="Delete" data-ixp-confirm="Do you really want to unlink this {{ config( 'ixp_fe.lang.customer.one' ) }} from this user?" data-ixp-title="Delete {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} To User">
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     @endif
@@ -164,19 +166,19 @@
                                             @endif
 
                                             @if( $u['u2fa_enabled'] )
-                                                <a id="d2f-option-remove-2fa-{{ $u[ 'id' ] }}" class="dropdown-item remove-2fa" data-object-id="{{ $u[ 'id' ] }}" href="#">
+                                                <a id="d2f-option-remove-2fa-{{ $u[ 'id' ] }}" class="dropdown-item" href="{{ route( '2fa@delete', [ 'user' => $u[ 'id' ] ] ) }}" data-ixp-method="post" data-ixp-confirm="Do you really want to delete the 2FA for this user?" data-ixp-title="Delete 2FA">
                                                     Remove 2FA
                                                 </a>
                                             @endif
 
                                             @if( $u['password_fail_count'] > 0 )
-                                                <a id="d2f-option-reset-password-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-password-lockout-state" href="{{ route('user@reset-password-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}">
+                                                <a id="d2f-option-reset-password-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-password-lockout-state" href="{{ route('user@reset-password-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}" data-ixp-method="post" data-ixp-button="Reset" data-ixp-confirm="Do you really want to reset the password failure count for this user?" data-ixp-title="Reset Password Lockout">
                                                     Reset password lockout state
                                                 </a>
                                             @endif
 
                                             @if( config('google2fa.enabled') && $u['u2fa_fail_count'] > 0 )
-                                                <a id="d2f-option-reset-2fa-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-2fa-lockout-state" href="{{ route('2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}">
+                                                <a id="d2f-option-reset-2fa-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-2fa-lockout-state" href="{{ route('2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}" data-ixp-method="post" data-ixp-button="Reset" data-ixp-confirm="Do you really want to reset the 2FA failure count for this user?" data-ixp-title="Reset 2FA Lockout State">
                                                     Reset 2FA lockout state
                                                 </a>
                                             @endif
@@ -187,7 +189,7 @@
                                         <button id="d2f-more-options-{{ $u[ 'id' ] }}" type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
                                         <ul class="dropdown-menu dropdown-menu-end">
                                             @if( $u['u2fa_fail_count'] > 0 )
-                                                <a id="d2f-option-reset-2fa-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-2fa-lockout-state" href="{{ route( '2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}">
+                                                <a id="d2f-option-reset-2fa-lockout-state-{{ $u[ 'id' ] }}" class="dropdown-item reset-2fa-lockout-state" href="{{ route( '2fa@reset-lockout-state', [ 'user' => $u[ 'id' ] ] ) }}" data-ixp-method="post" data-ixp-button="Reset" data-ixp-confirm="Do you really want to reset the 2FA failure count for this user?" data-ixp-title="Reset 2FA Lockout State">
                                                     Reset 2FA lockout state
                                                 </a>
                                             @endif
@@ -209,8 +211,4 @@
             <b>Disabled Users:</b> - identified with <span class="badge text-bg-danger">X</span> badge beside username.
         </p>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'user/js/index' )
 @endsection

@@ -205,6 +205,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'patch-panel-port/js/index' )
     @include( 'patch-panel-port/js/action-dd' )
 @endsection

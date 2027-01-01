@@ -303,11 +303,11 @@ class DocstoreControllersTest extends DuskTestCase
             $this->chooseFromMenu( $browser, $info );
             $this->waitForDialog( $browser );
             $browser->waitForTextIn( self::DIALOG, 'Metadata for notes.md' )
-                ->assertSeeIn( '#meta-created-by', 'travis' )
-                ->assertSeeIn( '#meta-dspath', $file->path )
-                ->assertSeeIn( '#meta-size', (string) strlen( 'Some **contents**' ) );
+                ->assertSeeIn( self::DIALOG . ' [data-field="created_by"]', 'travis' )
+                ->assertSeeIn( self::DIALOG . ' [data-field="dspath"]', $file->path )
+                ->assertSeeIn( self::DIALOG . ' [data-field="size"]', (string) strlen( 'Some **contents**' ) );
             if( $forCustomer ) {
-                $browser->assertSeeIn( '#meta-customer', $file->customer->name );
+                $browser->assertSeeIn( self::DIALOG . ' [data-field="customer"]', $file->customer->name );
             }
 
             // checksum
@@ -316,7 +316,7 @@ class DocstoreControllersTest extends DuskTestCase
                 ->waitForLink( 'Show SHA256' )
                 ->clickLink( 'Show SHA256' );
             $this->waitForDialog( $browser );
-            $browser->assertSeeIn( self::DIALOG . ' code', $file->sha256 );
+            $browser->assertSeeIn( self::DIALOG . ' pre', $file->sha256 );
 
             // logs of downloads: the file was viewed once above
             if( !$forCustomer ) {
@@ -363,7 +363,7 @@ class DocstoreControllersTest extends DuskTestCase
             $browser->visit( $this->url( $forCustomer, 'dir@list', [ 'dir' => 1 ] ) );
             $this->chooseFromMenu( $browser, route( $forCustomer ? 'docstore-c-file-api@info' : 'docstore-file-api@info', $file->id ) );
             $browser->waitForTextIn( self::DIALOG, 'Metadata for notes.md' )
-                ->assertSeeIn( '#meta-created-by', 'User no longer exists in database.' )
+                ->assertSeeIn( self::DIALOG . ' [data-field="created_by"]', 'User no longer exists in database.' )
                 ->assertSee( 'Some emphasised text' );
         } );
     }

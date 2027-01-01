@@ -1241,7 +1241,7 @@ class VirtualInterfaceControllerTest extends DuskTestCase
                 [ 'virtual/list-orphaned', 'virtual', VirtualInterface::class, $orphan->id, 'Virtual Interface' ],
                 [ 'virtual/list', 'virtual', VirtualInterface::class, 1, 'Virtual Interface' ],
             ] as [ $list, $type, $class, $id, $name ] ) {
-                $button = ".btn-delete[href$='/interfaces/{$type}/delete/{$id}']";
+                $button = "[data-ixp-confirm][href$='/interfaces/{$type}/delete/{$id}']";
                 $rows   = $this->rows( $class, $id );
 
                 // closing the dialog changes nothing

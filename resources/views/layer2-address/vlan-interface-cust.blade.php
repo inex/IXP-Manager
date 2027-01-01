@@ -71,7 +71,7 @@
                                             <i class="fa fa-eye"></i>
                                         </a>
                                         @if( $vli->layer2Addresses()->count() > config( 'ixp_fe.layer2-addresses.customer_params.min_addresses' ) )
-                                           <a class="btn btn-white btn-delete" id='d2f-list-delete-{{ $l2a->id }}' data-object-id="{{ $l2a->id }}" href="{{ route( 'l2-address@delete' , [ 'l2a' => $l2a->id, 'showFeMessage' => true  ]  ) }}"  title="Delete">
+                                           <a class="btn btn-white" id='d2f-list-delete-{{ $l2a->id }}' data-object-id="{{ $l2a->id }}" href="{{ route( 'l2-address@delete' , [ 'l2a' => $l2a->id, 'showFeMessage' => true  ]  ) }}"  title="Delete" data-ixp-confirm="Do you really want to delete this MAC Address?" data-ixp-title="Delete MAC Address" data-ixp-background>
                                                 <i class="fa fa-trash"></i>
                                             </a>
                                         @endif

@@ -11,7 +11,7 @@
             <i class="fa fa-trash"></i>
         </button>
         <ul class="dropdown-menu dropdown-menu-end">
-            <a class="dropdown-item btn-2f-list-delete" id='e2f-list-delete-{{ $row[ 'id' ] }}' data-object-id="{{ $row[ 'id' ] }}" href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ]  ) }}" title="Delete">
+            <a class="dropdown-item" id='e2f-list-delete-{{ $row[ 'id' ] }}' data-object-id="{{ $row[ 'id' ] }}" href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ]  ) }}" title="Delete" data-ixp-confirm="Do you really want to delete this {{ $feParams->nameSingular }}?" data-ixp-title="Delete {{ $feParams->titleSingular }}">
                 Delete the VLAN
             </a>
             <a class="dropdown-item" href="{{ route( 'ip-address@delete-by-network' , [ 'vlan' => $row['id']  ] ) }}">

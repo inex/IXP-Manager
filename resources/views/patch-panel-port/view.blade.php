@@ -618,7 +618,7 @@
                                                                             </a>
 
                                                                             @if( $isSuperUser )
-                                                                                <a class='btn btn-white btn-delete-file' data-object-id='{{ $file->id }}' href="{{ route( $isHistory ? 'patch-panel-port-history-file@delete' : 'patch-panel-port-file@delete', [ 'file' => $file->id ] ) }}" title="Delete">
+                                                                                <a class='btn btn-white' data-object-id='{{ $file->id }}' href="{{ route( $isHistory ? 'patch-panel-port-history-file@delete' : 'patch-panel-port-file@delete', [ 'file' => $file->id ] ) }}" title="Delete" data-ixp-confirm="Do you really want to delete this file?" data-ixp-title="Delete File">
                                                                                     <i class="fa fa-trash"></i>
                                                                                 </a>
                                                                                 @if( !$isHistory && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PatchPanelPortFile::class, 'logSubject') )

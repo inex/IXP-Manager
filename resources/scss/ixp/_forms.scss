@@ -6,7 +6,7 @@
 label sup { color: var(--bs-danger); }
 
 // Shown by the Help button
-.former-help-text { display: none; }
+.former-help-text:not(.ixp-show-help) { display: none; }
 
 .form-check-input[type="checkbox"] { margin-right: .5rem; }
 

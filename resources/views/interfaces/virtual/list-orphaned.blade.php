@@ -114,7 +114,8 @@
                                         <i class="fa fa-pencil"></i>
                                     </a>
 
-                                    <a class="btn btn btn-white btn-delete" href="{{ route( 'virtual-interface@delete', [ 'vi' => $vi[ 'id' ] ] ) }}" @if( ViewHelper::resellerMode() && ( $vi[ 'peering' ] || $vi[ 'fanout' ] ) ) data-related="1" @endif @if( $vi[ 'switchport' ] ) data-type="{{ explode( ',', $vi[ 'switchporttype' ] )[0] }}" @endif title="Delete Virtual Interface">
+                                    <a class="btn btn btn-white btn-delete" href="{{ route( 'virtual-interface@delete', [ 'vi' => $vi[ 'id' ] ] ) }}" title="Delete Virtual Interface"
+                                        @include( 'interfaces/common/confirm-delete', [ 'name' => 'Virtual Interface', 'type' => explode( ',', $vi[ 'switchporttype' ] ?? '' )[ 0 ], 'related' => ViewHelper::resellerMode() && ( $vi[ 'peering' ] || $vi[ 'fanout' ] ) ] )>
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>
@@ -125,20 +126,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'interfaces/virtual/js/interface' )
-
-    <script type="module">
-        $(document).ready(function() {
-            /**
-             * on click event to delete a Virtual Interface
-             */
-            $( '.btn-delete' ).click( function( e ){
-                e.preventDefault();
-                deletePopup( $( this ), 'vi');
-            });
-        });
-    </script>
 @endsection
