@@ -73,13 +73,14 @@
                     @endif
 
                     {!! Former::checkbox( 'lag_framing' )
+                        ->dataIxpCheckedShows( '#fastlacp-area' )
                         ->label( '&nbsp;' )
                         ->text( 'Link aggregation / LAG framing' )
                         ->inline()
                         ->blockHelp( 'Indicates if operators / provisioning systems should enable LAG framing such as LACP. <br/><br/>Mandatory where there is more than one phsyical interface.<br/><br/> Otherwise optional where a member requests a single member LAG for ease of upgrades.' )
                         ->value( 1 ) !!}
 
-                    <div id='fastlacp-area' style="{{ old( 'fastlacp' ) || ( $vi && $vi->lag_framing ) ? "" : "display: none" }}">
+                    <div id="fastlacp-area">
                         {!! Former::checkbox( 'fastlacp' )
                             ->label( '&nbsp;' )
                             ->text( 'Use Fast LACP' )

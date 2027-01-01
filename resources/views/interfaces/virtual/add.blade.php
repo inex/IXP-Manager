@@ -69,8 +69,37 @@
             @endif
         </div>
     </div>
+
+    @if( $vi )
+        <template id="duplicate-vli">
+            <p>
+                Duplicating a VLAN interface allows you to copy IP addresses and other settings to a new VLAN
+                interface on another VLAN. Typical use cases for this is creating a quarantine VLAN interface
+                on an 802.1q tagged port for example.
+            </p>
+            <p>
+                Duplicating can also be used to copy all values to a new VLAN without needing to remember / create the
+                matching IP addresses. In this case, copy and then delete the older VLAN interface.
+            </p>
+            <p>
+                <b>
+                    While IXP Manager will let you create multiple VLAN interfaces on an untagged port, it is
+                    only a convenience for the above but may have unexpected consequences in production.
+                </b>
+            </p>
+            <p>
+                <label for="duplicateTo" class="form-label">Please select the VLAN:</label>
+                <select id="duplicateTo" class="chzn-select-deselect" data-placeholder="Select a VLAN...">
+                    <option value=""></option>
+                    @foreach( $vlans as $vl )
+                        <option value="{{ $vl->id }}">{{ $vl->name }}</option>
+                    @endforeach
+                </select>
+            </p>
+        </template>
+    @endif
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/virtual/js/add' )
+    @include( 'layouts/page-script', [ 'script' => 'interfaces/virtual', 'data' => [ 'duplicateUrl' => url( 'admin/interfaces/vlan/duplicate' ) ] ] )
 @endsection

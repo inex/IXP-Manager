@@ -89,12 +89,14 @@
                                     . "(for example)." ) !!}
 
                             {!! Former::checkbox( 'ipv6enabled' )
+                                ->dataIxpCheckedShows( '#ipv6-area' )
                                 ->label('&nbsp;')
                                 ->text( 'IPv6 Enabled' )
                                 ->value( 1 )
                                 ->blockHelp( 'Click to enable IPv6 and configure associated settings.' ) !!}
 
                             {!! Former::checkbox( 'ipv4enabled' )
+                                ->dataIxpCheckedShows( '#ipv4-area' )
                                 ->label('&nbsp;')
                                 ->text( 'IPv4 Enabled' )
                                 ->value( 1 )
@@ -112,6 +114,7 @@
                                     . 'BGP sessions, etc.' ) !!}
 
                             {!! Former::checkbox( 'irrdbfilter' )
+                                ->dataIxpCheckedShows( '#div-rsmorespecifics' )
                                 ->label('&nbsp;')
                                 ->text( 'Apply IRRDB Filtering' )
                                 ->value( 1 )
@@ -182,7 +185,10 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/common/js/interface-functions' )
-    @include( 'interfaces/common/js/vli-form-logic' )
-    @include( 'interfaces/vlan/js/edit' )
+    @include( 'layouts/page-script', [
+        'script' => 'interfaces/vlan',
+        'data'   => [
+            'urls' => [ 'vlans' => url( 'admin/api/v4/vlan' ), 'used' => route( 'vlan@used-across-vlans' ) ],
+        ],
+    ] )
 @endsection
