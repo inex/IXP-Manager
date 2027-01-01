@@ -372,27 +372,5 @@
 
 @section( 'scripts' )
     @include( 'customer/js/overview/notes', [ 'isSuperUser' => $isSuperUser ] )
-
-    <script type="module">
-        $(document).ready( function() {
-            
-
-            // Loads peers with ajax
-            let url = "{!! route( 'customer@load-peers', [ 'cust' => $c->id ] ) !!}";
-
-            $.ajax( url , {
-                type: 'get'
-            })
-            .done( function( data ) {
-                if( data.success ){
-                    // load th frag in the view
-                    $('#peers').html( data.htmlFrag );
-                    ixp.setUpLists();
-                }
-            })
-            .fail( function() {
-                console.error( "Error running ajax query for " + url );
-            })
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'customer/overview', 'data' => [ 'peersUrl' => route( 'customer@load-peers', [ 'cust' => $c->id ] ) ] ] )
 @endsection

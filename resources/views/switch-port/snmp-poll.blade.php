@@ -148,5 +148,12 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'switch-port/js/snmp-poll' )
+    @include( 'layouts/page-script', [
+        'script' => 'switch-port/snmp-poll',
+        'data'   => [
+            'typeUrl'   => route( 'switch-port@set-type' ),
+            'statusUrl' => route( 'switch-port@change-status' ),
+            'deleteUrl' => route( 'switch-port@delete-snmp-poll' ),
+        ],
+    ] )
 @endsection

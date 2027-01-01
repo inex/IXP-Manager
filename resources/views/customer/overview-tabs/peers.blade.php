@@ -26,10 +26,4 @@
             </div>
         </div>
     </div>
-
-    
-@else
-    <script type="module">
-        $( '.peers-tab' ).remove();
-    </script>
 @endif

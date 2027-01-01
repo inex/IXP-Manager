@@ -273,23 +273,5 @@
 @endsection
 
 @section( 'scripts' )
-    <script type="module">
-        $( document ).ready( function() {
-            /**
-             * set the address information to the billing address info
-             */
-            $( "#copy-address" ).click( () => {
-                $( "#billingAddress1" ).val( $( "#address1" ).val() );
-                $( "#billingAddress2" ).val( $( "#address2" ).val() );
-                $( "#billingAddress3" ).val( $( "#address3" ).val() );
-                $( "#billingTownCity" ).val( $( "#townCity" ).val() );
-                $( "#billingPostcode" ).val( $( "#postcode" ).val() );
-                $( "#billingCountry" ).val( $( "#country" ).val() ).trigger('change.select2');
-            } );
-
-            $( "#notes" ).parent().removeClass().addClass( "col-sm-12" )
-            $( "#billingNotes" ).parent().removeClass().addClass( "col-sm-12" )
-
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'customer/billing-registration' ] )
 @endsection

@@ -927,4 +927,22 @@ class CustomerControllerTest extends DuskTestCase
             $browser->waitForTextIn( '#error-message', 'No network with AS64499 found in PeeringDB' );
         } );
     }
+
+    /**
+     * The tab for the peers is only there if a customer has them.
+     */
+    public function testOverviewWithoutPeers(): void
+    {
+        $url = fn( array $query = [] ): string => route( 'customer@overview', [ 'cust' => 2 ] + $query );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $url ): void {
+            $browser->visit( $url() )
+                ->waitUntil( "document.querySelector( '#peers .card' ) !== null" )
+                ->assertVisible( '.peers-tab' );
+
+            $this->fakeResponses( $browser, [ parse_url( route( 'customer@load-peers', [ 'cust' => 2 ] ), PHP_URL_PATH ) => [ 'success' => true, 'htmlFrag' => "\n" ] ] );
+            $browser->visit( $url() )
+                ->waitUntilMissing( '.peers-tab' );
+        } );
+    }
 }

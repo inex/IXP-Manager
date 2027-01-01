@@ -81,7 +81,8 @@
                                 <a href="{{ route( 'customer-notes@update', [ 'cn' => $n->id ]  ) }}" data-object-id="{{ $n->id }}" class="btn btn-white btn-edit-note">
                                     <i class="fa fa-pencil"></i>
                                 </a>
-                                <a href="{{ route( 'customer-notes@delete', [ 'cn' => $n->id ]  ) }}" class="btn btn-white btn-delete-note">
+                                <a href="{{ route( 'customer-notes@delete', [ 'cn' => $n->id ]  ) }}" class="btn btn-white" title="Delete" data-ixp-confirm="Do you really want to delete this note?"
+                                    data-ixp-title="Delete Note" data-ixp-background="{{ route( 'customer@overview', [ 'cust' => $c->id, 'tab' => 'notes' ] ) }}">
                                     <i class="fa fa-trash"></i>
                                 </a>
                             @endif
@@ -118,11 +119,11 @@
                 </div>
 
                 <div class="modal-body" id="notes-modal-body">
-                    <div class="alert alert-warning" id="co-notes-warning" style="display: none;">
+                    <div class="alert alert-warning d-none" id="co-notes-warning">
                         <strong>Warning!</strong> Your customer will be able to read this note!
                     </div>
-                    <form class="bootbox-form" id="co-notes-form">
-                        <input type="text" placeholder="Title" class="bootbox-input bootbox-input form-control" name="title" id="co-notes-ftitle" />
+                    <form id="co-notes-form">
+                        <input type="text" placeholder="Title" class="form-control" name="title" id="co-notes-ftitle" />
                         <div class="card mt-4">
                             <div class="card-header">
                                 <ul class="nav nav-tabs card-header-tabs">
@@ -137,7 +138,7 @@
 
                             <div class="tab-content card-body">
                                 <div role="tabpanel" class="tab-pane show active" id="body">
-                                    <textarea rows="6" class="bootbox-input bootbox-input-textarea form-control" name="note" id="co-notes-fnote"></textarea>
+                                    <textarea rows="6" class="form-control" name="note" id="co-notes-fnote"></textarea>
                                 </div>
                                 <div role="tabpanel" class="tab-pane" id="preview">
                                     <div id="co-notes-fpreview" class="bg-light shadow-sm well-preview p-4">
@@ -148,13 +149,12 @@
                         </div>
 
                         <label class="mt-4">
-                            <input type="checkbox" name="public" id="co-notes-fpublic" class="bootbox-input bootbox-input-checkbox" value="makePublic" />
+                            <input type="checkbox" name="public" id="co-notes-fpublic" class="form-check-input" value="makePublic" />
                             Make note visible to customer
                         </label>
                         <p>
                             <em>Markdown formatting supported (and encouraged!)</em>
                         </p>
-                        <input type="hidden" id="co-note-dialog-action" value="">
                     </form>
                 </div>
                 <div class="modal-footer">
@@ -179,7 +179,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="bootbox-body" id="co-notes-view-dialog-note"></div>
+                <div id="co-notes-view-dialog-note"></div>
             </div>
             <div class="modal-footer">
                 <span class="me-auto"  id="co-notes-view-dialog-date"></span>

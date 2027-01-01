@@ -13,7 +13,7 @@
  *     data-ixp-detail="..."                 more to say, in bold
  *     data-ixp-fields='{ "active": 1 }'     more to send
  *     data-ixp-form="#form-commit"          send this form of the page, and not the link
- *     data-ixp-background                   send it in the background, and then load the page again
+ *     data-ixp-background                   send it in the background, and then load the page again, or go to the page in the value
  *     data-ixp-other='{ "label": "...", "style": "warning", "fields": { ... } }'
  *                                           another button, that sends more fields, or opens a page if it has "href"
  *
@@ -64,7 +64,7 @@ async function confirm( element ) {
 
     try {
         await request( element.href, { method: method.toUpperCase(), data: fields } );
-        window.location.reload();
+        options.ixpBackground ? window.location.assign( options.ixpBackground ) : window.location.reload();
     } catch( error ) {
         failed( 'This could not be done. Please try again.', error );
     }

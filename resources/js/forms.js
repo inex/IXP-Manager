@@ -62,10 +62,16 @@ if( one( '#linkCancel' ) && one( '#btnCancel' ) ) {
     one( '#btnCancel' ).href = one( '#linkCancel' ).value;
 }
 
+// A button that fills in a field: <button data-ixp-fill="#date" data-ixp-value="2026-01-31">Today</button>
+on( 'click', '[data-ixp-fill]', ( event, { dataset } ) => one( dataset.ixpFill ).value = dataset.ixpValue );
+
+// What is entered here is also a good start for another field, if that is empty: data-ixp-copy-to="#shortname"
+on( 'focusout', '[data-ixp-copy-to]', ( event, input ) => one( input.dataset.ixpCopyTo ).value ||= input.value );
+
 /** Remove what showFeedback() showed */
 export function clearFeedback( field ) {
     [ field, field.tomselect?.wrapper ].forEach( element => element?.classList.remove( 'is-valid', 'is-invalid' ) );
-    all( '.feedback', field.parentElement ).forEach( feedback => feedback.remove() );
+    all( '.feedback, .invalid-feedback', field.parentElement ).forEach( feedback => feedback.remove() );
 }
 
 /** Say below a field that it was accepted, or what is wrong with it */

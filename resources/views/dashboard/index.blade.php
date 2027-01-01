@@ -113,7 +113,9 @@
                             </div>
 
                             <div id="details" class="tab-pane fade {{ ( $tab === 'details' ) ? ' show active ' : '' }}">
-                                @include( 'dashboard/dashboard-tabs/details' )
+                                <fieldset @disabled( Auth::getUser()->isCustUser() )>
+                                    @include( 'dashboard/dashboard-tabs/details' )
+                                </fieldset>
                             </div>
 
                             <div id="ports" class="tab-pane fade {{ ( $tab === 'ports' ) ? ' show active ' : '' }}">
@@ -152,13 +154,4 @@
 
 @section( 'scripts' )
 @include( 'customer/js/overview/notes', [ 'isSuperUser' => $isSuperUser ] )
-  <script type="module">
-
-      @if( Auth::getUser()->isCustUser() )
-      $( document ).ready(function() {
-          $( "#details input" ).attr( "disabled", "disabled" );
-          $( "#details select" ).attr( "disabled", "disabled" )
-      });
-      @endif
-  </script>
 @endsection

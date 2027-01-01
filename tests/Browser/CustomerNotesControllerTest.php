@@ -138,12 +138,12 @@ class CustomerNotesControllerTest extends DuskTestCase
             $this->assertRowMatches( [ 'customer_id' => self::CUSTOMER_ID, 'title' => 'Second', 'note' => 'Another', 'private' => false ], $second );
 
             // delete the first one
-            $browser->click( "#co-notes-table-row-{$note->id} .btn-delete-note" );
+            $browser->click( "#co-notes-table-row-{$note->id} [data-ixp-title='Delete Note']" );
             $this->waitForDialog( $browser );
             $browser->press( 'Close' )
                 ->waitUntilMissing( self::DIALOG );
             $this->assertTrue( $note->exists() );
-            $browser->click( "#co-notes-table-row-{$note->id} .btn-delete-note" );
+            $browser->click( "#co-notes-table-row-{$note->id} [data-ixp-title='Delete Note']" );
             $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitUntilMissing( "#co-notes-table-row-{$note->id}" )
@@ -280,7 +280,7 @@ class CustomerNotesControllerTest extends DuskTestCase
                 ->assertMissing( "#co-notes-table-row-{$private->id}" )
                 ->assertMissing( '#btn-create-note' )
                 ->assertMissing( '.btn-edit-note' )
-                ->assertMissing( '.btn-delete-note' )
+                ->assertMissing( '[data-ixp-title="Delete Note"]' )
                 ->assertMissing( '.btn-watch' )
                 ->waitUsing( 5, 100, fn(): bool => isset( $this->preferences( 'imcustadmin' )[ 'last_read' ][ self::CUSTOMER_ID ] ) );
 

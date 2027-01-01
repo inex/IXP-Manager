@@ -41,7 +41,7 @@
 
             <div class="d-flex gap-2">
                 <input type="text" class="form-control w-auto flex-shrink-1" id="asn-search">
-                <button class="btn btn-primary" onclick="return false;" id="btn-populate">
+                <button class="btn btn-primary" type="button" id="btn-populate">
                     Populate
                 </button>
                 <button class="btn-success btn help-btn" type="button">
@@ -58,6 +58,7 @@
                 <hr class="mb-4">
 
                 {!! Former::text( 'name' )
+                    ->dataIxpCopyTo( '#abbreviatedName' )
                     ->label( 'Name' )
                     ->placeholder( "Acme Internet Access" )
                     ->required()
@@ -134,7 +135,7 @@
                 @endif
             </div>
 
-            <div class="col-lg-6 col-md-12 full-member-details" style="{{ old( 'type' ) === \IXP\Models\Customer::TYPE_ASSOCIATE || ( $cust && $cust->typeAssociate() ) ? 'display: none;' : '' }}">
+            <div class="col-lg-6 col-md-12 full-member-details">
                 <h3>Peering Details</h3>
                 <hr class="mb-4">
 
@@ -207,7 +208,7 @@
 
         <div class="flow-root"></div>
 
-        <div class="full-member-details row mt-4" style="{{ old( 'type' ) === \IXP\Models\Customer::TYPE_ASSOCIATE || ( $cust && $cust->typeAssociate() ) ? 'display: none;' : '' }}">
+        <div class="full-member-details row mt-4">
             <div class="col-lg-6 col-md-12">
                 <h3>NOC Details</h3>
                 <hr class="mb-4">
@@ -258,6 +259,7 @@
                         ->blockHelp( 'Check this if this customer is (also) a reseller.' ) !!}
 
                     {!! Former::checkbox( 'isResold' )
+                        ->dataIxpCheckedShows( '#reseller-area' )
                         ->label( '&nbsp;' )
                         ->text( 'Resold Customer' )
                         ->value( 1 )
@@ -289,5 +291,12 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'customer/js/edit' )
+    @include( 'layouts/page-script', [
+        'script' => 'customer/edit',
+        'data'   => [
+            'associate'    => (string) \IXP\Models\Customer::TYPE_ASSOCIATE,
+            'peeringDbUrl' => url( 'admin/api/v4/customer/query-peeringdb/asn' ),
+            'irrdbUrl'     => route( 'irrdb-config-api@create' ),
+        ],
+    ] )
 @endsection
