@@ -130,5 +130,10 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'router/js/status' )
+    @if( $lgEnabled )
+        @include( 'layouts/page-script', [
+            'script' => 'router/status',
+            'data'   => [ 'url' => url( 'api/v4/lg' ), 'handles' => $routersWithApi ],
+        ] )
+    @endif
 @endsection

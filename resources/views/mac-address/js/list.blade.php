@@ -1,1 +1,1 @@
-@include( 'layer2-address/js/clipboard' )
+@include( 'layouts/page-script', [ 'script' => 'layer2-address/view' ] )

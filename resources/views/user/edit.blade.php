@@ -231,5 +231,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'user/js/edit' )
+    @include( 'layouts/page-script', [ 'script' => 'user/edit', 'data' => [ 'url' => route( 'customer-to-user@privs' ) ] ] )
 @endsection

@@ -45,6 +45,10 @@ export function make( tag, attributes = {}, ...children ) {
     return element;
 }
 
+/** A message in the page: the style is info, success, warning or danger */
+export const notice = ( style, ...content ) => make( 'div', { class: `alert alert-${style} d-flex align-items-center mt-4`, role: 'alert' },
+    make( 'i', { class: 'fa fa-exclamation-circle fa-2x me-3' } ), make( 'div', {}, ...content ) );
+
 /**
  * What PHP gives to the script of a page: see layouts/page-script.blade.php.
  */

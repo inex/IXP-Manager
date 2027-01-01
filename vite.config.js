@@ -25,7 +25,6 @@ export default defineConfig({
                 'resources/scss/ixp.scss',
                 'resources/js/ixp-pack.js',
                 'resources/js/jquery-fileuploader.js',
-                'resources/js/clipboard.js',
                 ...globSync( 'resources/js/pages/**/*.js' ), // the scripts of one page
             ],
             refresh: true,

@@ -30,7 +30,7 @@
              </div>
             @endif
 
-            <div id="list-area" class="collapse">
+            <div id="list-area">
                 <table id='layer-2-interface-list' class="table table-striped w-100" data-searching="false" data-paging="false" data-ordering="false" data-info="false" data-ixp-list data-responsive="false">
                     <thead class="table-light">
                         <tr>
@@ -88,6 +88,8 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'layer2-address/js/clipboard' )
-    @include( 'layer2-address/js/vlan-interface' )
+    @include( 'layouts/page-script', [
+        'script' => 'layer2-address/vlan-interface',
+        'data'   => [ 'url' => route( 'l2-address@create', [ 'showFeMessage' => true ] ), 'id' => $vli->id ],
+    ] )
 @endsection

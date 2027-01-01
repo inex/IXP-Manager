@@ -8,28 +8,28 @@
             </div>
             <div class="modal-body" id="notes-modal-body">
                 <div class="input-group">
-                    <input class="form-control mac-input lowerCase" readonly id="mac">
+                    <input class="form-control mac-input" readonly id="mac">
                     <button id="btn-copy-mac" class="btn btn-copy btn-white" data-clipboard-action="copy" data-clipboard-target="#mac">
                         <span class="fa fa-copy"></span>
                     </button>
                 </div>
                 <br>
                 <div class="input-group">
-                    <input class="form-control mac-input lowerCase" readonly id="macComma">
+                    <input class="form-control mac-input" readonly id="macComma">
                     <button id="btn-copy-mac-comma" class="btn btn-copy btn-white" data-clipboard-action="copy" data-clipboard-target="#macComma">
                         <span class="fa fa-copy"></span>
                     </button>
                 </div>
                 <br>
                 <div class="input-group">
-                    <input class="form-control mac-input lowerCase" readonly id="macDot">
+                    <input class="form-control mac-input" readonly id="macDot">
                     <button id="btn-copy-mac-dot" class="btn btn-copy btn-white" data-clipboard-action="copy" data-clipboard-target="#macDot">
                         <span class="fa fa-copy"></span>
                     </button>
                 </div>
                 <br>
                 <div class="input-group">
-                    <input class="form-control mac-input lowerCase" readonly id="macDash">
+                    <input class="form-control mac-input" readonly id="macDash">
                     <button id="btn-copy-mac-dash" class="btn btn-copy btn-white" data-clipboard-action="copy" data-clipboard-target="#macDash">
                         <span class="fa fa-copy"></span>
                     </button>
@@ -37,8 +37,7 @@
             </div>
             <div class="modal-footer">
                 <button id="notes-modal-btn-case"  type="button" class="btn btn-success">
-                    <i class="fa fa-text-height"></i> Uppercase
-                </button>
+                    <i class="fa fa-text-height"></i> Uppercase</button>
                 <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                     <i class="fa fa-times"></i> Close
                 </button>

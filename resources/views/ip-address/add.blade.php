@@ -41,6 +41,7 @@
 
                 @if( $protocol === 6 )
                     {!! Former::checkbox( 'decimal' )
+                        ->dataIxpCheckedShows( '#div-overflow' )
                         ->label( '&nbsp;' )
                         ->text( 'Enter decimal values only' )
                         ->value( 1 )
@@ -49,7 +50,7 @@
                             . "addresses containing <code>a-f</code> characters."
                         ) !!}
 
-                    <div id="div-overflow" style="display: none;">
+                    <div id="div-overflow" class="collapse">
                         {!! Former::checkbox( 'overflow' )
                             ->label( '&nbsp;' )
                             ->text( 'Overflow network bound for decimal-only values' )
@@ -142,8 +143,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'ip-address/js/add' )
 @endsection

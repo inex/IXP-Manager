@@ -2,7 +2,7 @@
  * What the forms of many pages have in common.
  */
 import { Tab } from 'bootstrap';
-import { all, on, one } from './dom.js';
+import { all, make, on, one, show } from './dom.js';
 import { request } from './requests.js';
 
 // The Help button shows and hides the help of each field, and the instructions above the form
@@ -41,3 +41,36 @@ on( 'change', '[data-ixp-go]', ( event, element ) => {
         window.location.href = element.dataset.ixpGo.replace( /\{([\w-]+)\}/g, ( match, id ) => encodeURIComponent( one( `#${id}` ).value ) );
     }
 } );
+
+/*
+ * A checkbox can show or hide a part of the form: data-ixp-checked-shows="#extra", or data-ixp-checked-hides="#extra".
+ */
+function followCheckbox( checkbox ) {
+    const { ixpCheckedShows: shows, ixpCheckedHides: hides } = checkbox.dataset;
+    if( shows ) {
+        show( one( shows ), checkbox.checked );
+    }
+    if( hides ) {
+        show( one( hides ), !checkbox.checked );
+    }
+}
+on( 'change', '[data-ixp-checked-shows], [data-ixp-checked-hides]', ( event, checkbox ) => followCheckbox( checkbox ) );
+all( '[data-ixp-checked-shows], [data-ixp-checked-hides]' ).forEach( followCheckbox );
+
+// Where to go to with Cancel can depend on the page that someone came from, and is kept if the form has mistakes
+if( one( '#linkCancel' ) && one( '#btnCancel' ) ) {
+    one( '#btnCancel' ).href = one( '#linkCancel' ).value;
+}
+
+/** Remove what showFeedback() showed */
+export function clearFeedback( field ) {
+    [ field, field.tomselect?.wrapper ].forEach( element => element?.classList.remove( 'is-valid', 'is-invalid' ) );
+    all( '.feedback', field.parentElement ).forEach( feedback => feedback.remove() );
+}
+
+/** Say below a field that it was accepted, or what is wrong with it */
+export function showFeedback( field, valid, message ) {
+    clearFeedback( field );
+    [ field, field.tomselect?.wrapper ].forEach( element => element?.classList.add( valid ? 'is-valid' : 'is-invalid' ) );
+    field.parentElement.append( make( 'div', { class: `feedback ${valid ? 'valid' : 'invalid'}-feedback d-block` }, message ) );
+}

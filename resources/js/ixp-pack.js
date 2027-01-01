@@ -8,7 +8,7 @@ import $ from './init-jquery';
 
 window.$ = window.jQuery = $;
 
-// Bootstrap: as jQuery is there, it also adds its jQuery functions, e.g. $( '#x' ).modal( 'show' )
+// Bootstrap
 import * as bootstrap from 'bootstrap';
 window.bootstrap = bootstrap;
 
@@ -27,6 +27,12 @@ import './forms.js';
 import './lookups.js';
 
 window.ixp = { ...confirm, ...dialogs, ...dropdowns, ...lists, ...menus, ...requests };
+
+// The scripts that still use jQuery also use it for Bootstrap, e.g. $( '#x' ).modal( 'show' )
+[ bootstrap.Modal, bootstrap.Popover, bootstrap.Tab, bootstrap.Tooltip ].forEach( plugin => {
+    $.fn[ plugin.NAME ] = plugin.jQueryInterface;
+    $.fn[ plugin.NAME ].Constructor = plugin; // (Bootbox asks for its version)
+} );
 
 // The scripts that still use jQuery expect Select2. This goes with the last of them.
 $.fn.select2 = function() {

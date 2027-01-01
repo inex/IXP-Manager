@@ -21,6 +21,7 @@
 
         {!! Former::select( 'pdb_facility_id' )
             ->id( 'pdb_facility_id' )
+            ->addClass( 'chzn-select-deselect' )
             ->label( 'PeeringDB Facility' )
             ->placeholder( 'Please wait, loading...' )
             ->blockHelp( "If listed, identify the facility from PeeringDB's facility list. If it is not listed here and you believe it should be, "

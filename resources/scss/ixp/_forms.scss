@@ -5,6 +5,10 @@
 // Required fields
 label sup { color: var(--bs-danger); }
 
+// In a tab or a table, where the label is elsewhere, a field has all the width
+.tab-pane > .row > div:has(> textarea),
+.table td > .row > div:has(> select) { width: 100%; }
+
 // Shown by the Help button
 .former-help-text:not(.ixp-show-help) { display: none; }
 
