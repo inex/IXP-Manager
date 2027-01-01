@@ -29,6 +29,8 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 
+use Illuminate\Http\Request;
+
 use Illuminate\Routing\Controller as BaseController;
 
 use IXP\Models\{
@@ -62,6 +64,24 @@ class Controller extends BaseController
     protected function resellerMode(): bool
     {
         return (bool)config( 'ixp.reseller.enabled', false );
+    }
+
+    /**
+     * Forget the filters that were chosen on a page before, if the link to it asks for that with reset=1.
+     *
+     * Links from other pages that open a list with a filter use this, to only show what they say. In the browser,
+     * resources/js/lists.js does the same for what was searched for.
+     *
+     * @param Request $r
+     * @param list<string> $sessionKeys
+     *
+     * @return void
+     */
+    protected function resetFilters( Request $r, array $sessionKeys ): void
+    {
+        if( $r->boolean( 'reset' ) ) {
+            $r->session()->forget( $sessionKeys );
+        }
     }
 
     /**

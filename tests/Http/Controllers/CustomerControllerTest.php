@@ -24,6 +24,7 @@ declare(strict_types=1);
 namespace Tests\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use IXP\Models\Cabinet;
 use IXP\Models\CompanyBillingDetail;
 use IXP\Models\CompanyRegisteredDetail;
@@ -193,5 +194,90 @@ class CustomerControllerTest extends TestCase
             $this->assertSame( $city, $customer->companyRegisteredDetail()->firstOrFail()->townCity );
             $this->assertSame( 'Cork', $customer->companyBillingDetail()->firstOrFail()->billingTownCity );
         }
+    }
+
+    /**
+     * Only the NOC details that a customer has are shown, without empty brackets or separators for the others.
+     */
+    public function testNocContactOnDetailPage(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+        $none = [ 'nocemail' => null, 'nocphone' => null, 'nochours' => null, 'noc24hphone' => null, 'nocwww' => null ];
+
+        foreach( [
+            'noc@example.com'               => [ 'nocemail' => 'noc@example.com' ],
+            '+353 1 000 0001'               => [ 'nocphone' => '+353 1 000 0001' ],
+            'noc@example.com / 24x7'        => [ 'nocemail' => 'noc@example.com', 'nochours' => '24x7' ],
+            'noc@example.com / +353 1 000 0001 (8x5) / +353 1 000 0002 (24/7) / https://noc.example.com/' => [
+                'nocemail' => 'noc@example.com', 'nocphone' => '+353 1 000 0001', 'nochours' => '8x5', 'noc24hphone' => '+353 1 000 0002', 'nocwww' => 'https://noc.example.com/',
+            ],
+            ''                              => [],
+        ] as $expected => $details ) {
+            Customer::whereId( 2 )->update( array_merge( $none, $details ) );
+
+            $page = preg_replace( '/\s+/', ' ', strip_tags( (string)$this->get( route( 'customer@detail', [ 'cust' => 2 ] ) )->assertOk()->getContent() ) );
+            $expected === ''
+                ? $this->assertStringNotContainsString( 'NOC&nbsp;Contact', $page )
+                : $this->assertMatchesRegularExpression( '#NOC&nbsp;Contact: ' . preg_quote( $expected, '#' ) . ' (?![/(])#', $page );
+        }
+    }
+
+    /**
+     * A customer without a website has no empty link, nor a dash before when they joined.
+     */
+    public function testWebsiteOnDetailPage(): void
+    {
+        foreach( [ 'https://www.example.com/', '' ] as $website ) {
+            Customer::whereId( 2 )->update( [ 'corpwww' => $website ] );
+
+            $page = (string)$this->get( route( 'customer@detail', [ 'cust' => 2 ] ) )->assertOk()->getContent();
+            $text = preg_replace( '/\s+/', ' ', strip_tags( $page ) );
+            $this->assertStringNotContainsString( 'href=""', $page );
+            $this->assertStringContainsString( $website === '' ? ' Joined 2014' : ' www.example.com - joined 2014', $text );
+        }
+    }
+
+    /**
+     * The numbers on the dashboard, and the list of tags, open what they say, whatever filters the list had before.
+     */
+    public function testListFromOtherPages(): void
+    {
+        $this->actingAs( $this->getSuperUser() );
+        config()->set( 'ixp.reseller.enabled', true );
+        Customer::whereId( 3 )->update( [ 'status' => Customer::STATUS_SUSPENDED ] );
+        Customer::whereId( 5 )->update( [ 'dateleave' => '2020-01-01' ] );
+
+        $rows  = function( string $url ): int {
+            preg_match_all( '#customer/overview/(\d+)"#', explode( '<tbody>', (string)$this->get( $url )->assertOk()->getContent() )[ 1 ], $customers );
+            return count( array_unique( $customers[ 1 ] ) );
+        };
+        $links = function( string $page ): array {
+            preg_match_all( '#<a [^>]*href="([^"]*customer/list\?[^"]*)"[^>]*>\s*(\d*)#', (string)$this->get( $page )->assertOk()->getContent(), $found );
+            return array_combine( array_map( html_entity_decode( ... ), $found[ 1 ] ), $found[ 2 ] );
+        };
+        $filtered = '/admin/customer/list?type=' . Customer::TYPE_PROBONO . '&state=' . Customer::STATUS_NOTCONNECTED . '&tag=2&current-only=1&reseller-type=resold';
+
+        $numbers = $links( '/admin/dashboard?refresh_cache=1' );
+        $this->assertGreaterThan( 1, count( $numbers ) );
+        foreach( $numbers as $url => $number ) {
+            $this->assertSame( 0, $rows( $filtered ) );
+            $this->assertSame( (int)$number, $rows( $url ), $url );
+        }
+
+        $tags = array_keys( $links( '/admin/customer-tag/list' ) );
+        $this->assertGreaterThan( 1, count( $tags ) );
+        foreach( $tags as $url ) {
+            $this->assertSame( 0, $rows( $filtered ) );
+            $this->assertSame( DB::table( 'cust_to_cust_tag' )->where( 'customer_tag_id', preg_replace( '/.*tag=(\d+).*/', '$1', $url ) )->count(), $rows( $url ), $url );
+        }
+    }
+
+    /**
+     * The help on populating the form from PeeringDB is the documentation of the version that is installed.
+     */
+    public function testPeeringDbHelp(): void
+    {
+        $this->actingAs( $this->getSuperUser() )->get( route( 'customer@create' ) )->assertOk()
+            ->assertSee( 'href="https://docs.ixpmanager.org/' . DOCUMENTATION_VERSION . '/features/peeringdb/#population-of-data-when-adding-customers"', false );
     }
 }

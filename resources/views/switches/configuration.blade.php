@@ -68,7 +68,7 @@
                 {{ $switch->name  ?? "All switches" }}
             </button>
             <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
-                <a class="dropdown-item {{ !$switch ? "active" : "" }}" href="{{ route( "switch@configuration", [ "switch" => 0 ] ) }}">All Switch</a>
+                <a class="dropdown-item {{ !$switch ? "active" : "" }}" href="{{ route( "switch@configuration", [ "switch" => 0 ] ) }}">All Switches</a>
                 <div class="dropdown-divider"></div>
                 @foreach( $switches as $optionSwitch )
                     <a class="dropdown-item {{ $switch && $switch->id === $optionSwitch->id ? "active" : "" }}" href="{{ route( "switch@configuration", [ "switch" => $optionSwitch->id ] ) }}">
@@ -84,7 +84,7 @@
             </button>
             <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ !$speed ? "active" : "" }}" href="{{ route( "switch@configuration", [ "speed" => 0 ] ) }}">
-                  All Speed
+                    All Speeds
                 </a>
                 <div class="dropdown-divider"></div>
                 @foreach( $speeds as $optionSpeed )
@@ -140,9 +140,10 @@
                         <th>
                             Route Server
                         </th>
-                        <th>
-                            IPv4</th>
-                        <th>
+                        <th data-type="ip-address">
+                            IPv4
+                        </th>
+                        <th data-type="ip-address">
                             IPv6
                         </th>
                         <th>
@@ -191,7 +192,7 @@
                             <td>
                                 {{ $conf[ "vlan" ] }}
                             </td>
-                            <td>
+                            <td data-order="{{ (int)$conf[ "asn" ] }}">
                                 {!! ViewHelper::asNumber( $conf[ "asn" ] ) !!}
                             </td>
                             <td>

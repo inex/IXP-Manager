@@ -64,6 +64,15 @@ abstract class BgpqBase implements IrrQuerier
     protected string $utility;
 
     /**
+     * Where to look if there is no $PATH, as is usual for PHP-FPM
+     */
+    private const array DEFAULT_PATHS = [ '/usr/local/bin', '/usr/bin', '/bin' ];
+
+    /**
+     * Check that the utility can be executed.
+     *
+     * If it is only a name, and there is no $PATH to find it with, its full path is used from then on.
+     *
      * @throws ConfigurationException
      */
     protected function validatePath(string $path): void
@@ -74,18 +83,29 @@ abstract class BgpqBase implements IrrQuerier
             }
         } else if ( preg_match( '/^[A-Za-z0-9._-]+$/', $path ) ) {
             // see if we can find a location in the command line $PATH
-            $paths = explode( PATH_SEPARATOR, getenv( "PATH" ) );
-
+            $paths   = explode( PATH_SEPARATOR, getenv( "PATH" ) ?: '' );
             $located = false;
             foreach ( $paths as $pathElem ) {
-                if ( is_executable( rtrim( $pathElem, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR . $path ) ) {
+                if ( $pathElem !== '' && is_executable( rtrim( $pathElem, DIRECTORY_SEPARATOR ) . DIRECTORY_SEPARATOR . $path ) ) {
                     $located = true;
                     break;
                 }
             }
 
+            if ( $paths === [ '' ] ) {
+                $paths = self::DEFAULT_PATHS;
+                foreach ( self::DEFAULT_PATHS as $directory ) {
+                    if ( is_executable( "{$directory}/{$path}" ) ) {
+                        $this->path = "{$directory}/{$path}";
+                        $located    = true;
+                        break;
+                    }
+                }
+            }
+
             if ( !$located ) {
-                throw new ConfigurationException( 'The IXP_IRRDB_' . strtoupper($this->utility) . '_PATH provided was not found in the system $PATH.' );
+                throw new ConfigurationException( 'The IXP_IRRDB_' . strtoupper($this->utility) . '_PATH provided was not found in the system $PATH. '
+                    . "'{$path}' was looked for in: " . implode( ', ', $paths ) . '. If it is installed, set IXP_IRRDB_' . strtoupper($this->utility) . '_PATH to its full path.' );
             }
         } else {
             throw new ConfigurationException( 'The IXP_IRRDB_' . strtoupper($this->utility) . '_PATH does not exist - provide an absolute path, or name of an executable in $PATH' );

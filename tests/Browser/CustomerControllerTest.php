@@ -945,4 +945,33 @@ class CustomerControllerTest extends DuskTestCase
                 ->waitUntilMissing( '.peers-tab' );
         } );
     }
+
+    /**
+     * What a dropdown says if nothing is chosen is only in the field, and not in its search box or as something to choose.
+     */
+    public function testChooseAReseller(): void
+    {
+        $this->overrideEnv( [ 'IXP_RESELLER_ENABLED' => 'true' ] );
+        Customer::query()->update( [ 'isReseller' => false ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $dropdown = '#reseller + .ts-wrapper';
+            $open     = fn(): Browser => $browser->visit( '/admin/customer/create' )
+                ->check( '#isResold' )
+                ->waitFor( $dropdown )
+                ->scrollIntoView( $dropdown )
+                ->assertSeeIn( "{$dropdown} .ts-control", 'Choose a reseller' )
+                ->click( "{$dropdown} .ts-control" )
+                ->waitFor( "{$dropdown} .dropdown-input" )
+                ->assertAttribute( "{$dropdown} .dropdown-input", 'placeholder', 'Search...' )
+                ->assertDontSeeIn( "{$dropdown} .ts-dropdown", 'Choose a reseller' );
+
+            $open()->assertSeeIn( "{$dropdown} .ts-dropdown", 'There is nothing to choose from' );
+
+            Customer::whereId( 2 )->update( [ 'isReseller' => true ] );
+            $open()->click( "{$dropdown} .option" )
+                ->assertSelected( '#reseller', '2' )
+                ->assertSeeIn( "{$dropdown} .ts-control", 'HEAnet' );
+        } );
+    }
 }

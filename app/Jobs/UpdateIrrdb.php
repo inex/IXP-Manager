@@ -89,7 +89,9 @@ class UpdateIrrdb extends Job implements ShouldQueue
 
         Cache::put( 'updating-irrdb-' . $this->type . '-' . $this->protocol . '-' . $this->customer->id, true, 3600 );
 
-        $updater = $this->type === "asn" ? new UpdateAsnDb( $irrdb, $this->customer ) : new UpdatePrefixDb( $irrdb, $this->customer );
+        $updater = $this->type === "asn"
+            ? new UpdateAsnDb( $irrdb, $this->customer, [ $this->protocol ] )
+            : new UpdatePrefixDb( $irrdb, $this->customer, [ $this->protocol ] );
 
         $result = $updater->update();
         $result[ "found_at" ] = now();

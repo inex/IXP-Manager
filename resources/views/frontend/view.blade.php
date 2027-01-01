@@ -43,7 +43,7 @@
                 <div class="card-header">
                     Details for {{ $feParams->titleSingular }} {{ !isset( $data[ 'item' ]['id'] ) ?: '(DB ID: ' . $data[ 'item' ]['id'] . ')' }}
                     @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( $feParams->model, 'logSubject' ) && Auth::check() && Auth::user()->isSuperUser() )
-                        <a class="btn btn-white btn-sm float-end" href="{{ route( 'log@list', [ 'model' => explode( "IXP\\Models\\", $feParams->model )[1], 'model_id' => $data[ 'item' ]['id'] ] ) }}">
+                        <a class="btn btn-white btn-sm float-end" href="{{ route( 'log@list', [ 'reset' => 1, 'model' => explode( "IXP\\Models\\", $feParams->model )[1], 'model_id' => $data[ 'item' ]['id'] ] ) }}">
                             View logs
                         </a>
                     @endif

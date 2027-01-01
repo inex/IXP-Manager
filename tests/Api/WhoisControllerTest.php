@@ -61,10 +61,25 @@ class WhoisControllerTest extends TestCase
             "password" => "travisci",
         ] );
 
+        Asn::create( [ 'asn' => 64496, 'name' => 'Example', 'class' => 'Unknown', 'country_code' => 'IE' ] );
+
         $response = $this->get( '/api/v4/aut-num/99999999' );
         $response->assertStatus( 404 );
         $response->assertHeader('Content-Type', 'text/plain; charset=utf-8');
         $this->assertEquals("ASN not found in store", $response->getContent());
+    }
+
+    /**
+     * The list is empty until it is first updated, which does not mean that the AS number does not exist.
+     */
+    public function testAsnListIsEmpty(): void
+    {
+        $this->assertSame( 0, Asn::count() );
+
+        $this->actingAs( $this->getSuperUser() )->get( '/api/v4/aut-num/64496' )->assertNotFound()
+            ->assertContent( 'The list of AS numbers is empty. It is updated every week, or now with: php artisan utils:asn-update' );
+        $this->actingAs( $this->getCustUser() )->get( '/api/v4/aut-num/64496' )->assertNotFound()
+            ->assertContent( 'The list of AS numbers is empty. It is updated every week.' );
     }
 
     /**

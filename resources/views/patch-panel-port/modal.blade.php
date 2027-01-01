@@ -8,12 +8,16 @@
             </div>
             <div class="modal-body" id="notes-modal-body">
                 <p id="notes-modal-body-intro" class="mb-2" >
-                    Consider adding details to the notes such as a internal ticket reference to the cease request / whom you have been dealing with / expected cease date / etc.
+                    Consider adding details to the notes such as an internal ticket reference to the cease request / whom you have been dealing with / expected cease date / etc.
                 </p>
 
-                <div id="notes-modal-body-div-pi-status" class="mb-2 d-flex d-none">
-                    <label>Update Physical Port State To: </label>
-                    <div class="col-md-6">
+                <p id="notes-modal-body-intro-connected" class="mb-3 d-none">
+                    Consider adding details to the notes such as an internal ticket reference / whom you have been dealing with / etc.
+                </p>
+
+                <div id="notes-modal-body-div-pi-status" class="row mb-3 align-items-center d-none">
+                    <label class="col-sm-4" for="notes-modal-body-pi-status">Update Physical Port State To:</label>
+                    <div class="col-sm-5">
                         <select title="Physical Interface States" id="notes-modal-body-pi-status" class="chzn-select">
                                 <option value="0"></option>
                             @foreach( \IXP\Models\PhysicalInterface::$STATES as $i => $s )
@@ -23,9 +27,11 @@
                     </div>
                 </div>
 
-                <div id="notes-modal-body-div-colo-ref" class="mb-2 d-flex d-none">
-                    <label>Colocation Reference:</label>
-                    <input type="text" id="notes-modal-body-colo-ref" class="col-md-6 form-control ms-3">
+                <div id="notes-modal-body-div-colo-ref" class="row mb-3 align-items-center d-none">
+                    <label class="col-sm-4" for="notes-modal-body-colo-ref">Colocation Reference:</label>
+                    <div class="col-sm-5">
+                        <input type="text" id="notes-modal-body-colo-ref" class="form-control">
+                    </div>
                 </div>
 
                 <div class="card mt-4 mb-4">

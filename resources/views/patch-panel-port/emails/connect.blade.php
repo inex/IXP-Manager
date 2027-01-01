@@ -1,10 +1,10 @@
 
 Hi,
 
-** ACTION REQUIRED - PLEASE SEE BELOW **
+**ACTION REQUIRED - PLEASE SEE BELOW**
 
 We have allocated the following cross connect demarcation point
-for your connection to {{ env( 'IDENTITY_ORGNAME' ) }}.
+for your connection to {{ config( 'identity.orgname' ) }}.
 
 Please order a {{ $ppp->patchPanel->cableType() }} cross connect where our demarcation point is:
 
@@ -14,12 +14,11 @@ Rack:           {{ $ppp->patchPanel->cabinet->colocation }}
 Colo Reference: {{ $ppp->colo_circuit_ref }}
 Type:           {{ $ppp->patchPanel->cableType() }}
 Patch panel:    {{ $ppp->patchPanel->name }}
-Port:           {{ $ppp->name() }} @if( $ppp->duplexSlavePorts()->count() ) *(duplex port)* @endif
-
+Port:           {{ $ppp->name() }}
 ```
 
 @if( $ppp->switchPort )
-This request is in relation the following connection:
+This request is in relation to the following connection:
 
 ```
 Switch Port:   {{ $ppp->switchPort->switcher->name }}::{{ $ppp->switchPort->name }}

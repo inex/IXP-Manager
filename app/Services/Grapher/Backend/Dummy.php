@@ -139,6 +139,12 @@ class Dummy extends GrapherBackend implements GrapherBackendContract
                 'periods'     => Graph::PERIODS,
                 'types'       => Graph::TYPES
             ],
+            'location' => [
+                'protocols'   => Graph::PROTOCOLS,
+                'categories'  => Graph::CATEGORIES,
+                'periods'     => Graph::PERIODS,
+                'types'       => Graph::TYPES
+            ],
             'vlan' => [
                 'protocols'   => Graph::PROTOCOLS,
                 'categories'  => Graph::CATEGORIES,
@@ -152,6 +158,12 @@ class Dummy extends GrapherBackend implements GrapherBackendContract
                 'types'       => Graph::TYPES
             ],
             'switcher' => [
+                'protocols'   => Graph::PROTOCOLS,
+                'categories'  => Graph::CATEGORIES,
+                'periods'     => Graph::PERIODS,
+                'types'       => Graph::TYPES
+            ],
+            'corebundle' => [
                 'protocols'   => Graph::PROTOCOLS,
                 'categories'  => Graph::CATEGORIES,
                 'periods'     => Graph::PERIODS,

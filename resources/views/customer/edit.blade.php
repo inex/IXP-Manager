@@ -44,9 +44,9 @@
                 <button class="btn btn-primary" type="button" id="btn-populate">
                     Populate
                 </button>
-                <button class="btn-success btn help-btn" type="button">
+                <a class="btn btn-success" id="peeringdb-help" target="_blank" href="{{ documentation_url( 'features/peeringdb/#population-of-data-when-adding-customers' ) }}">
                     Help
-                </button>
+                </a>
             </div>
         </div>
 
@@ -191,7 +191,7 @@
 
                 {!! Former::select( 'irrdb' )
                     ->label( 'IRRDB Source' )
-                    ->placeholder( 'Choose a IRRDB Source' )
+                    ->placeholder( 'Choose an IRRDB Source' )
                     ->fromQuery( $irrdbs, fn (IrrdbConfig $model ) => e( $model->source ) )
                     ->addClass( 'chzn-select-deselect' )
                     ->blockHelp( "The IRRDB source sets the database where IXP Manager queries the customer's IRR data from. See "
@@ -270,7 +270,7 @@
                         {!! Former::select( 'reseller' )
                             ->label( 'Reseller' )
                             ->fromQuery( $resellers, fn ( Customer $model ) => e( $model->name ) )
-                            ->placeholder( 'Choose an reseller' )
+                            ->placeholder( 'Choose a reseller' )
                             ->addClass( 'chzn-select' )
                             ->blockHelp( '' ) !!}
                     </div>

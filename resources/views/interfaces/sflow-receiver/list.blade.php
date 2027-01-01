@@ -28,7 +28,7 @@
                         <th>
                             Source Switch
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             Destination IP
                         </th>
                         <th>

@@ -21,7 +21,7 @@
                 <th>
                     {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
                 </th>
-                <th>
+                <th data-type="ip-address">
                     IP
                 </th>
                 <th>

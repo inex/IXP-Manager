@@ -20,10 +20,10 @@
                         <th>
                             Route Server
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             IPv4
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             IPv6
                         </th>
                         <th>

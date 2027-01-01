@@ -3,7 +3,7 @@ Hi,
 As per your request, here are our records on the following cross connect to INEX.
 
 @if( trim( $ppp->description ) )
-    **Description**: {{ $ppp->description }}
+**Description**: {{ $ppp->description }}
 @endif
 
 ```
@@ -12,8 +12,7 @@ Rack:            {{ $ppp->patchPanel->cabinet->colocation }}
 Patch panel:     {{ $ppp->patchPanel->name }}
 Colo Reference:  {{ $ppp->colo_circuit_ref }}
 Type:            {{ $ppp->patchPanel->cableType() }}
-Port:            {{ $ppp->name() }} @if( $ppp->duplexSlavePorts()->count() ) *(duplex port)* @endif
-
+Port:            {{ $ppp->name() }}
 State:           {{ $ppp->states() }}
 @if( $ppp->cease_requested_at )
 Cease requested: {{  $ppp->cease_requested_at }}

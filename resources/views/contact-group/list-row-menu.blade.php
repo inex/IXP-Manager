@@ -2,7 +2,7 @@
     <a class="btn btn-white" href="{{ route($feParams->route_prefix . '@view' , [ 'id' => $row[ 'id' ] ] ) }}"  title="Preview">
         <i class="fa fa-eye"></i>
     </a>
-    <a class="btn btn-white" href="{{ route('contact@list', [ 'cgid' => $row[ 'id' ] ] ) }}" title="List Contacts">
+    <a class="btn btn-white" href="{{ route('contact@list', [ 'reset' => 1, 'cgid' => $row[ 'id' ] ] ) }}" title="List Contacts">
         <i class="fa fa-user"></i>
     </a>
 

@@ -87,7 +87,7 @@
           <table id='irrdb-list' class="table collapse table-striped" width="100%" data-ixp-list data-paging="false">
               <thead class="table-light">
                   <tr>
-                      <th>
+                      <th @if( $type !== "asn" ) data-type="ip-address" @endif>
                           {{ $type === "asn" ? 'ASN' : 'Prefix' }}
                       </th>
                       <th>
@@ -101,7 +101,7 @@
               <tbody>
                   @foreach( $irrdbList as $irrdb )
                       <tr>
-                          <td>
+                          <td @if( $type === "asn" ) data-order="{{ $irrdb[ "asn" ] }}" @endif>
                               {!! $type === "asn" ? ViewHelper::asNumber( $irrdb[ "asn" ] ) : ViewHelper::whoisPrefix( $irrdb[ "prefix" ] ) !!}
                           </td>
                           <td>

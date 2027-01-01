@@ -12,7 +12,7 @@
         </a>
     @endif
 
-    <a class="btn btn-white" href="{{ route('customer@list', [ "tag" => $row['id'] ] ) }}" title="List {!! ViewHelper::attr( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) !!} with Tag">
+    <a class="btn btn-white" href="{{ route('customer@list', [ 'reset' => 1, "tag" => $row['id'] ] ) }}" title="List {!! ViewHelper::attr( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) !!} with Tag">
         <i class="fa fa-list"></i>
     </a>
 </div>

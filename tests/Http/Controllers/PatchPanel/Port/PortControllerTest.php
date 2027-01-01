@@ -26,6 +26,7 @@ declare(strict_types=1);
 namespace Tests\Http\Controllers\PatchPanel\Port;
 
 use IXP\Models\PatchPanelPort;
+use IXP\Models\PatchPanelPortFile;
 use Tests\TestCase;
 use Tests\Trait\CreatesPatchPanels;
 
@@ -155,6 +156,54 @@ class PortControllerTest extends TestCase
         $this->actingAs( $this->getCustUser() )->get( route( 'patch-panel-port@view', $ppp ) )
             ->assertSee( '<strong>"note"</strong>', false )
             ->assertDontSee( 'SUPERUSERS ONLY' );
+    }
+
+    /**
+     * When a cross connect ceases, all of its files go to its history, and none stay for who gets the port next.
+     */
+    public function testFilesAreArchived(): void
+    {
+        $ppp = $this->connectedPort();
+        $this->attachFiles( $ppp );
+
+        foreach( [ PatchPanelPort::STATE_AWAITING_CEASE, PatchPanelPort::STATE_CEASED ] as $state ) {
+            $this->actingAs( $this->getSuperUser() )->post( route( 'patch-panel-port@change-status', [ 'ppp' => $ppp, 'status' => $state ] ) );
+        }
+
+        $this->assertSame( PatchPanelPort::STATE_AVAILABLE, $ppp->refresh()->state );
+        $this->assertSame( 0, $ppp->patchPanelPortFiles()->count() );
+        $files = $ppp->patchPanelPortHistories()->sole()->patchPanelPortHistoryFiles;
+        $this->assertEqualsCanonicalizing( [ [ 'private.txt', true ], [ 'public.txt', false ] ], $files->map( fn( $file ): array => [ $file->name, $file->is_private ] )->all() );
+
+        // the customer cannot get the private one
+        $this->actingAs( $this->getCustUser() )
+            ->get( route( 'patch-panel-port-history-file@download', $files->firstWhere( 'is_private', true ) ) )->assertForbidden();
+    }
+
+    /**
+     * Files move with a cross connect that is moved to another port, rather than to the history of the old one.
+     */
+    public function testFilesAreMoved(): void
+    {
+        $ppp  = $this->connectedPort();
+        $dest = $this->port( $ppp->patchPanel, 2 );
+        $this->attachFiles( $ppp );
+
+        $this->assertTrue( $ppp->move( $dest ) );
+
+        $this->assertEqualsCanonicalizing( [ 'private.txt', 'public.txt' ], $dest->patchPanelPortFiles()->pluck( 'name' )->all() );
+        $this->assertSame( 0, $ppp->patchPanelPortFiles()->count() );
+        $this->assertCount( 0, $ppp->patchPanelPortHistories()->sole()->patchPanelPortHistoryFiles );
+    }
+
+    private function attachFiles( PatchPanelPort $ppp ): void
+    {
+        foreach( [ 'private.txt' => true, 'public.txt' => false ] as $name => $isPrivate ) {
+            PatchPanelPortFile::create( [
+                'patch_panel_port_id' => $ppp->id, 'name' => $name, 'type' => 'text/plain', 'uploaded_at' => now(), 'uploaded_by' => 'travis',
+                'size' => 1, 'is_private' => $isPrivate, 'storage_location' => hash( 'sha256', $name ),
+            ] );
+        }
     }
 
     private function connectedPort(): PatchPanelPort

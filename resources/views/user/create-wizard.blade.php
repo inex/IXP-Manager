@@ -40,7 +40,7 @@
 
             {!! Former::actions(
                 Former::primary_submit( 'Create' ),
-                Former::secondary_link( 'Cancel' )->href( $custid ? route( "customer@overview" , [ 'cust' => $custid ] ) : route( "user@list" ) ),
+                Former::secondary_link( 'Cancel' )->href( $custid ? route( "customer@overview" , [ 'cust' => $custid, 'tab' => 'users' ] ) : route( "user@list" ) ),
                 Former::success_button( 'Help' )->id( 'help-btn' )
             ) !!}
 

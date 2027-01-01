@@ -23,8 +23,16 @@ TomSelect.define( 'dropdown_input', dropdownInput );
 
 /**
  * Tom Select moves the option that is chosen to the end of the <select>. Leave them in their order.
+ *
+ * It also lists an option without a value that cannot be chosen, such as "Choose a switch". It is only for the field itself.
  */
 class Dropdown extends TomSelect {
+    search( query ) {
+        const result = super.search( query );
+        result.items = result.items.filter( ( { id } ) => id !== '' || !this.options[ id ]?.disabled );
+        return result;
+    }
+
     updateOriginalInput( options = {} ) {
         if( this.input.multiple ) {
             super.updateOriginalInput( options );
@@ -100,12 +108,17 @@ function setUp( select ) {
         createOnBlur: has( 'chzn-select-tag' ) || has( 'chzn-select-deselect-tag' ),
         allowEmptyOption: !clear,     // such as "Choose a switch", to go back to it
         maxOptions: null,
+        shouldLoad: () => true,       // to also say that there is nothing to choose from before something is searched for
         placeholder: placeholder( select ),
         sortField: [ { field: '$order' } ],
         render: {
-            no_results: () => make( 'div', { class: 'no-results' }, 'No results found' ),
+            no_results: ( { input } ) => make( 'div', { class: 'no-results' }, input ? 'No results found' : 'There is nothing to choose from' ),
         },
     } );
+
+    // the same text in the search box as in the field above it would be confusing
+    dropdown.settings.placeholder      = 'Search...';
+    dropdown.control_input.placeholder = 'Search...';
 
     // the browser's own change, e.g. when it fills in a form again after going back
     select.addEventListener( 'change', () => {

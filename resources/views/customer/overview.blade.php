@@ -372,5 +372,8 @@
 
 @section( 'scripts' )
     @include( 'customer/js/overview/notes', [ 'isSuperUser' => $isSuperUser ] )
-    @include( 'layouts/page-script', [ 'script' => 'customer/overview', 'data' => [ 'peersUrl' => route( 'customer@load-peers', [ 'cust' => $c->id ] ) ] ] )
+    @include( 'layouts/page-script', [ 'script' => 'customer/overview', 'data' => [
+        'overviewUrl' => route( 'customer@overview', [ 'cust' => $c->id ] ),
+        'peersUrl'    => route( 'customer@load-peers', [ 'cust' => $c->id ] ),
+    ] ] )
 @endsection

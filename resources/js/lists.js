@@ -19,10 +19,11 @@ window.DataTable = DataTable;
 const PLAIN = { ordering: false, searching: false, paging: false, info: false, layout: { topStart: null, topEnd: null, bottomStart: null, bottomEnd: null } };
 
 /**
- * A text that sorts as the address does: 192.0.2.9 before 192.0.2.10, and 2001:db8::9 before 2001:db8::10.
+ * A text that sorts as the address does: 192.0.2.9 before 192.0.2.10, and 2001:db8::9 before 2001:db8::10. If there are
+ * several, the first one counts.
  */
 function sortableAddress( value ) {
-    const [ address, length = '' ] = String( value ).replace( /<[^>]*>/g, '' ).trim().split( '/' );
+    const [ address, length = '' ] = String( value ).replace( /<[^>]*>/g, ' ' ).trim().split( /[\s,]+/ )[ 0 ].split( '/' );
 
     if( !address.includes( ':' ) ) {
         return address.split( '.' ).map( part => part.padStart( 3, '0' ) ).join( '' ) + length.padStart( 3, '0' );
@@ -60,6 +61,15 @@ function columnsWithUnits( table ) {
         } ) );
 }
 
+// Links from other pages that open a list with a filter have reset=1, to only show what they say: then, lists forget what was
+// searched for before. It is taken out of the address, as it is not for when the page is loaded again.
+const address = new URL( location.href );
+const reset   = address.searchParams.has( 'reset' );
+if( reset ) {
+    address.searchParams.delete( 'reset' );
+    history.replaceState( history.state, '', address );
+}
+
 /**
  * Set up the lists in an element: call this after adding one to a page.
  */
@@ -74,6 +84,13 @@ export function setUpLists( container = document ) {
         new DataTable( table, {
             stateSave: true,
             stateDuration: 0, // for good
+            stateLoadParams: ( settings, state ) => {
+                if( reset ) {
+                    state.start = 0;
+                    delete state.search;
+                    state.columns?.forEach( column => delete column.search );
+                }
+            },
             stateSaveParams: ( settings, state ) => {
                 if( table.dataset.ixpForgetOrder !== undefined ) {
                     delete state.order;

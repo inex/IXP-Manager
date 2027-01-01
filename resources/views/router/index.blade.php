@@ -34,7 +34,7 @@
                         <th>
                             Pair
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             Peering IP
                         </th>
                         <th>

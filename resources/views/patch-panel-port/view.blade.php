@@ -584,13 +584,13 @@
                                                         @foreach( $listFile as $file )
                                                             @if( $isSuperUser || !$file->is_private )
                                                                 <tr id="file_row_{{ $file->id }}">
-                                                                    <td class="d-flex">
-                                                                        <div class="me-auto">
-                                                                            {{ $file->nameTruncated() }}
-                                                                        </div>
-                                                                        <div>
+                                                                    <td>
+                                                                        <div class="d-flex align-items-center gap-3">
+                                                                            <div class="me-auto text-break">
+                                                                                {{ $file->nameTruncated() }}
+                                                                            </div>
                                                                             <i id="file-private-state-{{ $file->id }}"
-                                                                               class="float-end fa fa-{{ $file->is_private ? 'lock' : 'unlock' }} fa-lg"></i>
+                                                                               class="fa fa-{{ $file->is_private ? 'lock' : 'unlock' }}"></i>
                                                                         </div>
                                                                     </td>
                                                                     <td>

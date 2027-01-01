@@ -13,16 +13,16 @@
 
     <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
     <ul class="dropdown-menu dropdown-menu-end">
-        <a class="dropdown-item" href="{{ route( 'switch@list',          [ 'infra' => $row[ 'id' ] ] ) }}">
+        <a class="dropdown-item" href="{{ route( 'switch@list',          [ 'reset' => 1, 'infra' => $row[ 'id' ] ] ) }}">
             View Switches
         </a>
-        <a class="dropdown-item" href="{{ route( 'vlan@infra' ,          [ 'infra' => $row['id'] ]   ) }}">
+        <a class="dropdown-item" href="{{ route( 'vlan@infra' ,          [ 'reset' => 1, 'infra' => $row['id'] ]   ) }}">
             View All VLANs
         </a>
-        <a class="dropdown-item" href="{{ route( "vlan@infraPublic",     [ 'infra' => $row['id'], 'public' => 1 ]   ) }}">
+        <a class="dropdown-item" href="{{ route( "vlan@infraPublic",     [ 'reset' => 1, 'infra' => $row['id'], 'public' => 1 ]   ) }}">
             View Public VLANs
         </a>
-        <a class="dropdown-item" href="{{ route( "vlan@privateInfra",    [ 'infra' => $row['id'] ]   ) }}">
+        <a class="dropdown-item" href="{{ route( "vlan@privateInfra",    [ 'reset' => 1, 'infra' => $row['id'] ]   ) }}">
             View Private VLANs
         </a>
     </ul>

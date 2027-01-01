@@ -34,7 +34,7 @@
                     </div>
 
                     @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\User::class, 'logSubject') && Auth::user()->isSuperUser() )
-                        <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'User' , 'model_id' => $u[ 'id' ]  ] ) }}">
+                        <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'reset' => 1, 'model' => 'User' , 'model_id' => $u[ 'id' ]  ] ) }}">
                             View logs
                         </a>
                     @endif
@@ -188,7 +188,7 @@
                                             </td>
                                             <td>
                                                 @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\CustomerToUser::class, 'logSubject') )
-                                                    <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'model' => 'CustomerToUser' , 'model_id' => $c2u->id ] ) }}">
+                                                    <a class="btn btn-white btn-sm" href="{{ route( 'log@list', [ 'reset' => 1, 'model' => 'CustomerToUser' , 'model_id' => $c2u->id ] ) }}">
                                                         View logs
                                                     </a>
                                                 @endif

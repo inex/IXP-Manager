@@ -93,7 +93,7 @@ class NetworkInfoController extends EloquentController
                     'type'      =>   self::$FE_COL_TYPES[ 'CONST' ],
                     'const'     =>   Router::$PROTOCOLS,
                 ],
-                'network'       => 'Network',
+                'network'       => [ 'title' => 'Network', 'sort-type' => 'ip-address' ],
                 'masklen'       => 'Masklen',
             ],
         ];

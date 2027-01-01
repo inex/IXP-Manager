@@ -75,6 +75,29 @@ class Bgpq4Test extends TestCase
         new Bgpq4( "unknowncommand" );
     }
 
+    /**
+     * PHP-FPM usually has no $PATH: look in the usual directories, and use the full path
+     */
+    public function testWithoutPATH(): void
+    {
+        $path = getenv( 'PATH' );
+        putenv( 'PATH' );
+
+        try {
+            Process::fake( [ '*' => Process::result( $this->getAsnSampleData() ) ] );
+
+            // (something that is always there)
+            new Bgpq4( 'ls' )->getAsnList( 'AS-HEANET' );
+            Process::assertRan( fn( PendingProcess $process, ProcessResult $result ) => str_starts_with( $result->command(), "'/bin/ls'" ) || str_starts_with( $result->command(), "'/usr/bin/ls'" ) );
+
+            $this->expectException( ConfigurationException::class );
+            $this->expectExceptionMessage( "'unknowncommand' was looked for in: /usr/local/bin, /usr/bin, /bin. If it is installed, set IXP_IRRDB_BGPQ4_PATH to its full path." );
+            new Bgpq4( 'unknowncommand' );
+        } finally {
+            putenv( "PATH={$path}" );
+        }
+    }
+
     public function testNonFileExecutable()
     {
         $this->expectException(ConfigurationException::class);

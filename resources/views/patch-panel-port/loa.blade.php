@@ -39,7 +39,7 @@
             To whom it may concern,
         </p>
         <p>
-            With this letter, {{ env( 'IDENTITY_LEGALNAME' ) }} hereby authorises {{ $ppp->customer->name }}
+            With this letter, {{ config( 'identity.legalname' ) }} hereby authorises {{ $ppp->customer->name }}
             and / or its agents to order a connection to the following demarcation point:
         </p>
         <p>
@@ -95,7 +95,7 @@
         <p>
             This authority is limited to the provisioning for the purpose of the initial installation, and will expire
             60 days from the date of issue (above left). This LoA does not oblige
-            {{ env( 'IDENTITY_LEGALNAME' ) }}  to pay any fees or charges associated with such cross-connect services.
+            {{ config( 'identity.legalname' ) }}  to pay any fees or charges associated with such cross-connect services.
         </p>
         <p>
             The {{ config( 'ixp_fe.lang.customer.one' ) }} agrees that should the applicable service to which this LoA was issued be requested

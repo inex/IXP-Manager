@@ -23,18 +23,23 @@ namespace IXP\Http\Controllers\Irrdb;
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use Auth, Cache;
+use Auth, Cache, Log;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+use IXP\Exceptions\ConfigurationException;
+use IXP\Exceptions\GeneralException;
+use IXP\Exceptions\ProcessException;
 use IXP\Http\Controllers\Controller;
 use IXP\Jobs\UpdateIrrdb;
 
 use IXP\Http\Requests\Irrdb as IrrdbRequest;
 
 use IXP\Models\{Aggregators\IrrdbAggregator, Customer, User, VirtualInterface, VlanInterface};
+use IXP\Utils\View\Alert\Alert;
+use IXP\Utils\View\Alert\Container as AlertContainer;
 
 /**
  * Irrdb Controller
@@ -130,7 +135,20 @@ class IrrdbController extends Controller
         if( $updatedIrrdb === false ) {
             // no cached result so schedule a job to gather them:
             Cache::put( 'updating-irrdb-' . $type . '-' . $protocol . '-' . $cust->id, true, 3600 );
-            UpdateIrrdb::dispatch( $cust, $type, $protocol );
+
+            try {
+                UpdateIrrdb::dispatch( $cust, $type, $protocol );
+            } catch( ConfigurationException | ProcessException | GeneralException $e ) {
+                // without a queue, the job has just run here
+                Cache::forget( 'updating-irrdb-' . $type . '-' . $protocol . '-' . $cust->id );
+                Log::error( "IRRDB update of {$type} IPv{$protocol} for {$cust->name} failed: {$e->getMessage()}" );
+
+                AlertContainer::push( $us->isSuperUser()
+                    ? 'The IRRDB could not be queried. ' . e( $e->getMessage() )
+                        . ' See <a href="' . e( documentation_url( 'features/irrdb/' ) ) . '" target="_blank">the documentation</a> for how to set this up.'
+                    : 'The IRRDB could not be queried. Please try again later, or contact ' . e( config( 'identity.support_email' ) ) . ' if this continues.',
+                    Alert::DANGER );
+            }
         }
 
         return redirect( route( "irrdb@list", [ "cust" => $cust->id, "type" => $type , "protocol" => $protocol ] )  );

@@ -74,7 +74,7 @@
                                 @foreach( $feParams->listColumns as $col => $cconf )
 
                                     @if( !is_array( $cconf ) || !isset( $cconf[ 'display'] ) ||  $cconf[ 'display'] )
-                                        <th>
+                                        <th @if( isset( $cconf[ 'sort-type' ] ) ) data-type="{{ $cconf[ 'sort-type' ] }}" @endif>
                                             @if( is_array( $cconf ) )
                                                 {{ $cconf[ 'title' ] }}
                                             @else

@@ -29,6 +29,10 @@ label sup { color: var(--bs-danger); }
     // a long choice is cut off, and does not make the field higher
     &.single .ts-control > .item { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+    // "Choose a switch" looks the same whether it is an option or a placeholder
+    .ts-control > .item[data-value=""] { color: $input-placeholder-color; }
+    input::placeholder { color: $input-placeholder-color; opacity: 1; }
+
     // the cross to clear it can always be seen
     &.plugin-clear_button.has-items:not(.disabled) {
         .clear-button { opacity: 1; pointer-events: auto; }

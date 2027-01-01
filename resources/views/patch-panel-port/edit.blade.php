@@ -182,7 +182,7 @@
     {!! Former::select( 'state' )
         ->label( 'Patch Panel Port Status' )
         ->options( $states )
-        ->placeholder( 'Choose a states' )
+        ->placeholder( 'Choose a state' )
         ->addClass( 'chzn-select' )
         ->blockHelp( 'The state of the patch panel port.' )
         ->disabled( $prewired ? true : false ) !!}

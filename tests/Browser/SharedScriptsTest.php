@@ -24,6 +24,8 @@ declare(strict_types=1);
 
 namespace Tests\Browser;
 
+use IXP\Models\Layer2Address;
+use IXP\Models\VlanInterface;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
 
@@ -46,6 +48,7 @@ class SharedScriptsTest extends DuskTestCase
             $this->fakeResponses( $browser, [
                 'api/v4/aut-num/25441'  => "aut-num: AS25441\nremarks: <b id=\"injected\">it's plain text</b>",
                 'api/v4/aut-num/42'     => null,
+                'api/v4/aut-num/2128'   => "Number  : 2128\nName    : Example <b id=\"injected\">& Sons</b>: IE\nClass:  : Unknown\nCountry : IE\n",
                 'api/v4/prefix-whois'   => "route: 192.0.2.0/24\ndescr: Example",
             ] );
 
@@ -65,13 +68,63 @@ class SharedScriptsTest extends DuskTestCase
             $browser->press( 'Close' )
                 ->waitUntilMissing( self::DIALOG );
 
+            $browser->click( 'a[href="#ixpm-asnumber-2128"]' )
+                ->waitForTextIn( self::DIALOG, "AS number\n2128" );
+            foreach( [ 'AS Number Lookup: AS2128', "AS name\nExample <b id=\"injected\">& Sons</b>: IE", "Class\nUnknown", "Country\nIE" ] as $text ) {
+                $browser->assertSeeIn( self::DIALOG, $text );
+            }
+            $this->waitForDialog( $browser );
+            $browser->press( 'Close' )
+                ->waitUntilMissing( self::DIALOG );
+
+            // (not faked: the test data has no AS numbers)
+            $browser->click( 'a[href="#ixpm-asnumber-1213"]' )
+                ->waitForTextIn( self::DIALOG, 'The list of AS numbers is empty.' )
+                ->assertSeeIn( self::DIALOG, 'AS Number Lookup: AS1213' );
+            $this->waitForDialog( $browser );
+            $browser->press( 'Close' )
+                ->waitUntilMissing( self::DIALOG );
+
             $browser->script( "document.querySelector( 'main' ).insertAdjacentHTML( 'afterbegin', '<a href=\"#\" id=\"prefix\" data-ixp-prefix=\"192.0.2.0/24\">192.0.2.0/24</a>' );" );
             $browser->click( '#prefix' );
             $this->waitForDialog( $browser );
             $browser->waitForTextIn( self::DIALOG, 'route: 192.0.2.0/24' )
                 ->press( 'Close' )
                 ->waitUntilMissing( self::DIALOG );
-        }, [ '/no-such-page' ] );
+        }, [ '/no-such-page', '/api/v4/aut-num/1213' ] );
+    }
+
+    /**
+     * What bgp.tools knows about a prefix is a list, and not the table in text that it answers with.
+     */
+    public function testPrefixLookup(): void
+    {
+        $header = "Warning: bgp.tools whois-server does not support CIDR lookup, using 1st IP instead\n"
+            . 'AS      | IP               | BGP Prefix          | CC | Registry | Allocated  | AS Name';
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $header ): void {
+            $this->fakeResponses( $browser, [
+                'prefix-whois/192.0.2.0'    => "{$header}\n64496   | 192.0.2.0        | 192.0.2.0/23        | IE | RIPE     | 2010-01-01 | Example &amp; Sons",
+                'prefix-whois/198.51.100.0' => "{$header}\n0       | 198.51.100.0     |                     |    | Unknown  | 0001-01-01 | ERR_AS_NAME_NOT_FOUND",
+            ] );
+            $browser->visit( '/admin/customer/list' )->waitFor( '#customer-list' );
+
+            foreach( [
+                '192.0.2.0/24'    => [ "Announced as\n192.0.2.0/23", "AS number\n64496", "AS name\nExample & Sons", "Country\nIE", "Registry\nRIPE", "Allocated\n2010-01-01" ],
+                '198.51.100.0/24' => [ 'No route for this prefix was found.' ],
+            ] as $prefix => $expected ) {
+                $browser->script( "document.querySelector( 'main' ).insertAdjacentHTML( 'afterbegin', '<a href=\"#\" id=\"prefix\" data-ixp-prefix=\"{$prefix}\">{$prefix}</a>' );" );
+                $browser->click( '#prefix' );
+                $this->waitForDialog( $browser );
+                $browser->waitForTextIn( self::DIALOG, $expected[ 0 ] )->assertSeeIn( self::DIALOG, $prefix );
+                foreach( $expected as $text ) {
+                    $browser->assertSeeIn( self::DIALOG, $text );
+                }
+                $browser->assertDontSeeIn( self::DIALOG, '|' )->assertDontSeeIn( self::DIALOG, 'Warning' )
+                    ->press( 'Close' )->waitUntilMissing( self::DIALOG )
+                    ->script( "document.querySelector( '#prefix' ).remove();" );
+            }
+        } );
     }
 
     /**
@@ -121,6 +174,88 @@ class SharedScriptsTest extends DuskTestCase
             // chosen in the page itself, as a browser does when it fills in a form again
             $browser->select( '#custid', '2' )
                 ->assertSeeIn( "{$dropdown} .ts-control", 'HEAnet' );
+        } );
+    }
+
+    /**
+     * Lists sort AS numbers, IP addresses and prefixes by their value, and not as text.
+     */
+    public function testListsSortByAsNumberAndAddress(): void
+    {
+        $asn     = fn( string $text ): string => sprintf( '%010d', (int)str_replace( 'AS', '', $text ) );
+        $address = function( string $text ): string {
+            [ $ip, $length ] = explode( '/', strtok( $text, "\n" ) ?: '' ) + [ '', '0' ];
+            return $ip === '' ? '' : bin2hex( (string)inet_pton( $ip ) ) . sprintf( '%03d', (int)$length );
+        };
+
+        foreach( VlanInterface::orderBy( 'id' )->limit( 6 )->pluck( 'id' ) as $id ) {
+            Layer2Address::create( [ 'vlan_interface_id' => $id, 'mac' => sprintf( '0200000000%02x', $id ) ] );
+        }
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $asn, $address ): void {
+            foreach( [
+                [ '/switch/configuration', '#list-configuration', [ 'ASN' => $asn, 'IPv4' => $address, 'IPv6' => $address ] ],
+                [ '/admin/customer/list', '#customer-list', [ 'AS' => $asn ] ],
+                [ '/customer/details', '#customer-list', [ 'ASN' => $asn ] ],
+                [ '/irrdb/customer/2/asn/4', '#irrdb-list', [ 'ASN' => $asn ] ],
+                [ '/irrdb/customer/2/prefix/4', '#irrdb-list', [ 'Prefix' => $address ] ],
+                [ '/admin/interfaces/vlan/list', 'table[data-ixp-list]', [ 'IPv4' => $address, 'IPv6' => $address ] ],
+                [ '/admin/layer2-address/list', '#table-list', [ 'IPv4' => $address, 'IPv6' => $address ] ],
+            ] as [ $url, $table, $columns ] ) {
+                $browser->visit( $url )->waitFor( "{$table} tbody td" );
+
+                foreach( $columns as $heading => $value ) {
+                    $column = 1 + $browser->script( "return [ ...document.querySelectorAll( '{$table} thead th' ) ].findIndex( th => th.innerText.trim().startsWith( '{$heading}' ) );" )[ 0 ];
+                    $this->assertGreaterThan( 0, $column, "{$url} has no {$heading}" );
+
+                    $values = fn(): array => array_map( $value, $browser->script( "return [ ...document.querySelectorAll( '{$table} tbody td:nth-child({$column})' ) ].map( td => td.innerText.trim() );" )[ 0 ] );
+
+                    $ascending = $descending = $values();
+                    sort( $ascending, SORT_STRING );
+                    rsort( $descending, SORT_STRING );
+                    $this->assertGreaterThan( 2, count( array_unique( $ascending ) ), "{$url} {$heading} needs different values" );
+
+                    // (one that the list is sorted by already starts with the other direction)
+                    $seen = [];
+                    foreach( [ 1, 2, 3 ] as $click ) {
+                        $browser->click( "{$table} thead th:nth-child({$column})" )->pause( 200 );
+                        $seen[] = $values();
+                    }
+                    $this->assertContains( $ascending, $seen, "{$url} {$heading} ascending" );
+                    $this->assertContains( $descending, $seen, "{$url} {$heading} descending" );
+                }
+            }
+        } );
+    }
+
+    /**
+     * A list remembers what was searched for, but not when it is opened by a link that says what to show.
+     */
+    public function testLinksToListsForgetSearches(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $rows   = fn(): int => count( $browser->elements( '#customer-list tbody tr a[href*="/customer/overview/"]' ) );
+            $search = '#customer-list_wrapper input[type="search"]';
+
+            $browser->visit( '/admin/customer/list' )->waitFor( $search );
+            $all = $rows();
+            $browser->type( $search, 'heanet' )->pause( 700 );
+            $this->assertLessThan( $all, $found = $rows() );
+
+            // remembered
+            $browser->visit( '/admin/customer/list' )->waitFor( $search )->assertInputValue( $search, 'heanet' );
+            $this->assertSame( $found, $rows() );
+
+            // not from the dashboard
+            $browser->visit( '/admin/dashboard' )
+                ->click( 'a[href*="/customer/list?"]' )
+                ->waitFor( $search )
+                ->assertInputValue( $search, '' )
+                ->assertQueryStringMissing( 'reset' )
+                ->assertQueryStringHas( 'type' );
+
+            // and searches are remembered again after that
+            $browser->type( $search, 'imagine' )->pause( 700 )->refresh()->waitFor( $search )->assertInputValue( $search, 'imagine' );
         } );
     }
 }

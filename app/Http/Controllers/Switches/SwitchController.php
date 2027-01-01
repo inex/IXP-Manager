@@ -58,6 +58,8 @@ use IXP\Utils\View\Alert\{
     Container as AlertContainer
 };
 
+use IXP\Utils\View\ViewHelper;
+
 use OSS_SNMP\{
     Exception as SNMPException,
     Platform,
@@ -131,7 +133,10 @@ class SwitchController extends EloquentController
                     'type'     => self::$FE_COL_TYPES[ 'YES_NO' ]
                 ],
                 'model'          => 'Model',
-                'ipv4addr'       => 'IPv4 Address',
+                'ipv4addr'       => [
+                    'title'     => 'IPv4 Address',
+                    'sort-type' => 'ip-address',
+                ],
             ]
         ];
 
@@ -232,6 +237,8 @@ class SwitchController extends EloquentController
     #[\Override]
     public function list( Request $param  ) : View
     {
+        $this->resetFilters( $param, [ 'switch-list-active-only', 'switch-list-infra' ] );
+
         if( ( $showActiveOnly = $param->activeOnly ) !== null  ) {
             $param->session()->put( "switch-list-active-only", $showActiveOnly );
         } else if( $param->session()->exists( "switch-list-active-only" ) ) {
@@ -249,7 +256,7 @@ class SwitchController extends EloquentController
             $vtype = Switcher::VIEW_MODE_DEFAULT;
         }
 
-        if( $param->infra ) {
+        if( $param->infra !== null ) {
             if(  $infra = Infrastructure::find( $param->infra ) ) {
                 $param->session()->put( "switch-list-infra", $infra );
             } else {
@@ -366,6 +373,8 @@ class SwitchController extends EloquentController
             return $q->where('switch.id', $id );
         } )->when( isset( $data[ 'params' ][ 'activeOnly' ] ) && $data[ 'params' ][ 'activeOnly' ] , function( Builder $q ) {
             return $q->where('switch.active', true );
+        } )->when( $data[ 'params' ][ 'infra' ] ?? false, function( Builder $q, $infra ) {
+            return $q->where( 'switch.infrastructure', $infra->id );
         } )->when( $feParams->listOrderBy , function( Builder $q, $orderby ) use ( $feParams )  {
             return $q->orderBy( $orderby, $feParams->listOrderByDir ?? 'ASC');
         })->get()->toArray();
@@ -629,6 +638,8 @@ class SwitchController extends EloquentController
     {
         $speed = $summary = false;
 
+        $this->resetFilters( $r, [ 'switch-configuration-switch', 'switch-configuration-infra', 'switch-configuration-location', 'switch-configuration-vlan', 'switch-configuration-speed' ] );
+
         $speeds = PhysicalInterface::select('speed as value')
             ->union(
                 PhysicalInterface::select('rate_limit as value')->whereNotNull('rate_limit')
@@ -645,13 +656,13 @@ class SwitchController extends EloquentController
         if( $r->speed !== null ) {
             $speed = (int)$r->speed;
             if( in_array( $r->speed, $speeds, false ) ) {
-                $r->session()->put( "switch-configuration-speed", $r->speed );
+                $r->session()->put( "switch-configuration-speed", $speed );
             } else {
                 $r->session()->remove( "switch-configuration-speed" );
                 $speed = false;
             }
         } else if( $r->session()->exists( "switch-configuration-speed" ) ) {
-            $speed = $r->session()->get( "switch-configuration-speed" );
+            $speed = (int)$r->session()->get( "switch-configuration-speed" );
         }
 
         if( $switch || $infra || $location || $vlan ) {
@@ -670,7 +681,7 @@ class SwitchController extends EloquentController
                     $summary .= $vlan->name . ' (VLAN); ';
                 }
                 if( $speed ) {
-                    $summary .= PhysicalInterface::$SPEED[ $speed ] . '; ';
+                    $summary .= ViewHelper::scaleBits( $speed * 1000000, 0 ) . '; ';
                 }
             }
         }
@@ -743,7 +754,7 @@ class SwitchController extends EloquentController
         $sessionKey = "switch-configuration-{$inputName}";
 
         if ( is_string($selection) && $selection !== '' ) {
-            $instance = $classType::query()->first( $selection );
+            $instance = $classType::query()->find( $selection );
             if ( !$instance ) {
                 $r->session()->remove( $sessionKey );
                 return false;

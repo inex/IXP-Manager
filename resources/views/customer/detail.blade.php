@@ -33,12 +33,14 @@
                         </h3>
 
                         <p class="mt-2">
-                            <a href="{!! ViewHelper::attr( $c->corpwww ) !!}" target="_blank">
-                                {{ ViewHelper::nakedUrl( $c->corpwww ?? '' ) }}
-                            </a>
+                            @if( $c->corpwww )
+                                <a href="{!! ViewHelper::attr( $c->corpwww ) !!}" target="_blank">
+                                    {{ ViewHelper::nakedUrl( $c->corpwww ) }}
+                                </a>
+                            @endif
 
                             <span class="text-secondary">
-                                - joined {{ \Carbon\Carbon::parse( $c->datejoin )->format('Y') }}
+                                {{ $c->corpwww ? '- joined' : 'Joined' }} {{ \Carbon\Carbon::parse( $c->datejoin )->format('Y') }}
                             </span>
                         </p>
 
@@ -85,28 +87,25 @@
                             </div>
                         @endif
 
-                        <div class="row">
-                            <div class="col-12 col-md-3 text-center text-md-end">
-                                <span class="fw-bold me-3">NOC&nbsp;Contact:</span>
+                        @php
+                            $nocContact = array_filter( [
+                                filter_var( $c->nocemail, FILTER_VALIDATE_EMAIL ) ? '<a href="mailto:' . ViewHelper::attr( $c->nocemail ) . '">' . e( $c->nocemail ) . '</a>' : '',
+                                e( $c->nocphone && $c->nochours ? "{$c->nocphone} ({$c->nochours})" : ( $c->nocphone ?: $c->nochours ) ),
+                                $c->noc24hphone && $c->nocphone !== $c->noc24hphone ? e( $c->noc24hphone ) . ' (24/7)' : '',
+                                filter_var( $c->nocwww, FILTER_VALIDATE_URL ) ? '<a href="' . ViewHelper::attr( $c->nocwww ) . '">' . e( $c->nocwww ) . '</a>' : '',
+                            ] );
+                        @endphp
+
+                        @if( $nocContact )
+                            <div class="row">
+                                <div class="col-12 col-md-3 text-center text-md-end">
+                                    <span class="fw-bold me-3">NOC&nbsp;Contact:</span>
+                                </div>
+                                <div class="col-12 col-md-9 text-center text-md-start">
+                                    {!! implode( ' / ', $nocContact ) !!}
+                                </div>
                             </div>
-                            <div class="col-12 col-md-9 text-center text-md-start">
-                                @if( filter_var( $c->nocemail, FILTER_VALIDATE_EMAIL ) )
-                                    <a href="mailto:{!! ViewHelper::attr( $c->nocemail ) !!}">
-                                        {{ $c->nocemail }}
-                                    </a> /
-                                @endif
-
-                                {{ $c->nocphone }} ({{ $c->nochours }})
-
-                                @if( $c->noc24hphone && $c->nocphone !== $c->noc24hphone )
-                                    / {{ $c->noc24hphone }} (24/7)
-                                @endif
-
-                                @if( filter_var( $c->nocwww, FILTER_VALIDATE_URL ) )
-                                    / <a href="{!! ViewHelper::attr( $c->nocwww ) !!}">{{ $c->nocwww }}</a>
-                                @endif
-                            </div>
-                        </div>
+                        @endif
 
                         @if( strlen( $c->peeringmacro ?? "" ) )
                             <div class="row">

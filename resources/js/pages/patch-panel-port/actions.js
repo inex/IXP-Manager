@@ -36,7 +36,8 @@ on( 'click', Object.keys( ACTIONS ).map( name => `.${name}` ).join(), async( eve
     const isConnecting = action === 'set-connected';
     current = { port, action, url: link.href, hasStatus: isConnecting && !!port.switch_port_id };
 
-    show( field( 'intro' ), action !== 'edit-notes' );
+    show( field( 'intro' ), [ 'request-cease', 'set-ceased' ].includes( action ) );
+    show( field( 'intro-connected' ), isConnecting );
     show( field( 'div-pi-status' ), current.hasStatus );
     show( field( 'div-colo-ref' ), isConnecting );
     setChoice( field( 'pi-status' ), port.switch_port?.physical_interface?.status ?? 0 );
@@ -88,11 +89,11 @@ on( 'click', '.btn-upload-file', async( event, { href } ) => {
     event.preventDefault();
 
     await uploadFiles( {
-        title: 'Files Upload (Files will be public by default)',
+        title: 'Files Upload (Files will be private by default)',
         url: href,
         maxSize,
-        actions: ( { id }, item ) => {
-            const privacy = icon( `uploaded-file-toggle-private-${id}`, 'fa-unlock', 'Public or private' );
+        actions: ( { id, isPrivate: startsPrivate }, item ) => {
+            const privacy = icon( `uploaded-file-toggle-private-${id}`, startsPrivate ? 'fa-lock' : 'fa-unlock', 'Public or private' );
             const remove  = icon( `uploaded-file-delete-${id}`, 'fa-trash', 'Delete' );
 
             item.id = `uploaded-file-${id}`;

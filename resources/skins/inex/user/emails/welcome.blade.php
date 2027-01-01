@@ -22,7 +22,7 @@ You can login to your account using the following details:
 
 |                                |                                                                  |
 | ------------------------------ | ---------------------------------------------------------------  |
-| **URL:     **                  | [{{ config( 'identity.url' ) }}]({{ config( 'identity.url' ) }}) |
+| **Website:**                   | [{{ config( 'identity.url' ) }}]({{ config( 'identity.url' ) }}) |
 | **Username:**                  | {{ $user->username }}                                       |
 | **Password:**                  | (see below)                                                      |
 

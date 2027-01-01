@@ -34,7 +34,7 @@
                         {{ $rc->name }}
                     </a>
                 </td>
-                <td>
+                <td data-order="{{ (int)$rc->autsys }}">
                     {!! ViewHelper::asNumber( $rc->autsys ) !!}
                 </td>
                 @if( $isSuperUser )

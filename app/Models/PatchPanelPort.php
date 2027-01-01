@@ -677,7 +677,8 @@ class PatchPanelPort extends Model
             );
         }
 
-        foreach( $this->patchPanelPortFilesPublic as $file ) {
+        // (not those that were loaded before, as move() has just given them to another port)
+        foreach( $this->patchPanelPortFiles()->get() as $file ) {
             PatchPanelPortHistoryFile::createFromFile( $file, $historyPort );
             $file->delete();
         }

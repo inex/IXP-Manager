@@ -110,6 +110,23 @@ class PagesTest extends PagesTestCase
     }
 
     /**
+     * Development sites only have the "dummy" backend for graphs, with samples, which has to do for every page.
+     */
+    public function testStatisticsWithSampleGraphs(): void
+    {
+        config()->set( 'grapher.backend', [ 'dummy' ] );
+
+        $urls = [];
+        foreach( self::pages() as [ $user, $url ] ) {
+            if( $user === 'superuser' && preg_match( '#^/(admin/)?statistics/#', $url ) ) {
+                $urls[] = $url;
+                $this->assertPageLoads( $user, $url );
+            }
+        }
+        $this->assertGreaterThan( 10, count( $urls ) );
+    }
+
+    /**
      * The diagnostics of a customer, which are of switches that the tests do not have.
      */
     public function testDiagnosticsRender(): void

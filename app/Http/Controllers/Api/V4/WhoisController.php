@@ -26,6 +26,7 @@ namespace IXP\Http\Controllers\Api\V4;
 
 use Cache;
 
+use Illuminate\Support\Facades\Auth;
 use IXP\Models\Asn;
 use IXP\Services\PeeringDb;
 use Illuminate\Http\{Request,Response};
@@ -54,7 +55,11 @@ class WhoisController extends Controller
     {
         $asn = Asn::where( 'asn', '=', $asn )->first();
         if ( $asn === null ) {
-            return response( 'ASN not found in store', 404 )
+            // (resources/js/lookups.js shows the second one as it is)
+            $message = Asn::exists() ? 'ASN not found in store' : 'The list of AS numbers is empty. It is updated every week'
+                . ( Auth::user()?->isSuperUser() ? ', or now with: php artisan utils:asn-update' : '.' );
+
+            return response( $message, 404 )
                 ->header( 'Content-Type', 'text/plain' );
         }
 

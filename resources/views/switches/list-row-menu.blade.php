@@ -25,7 +25,7 @@
         <h6 class="dropdown-header">
             Database Actions
         </h6>
-        <a class="dropdown-item" href="{{ route( "switch-port@list", [ "switchid" => $row[ 'id' ] ] ) }}">
+        <a class="dropdown-item" href="{{ route( "switch-port@list", [ "reset" => 1, "switchid" => $row[ 'id' ] ] ) }}">
             View / Edit Ports
         </a>
         <a class="dropdown-item {{ !$row[ "mauSupported" ] ? ' disabled ' : '' }}" href="{{ route( "switch-port@list-mau", [ "switch" => $row[ 'id' ] ] ) }} ">

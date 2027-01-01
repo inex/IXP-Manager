@@ -1,6 +1,6 @@
 Hi,
 
-** ACTION REQUIRED - PLEASE SEE BELOW **
+**ACTION REQUIRED - PLEASE SEE BELOW**
 
 You have a cross connect to INEX which our records indicate is no longer required.
 
@@ -12,8 +12,7 @@ Rack:            {{ $ppp->patchPanel->cabinet->colocation }}
 Colo Reference:  {{ $ppp->colo_circuit_ref }}
 Patch panel:     {{ $ppp->patchPanel->name }}
 Type:            {{ $ppp->patchPanel->cableType() }}
-Port:            {{ $ppp->name() }} @if( $ppp->duplexSlavePorts()->count() ) *(duplex port)* @endif
-
+Port:            {{ $ppp->name() }}
 @if( $ppp->connected_at )
 Connected on:    {{  $ppp->connected_at }}
 @endif
@@ -32,7 +31,7 @@ We have also recorded the following notes:
 
 @endif
 
-** Please email us and confirm when this has been completed. **
+**Please email us and confirm when this has been completed.**
 
 @include('patch-panel-port/emails/signature')
 

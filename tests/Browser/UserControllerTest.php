@@ -939,4 +939,46 @@ class UserControllerTest extends DuskTestCase
             $this->assertEquals(0, $targetUser->password_fail_count);
         } );
     }
+
+    /**
+     * After adding or changing a user from the overview of a customer, or not doing so, its tab with the users is open again.
+     */
+    public function testReturnToTheUsersTab(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $onUsersTab = fn(): Browser => $browser->waitForLocation( '/admin/customer/overview/5/users' )
+                ->waitFor( '#users.active' )
+                ->assertVisible( '#users-add-btn' );
+
+            $browser->visit( '/admin/customer/overview/5' )->click( '.card-header-tabs a[href="#users"]' );
+            $onUsersTab();
+            $browser->refresh();
+            $onUsersTab();
+
+            $browser->click( '#users-add-btn' )->waitForLocation( '/user/create-wizard/5' )->clickLink( 'Cancel' );
+            $onUsersTab();
+
+            $browser->click( '#users-add-btn' )->waitForLocation( '/user/create-wizard/5' )
+                ->type( '#email', 'tab-user@example.com' )
+                ->press( 'Create' )
+                ->waitForText( 'Privilege' )
+                ->type( 'name', 'Tab User' )
+                ->type( 'username', 'tabuser' )
+                ->select( 'privs', (string)User::AUTH_CUSTUSER )
+                ->press( 'Create' );
+            $onUsersTab()->assertSee( 'User created.' )->assertSeeIn( '#users', 'tabuser' );
+
+            $user = User::whereUsername( 'tabuser' )->firstOrFail();
+            $edit = "#users a[href$='/user/edit/{$user->id}']";
+
+            $browser->click( $edit )->waitForLocation( "/user/edit/{$user->id}" )->click( '#btnCancel' );
+            $onUsersTab();
+
+            $browser->click( $edit )->waitForLocation( "/user/edit/{$user->id}" )
+                ->type( 'name', 'Tab User Two' )
+                ->press( 'Save Changes' );
+            $onUsersTab()->assertSee( 'User updated' );
+            $this->assertSame( 'Tab User Two', $user->refresh()->name );
+        } );
+    }
 }
