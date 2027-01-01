@@ -71,6 +71,44 @@ class PagesTest extends PagesTestCase
     }
 
     /**
+     * Each page that the side menu links to is highlighted in it, with its submenu open.
+     */
+    public function testSideMenuShowsTheCurrentPage(): void
+    {
+        $wrong = [];
+        $seen  = [];
+        $urls  = [ route( 'customer@list' ) ];
+
+        // submenus are only there on their own pages, so look for more links on each page
+        while( $url = array_shift( $urls ) ) {
+            $seen[] = $url;
+
+            $page = \Dom\HTMLDocument::createFromString( (string)$this->assertPageLoads( 'superuser', $url )->getContent(), LIBXML_NOERROR );
+
+            $active = [];
+            foreach( $page->querySelectorAll( '#side-navbar li.active > a' ) as $link ) {
+                $active[] = $link->getAttribute( 'href' );
+            }
+
+            if( !in_array( $url, $active, true ) ) {
+                $wrong[] = $url;
+            }
+
+            // Horizon and Telescope have a target, and are not ours. PHP Info is not a page of ours either.
+            foreach( $page->querySelectorAll( '#side-navbar li > a:not([target])' ) as $link ) {
+                $href = $link->getAttribute( 'href' );
+
+                if( $href !== route( 'utils/phpinfo' ) && !in_array( $href, [ ...$seen, ...$urls ], true ) ) {
+                    $urls[] = $href;
+                }
+            }
+        }
+
+        $this->assertContains( route( 'logo@logos' ), $seen );
+        $this->assertSame( [], $wrong, 'These pages are not highlighted in the side menu: see layouts/menu' );
+    }
+
+    /**
      * The diagnostics of a customer, which are of switches that the tests do not have.
      */
     public function testDiagnosticsRender(): void
