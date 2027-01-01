@@ -670,7 +670,7 @@ class SwitchController extends EloquentController
                     $summary .= $vlan->name . ' (VLAN); ';
                 }
                 if( $speed ) {
-                    $summary .= PhysicalInterface::$SPEED[ $speed ] . '; ';
+                    $summary .= ( PhysicalInterface::$SPEED[ $speed ] ?? "{$speed} Mbps" ) . '; ';
                 }
             }
         }
@@ -743,7 +743,7 @@ class SwitchController extends EloquentController
         $sessionKey = "switch-configuration-{$inputName}";
 
         if ( is_string($selection) && $selection !== '' ) {
-            $instance = $classType::query()->first( $selection );
+            $instance = $classType::query()->find( $selection );
             if ( !$instance ) {
                 $r->session()->remove( $sessionKey );
                 return false;
