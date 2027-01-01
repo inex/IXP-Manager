@@ -11,10 +11,11 @@
                     Consider adding details to the notes such as a internal ticket reference to the cease request / whom you have been dealing with / expected cease date / etc.
                 </p>
 
-                <div id="notes-modal-body-div-pi-status" class="mb-2">
+                <div id="notes-modal-body-div-pi-status" class="mb-2 d-flex d-none">
                     <label>Update Physical Port State To: </label>
                     <div class="col-md-6">
                         <select title="Physical Interface States" id="notes-modal-body-pi-status" class="chzn-select">
+                                <option value="0"></option>
                             @foreach( \IXP\Models\PhysicalInterface::$STATES as $i => $s )
                                 <option value="{{ $i }}">{{ $s }}</option>
                             @endforeach
@@ -22,7 +23,7 @@
                     </div>
                 </div>
 
-                <div id="notes-modal-body-div-colo-ref" class="mb-2">
+                <div id="notes-modal-body-div-colo-ref" class="mb-2 d-flex d-none">
                     <label>Colocation Reference:</label>
                     <input type="text" id="notes-modal-body-colo-ref" class="col-md-6 form-control ms-3">
                 </div>
@@ -55,7 +56,7 @@
 
                                 <div class="tab-content card-body">
                                     <div role="tabpanel" class="tab-pane show active" id="body1">
-                                        <textarea id="notes-modal-body-public-notes" rows="8" class="bootbox-input bootbox-input-textarea form-control" title="Public Notes"></textarea>
+                                        <textarea id="notes-modal-body-public-notes" rows="8" class="form-control" title="Public Notes"></textarea>
                                     </div>
                                     <div role="tabpanel" class="tab-pane" id="preview1">
                                         <div class="bg-light p-4 well-preview">
@@ -81,7 +82,7 @@
 
                                 <div class="tab-content card-body">
                                     <div role="tabpanel" class="tab-pane show active" id="body2">
-                                        <textarea id="notes-modal-body-private-notes" rows="8" class="bootbox-input bootbox-input-textarea form-control" title="Private Notes"></textarea>
+                                        <textarea id="notes-modal-body-private-notes" rows="8" class="form-control" title="Private Notes"></textarea>
                                     </div>
                                     <div role="tabpanel" class="tab-pane" id="preview2">
                                         <div class="bg-light p-4 well-preview">
@@ -95,7 +96,6 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <input  id="notes-modal-ppp-id"      type="hidden" name="notes-modal-ppp-id" value="">
                 <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa fa-times"></i> Cancel</button>
                 <button id="notes-modal-btn-confirm" type="button" class="btn btn-primary"                     ><i class="fa fa-check"></i> Confirm</button>
             </div>

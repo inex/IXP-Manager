@@ -4,7 +4,7 @@
 import { one, make } from './dom.js';
 import { tell } from './dialogs.js';
 
-const token = () => one( 'meta[name="csrf-token"]' )?.content ?? '';
+export const token = () => one( 'meta[name="csrf-token"]' )?.content ?? '';
 
 /** What a server answers if it refuses a request or fails */
 export class RequestError extends Error {

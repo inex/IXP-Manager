@@ -11,7 +11,7 @@
  * What is shown if nothing is chosen is the text of the option without a value, or data-placeholder="...".
  *
  * Scripts only need the <select> itself. If its options change, the dropdown follows. After changing what is chosen, call
- * refreshDropdown( select ), or use choose() and setOptions() which do so.
+ * refreshDropdown( select ), or use choose(), setChoice() and setOptions() which do so.
  */
 import TomSelect from 'tom-select/base';
 import clearButton from 'tom-select/plugins/clear_button/plugin.js';
@@ -63,10 +63,15 @@ export function refreshDropdown( select ) {
     }
 }
 
-/** Choose an option by its value, as if someone had: what depends on it is told */
-export function choose( select, value ) {
+/** Show an option as chosen, without telling what depends on it */
+export function setChoice( select, value ) {
     select.value = value ?? '';
     refreshDropdown( select );
+}
+
+/** Choose an option by its value, as if someone had: what depends on it is told */
+export function choose( select, value ) {
+    setChoice( select, value );
     select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
 }
 

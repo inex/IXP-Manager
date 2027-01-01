@@ -64,5 +64,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'patch-panel-port/js/move' )
+    @include( 'layouts/page-script', [ 'script' => 'patch-panel-port/move', 'data' => [ 'id' => $ppp->id, 'isDuplex' => $ppp->duplexSlavePorts()->exists(), 'url' => url( 'admin/api/v4/patch-panel' ) ] ] )
 @endsection

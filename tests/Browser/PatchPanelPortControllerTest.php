@@ -92,7 +92,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
             // choosing the switch port offers to change the status of its physical interface
             $browser->select( 'switch_port_id', self::CUSTOMER_SWITCH_PORT_ID )
                 ->waitFor( '#pi_status_area' )
-                ->waitUntil( "\$( '#pi_status' ).val() === '" . PhysicalInterface::STATUS_CONNECTED . "'" )
+                ->waitUntil( "document.querySelector( '#pi_status' ).value === '" . PhysicalInterface::STATUS_CONNECTED . "'" )
                 ->select( 'pi_status', PhysicalInterface::STATUS_XCONNECT )
                 ->select( 'state', PatchPanelPort::STATE_AWAITING_XCONNECT )
                 ->type( 'ticket_ref', 'TICKET-1' )
@@ -425,7 +425,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
             $this->assertSame( $before, $ppp->refresh()->getAttributes() );
 
             // shortcuts on the form
-            $browser->click( '.btn-today[data-parent-id="connected_at"]' )
+            $browser->click( '[data-ixp-fill="#connected_at"]' )
                 ->assertInputValue( 'connected_at', now()->format( 'Y-m-d' ) )
                 ->select( 'switch', self::SWITCH_ID )
                 ->press( '#reset-switch' );

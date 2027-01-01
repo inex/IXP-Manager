@@ -236,25 +236,25 @@
                                                                             @endif
 
                                                                             @if( $ppp->statePrewired() )
-                                                                                <a class="dropdown-item btn-change-status" id="prewired-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="prewired-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Unset Prewired
                                                                                 </a>
                                                                             @endif
 
                                                                             @if( $ppp->stateOther() )
-                                                                                <a class="dropdown-item btn-change-status" id="other-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="other-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Set Available
                                                                                 </a>
                                                                             @endif
 
                                                                             @if( $ppp->stateAvailable() )
-                                                                                <a class="dropdown-item btn-change-status" id="reserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="reserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
                                                                                     Mark as Reserved
                                                                                 </a>
                                                                             @endif
 
                                                                             @if( $ppp->stateReserved() )
-                                                                                <a class="dropdown-item btn-change-status" id="unreserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="unreserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Unreserve
                                                                                 </a>
                                                                             @endif
@@ -653,5 +653,5 @@
 
 @section( 'scripts' )
     @include( 'patch-panel-port/js/action-dd' )
-    @include( 'patch-panel-port/js/view' )
+    @include( 'layouts/page-script', [ 'script' => 'patch-panel-port/view' ] )
 @endsection

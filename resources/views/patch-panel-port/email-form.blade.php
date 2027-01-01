@@ -76,30 +76,3 @@
 
     </div>
 @endsection
-
-@section( 'scripts' )
-
-    <script type="module">
-
-        /**
-         * allow the value to be display as a tag
-         */
-        function allowValue( event ){
-            event.cancel = checkEmail( event.item );
-        }
-
-        /**
-         * check if the value is an email
-         */
-        function checkEmail(text){
-            let filter = /^[\w-.+]+@[a-zA-Z0-9.-]+.[a-zA-z0-9]{2,4}$/;
-
-            if (!filter.test(text)) {
-               return true;
-            } else {
-                return false;
-            }
-        }
-    </script>
-
-@endsection
