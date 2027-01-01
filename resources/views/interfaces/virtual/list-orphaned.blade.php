@@ -97,7 +97,7 @@
                                         }
                                     @endphp
                                 </td>
-                                <td>
+                                <td data-order="{{ $vi['rate_limit'] ?: $vi[ 'speed' ] }}">
                                     {{ ViewHelper::scaleBits( ( $vi['rate_limit'] ?: $vi[ 'speed' ] ) * 1000 * 1000, 0 ) }}
                                     @if( $vi['rate_limit'] )
                                         <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
@@ -106,7 +106,7 @@
                             @else
                                 <td></td>
                                 <td></td>
-                                <td></td>
+                                <td data-order="0"></td>
                             @endif
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">

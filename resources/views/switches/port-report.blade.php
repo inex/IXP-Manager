@@ -60,14 +60,14 @@
                                 {{ \IXP\Models\SwitchPort::$TYPES[ $port[ "porttype" ] ] }}
                             </td>
                             @if( isset( $port[ "speed" ] ) )
-                                <td>
+                                <td data-order="{{ $port[ "speed" ] }}">
                                     {{ $port[ "speed" ] }}/{{ $port[ "duplex" ] }}
                                 </td>
                                 <td>
                                     {{ $port[ "custname" ] }}
                                 </td>
                             @else
-                                <td></td>
+                                <td data-order="0"></td>
                                 <td></td>
                             @endif
                         </tr>
