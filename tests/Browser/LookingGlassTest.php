@@ -161,7 +161,7 @@ class LookingGlassTest extends DuskTestCase
 
             $this->assertSame( [ 'master4', 't_0001_as64496' ], $options() );
             $browser->assertSelected( '#source', 'master4' )
-                ->assertSeeIn( '#select2-source-container', 'master4' );
+                ->assertSeeIn( '#source + .ts-wrapper', 'master4' );
 
             // nothing happens without an address
             $browser->click( '#submit' )->pause( 200 )->assertMissing( self::DETAILS );

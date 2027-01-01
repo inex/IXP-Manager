@@ -1,4 +1,4 @@
-// Forms made with Former (see IXP\Utils\Former\Framework\TwitterBootstrap5), and Select2.
+// Forms made with Former (see IXP\Utils\Former\Framework\TwitterBootstrap5), and dropdowns.
 
 .col-form-label { font-weight: 600; }
 
@@ -18,10 +18,25 @@ label sup { color: var(--bs-danger); }
     text-align: center;
 }
 
-.error-border-select { border: 1px solid var(--bs-danger) !important; }
-.valid-border-select { border: 1px solid var(--bs-success) !important; }
+// Dropdowns that can be searched
+.ts-wrapper {
+    max-width: 100%;
 
-.select2-container { max-width: 100%; }
+    // a long choice is cut off, and does not make the field higher
+    &.single .ts-control > .item { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    // the cross to clear it can always be seen
+    &.plugin-clear_button.has-items:not(.disabled) {
+        .clear-button { opacity: 1; pointer-events: auto; }
+        .ts-control { padding-right: 4rem; }
+    }
+}
+
+.ts-dropdown {
+    z-index: $zindex-popover;     // above dialogs
+
+    .ts-dropdown-content { max-height: min(50vh, 20rem); }
+}
 
 // Files to upload are dropped here
 .droppable {

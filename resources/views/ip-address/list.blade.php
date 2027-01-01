@@ -35,7 +35,7 @@
                 <div class="ixp-filters">
                     <div class="ixp-filter">
                         <label for="vlan">VLAN</label>
-                        <select id="vlan" name="vlan" class="form-select">
+                        <select id="vlan" name="vlan" class="form-select chzn-select" data-placeholder="Select a VLAN..." data-ixp-go="{{ url( 'admin/ip-address/list' ) }}/{{ $protocol }}/{vlan}">
                             <option></option>
                             @foreach( $vlans as $v )
                                 <option value="{{ $v->id }}" {{ $vlan && $v->id === $vlan->id ? 'selected' : '' }}>{{ $v->name }}</option>
@@ -115,8 +115,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'ip-address/js/list' )
 @endsection

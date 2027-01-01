@@ -699,11 +699,11 @@ class CustomerControllerTest extends DuskTestCase
      */
     private function typeJurisdiction( Browser $browser, string $jurisdiction ): void
     {
-        $browser->scrollIntoView( '#select2-jurisdiction-container' )
-            ->click( '#select2-jurisdiction-container' )
-            ->waitFor( '.select2-search__field' )
-            ->type( '.select2-search__field', $jurisdiction )
-            ->keys( '.select2-search__field', '{enter}' );
+        $browser->scrollIntoView( '#jurisdiction + .ts-wrapper' )
+            ->click( '#jurisdiction + .ts-wrapper .ts-control' )
+            ->waitFor( '#jurisdiction + .ts-wrapper .dropdown-input' )
+            ->type( '#jurisdiction + .ts-wrapper .dropdown-input', $jurisdiction )
+            ->keys( '#jurisdiction + .ts-wrapper .dropdown-input', '{enter}' );
     }
     /**
      * Every tab opens when clicked, and by its own URL, and shows the customer's data.

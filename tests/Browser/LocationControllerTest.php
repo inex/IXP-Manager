@@ -66,14 +66,14 @@ class LocationControllerTest extends DuskTestCase
 
             $browser->visit( route( 'facility@create' )     )
                     ->assertSee( 'Create Facility' )
-                    ->waitForText( "Choose the matching PeeringDB facility..." );
+                    ->waitFor( 'input#btn-submit:enabled', 20 );
 
             $browser->driver->executeScript('window.scrollTo(0, 3000);');
 
             // 1. test add empty inputs
             $browser->press('Create' )
                 ->waitForLocation( route( 'facility@create' ) )
-                ->waitForText( "Choose the matching PeeringDB facility..." )
+                ->waitFor( 'input#btn-submit:enabled', 20 )
                 ->assertSee( "The name field is required." )
                 ->assertSee( "The shortname field is required." )
                 ->assertSee( "The tag field is required." );

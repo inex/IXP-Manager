@@ -31,3 +31,13 @@ on( 'click', '.tab-link-preview-note', async( event, link ) => {
         preview.textContent = 'Error!';
     }
 } );
+
+/*
+ * Choosing an option goes to another page: <select id="vlan" data-ixp-go="/vlans/{vlan}">. This can also be on what is around
+ * several of them. Each {id} is replaced with what is chosen there.
+ */
+on( 'change', '[data-ixp-go]', ( event, element ) => {
+    if( event.target.value !== '' ) {
+        window.location.href = element.dataset.ixpGo.replace( /\{([\w-]+)\}/g, ( match, id ) => encodeURIComponent( one( `#${id}` ).value ) );
+    }
+} );

@@ -126,7 +126,7 @@
         </ul>
 
         <form id="div-header-select-customer" class="me-xl-2 my-2 my-xl-0">
-            <select id="menu-select-customer" type="select" name="id" class="form-select">
+            <select id="menu-select-customer" name="id" class="form-select chzn-select-deselect" data-placeholder="Jump to {{ config( 'ixp_fe.lang.customer.one' ) }}..." data-ixp-go="{{ url( 'admin/customer/overview' ) }}/{menu-select-customer}" aria-label="Jump to {{ config( 'ixp_fe.lang.customer.one' ) }}">
                 <option></option>
                 @foreach( $dd_customer_id_name as $k => $i )
                     <option value="{{ $k }}">{{ $i[ 'name' ] }}</option>

@@ -97,4 +97,30 @@ class SharedScriptsTest extends DuskTestCase
                 ->assertSee( 'Imagine' );
         } );
     }
+
+    /**
+     * Dropdowns can be searched, and keep the order of their options.
+     */
+    public function testDropdown(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/interfaces/virtual/create' );
+            $options  = fn(): array => $browser->script( "return [ ...document.querySelectorAll( '#custid option' ) ].map( o => o.value );" )[ 0 ];
+            $dropdown = '#custid + .ts-wrapper';
+            $before   = $options();
+
+            $browser->click( "{$dropdown} .ts-control" )
+                ->waitFor( "{$dropdown} .dropdown-input" )
+                ->type( "{$dropdown} .dropdown-input", 'imag' )
+                ->waitUntil( "[ ...document.querySelectorAll( '{$dropdown} .option' ) ].length === 1" )
+                ->keys( "{$dropdown} .dropdown-input", '{enter}' )
+                ->assertSelected( '#custid', '5' )
+                ->assertSeeIn( "{$dropdown} .ts-control", 'Imagine' );
+            $this->assertSame( $before, $options() );
+
+            // chosen in the page itself, as a browser does when it fills in a form again
+            $browser->select( '#custid', '2' )
+                ->assertSeeIn( "{$dropdown} .ts-control", 'HEAnet' );
+        } );
+    }
 }

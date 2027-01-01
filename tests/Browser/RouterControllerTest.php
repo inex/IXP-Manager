@@ -290,8 +290,9 @@ class RouterControllerTest extends DuskTestCase
                 ->pause( 500 )
                 ->click( 'a[href$="/router/view/' . $router->id . '"] + button' )
                 ->press( '#btn-delete-' . $router->id )
-                ->waitForText( 'Do you want to delete this router' )
-                ->press( 'Delete Router' );
+                ->waitForText( 'Do you want to delete this router' );
+            $this->waitForDialog( $browser );
+            $browser->press( 'Delete Router' );
 
             $browser->waitForText( 'Router deleted.' );
 

@@ -81,37 +81,6 @@
             const MARKDOWN_URL              = "{{ route( 'utils@markdown' ) }}";
         </script>
         
-        <script type="module">
-
-            $( document ).ready( function() {
-                // Focus on search input when opening dropdown
-                $( document ).on('select2:open', () => {
-                    document.querySelector( '.select2-search__field' ).focus();
-                });
-
-                $( ".chzn-select, .chzn-select-tag, .chzn-select-deselect, .chzn-select-deselect-tag" ).each(function() {
-                    const el = $( this );
-                    const placeholder = el.data( 'placeholder' );
-                    const isTag = el.hasClass( 'chzn-select-tag' ) || el.hasClass( 'chzn-select-deselect-tag' ) || Boolean( el.data( 'tags' ) );
-                    const isDeselect = el.hasClass( 'chzn-select-deselect' ) || el.hasClass( 'chzn-select-deselect-tag' ) || Boolean( el.data( 'allow-clear' ) );
-
-                    el.select2({
-                        placeholder: placeholder ? placeholder : undefined,
-                        allowClear: isDeselect,
-                        tags: isTag
-                    });
-                });
-
-                @if( $authCheck && $privs === User::AUTH_SUPERUSER )
-                    let userType = "{!! ViewHelper::js( e( config( 'ixp_fe.lang.customer.one' ) ) ) !!}";
-                    $( "#menu-select-customer" ).select2({ placeholder: `Jump to ${userType}...`, allowClear: true }).change( function(){
-                        document.location.href = '{{ url( '/admin/customer/overview' ) }}/' + $( "#menu-select-customer" ).val();
-                    });
-                @endif
-
-            });
-        </script>
-
         @yield( 'scripts' )
 
         {{-- Skin this file to add your own footer content such as Piwik / Google Analytics integration: --}}
