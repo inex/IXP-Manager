@@ -93,7 +93,7 @@
                                     @php
                                         $sps = explode( ',', $vi[ 'switchport' ] );
                                         foreach( $sps as $sp ){
-                                          echo $sp . '<br/>';
+                                          echo e( $sp ) . '<br/>';
                                         }
                                     @endphp
                                 </td>
