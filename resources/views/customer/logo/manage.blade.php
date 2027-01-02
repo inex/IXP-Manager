@@ -25,7 +25,7 @@
                         <h3>Your Existing Logo:</h3>
                     </div>
                     <div class="col-md-6 text-center col-sm-12">
-                        <img id="existing-logo" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" class="www80-padding img-fluid">
+                        <img id="existing-logo" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" class="www80-padding img-fluid ixp-on-light">
                     </div>
                 </div>
             @endif
@@ -74,7 +74,7 @@
                     {!! Former::actions(
                         Former::primary_submit( 'Upload' )->class( "mb-2 mb-sm-0" ),
                         Former::secondary_link( 'Cancel' )->href( $isSuperUser ? route( "customer@overview" , [ 'cust' => $c->id ] ) : route( "dashboard@index" ) )->class( "mb-2 mb-sm-0" ),
-                        $isSuperUser ? Former::success_link( 'Help' )->href('https://docs.ixpmanager.org/latest/usage/customers/#customer-logos')->class( "mb-2 mb-sm-0" ) : ''
+                        $isSuperUser ? Former::success_link( 'Help' )->href( documentation_url( 'usage/customers/#customer-logos' ) )->class( "mb-2 mb-sm-0" ) : ''
                     ) !!}
 
                     {!! Former::hidden( 'id' )

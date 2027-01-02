@@ -65,7 +65,7 @@
 
                     @if( ViewHelper::logoManagementEnabled() && ( $logo = $c->logo ) )
                         <div class="col-md-3 col-lg-4 col-12 mt-4 mt-md-0 text-center align-self-center">
-                            <img class="img-fluid align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
+                            <img class="img-fluid align-middle ixp-on-light" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
                         </div>
                     @endif
                 </div>

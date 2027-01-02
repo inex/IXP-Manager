@@ -101,7 +101,7 @@
                                 $graph->setDestinationVlanInterface( $dstVli, false )->setType( 'png' )->setPeriod( $pid );
                                 $graph->authorise();
                             @endphp
-                            <img class="img-fluid" src="{{ $graph->url() }}">
+                            <img class="img-fluid ixp-on-light" src="{{ $graph->url() }}">
                         </p>
                     </div>
                 </div>

@@ -285,7 +285,7 @@ class StatisticsController extends Controller
         $trunks = config('grapher.backends.mrtg.trunks');
         if( !is_array( $trunks ) || !count( $trunks ) ) {
             AlertContainer::push(
-                "Trunk graphs have not been configured. Please see <a target='_blank' href=\"https://docs.ixpmanager.org/latest/grapher/introduction/\">this documentation</a> for instructions.",
+                "Trunk graphs have not been configured. Please see <a target='_blank' href=\"" . documentation_url( 'grapher/introduction/' ) . "\">this documentation</a> for instructions.",
                 Alert::DANGER
             );
             return redirect('');

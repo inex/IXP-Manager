@@ -8,7 +8,7 @@
 
 <div class="alert alert-info">
     Please see the official IXP Manager documentation on
-    <a target="_blank" href="https://docs.ixpmanager.org/latest/features/static-content/">static content here</a>
+    <a target="_blank" href="{{ documentation_url( 'features/static-content/' ) }}">static content here</a>
     for information and instructions on this page.
 </div>
 

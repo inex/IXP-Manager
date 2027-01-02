@@ -59,6 +59,7 @@ return [
     'corporate_url' => env( 'IDENTITY_CORPORATE_URL', 'https://www.example.com/' ),
     'url'           => env( 'APP_URL', '' ),
     'biglogo'       => env( 'IDENTITY_BIGLOGO', 'https://www.ixpmanager.org/images/logos/ixp-manager.png' ),
+    'biglogo_dark'  => env( 'IDENTITY_BIGLOGO_DARK' ), // optional, for dark mode
 
     'vlans'       => [
             'default' => env( 'IDENTITY_DEFAULT_VLAN', 1 ),

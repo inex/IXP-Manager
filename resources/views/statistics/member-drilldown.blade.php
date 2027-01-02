@@ -29,7 +29,7 @@
                         <form>
                             <div class="ixp-filter">
                                     <label for="category">Type:</label>
-                                    <select id="category" name="category" onchange="this.form.submit()" class="form-select">
+                                    <select id="category" name="category" data-ixp-change-submits class="form-select">
                                         @foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $cvalue => $cname )
                                             <option value="{{ $cvalue }}" {!! $graph->category() === $cvalue ? 'selected="selected"' : '' !!}>{{ $cname }}</option>
                                         @endforeach

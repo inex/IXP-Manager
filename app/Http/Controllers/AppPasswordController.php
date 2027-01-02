@@ -84,7 +84,7 @@ class AppPasswordController extends EloquentController
             'pagetitle'         => 'Application-Specific Passwords',
             'titleSingular'     => 'Application-Specific Password',
             'nameSingular'      => 'app password',
-            'documentation'     => 'https://docs.ixpmanager.org/latest/features/app-passwords/',
+            'documentation'     => documentation_url( 'features/app-passwords/' ),
             'listOrderBy'       => 'created_at',
             'listOrderByDir'    => 'DESC',
             'viewFolderName'    => 'app-password',

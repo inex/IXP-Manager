@@ -68,7 +68,7 @@
  @if( $custSource->id !== $custDest->id )
  bg-primary
  @else
- bg-white
+ bg-body
  @endif" data-asn-x="{{ $custSource->autsys }}" data-asn-y="{{ $custDest->autsys }}" >
                             </td>
                         @endforeach

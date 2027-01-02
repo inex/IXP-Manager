@@ -20,7 +20,7 @@
                     <div class="col-sm-6 col-lg-4 col-xxl-3">
                         <a class="card card-body h-100 text-center" href="{{ route( "logo@manage" , [ "id" => $cust->id ] ) }}">
                             <div class="ixp-logo {{ request('bg') ? 'bg-secondary-subtle' : '' }}">
-                                <img class="img-fluid" src="{{ url( 'logos/'.$cust->logo->shardedPath() ) }}" alt="">
+                                <img class="img-fluid ixp-on-light" src="{{ url( 'logos/'.$cust->logo->shardedPath() ) }}" alt="">
                             </div>
                             <hr>
                             <h5>

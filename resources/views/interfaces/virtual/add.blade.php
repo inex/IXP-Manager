@@ -49,7 +49,7 @@
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
                     <div class="flex-grow-1 ms-3">
-                        <b>Instructions: </b> You are strongly advised to review <a href="https://docs.ixpmanager.org/latest/usage/interfaces/">the documentation</a> before adding / editing interfaces
+                        <b>Instructions: </b> You are strongly advised to review <a href="{{ documentation_url( 'usage/interfaces/' ) }}">the documentation</a> before adding / editing interfaces
                         on a production system.
                     </div>
                 </div>

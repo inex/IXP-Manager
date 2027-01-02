@@ -82,7 +82,7 @@
                         <h4>Last {{ $name }}</h4>
                     </div>
                     <div class="card-body">
-                        <img border="0" class="img-fluid" src="{{ $graph->setPeriod( $scale )->url() }}" />
+                        <img border="0" class="img-fluid ixp-on-light" src="{{ $graph->setPeriod( $scale )->url() }}" />
                     </div>
                 </div>
             </div>

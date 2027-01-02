@@ -95,7 +95,7 @@ class Layer2AddressController extends EloquentController
             'listOrderByDir'    => 'ASC',
             'viewFolderName'    => 'layer2-address',
             'readonly'          => self::$read_only,
-            'documentation'     => 'https://docs.ixpmanager.org/latest/features/layer2-addresses/',
+            'documentation'     => documentation_url( 'features/layer2-addresses/' ),
             'listColumns'       => [
                 'customer'          => ucfirst( config( 'ixp_fe.lang.customer.one' ) ),
                 'switchport'        => 'Interface(s)',

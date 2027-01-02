@@ -5,7 +5,7 @@
         </div>
         <div class="flex-grow-1 ms-3">
             There are no discovered MAC addresses in the database.
-            Please <a href="https://docs.ixpmanager.org/latest/features/layer2-addresses/" target="_blank">see the
+            Please <a href="{{ documentation_url( 'features/layer2-addresses/' ) }}" target="_blank">see the
                 MAC address documentation</a> for details on how to configure and set this up.
         </div>
     </div>

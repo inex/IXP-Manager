@@ -56,7 +56,7 @@
             <div class="flex-grow-1 ms-3">
                 Switch graphs show all traffic handled by a given switch - a measure of <em>how busy</em> a switch is.
                 This includes traffic that originates, terminates and passes through a switch. More details in
-                <a href="https://docs.ixpmanager.org/latest/grapher/introduction/">the documentation</a>.
+                <a href="{{ documentation_url( 'grapher/introduction/' ) }}">the documentation</a>.
             </div>
         </div>
     </div>

@@ -5,7 +5,7 @@
 
 @section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/routers/">
+        <a target="_blank" class="btn btn-white" href="{{ documentation_url( 'features/routers/' ) }}">
             Documentation
         </a>
         <a class="btn btn-white" href="{{ route('router@list' ) }}" title="list">

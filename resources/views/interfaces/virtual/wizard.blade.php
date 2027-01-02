@@ -182,7 +182,7 @@
                                 ->inline()
                                 ->blockHelp( 'If checked, then IXP Manager will configure the route server BGP peer for this connection such that it will '
                                     . 'allow more specific prefixes than those registered in the IRRDB. See the '
-                                    . '<a href="https://docs.ixpmanager.org/latest/features/route-servers/">route server configuration documentation for more details</a>.' ) !!}
+                                    . '<a href="' . documentation_url( 'features/route-servers/' ) . '">route server configuration documentation for more details</a>.' ) !!}
                         </div>
 
                         {!! Former::checkbox( 'as112client' )
@@ -209,7 +209,7 @@
                     Former::primary_submit( 'Create' )->class( "mb-2 mb-sm-0" ),
                     Former::secondary_link( 'Cancel' )->href( route( 'virtual-interface@list' ) )->class( "mb-2 mb-sm-0" ),
                     Former::success_button( 'Help' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" ),
-                    Former::info_link( 'External Documentation &Gt;' )->href( 'https://docs.ixpmanager.org/latest/usage/interfaces/' )->target( '_blank' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" )
+                    Former::info_link( 'External Documentation &gt;' )->href( documentation_url( 'usage/interfaces/' ) )->target( '_blank' )->id( 'help-btn' )->class( "mb-2 mb-sm-0" )
                 )->id('btn-group') !!}
 
                 {!! Former::close() !!}

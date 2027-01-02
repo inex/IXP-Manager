@@ -92,7 +92,7 @@ class ContactController extends EloquentController
             'pagetitle'         => 'Contacts',
             'titleSingular'     => 'Contact',
             'nameSingular'      => 'contact',
-            'documentation'     => 'https://docs.ixpmanager.org/latest/usage/contacts/',
+            'documentation'     => documentation_url( 'usage/contacts/' ),
             'defaultAction'     => 'list',
             'defaultController' => 'ContactController',
             'listOrderBy'       => 'name',

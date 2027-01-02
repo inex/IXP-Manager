@@ -42,7 +42,7 @@
                             Please <a href="{{ route( 'logo@manage') }}">click here</a> to change it.
                         </div>
                         <div class="col-sm-6">
-                            <img class="img-fluid" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" />
+                            <img class="img-fluid ixp-on-light" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" />
                         </div>
                     @else
                         <div class="alert alert-danger mt-4" role="alert">

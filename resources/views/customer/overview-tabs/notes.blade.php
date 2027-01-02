@@ -23,7 +23,7 @@
                             {{ isset( $user->prefs[ 'notes' ][ 'customer_watching' ][ $c->id ] ) ? 'Unwatch All' : 'Watch All' }}
                         </a>
 
-                        <a class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/customer-notes/" target="_blank">
+                        <a class="btn btn-white" href="{{ documentation_url( 'usage/customer-notes/' ) }}" target="_blank">
                             Help
                         </a>
                     </div>

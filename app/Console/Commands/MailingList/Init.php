@@ -71,7 +71,7 @@ class Init extends MailingList
     public function handle(): int
     {
         if( !config( 'mailinglists.enabled' ) ) {
-            die( "Mailing list functionality is disabled. See: https://docs.ixpmanager.org/latest/features/mailing-lists/\n" );
+            die( "Mailing list functionality is disabled. See: " . documentation_url( 'features/mailing-lists/' ) . "\n" );
         }
 
         $ml = new ML( $this->argument('list') );

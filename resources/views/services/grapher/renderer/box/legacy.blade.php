@@ -4,14 +4,14 @@ RRD graphs already have all the information embedded: --}}
         $graph->backend()->name() === "sflow" ||
         $graph->classType() === "Smokeping" )
 
-    <img width="100%" border="0" src="data:image/png;base64,{{ base64_encode( $graph->png() ) }}" />
+    <img class="ixp-on-light" width="100%" border="0" src="data:image/png;base64,{{ base64_encode( $graph->png() ) }}" />
 
 @else
 
     <table cellspacing="1" cellpadding="1" style="font-size: 12px;">
         <tr>
             <td colspan="8">
-                <img class="img-fluid" src="data:image/png;base64,{{ base64_encode( $graph->png() ) }}" />
+                <img class="img-fluid ixp-on-light" src="data:image/png;base64,{{ base64_encode( $graph->png() ) }}" />
             </td>
         </tr>
         <tr>
@@ -29,7 +29,7 @@ RRD graphs already have all the information embedded: --}}
             <td width="15%"></td>
         </tr>
         <tr>
-            <td style="color: #00cc00;"  class="text-start">
+            <td class="text-start ixp-graph-in">
                 <b>
                     In
                 </b>
@@ -46,7 +46,7 @@ RRD graphs already have all the information embedded: --}}
             <td></td>
         </tr>
         <tr>
-            <td style="color: #0000ff;"  class="text-start">
+            <td class="text-start ixp-graph-out">
                 <b>
                     Out
                 </b>

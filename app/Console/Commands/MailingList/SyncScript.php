@@ -68,7 +68,7 @@ class SyncScript extends MailingList
     public function handle(): int
     {
         if( !config( 'mailinglists.enabled' ) ) {
-            die( "Mailing list functionality is disabled. See: https://docs.ixpmanager.org/latest/features/mailing-lists/\n" );
+            die( "Mailing list functionality is disabled. See: " . documentation_url( 'features/mailing-lists/' ) . "\n" );
         }
         
         // do we have mailing lists defined?
@@ -76,7 +76,7 @@ class SyncScript extends MailingList
         $lists = config( 'mailinglists.lists' );
         if( !is_array( $lists ) || !count( $lists ) ) {
             $this->error( "No valid mailing lists defined in config/mailinglist.php" );
-            $this->info( "See: https://docs.ixpmanager.org/latest/features/mailing-lists/" );
+            $this->info( "See: " . documentation_url( 'features/mailing-lists/' ) );
             return -1;
         }
 

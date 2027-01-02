@@ -651,7 +651,7 @@
                             <p>
                                 Aggregate graphs have not been configured.
 
-                                Please see <a href="https://docs.ixpmanager.org/latest/grapher/mrtg/">this documentation</a>.
+                                Please see <a href="{{ documentation_url( 'grapher/mrtg/' ) }}">this documentation</a>.
                             </p>
                         </div>
                     </div>

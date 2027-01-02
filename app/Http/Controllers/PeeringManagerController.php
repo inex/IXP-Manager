@@ -88,7 +88,7 @@ class PeeringManagerController extends Controller
 
         if( !count( $peers ) ) {
             AlertContainer::push( 'No peers have been found for the peering manager. Please see <a href="'
-                . 'https://docs.ixpmanager.org/latest/features/peering-manager/">these instructions</a>'
+                . documentation_url( 'features/peering-manager/' ) . '">these instructions</a>'
                 . ' / ensure your database is populating with peering information.', Alert::DANGER );
             return redirect( '' );
         }

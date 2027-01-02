@@ -718,4 +718,14 @@ class SettingsControllerTest extends TestCase
         return null;
     }
 
+
+    /**
+     * Settings link to our documentation by its path, for the version that is installed, and to other sites in full.
+     */
+    public function testLinksToDocumentation(): void
+    {
+        $this->actingAs( $this->getSuperUser() )->get( route( 'settings@index' ) )->assertOk()
+            ->assertSee( 'href="' . documentation_url( 'features/irrdb/' ) . '"', false )
+            ->assertSee( 'href="https://docs.peeringdb.com/howto/api_keys', false );
+    }
 }

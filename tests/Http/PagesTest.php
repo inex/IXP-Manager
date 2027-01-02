@@ -33,6 +33,7 @@ use IXP\Services\Diagnostics\DiagnosticResult;
 use IXP\Services\Diagnostics\DiagnosticResultSet;
 use IXP\Services\Diagnostics\Suites\CustomerDiagnosticSuite;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Finder\Finder;
 use Tests\Http\Pages\PagesTestCase;
 
 /**
@@ -69,6 +70,36 @@ class PagesTest extends PagesTestCase
 
         // template code that was not compiled
         $this->assertDoesNotMatchRegularExpression( '/\{!!|!!\}|\{\{|\B@(if|elseif|else|endif|foreach|endforeach|include|section|endsection)\b/', $content );
+
+        // what the content security policy would block
+        $this->assertDoesNotMatchRegularExpression( '#<script(?![^>]*( src=| nonce=| type="application/json"))[^>]*>#', $content, 'Put scripts in resources/js/pages' );
+        $this->assertDoesNotMatchRegularExpression( '#<[a-z][^<>]* on[a-z]+=["\']#', $content, 'Use the attributes and scripts in resources/js, and not onclick="..."' );
+
+        // links to the documentation are to the version that is installed (generated configuration only mentions it in comments)
+        if( !preg_match( '#^/(admin/)?(api|grapher)/#', $url ) ) {
+            preg_match_all( '#href=["\']?(https?://docs\.ixpmanager\.org[^"\'\s>]*)#', $content, $links );
+            foreach( $links[ 1 ] as $link ) {
+                $this->assertStringStartsWith( documentation_url( '' ), $link, 'Use documentation_url()' );
+            }
+        }
+    }
+
+    /**
+     * ... also where the tests above do not get to, such as messages and lists that are empty.
+     */
+    public function testDocumentationLinksHaveNoFixedVersion(): void
+    {
+        $wrong = [];
+        foreach( Finder::create()->files()->name( '*.php' )->in( [ app_path(), config_path(), resource_path( 'views' ), resource_path( 'skins' ) ] )->notPath( [ 'api/v4', 'services/grapher' ] ) as $file ) {
+            foreach( explode( "\n", $file->getContents() ) as $number => $line ) {
+                // (not in comments)
+                if( preg_match( '#docs\.ixpmanager\.org/(latest|dev|\d)#', $line ) && !preg_match( '#^\s*(\*|//|\#|/\*|;;|\||\{\{--)#', $line ) ) {
+                    $wrong[] = $file->getPathname() . ':' . ( $number + 1 );
+                }
+            }
+        }
+
+        $this->assertSame( [], $wrong, 'Use documentation_url() for these links' );
     }
 
     /**

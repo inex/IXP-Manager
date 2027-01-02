@@ -30,7 +30,7 @@
             <i class="fa-brands fa-github fa-inverse mx-1"></i>
         </a>
 
-        <a  href="https://docs.ixpmanager.org/latest/">
+        <a  href="{{ documentation_url( '' ) }}">
             <i class="fa fa-book fa-inverse mx-1"></i>
         </a>
 

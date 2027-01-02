@@ -2,7 +2,7 @@
  * What the forms of many pages have in common.
  */
 import { Tab } from 'bootstrap';
-import { all, make, on, one, show } from './dom.js';
+import { all, make, on, one, pageData, show } from './dom.js';
 import { request } from './requests.js';
 
 // The Help button shows and hides the help of each field, and the instructions above the form
@@ -24,7 +24,7 @@ on( 'click', '.tab-link-preview-note', async( event, link ) => {
     const card    = link.closest( '.card' );
     const preview = one( '.well-preview', card );
     try {
-        const { html } = await request( MARKDOWN_URL, { method: 'POST', data: { text: one( 'textarea', card ).value } } );
+        const { html } = await request( pageData( 'layout' ).markdownUrl, { method: 'POST', data: { text: one( 'textarea', card ).value } } );
         preview.innerHTML = html; // (the server removes anything that is not safe)
     } catch( error ) {
         console.error( error );
@@ -41,6 +41,9 @@ on( 'change', '[data-ixp-go]', ( event, element ) => {
         window.location.href = element.dataset.ixpGo.replace( /\{([\w-]+)\}/g, ( match, id ) => encodeURIComponent( one( `#${id}` ).value ) );
     }
 } );
+
+// Choosing an option sends the form that it is in: <select data-ixp-change-submits>
+on( 'change', '[data-ixp-change-submits]', ( event, { form } ) => form.requestSubmit() );
 
 /*
  * A checkbox can show or hide a part of the form: data-ixp-checked-shows="#extra", or data-ixp-checked-hides="#extra".

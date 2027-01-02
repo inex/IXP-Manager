@@ -257,7 +257,7 @@
                             ->blockHelp( "These notes are <b>NOT</b> visible to the member. You can use markdown here." ) !!}
                     </div>
                     <div role="tabpanel" class="tab-pane" id="preview2">
-                        <div class="bg-light p-4 well-preview" style="background: rgb(255,255,255);">
+                        <div class="bg-light p-4 well-preview">
                             Loading...
                         </div>
                     </div>

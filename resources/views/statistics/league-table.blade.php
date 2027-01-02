@@ -132,7 +132,7 @@
                         <div class="flex-grow-1 ms-3">
                             No records for found for {{ $day->format('Y-m-d') }}. This may be expected (date in future / date before records were kept / etc.).
                             However, if you have Grapher enabled with the Mrtg backend configured, then please ensure you are
-                            <a href="https://docs.ixpmanager.org/latest/grapher/mrtg/#inserting-traffic-data-into-the-database-reporting-emails" target="_blank">inserting
+                            <a href="{{ documentation_url( 'grapher/mrtg/#inserting-traffic-data-into-the-database-reporting-emails' ) }}" target="_blank">inserting
                             traffic data into the database</a>.
                         </div>
                     </div>
