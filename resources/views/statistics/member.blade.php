@@ -32,7 +32,7 @@
                         <form  action="{{ route( "statistics@member", [ "cust" => $c->id ] ) }}" method="GET">
                             <div class="ixp-filter">
                                     <label for="category">Type:</label>
-                                    <select id="category" name="category" onchange="" class="form-select">
+                                    <select id="category" name="category" class="form-select">
                                         @foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $cvalue => $cname )
                                             <option value="{{ $cvalue }}" {{ ( $category === $cvalue ) ? ' selected ' : '' }} >{{ $cname }}</option>
                                         @endforeach
@@ -40,7 +40,7 @@
                             </div>
                             <div class="ixp-filter">
                                     <label for="period">Period:</label>
-                                    <select id="period" name="period" onchange="" class="form-select">
+                                    <select id="period" name="period" class="form-select">
                                         <option></option>
                                         @foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname )
                                             <option value="{{ $pvalue }}" {{ ( $period === $pvalue ) ? ' selected ' : '' }}  >{{ $pname }}</option>

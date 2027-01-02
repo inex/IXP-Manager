@@ -258,4 +258,23 @@ class SharedScriptsTest extends DuskTestCase
             $browser->type( $search, 'imagine' )->pause( 700 )->refresh()->waitFor( $search )->assertInputValue( $search, 'imagine' );
         } );
     }
+
+    /**
+     * The browser refuses a script that someone manages to put in a page.
+     */
+    public function testContentSecurityPolicy(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/customer/list' )->waitFor( '#customer-list' );
+            $browser->script( <<<'JS'
+                document.addEventListener( 'securitypolicyviolation', ( { effectiveDirective } ) => ( window.refused ??= [] ).push( effectiveDirective ) );
+                document.querySelector( 'main' ).insertAdjacentHTML( 'beforeend', '<img src="/no-such-page" onerror="window.scriptRan = 1"><button id="injected" onclick="window.scriptRan = 2">x</button>' );
+                const script = document.createElement( 'script' );
+                script.textContent = 'window.scriptRan = 3';
+                document.body.append( script );
+                JS );
+            $browser->click( '#injected' )->waitUntil( '( window.refused ?? [] ).length >= 3' );
+            $this->assertSame( [ null ], $browser->script( 'return window.scriptRan;' ) );
+        }, [ 'Content Security Policy', '/no-such-page' ] );
+    }
 }

@@ -75,15 +75,15 @@
 
         @include( 'layouts/footer-content' )
 
-        <script>
-            const WHOIS_ASN_URL             = "{{ url( 'api/v4/aut-num' ) }}";
-            const WHOIS_PREFIX_URL          = "{{ url( 'api/v4/prefix-whois' ) }}";
-            const MARKDOWN_URL              = "{{ route( 'utils@markdown' ) }}";
-        </script>
-        
+        <script type="application/json" data-page="layout">{!! json_encode( [
+            'whoisAsnUrl'    => url( 'api/v4/aut-num' ),
+            'whoisPrefixUrl' => url( 'api/v4/prefix-whois' ),
+            'markdownUrl'    => route( 'utils@markdown' ),
+        ], JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP ) !!}</script>
+
         @yield( 'scripts' )
 
-        {{-- Skin this file to add your own footer content such as Piwik / Google Analytics integration: --}}
+        {{-- Skin this file to add your own footer content, such as Matomo or Google Analytics. Scripts need nonce="...": see the file. --}}
         @include( 'layouts/footer-custom' )
     </body>
 </html>

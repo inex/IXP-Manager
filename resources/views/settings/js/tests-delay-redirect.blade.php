@@ -1,4 +1,4 @@
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
     // Saving writes .env, which makes `artisan serve` restart. A normal submit follows the
     // redirect while the server is down, making Dusk tests flaky. Under test, POST via fetch
     // without following the redirect, give the server time to come back, then reload.

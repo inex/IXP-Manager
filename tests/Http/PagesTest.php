@@ -71,6 +71,10 @@ class PagesTest extends PagesTestCase
         // template code that was not compiled
         $this->assertDoesNotMatchRegularExpression( '/\{!!|!!\}|\{\{|\B@(if|elseif|else|endif|foreach|endforeach|include|section|endsection)\b/', $content );
 
+        // what the content security policy would block
+        $this->assertDoesNotMatchRegularExpression( '#<script(?![^>]*( src=| nonce=| type="application/json"))[^>]*>#', $content, 'Put scripts in resources/js/pages' );
+        $this->assertDoesNotMatchRegularExpression( '#<[a-z][^<>]* on[a-z]+=["\']#', $content, 'Use the attributes and scripts in resources/js, and not onclick="..."' );
+
         // links to the documentation are to the version that is installed (generated configuration only mentions it in comments)
         if( !preg_match( '#^/(admin/)?(api|grapher)/#', $url ) ) {
             preg_match_all( '#href=["\']?(https?://docs\.ixpmanager\.org[^"\'\s>]*)#', $content, $links );

@@ -33,6 +33,7 @@ use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use IXP\Http\Middleware\{Authenticate,
+    ContentSecurityPolicy,
     HandleFailedRememberMeIntegrityCheck,
     PreventRequestsDuringMaintenance,
     TrustHosts,
@@ -56,6 +57,7 @@ class Kernel extends HttpKernel
         Middleware\TrimStrings::class,
         ConvertEmptyStringsToNull::class,
         InvokeDeferredCallbacks::class,
+        ContentSecurityPolicy::class,
     ];
 
     /**

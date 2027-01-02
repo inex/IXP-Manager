@@ -201,20 +201,23 @@ abstract class DuskTestCase extends BaseTestCase
      */
     protected function fakeResponses( Browser $browser, array $answers ): void
     {
-        $urls = array_map( fn( string|array|null $answer ): string => match( true ) {
+        $urls = array_map( fn( string|array|null $answer ): string|array => match( true ) {
             $answer === null    => '/no-such-page',
-            is_array( $answer ) => 'data:application/json,' . rawurlencode( json_encode( $answer, JSON_THROW_ON_ERROR ) ),
-            default             => 'data:text/plain,' . rawurlencode( $answer ),
+            is_array( $answer ) => [ 'application/json', json_encode( $answer, JSON_THROW_ON_ERROR ) ],
+            default             => [ 'text/plain', $answer ],
         }, $answers );
 
         $script = 'const answers = ' . json_encode( $urls, JSON_THROW_ON_ERROR ) . ';' . <<<'JS'
             const answer = url => answers[ Object.keys( answers ).find( part => String( url ).includes( part ) ) ];
-            const open   = XMLHttpRequest.prototype.open;
+            const open   = XMLHttpRequest.prototype.open;  // (for uploads, which can only be made to fail)
             XMLHttpRequest.prototype.open = function( method, url, ...rest ) {
-                return answer( url ) ? open.call( this, 'GET', answer( url ), ...rest ) : open.call( this, method, url, ...rest );
+                return answer( url ) ? open.call( this, 'GET', '/no-such-page', ...rest ) : open.call( this, method, url, ...rest );
             };
             const original = window.fetch;
-            window.fetch = ( url, options ) => answer( url.url ?? url ) ? original( answer( url.url ?? url ) ) : original( url, options );
+            window.fetch = async( url, options ) => {
+                const fake = answer( url.url ?? url );
+                return Array.isArray( fake ) ? new Response( fake[ 1 ], { headers: { 'Content-Type': fake[ 0 ] } } ) : original( fake ?? url, fake ? {} : options );
+            };
             JS;
 
         new ChromeDevToolsDriver( $browser->driver )->execute( 'Page.addScriptToEvaluateOnNewDocument', [ 'source' => "{ {$script} }" ] );

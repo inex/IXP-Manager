@@ -131,8 +131,3 @@
     {!! Former::close() !!}
 
 @endsection
-
-@section( 'scripts' )
-    <script type="module">
-    </script>
-@endsection

@@ -223,4 +223,21 @@ return [
         }),
     ],
 
+
+    // Content Security Policy: which scripts browsers may run on our pages.
+    // See https://docs.ixpmanager.org/latest/install/security/#content-security-policy
+    'content_security_policy' => [
+        // enforce - browsers block anything else
+        // report  - browsers only say what they would block, in their console
+        // off     - no policy
+        'mode' => env( 'IXP_CSP_MODE', 'enforce' ),
+
+        // Other sites that scripts, styles and requests may come from or go to, such as for your own analytics, with
+        // spaces between them: "https://stats.example.com https://cdn.example.com"
+        'extra_sources' => (string)env( 'IXP_CSP_EXTRA_SOURCES', '' ),
+
+        // Which sites can show our pages in a frame: 'none', 'self' (with the quotes), or addresses with spaces between them
+        'frame_ancestors' => env( 'IXP_CSP_FRAME_ANCESTORS', "'self'" ),
+    ],
+
 ];

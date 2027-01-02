@@ -315,6 +315,7 @@ return [
         'BirdHelper'     => IXP\Utils\View\BirdHelper::class,
         'GrapherHelper'  => IXP\Utils\View\GrapherHelper::class,
         'ViewHelper'     => IXP\Utils\View\ViewHelper::class,
+        'Vite'           => Illuminate\Support\Facades\Vite::class,
     ],
 
 ];

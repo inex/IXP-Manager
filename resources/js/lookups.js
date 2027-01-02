@@ -3,7 +3,7 @@
  *
  * ViewHelper::asNumber() and ViewHelper::whoisPrefix() make the first two.
  */
-import { make, on } from './dom.js';
+import { make, on, pageData } from './dom.js';
 import { openDialog, spinner } from './dialogs.js';
 import { failed, request } from './requests.js';
 
@@ -84,7 +84,7 @@ function asRoutes( answer ) {
 
 on( 'click', '[data-ixp-asn]', ( event, element ) => {
     event.preventDefault();
-    showAnswer( `AS Number Lookup: AS${element.dataset.ixpAsn}`, `${WHOIS_ASN_URL}/${element.dataset.ixpAsn}`, asAsn, {
+    showAnswer( `AS Number Lookup: AS${element.dataset.ixpAsn}`, `${pageData( 'layout' ).whoisAsnUrl}/${element.dataset.ixpAsn}`, asAsn, {
         size: '',
         notFound: answer => String( answer ).startsWith( 'The list of AS numbers is empty' ) ? answer : 'No information found for the requested AS',
     } );
@@ -93,7 +93,7 @@ on( 'click', '[data-ixp-asn]', ( event, element ) => {
 on( 'click', '[data-ixp-prefix]', ( event, element ) => {
     event.preventDefault();
     const [ address, length ] = element.dataset.ixpPrefix.split( '/' );
-    showAnswer( `Prefix Whois Lookup: ${element.dataset.ixpPrefix}`, encodeURI( `${WHOIS_PREFIX_URL}/${address}/${length ?? ''}` ), asRoutes, { size: '' } );
+    showAnswer( `Prefix Whois Lookup: ${element.dataset.ixpPrefix}`, encodeURI( `${pageData( 'layout' ).whoisPrefixUrl}/${address}/${length ?? ''}` ), asRoutes, { size: '' } );
 } );
 
 // the metadata of a file: a <template> has an element for each part, such as <span data-field="size">
