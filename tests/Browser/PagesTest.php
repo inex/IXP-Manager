@@ -99,6 +99,51 @@ class PagesTest extends DuskTestCase
         return problems;
         JS;
 
+    /**
+     * Text in dark mode that does not stand out enough from what is behind it (WCAG AA). Returns an array of them.
+     */
+    private const string HARD_TO_READ_IN_THE_DARK = <<<'JS'
+        const style = document.createElement( 'style' );
+        style.textContent = '* { transition: none !important; }';
+        document.head.append( style );
+        document.documentElement.setAttribute( 'data-bs-theme', 'dark' );
+
+        const parse = colour => {
+            const numbers = colour.match( /-?[\d.]+(e-?\d+)?/g ).map( Number );
+            const [ r, g, b, a = 1 ] = colour.startsWith( 'color(' ) ? [ ...numbers.slice( 0, 3 ).map( n => n * 255 ), numbers[ 3 ] ] : numbers;
+            return [ r, g, b, a ];
+        };
+        const over = ( [ r, g, b, a ], under ) => [ r, g, b ].map( ( c, i ) => c * a + under[ i ] * ( 1 - a ) );
+        const light = rgb => {
+            const [ r, g, b ] = rgb.map( c => ( c /= 255 ) <= .03928 ? c / 12.92 : ( ( c + .055 ) / 1.055 ) ** 2.4 );
+            return .2126 * r + .7152 * g + .0722 * b;
+        };
+        const behind = e => {
+            if( !e ) return [ 255, 255, 255 ];
+            const colour = parse( getComputedStyle( e ).backgroundColor );
+            return colour[ 3 ] === 1 ? colour.slice( 0, 3 ) : over( colour, behind( e.parentElement ) );
+        };
+
+        const found = new Set();
+        document.querySelectorAll( 'body *' ).forEach( e => {
+            const text = e.matches( 'input:not([type=checkbox], [type=radio], [type=hidden], [type=file]), textarea, select' )
+                ? 'a field' : [ ...e.childNodes ].filter( n => n.nodeType === 3 ).map( n => n.textContent.trim() ).join( '' );
+            if( !text || e.matches( 'script, style, option' ) || !e.checkVisibility( { opacityProperty: true, visibilityProperty: true } ) ) return;
+            if( e.closest( ':disabled, .disabled, .a-disabled, [aria-disabled="true"], .visually-hidden, .visually-hidden-focusable' ) ) return;
+
+            const css = getComputedStyle( e ), size = parseFloat( css.fontSize ), back = behind( e );
+            const a = light( over( parse( css.color ), back ) ), b = light( back );
+            const contrast = ( Math.max( a, b ) + .05 ) / ( Math.min( a, b ) + .05 );
+            if( contrast < ( size >= 24 || ( size >= 18.6 && css.fontWeight >= 700 ) ? 3 : 4.5 ) ) {
+                found.add( `hard to read in dark mode (${contrast.toFixed( 1 )}): ${e.tagName.toLowerCase()}.${[ ...e.classList ].join( '.' )} in .${e.parentElement.className}` );
+            }
+        } );
+
+        document.documentElement.setAttribute( 'data-bs-theme', 'light' );
+        style.remove();
+        return [ ...found ];
+        JS;
+
     #[Override]
     protected function setUp(): void
     {
@@ -135,7 +180,7 @@ class PagesTest extends DuskTestCase
             foreach( $this->urls( $user ) as $url ) {
                 $browser->visit( $url )->pause( 50 );
 
-                $found = $browser->script( self::PROBLEMS )[ 0 ];
+                $found = [ ...$browser->script( self::PROBLEMS )[ 0 ], ...$browser->script( self::HARD_TO_READ_IN_THE_DARK )[ 0 ] ];
                 foreach( $browser->driver->manage()->getLog( 'browser' ) as $entry ) {
                     // (a browser asks for this by itself on a page that names no icon)
                     if( $entry[ 'level' ] === 'SEVERE' && !str_contains( $entry[ 'message' ], '/favicon.ico' ) && !str_contains( $entry[ 'message' ], '/grapher/' ) ) {
@@ -280,6 +325,9 @@ class PagesTest extends DuskTestCase
         if( !( $directory = getenv( 'DUSK_PICTURES' ) ) ) {
             return;
         }
+
+        // DUSK_PICTURES_THEME=dark takes them in dark mode
+        $browser->script( 'document.documentElement.setAttribute( "data-bs-theme", "' . ( getenv( 'DUSK_PICTURES_THEME' ) === 'dark' ? 'dark' : 'light' ) . '" );' );
 
         foreach( self::PICTURE_WIDTHS as $width ) {
             File::ensureDirectoryExists( "{$directory}/{$width}/{$user}" );

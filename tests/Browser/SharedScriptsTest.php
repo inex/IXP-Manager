@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\Browser;
 
+use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use IXP\Models\Layer2Address;
 use IXP\Models\VlanInterface;
 use Laravel\Dusk\Browser;
@@ -276,5 +277,48 @@ class SharedScriptsTest extends DuskTestCase
             $browser->click( '#injected' )->waitUntil( '( window.refused ?? [] ).length >= 3' );
             $this->assertSame( [ null ], $browser->script( 'return window.scriptRan;' ) );
         }, [ 'Content Security Policy', '/no-such-page' ] );
+    }
+
+    /**
+     * Pages are light or dark as the browser asks for, unless one was chosen in the My Account menu, which is then remembered.
+     */
+    public function testLightAndDarkMode(): void
+    {
+        foreach( [ 'travis', 'imcustadmin', 'imcustuser' ] as $username ) {
+            $this->browseAs( $username, function( Browser $browser ): void {
+                $prefers = fn( string $scheme ) => ( new ChromeDevToolsDriver( $browser->driver ) )
+                    ->execute( 'Emulation.setEmulatedMedia', [ 'features' => [ [ 'name' => 'prefers-color-scheme', 'value' => $scheme ] ] ] );
+                $choose  = fn( string $theme ) => $browser->click( '#my-account' )->waitFor( "[data-ixp-theme={$theme}]" )->click( "[data-ixp-theme={$theme}]" );
+                $is      = function( string $theme, string $chosen ) use ( $browser ): void {
+                    $browser->waitUntil( "document.documentElement.dataset.bsTheme === '{$theme}'" );
+                    $this->assertSame( [ [ $chosen ] ], $browser->script( 'return [ ...document.querySelectorAll( "[data-ixp-theme][aria-pressed=true]" ) ].map( e => e.dataset.ixpTheme );' ) );
+                };
+
+                try {
+                    $prefers( 'light' );
+                    $browser->visit( '/profile' );
+                    $is( 'light', 'auto' );
+                    $prefers( 'dark' );         // without opening the page again
+                    $is( 'dark', 'auto' );
+
+                    $choose( 'light' );
+                    $is( 'light', 'light' );
+                    $browser->refresh();
+                    $is( 'light', 'light' );
+
+                    $choose( 'dark' );
+                    $prefers( 'light' );
+                    $is( 'dark', 'dark' );
+                    $browser->refresh();
+                    $is( 'dark', 'dark' );
+
+                    $choose( 'auto' );
+                    $is( 'light', 'auto' );
+                } finally {
+                    $browser->script( 'localStorage.removeItem( "ixp-theme" );' );
+                    $prefers( '' );
+                }
+            } );
+        }
     }
 }

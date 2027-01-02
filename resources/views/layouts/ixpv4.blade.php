@@ -16,6 +16,7 @@
         <meta name="author" content="">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
+        @include( 'layouts/theme' )
         @vite( [ 'resources/scss/ixp.scss', 'resources/js/ixp-pack.js' ] )
 
         <link rel="shortcut icon" type="image/ico" href="{{ asset( file_exists( base_path( 'public/favicon.ico' ) ) ? 'favicon.ico' : 'favicon.ico.dist' ) }}" />

@@ -111,7 +111,7 @@
                                             ->rows( 10 ) !!}
                                     </div>
                                     <div role="tabpanel" class="tab-pane" id="preview">
-                                        <div class="bg-light p-4 well-preview" style="background: rgb(255,255,255);">
+                                        <div class="bg-light p-4 well-preview">
                                             Loading...
                                         </div>
                                     </div>

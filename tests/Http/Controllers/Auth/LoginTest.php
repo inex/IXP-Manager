@@ -65,6 +65,27 @@ class LoginTest extends TestCase
         $this->assertEquals(5, $info['options']['cost']);
     }
 
+    public function testLogoForDarkMode(): void
+    {
+        config( [ 'identity.biglogo' => 'https://www.example.com/logo.png', 'identity.biglogo_dark' => null ] );
+
+        $pages = [ '/login', '/password/forgot', '/username', '/password/reset/a-token?username=travis' ];
+
+        foreach( $pages as $page ) {
+            $this->get( $page )->assertOk()
+                ->assertSee( 'class="ixp-narrow ixp-on-light" src="https://www.example.com/logo.png"', false )
+                ->assertDontSee( 'ixp-dark-only' );
+        }
+
+        config( [ 'identity.biglogo_dark' => 'https://www.example.com/dark.png' ] );
+
+        foreach( $pages as $page ) {
+            $this->get( $page )->assertOk()
+                ->assertSee( 'class="ixp-narrow ixp-light-only" src="https://www.example.com/logo.png"', false )
+                ->assertSee( 'class="ixp-narrow ixp-dark-only" src="https://www.example.com/dark.png"', false );
+        }
+    }
+
 
     /**
      * Test helper to submit a login form, with session context of the page we were previously on (for redirect()->back())

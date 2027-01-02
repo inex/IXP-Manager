@@ -478,6 +478,16 @@ return [
                     'docs_url'   => null,
                     'help'       => 'URL of the logo to use on the login page. Can be <code>https://...</code> or <code>file:///home/...</code>',
                 ],
+
+                'biglogo_dark'     => [
+                    'config_key' => 'identity.biglogo_dark',
+                    'dotenv_key' => 'IDENTITY_BIGLOGO_DARK',
+                    'type'       => 'text',
+                    'rules'      => ['nullable', 'string', 'max:500', new NoIllegalChars],
+                    'name'       => 'Big Logo for Dark Mode',
+                    'docs_url'   => null,
+                    'help'       => 'Optional. URL of another logo to use on the login page in dark mode. Without one, the logo above is on a white background.',
+                ],
             ],
 
         ],

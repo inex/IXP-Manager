@@ -1,5 +1,7 @@
 // The look of IXP Manager: everything here is a Bootstrap variable (https://getbootstrap.com/docs/5.3/customize/sass/).
 // Change colours, spacing and sizes here rather than in the templates.
+//
+// The greys are different in dark mode (see _dark.scss), so use var(--bs-gray-100) rather than $gray-100 wherever it works.
 
 // colours: each has enough contrast with white text (WCAG AA), other than warning, which has dark text
 $blue:      #1d6fb8;
@@ -54,20 +56,20 @@ $badge-font-weight:         600;
 $badge-font-size:           .78em;
 $badge-padding-x:           .6em;
 $badge-border-radius:       50rem;
-$card-border-color:         $border-color;
-$card-cap-bg:               $gray-100;
+$card-border-color:         var(--bs-border-color);
+$card-cap-bg:               var(--bs-gray-100);
 $card-cap-padding-y:        .75rem;
 $card-title-spacer-y:       0;
 $table-cell-padding-y:      .55rem;
 $table-cell-padding-x:      .65rem;
-$table-striped-bg:          $gray-100;
-$nav-link-color:            $gray-700;
-$nav-tabs-link-active-color: $primary;
+$table-striped-bg:          var(--bs-gray-100);
+$nav-link-color:            var(--bs-gray-700);
+$nav-tabs-link-active-color: var(--bs-link-color);
 $dropdown-link-active-bg:   $primary;
 $form-label-font-weight:    600;
-$input-placeholder-color:   $gray-500;
-$input-border-color:        $gray-400;
-$form-check-input-border:   1px solid $gray-500;
+$input-placeholder-color:   var(--bs-gray-500);
+$input-border-color:        var(--bs-gray-400);
+$form-check-input-border:   1px solid var(--bs-gray-500);
 $offcanvas-horizontal-width: 280px;
 $navbar-dark-color:         rgba(#fff, .78);
 $navbar-dark-hover-color:   #fff;
@@ -75,6 +77,6 @@ $enable-negative-margins:   true;
 $enable-smooth-scroll:      false;     // go straight to a part of the page
 
 // dropdowns, with Tom Select
-$select-color-dropdown-item-active:         $gray-200;
-$select-color-dropdown-item-active-text:    $gray-900;
+$select-color-dropdown-item-active:         var(--bs-gray-200);
+$select-color-dropdown-item-active-text:    var(--bs-gray-900);
 $select-color-highlight:                    rgba($primary, .2);

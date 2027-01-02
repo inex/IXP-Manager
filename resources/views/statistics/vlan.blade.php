@@ -66,7 +66,7 @@
                             </h3>
                         </div>
                         <div class="card-body">
-                            <img class="img-fluid" src="{{ $graph->setPeriod( $pvalue )->url() }}" />
+                            <img class="img-fluid ixp-on-light" src="{{ $graph->setPeriod( $pvalue )->url() }}" />
                         </div>
                     </div>
                 </div>

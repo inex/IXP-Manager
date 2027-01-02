@@ -217,6 +217,8 @@
                         @endforeach
                     @endif
 
+                    @include( 'layouts/menus/nav/theme' )
+
                     <div class="dropdown-divider"></div>
 
                     @include( 'layouts/menus/nav/logout', [

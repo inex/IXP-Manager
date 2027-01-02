@@ -120,11 +120,12 @@ class BladeLayoutTest extends PagesTestCase
     }
 
     /**
-     * Ignore white space, and the time that the page took.
+     * Ignore white space, the time that the page took, and the nonce for scripts.
      */
     private function normalise( string $html ): string
     {
         $html = preg_replace( '/\b\d+\.\d{3}\b/', '{seconds}', preg_replace( '/\s+/', ' ', $html ) );
+        $html = preg_replace( '/ nonce="\w+"/', ' nonce="{nonce}"', $html );
 
         return preg_replace( '/\s*(<[^>]*>)\s*/', "\n$1\n", $html );
     }

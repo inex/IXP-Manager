@@ -21,7 +21,7 @@
     padding: 0px;
     text-align: center;
     vertical-align: bottom;
-    border: 1px solid #dddddd;
+    border: 1px solid var(--bs-border-color);
     border-bottom-width: 2px;
     border-top: none;
     font-weight: bold;
@@ -38,7 +38,7 @@
 .pm-table td {
     text-align: center;
     vertical-align: top;
-    border: 1px solid #dddddd;
+    border: 1px solid var(--bs-border-color);
 }
 
 .pm-table td.peering {
@@ -158,23 +158,27 @@
 }
 
 .pm-table tr.hover, .pm-table colgroup.hover, .pm-table td.hover {
-    background-color: #eee;
-    border-left: 2px solid #555;
-    border-right: 2px solid #555;
+    background-color: var(--bs-gray-200);
+    border-left: 2px solid var(--bs-gray-600);
+    border-right: 2px solid var(--bs-gray-600);
 }
 
 .pm-table td.hover2 {
-    border-left: 1px solid #555;
-    border-right: 1px solid #555;
+    border-left: 1px solid var(--bs-gray-600);
+    border-right: 1px solid var(--bs-gray-600);
 }
 
 .pm-table th.highlight, .pm-table td.highlight {
-    background-color: #fcf6cf;
+    background-color: var(--bs-warning-bg-subtle);
 }
 
 .pm-table th.highlight2, .pm-table td.highlight2 {
-    background-color: #eee;
+    background-color: var(--bs-gray-200);
 }
+
+/*** The numbers below a graph, in the colours of its lines ***/
+.ixp-graph-in  { color: #00cc00; }
+.ixp-graph-out { color: #0000ff; }
 
 /*** Document stores ***/
 .docstore {
@@ -237,7 +241,7 @@
     padding-left: 0;
     margin-bottom: 0;
     list-style: none;
-    border-bottom: 1px solid rgba(0,0,0,.125);
+    border-bottom: 1px solid var(--bs-border-color);
 }
 .tabButton {
     margin-bottom: -1px;
@@ -247,17 +251,17 @@
     border-bottom: 0;
     border-top-left-radius: .5rem;
     border-top-right-radius: .5rem;
-    color: #718096;
+    color: var(--bs-secondary-color);
     font-size: .85em;
     margin-right: .25rem;
 }
 .tabButton:hover {
-    border-color: rgba(0,0,0,.075);
+    border-color: var(--bs-border-color);
 }
 .tabButton.active {
-    color: #4a5568;
-    background-color: #fff;
-    border-color: rgba(0,0,0,.125);
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
 }
 .tabContent .tabPanel {
     overflow: hidden;
@@ -272,7 +276,7 @@
 }
 .tabContent .tabPanel.active {
     opacity: 1;
-    border: 1px solid rgba(0,0,0,.125);
+    border: 1px solid var(--bs-border-color);
     border-top: none;
     height: auto;
     padding: 1rem 1.5rem;
@@ -281,7 +285,7 @@
     padding: 1rem;
 }
 .inputWrapper:nth-child(odd) {
-    background: rgba(0,0,0,.025);
+    background: var(--bs-gray-100);
 }
 .inputWrapper .mb-3 {
     margin-bottom: 0;
@@ -290,6 +294,6 @@
     display: block;
     font-size: .875rem;
     font-weight: 700;
-    color: rgb(96 111 123);
+    color: var(--bs-secondary-color);
 }
 /***** Tab Panels END *******/

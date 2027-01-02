@@ -3,7 +3,7 @@
 // The plain button, used for most actions
 .btn-white {
     --bs-btn-color: var(--bs-gray-800);
-    --bs-btn-bg: var(--bs-white);
+    --bs-btn-bg: var(--bs-body-bg);
     --bs-btn-border-color: var(--bs-gray-400);
     --bs-btn-hover-color: var(--bs-gray-900);
     --bs-btn-hover-bg: var(--bs-gray-200);
@@ -12,7 +12,7 @@
     --bs-btn-active-bg: var(--bs-gray-300);
     --bs-btn-active-border-color: var(--bs-gray-500);
     --bs-btn-disabled-color: var(--bs-gray-500);
-    --bs-btn-disabled-bg: var(--bs-white);
+    --bs-btn-disabled-bg: var(--bs-body-bg);
     --bs-btn-disabled-border-color: var(--bs-gray-300);
 }
 
@@ -79,6 +79,9 @@ blockquote:not(.blockquote) {
 
     img { max-height: 100%; }
 }
+
+// Two versions of an image, of which one is shown
+:root[data-bs-theme="dark"] .ixp-light-only, :root:not([data-bs-theme="dark"]) .ixp-dark-only { display: none !important; }
 
 // A dialog that opens from another is above it
 .ixp-dialog { z-index: $zindex-modal + 5; }

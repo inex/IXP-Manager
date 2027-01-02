@@ -191,7 +191,7 @@
                         </div>
                         <div class="card-body">
                             <a href="{{ route( 'statistics@p2p-get', [ 'srcVli' => $srcVli->id, 'dstVli' => $dvli->id, 'category' => $category, 'period' => $period, 'protocol' => $protocol] ) }}">
-                                <img class="img-fluid" src="{{ $graph->setDestinationVlanInterface( $dvli, false )->setType('png')->url() }}">
+                                <img class="img-fluid ixp-on-light" src="{{ $graph->setDestinationVlanInterface( $dvli, false )->setType('png')->url() }}">
                             </a>
                         </div>
                     </div>

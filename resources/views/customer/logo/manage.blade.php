@@ -25,7 +25,7 @@
                         <h3>Your Existing Logo:</h3>
                     </div>
                     <div class="col-md-6 text-center col-sm-12">
-                        <img id="existing-logo" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" class="www80-padding img-fluid">
+                        <img id="existing-logo" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" class="www80-padding img-fluid ixp-on-light">
                     </div>
                 </div>
             @endif

@@ -23,6 +23,11 @@ label sup { color: var(--bs-danger); }
 }
 
 // Dropdowns that can be searched
+// (Sass calculates with the colour that Tom Select has for text, so that cannot be a variable of Bootstrap)
+.ts-control, .ts-control input, .ts-dropdown { color: var(--bs-body-color); }
+.ts-wrapper.multi .ts-control > .item:not(.active) { background: var(--bs-gray-200); color: var(--bs-body-color); }
+.ts-dropdown :is(.create, .optgroup-header) { color: var(--bs-secondary-color); }
+
 .ts-wrapper {
     max-width: 100%;
 

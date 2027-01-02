@@ -181,6 +181,8 @@
                         @endforeach
                     @endif
 
+                    @include( 'layouts/menus/nav/theme' )
+
                     <div class="dropdown-divider"></div>
 
                     @if( session()->exists( "switched_user_from" ) )

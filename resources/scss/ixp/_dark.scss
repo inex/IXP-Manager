@@ -1,0 +1,65 @@
+// Dark mode: what Bootstrap does not do by itself. It is on if <html> has data-bs-theme="dark": see resources/js/theme.js.
+//
+// Use Bootstrap's variables in other files, such as var(--bs-border-color) and var(--bs-gray-100), and there is nothing to add here.
+
+:root[data-bs-theme="dark"] {
+    // the greys, the other way around: 100 is still closest to the background, and 900 to the text
+    --bs-gray-100: #222c37;
+    --bs-gray-200: #2b3744;
+    --bs-gray-300: #374553;
+    --bs-gray-400: #4b5b6a;
+    --bs-gray-500: #8594a3;
+    --bs-gray-600: #a5b2be;
+    --bs-gray-700: #c3ccd5;
+    --bs-gray-800: #dbe2e8;
+    --bs-gray-900: #eff3f6;
+
+    // behind alerts and the like: a hint of the colour, where Bootstrap has nearly black
+    @each $name, $colour in (primary: $primary, success: $success, info: $info, warning: $warning, danger: $danger) {
+        --bs-#{$name}-bg-subtle: #{mix($colour, $gray-900, 25%)};
+        --bs-#{$name}-text-emphasis: #{tint-color($colour, 60%)};
+    }
+
+    // text in the colours that buttons and badges have is too dark
+    @each $name in (primary, success, info, warning, danger) {
+        .text-#{$name} { color: var(--bs-#{$name}-text-emphasis) !important; }
+    }
+    .text-secondary { color: var(--bs-secondary-color) !important; }
+
+    .bg-light { background-color: var(--bs-gray-100) !important; }
+
+    label sup { color: var(--bs-danger-text-emphasis); }
+
+    .ixp-sidebar li.active > .nav-link { background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+
+    .table-light {
+        --bs-table-color: var(--bs-body-color);
+        --bs-table-bg: var(--bs-gray-200);
+        --bs-table-border-color: var(--bs-border-color);
+    }
+
+    .text-bg-light { background-color: var(--bs-gray-200) !important; color: var(--bs-body-color) !important; }
+
+    .btn-light {
+        --bs-btn-color: var(--bs-body-color);
+        --bs-btn-bg: var(--bs-gray-200);
+        --bs-btn-border-color: var(--bs-gray-300);
+        --bs-btn-hover-color: var(--bs-gray-900);
+        --bs-btn-hover-bg: var(--bs-gray-300);
+        --bs-btn-hover-border-color: var(--bs-gray-400);
+    }
+
+    .card, .dropdown-menu { box-shadow: none; }
+
+    // a little lighter than the page, as shadows do not show
+    .modal-content, .dropdown-menu, .ts-dropdown { background-color: var(--bs-gray-100); }
+
+    // so that the header and footer do not run into the page
+    .ixp-header, .ixp-footer { background-color: #10161c !important; }
+
+    .ixp-graph-in  { color: #2fd32f; }
+    .ixp-graph-out { color: #8f9bff; }
+
+    // graphs are made for a white page, and logos can be dark with nothing behind them
+    .ixp-on-light { padding: .5rem; border-radius: var(--bs-border-radius-sm); background: #fff; }
+}

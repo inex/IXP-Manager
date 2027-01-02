@@ -7,18 +7,7 @@
     <div class="row">
         <div class="col-12">
             {!! AlertContainer::html() !!}
-            <div class="text-center my-4">
-                @if( config( "identity.biglogo" ) )
-                    <img alt="IXP Manager Logo" class="ixp-narrow" src="{!! ViewHelper::attr( config( "identity.biglogo" ) ) !!}" />
-                @else
-                    <h2>
-                        [Your Logo Here]
-                    </h2>
-                    <div>
-                        Configure <code>IDENTITY_BIGLOGO</code> in <code>.env</code>.
-                    </div>
-                @endif
-            </div>
+            @include( 'auth/logo' )
         </div>
     </div>
 
@@ -72,7 +61,7 @@
                     <p class="text-center fs-5 fst-italic text-secondary">or login with</p>
                     <p class="text-center">
                         <a href="{{ route('auth:login-peeringdb') }}">
-                            <img class="d-inline" width="60%" src="{{ asset( 'images/pdb-logo-coloured.png' ) }}">
+                            <img class="d-inline ixp-on-light" width="60%" src="{{ asset( 'images/pdb-logo-coloured.png' ) }}">
                         </a>
                     </p>
                 @endif

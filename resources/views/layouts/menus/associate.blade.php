@@ -141,6 +141,8 @@
                     <a id="active-sessions" class="dropdown-item {{ !request()->is( 'active-sessions/list' ) ?: 'active' }}" href="{{ route('active-sessions@list' ) }}">
                         Active Sessions
                     </a>
+
+                    @include( 'layouts/menus/nav/theme' )
                 </ul>
             </li>
 
