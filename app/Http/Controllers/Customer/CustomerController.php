@@ -382,7 +382,7 @@ class CustomerController extends Controller
 
         return view( 'customer/billing-registration' )->with([
             'c'                             => $cust,
-            'jurisdiction'                  => (string)$jurisdiction, // Foil treats null as undefined
+            'jurisdiction'                  => (string)$jurisdiction,
             // including the one just entered, which is not in the database if the form was refused
             'jurisdictions'                 => CompanyRegisteredDetail::where( 'jurisdiction', '!=', '' )
                 ->distinct()->pluck( 'jurisdiction' )->push( $jurisdiction )->filter()->unique()

@@ -102,7 +102,7 @@ class SettingsController extends Controller
         }
 
         return view( 'settings.index' )->with( [
-            'tab'          => $tab ?? false, // hack to work around foils isset support..
+            'tab'          => $tab ?? false,
             'settings'     => $this->fe_settings,
             'rules'        => [], //$this->gatherRules(),
             'readOnly'     => $readOnly,
