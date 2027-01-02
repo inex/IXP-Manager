@@ -35,6 +35,12 @@ jobs:
       run: sudo apt-get install bgpq3 bgpq4
     - name: Install Dependencies
       run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+    # what is committed in public/build may be older than its sources, other than on a release branch
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: '.nvmrc'
+    - name: Build the frontend
+      run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
     - name: Set up Dusk chrome-driver
       run: |
         php artisan dusk:install

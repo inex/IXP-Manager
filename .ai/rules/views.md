@@ -11,11 +11,14 @@ This is critical infrastructure with legacy layers, moving gradually toward a st
 ## Actions are forms, not links
 Anything that changes data must be submitted as a form with a CSRF token (`csrf_field()`, or `@csrf` in Blade), or by AJAX, which sends the token from the page's `csrf-token` meta tag. Never use a plain link or `document.location`. If it has to look like a link or menu item, submit a form from JavaScript, as `.btn-change-status` does in `patch-panel-port/js/action-dd`.
 
-## Foil is being replaced by Blade
-Write new views in Blade. Foil (`*.foil.php`) templates are being converted to Blade with no change in output: use the `convert-foil-to-blade` skill for any conversion, and do not add new Foil-specific patterns. Restyling and the move to stock Bootstrap 5 are separate, later work.
+## Templates are Blade
+Write templates in Blade. The only Foil (`*.foil.php`) templates left are two layouts and a helper, kept for the skins of IXPs. To carry a change to a Foil template over to Blade, e.g. from an older pull request, use the `convert-foil-to-blade` skill.
 
-## Prove that output is unchanged
-`tests/Http/ViewSnapshotTest.php`, `EscapingViewSnapshotTest.php` and `SkinViewSnapshotTest.php` compare every page and every view-generated configuration with snapshots in `data/ci/known-good/views/`. The snapshots are local and not in git: generate them with `IXP_UPDATE_VIEW_SNAPSHOTS=1` before changing a template, then run the tests after. A change must leave them passing, or differ only where it is meant to, with the reason in the commit message. These tests are for the migration to Blade only, and go when it is done. Without snapshots the comparison is skipped, so a skipped run proves nothing about output. A new GET route must be added to `tests/Http/ViewSnapshot/pages.php`, as a case or as an exclusion with a reason.
+## Every page is tested
+`tests/Http/PagesTest.php` checks that every page loads, `EscapedPagesTest.php` that every page escapes its data, and `tests/Browser/PagesTest.php` that every page works in a browser. A new GET route must be added to `tests/Http/Pages/pages.php`, as a page or as an exclusion with a reason.
+
+## Bootstrap 5, on any screen
+Pages use Bootstrap 5.3. Its settings, and so our colours and sizes, are in `resources/scss/ixp/_variables.scss`, and our own classes are beside it (`btn-white`, `ixp-filters`, `well`). There is no Tailwind. Every page must fit a screen from 500 pixels wide, which `tests/Browser/PagesTest.php` checks: put wide tables in `table-responsive`, let rows of buttons wrap (`d-flex flex-wrap gap-2`), and avoid fixed widths. After a change to `resources/scss` or `resources/js`, run `npm run build` before the browser tests, or `npm run dev` while working. The output in `public/build` only has to be committed for a release.
 
 ## Generated configuration is not HTML
 Templates under `api/` and `services/grapher/` generate router, monitoring and other configuration. Never HTML-escape their output (in Blade, use `{!! !!}`, never `{{ }}`), and check whitespace: it is compared byte for byte.

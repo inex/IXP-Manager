@@ -69,18 +69,18 @@
 
                 portsList += `<tr>
                                 <td>
-                                    <div class='form-group row'>
-                                        <label for="${inputPortName}" class='control-label col-lg-3 col-sm-6'>Name</label>
+                                    <div class='row mb-3'>
+                                        <label for="${inputPortName}" class='col-form-label col-lg-3 col-sm-6'>Name</label>
                                         <div class='col-sm-6'>
                                             <input type='text' class='form-control port-name' id="${inputPortName}" name="${inputPortName}" value="${sprintf(prefix, i)}" />
                                         </div>
                                     </div>
                                 </td>
                                 <td>
-                                    <div class='form-group row'>
-                                        <label class='control-label col-lg-3 col-sm-6'>Type</label>
+                                    <div class='row mb-3'>
+                                        <label class='col-form-label col-lg-3 col-sm-6'>Type</label>
                                         <div class='col-lg-5 col-sm-6'>
-                                            <select class='form-control chzn-select gggg port-type' id="${inputPortType}" data-select2-id="${inputPortType}" name="${inputPortType}">
+                                            <select class='form-select chzn-select gggg port-type' id="${inputPortType}" data-select2-id="${inputPortType}" name="${inputPortType}">
                                                 @foreach( \IXP\Models\SwitchPort::$TYPES as $index => $type )
                                                     <option value='{!! $index !!}'>{!! $type !!}</option>
                                                 @endforeach

@@ -5,7 +5,7 @@
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/irrdb/">
             Documentation
         </a>
@@ -24,13 +24,13 @@
             {!! AlertContainer::html() !!}
 
             <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}</th>
-                        <th class="tw:text-center">V4 Prefixes</th>
-                        <th class="tw:text-center">V6 Prefixes</th>
-                        <th class="tw:text-center">V4 ASNs</th>
-                        <th class="tw:text-center">V6 ASNs</th>
+                        <th class="text-center">V4 Prefixes</th>
+                        <th class="text-center">V6 Prefixes</th>
+                        <th class="text-center">V4 ASNs</th>
+                        <th class="text-center">V6 ASNs</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -45,18 +45,18 @@
 
                             @foreach( [ 'prefix_v4', 'prefix_v6', 'asn_v4', 'asn_v6' ] as $type )
 
-                                <td class="tw:text-center"
+                                <td class="text-center"
                                         data-sort="{{ !$c->isIPvXEnabled( substr( $type, -1 ) ) ? -1000 : $c?->irrdbUpdateLog?->$type?->timestamp ?? 0 }}">
 
                                     @if( !$c->isIPvXEnabled( substr( $type, -1 ) ) )
 
-                                        <a class="badge badge-secondary">n/a</a>
+                                        <a class="badge text-bg-secondary">n/a</a>
 
                                     @else
 
                                         @if( $c->irrdbUpdateLog === null || $c->irrdbUpdateLog->$type === null )
 
-                                            <a class="badge badge-danger"
+                                            <a class="badge text-bg-danger"
                                                href="{{ route( 'irrdb@list', [
                                                         'cust' => $c,
                                                         'type' => str_starts_with( $type, 'prefix' ) ? 'prefix' : 'asn',
@@ -66,13 +66,13 @@
 
                                         @else
 
-                                            <span class="tw:tabular-nums" title="{{ $c->irrdbUpdateLog->$type->format('Y-m-d H:i') }}">
+                                            <span class="ixp-number" title="{{ $c->irrdbUpdateLog->$type->format('Y-m-d H:i') }}">
                                                 {{ $c->irrdbUpdateLog->$type->diffForHumans() }}
                                             </span>
 
                                             @if( $c->irrdbUpdateLog->$type->isBefore( now()->subDay() ) )
 
-                                                <a class="badge badge-warning"
+                                                <a class="badge text-bg-warning"
                                                    href="{{ route( 'irrdb@list', [
                                                        'cust' => $c,
                                                        'type' => str_starts_with( $type, 'prefix' ) ? 'prefix' : 'asn',
@@ -86,7 +86,7 @@
                                                     'cust' => $c,
                                                     'type' => str_starts_with( $type, 'prefix' ) ? 'prefix' : 'asn',
                                                     'protocol' => str_ends_with( $type, '4' ) ? '4' : '6',
-                                                ] ) }}"> <i class="ml-2 fa fa-circle-arrow-right"></i></a>
+                                                ] ) }}"> <i class="ms-2 fa fa-circle-arrow-right"></i></a>
 
                                             @endif
 

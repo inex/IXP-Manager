@@ -10,56 +10,40 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand" href="{{ route('statistics@members') }}">
+            <div id="filter-row" class="ixp-filters">
+                <a class="ixp-filters-title" href="{{ route('statistics@members') }}">
                     League Table:
                 </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
-                        <form class="navbar-form navbar-left form-inline d-block d-lg-flex" action="{{ route('statistics@league-table' ) }}" method="post">
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <label for="metric" class="col-sm-4 col-lg-4">Metric:</label>
-                                    <select id="metric" class="form-control" name="metric">
+                        <form action="{{ route('statistics@league-table' ) }}" method="post">
+                            <div class="ixp-filter">
+                                    <label for="metric">Metric:</label>
+                                    <select id="metric" class="form-select" name="metric">
                                         @foreach( $metrics as $mname => $mvalue )
                                             <option value="{{ $mvalue }}" {!! e( $metric ) === $mvalue ? 'selected="selected"' : '' !!}>{{ $mname }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-5">Category:</label>
-                                    <select id="category" class="form-control" name="category">
+                            </div>
+                            <div class="ixp-filter">
+                                    <label for="category">Category:</label>
+                                    <select id="category" class="form-select" name="category">
                                         @foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $c => $d )
                                             <option value="{{ $c }}" {!! $category === $c ? 'selected="selected"' : '' !!}>{{ $d }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <label for="day" class="col-sm-4 col-lg-3">Day:</label>
-                                    <input type="text" class="form-control" name="day" style="width:130px" value="{{ $day->format( 'Y-m-d' ) }}" size="10" maxlength="10">
-                                </div>
-                            </li>
-
+                            </div>
+                            <div class="ixp-filter">
+                                    <label for="day">Day:</label>
+                                    <input type="text" class="form-control" name="day" value="{{ $day->format( 'Y-m-d' ) }}" size="10" maxlength="10">
+                            </div>
                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                            <li class="nav-item float-right">
-                                <input class="btn btn-white float-right" type="submit" name="submit" value="Submit" />
-                            </li>
+                            <div class="ixp-filter">
+                                <input class="btn btn-white" type="submit" name="submit" value="Submit" />
+                            </div>
                         </form>
-                    </ul>
-                </div>
-            </nav>
+            </div>
 
             <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th></th>
                         <th></th>
@@ -140,7 +124,7 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             No records for found for {{ $day->format('Y-m-d') }}. This may be expected (date in future / date before records were kept / etc.).
                             However, if you have Grapher enabled with the Mrtg backend configured, then please ensure you are
                             <a href="https://docs.ixpmanager.org/latest/grapher/mrtg/#inserting-traffic-data-into-the-database-reporting-emails" target="_blank">inserting

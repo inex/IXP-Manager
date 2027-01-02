@@ -1,7 +1,7 @@
 <div class="row col-sm-12">
     <div class="col-lg-6 col-md-12">
         <div class="d-flex">
-            <h3 class="mr-auto">
+            <h3 class="me-auto">
                 Connection {{ $nbVi }}
 
                 <small>
@@ -94,7 +94,7 @@
                                 <td>
                                     {{ ViewHelper::scaleSpeed( $pi->configuredSpeed() ) }}
                                     @if( $pi->isRateLimited() )
-                                        <span class="badge badge-info" data-toggle="tooltip" title="Rate Limited">RL</span>
+                                        <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
                                     @endif
                                     @if( $pi->duplex !== 'full' )
                                         (HD)
@@ -254,7 +254,7 @@
                                             </b>
                                         </td>
                                         <td>
-                                            <span class="tw:font-mono">
+                                            <span class="font-monospace">
                                                 {{ $v6->address }}@if( isset( $netInfo[ $vlanid ][ 6 ][ 'masklen' ] ) )/{{ $netInfo[ $vlanid ][ 6 ][ "masklen" ] }}@endif
                                             </span>
                                         </td>
@@ -263,7 +263,7 @@
                                         </td>
                                         <td>
                                             @if( $vli->ipv6bgpmd5secret )
-                                                <span class="tw:font-mono">
+                                                <span class="font-monospace">
                                                     {{ $vli->ipv6bgpmd5secret }}
                                                 </span>
                                             @else
@@ -281,7 +281,7 @@
                                             </b>
                                         </td>
                                         <td>
-                                            <span class="tw:font-mono">
+                                            <span class="font-monospace">
                                                 {{ $v4->address }}@if( isset( $netInfo[ $vlanid ][ 4 ][ 'masklen' ] ) )/{{ $netInfo[ $vlanid ][ 4 ][ "masklen" ] }}@endif
                                             </span>
                                         </td>
@@ -290,7 +290,7 @@
                                         </td>
                                         <td>
                                             @if( $vli->ipv4bgpmd5secret )
-                                                <span class="tw:font-mono">
+                                                <span class="font-monospace">
                                                     {{ $vli->ipv4bgpmd5secret }}
                                                 </span>
                                             @else
@@ -315,7 +315,7 @@
                                     </td>
                                     <td>
                                         @foreach( $vli->layer2Addresses as $l2a )
-                                            <span class="tw:font-mono">
+                                            <span class="font-monospace">
                                                 {{ $l2a->macFormatted( ':' ) }}
                                             </span><br />
                                         @endforeach
@@ -362,7 +362,7 @@
 
             <div class="card mb-4">
                 <div class="card-header d-flex">
-                    <div class="mr-auto">
+                    <div class="me-auto">
                         <h5>
                             Day Graph for {{ $pi->switchPort->switcher->name }} / {{ $pi->switchPort->name }}
                         </h5>
@@ -384,7 +384,7 @@
             @if( $vi->isGraphable() )
                 <div class="card mb-4">
                     <div class="card-header d-flex">
-                        <div class="mr-auto">
+                        <div class="me-auto">
                             <h5>
                                 Aggregate Day Graph for LAG
                             </h5>

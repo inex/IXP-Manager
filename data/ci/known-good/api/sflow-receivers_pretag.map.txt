@@ -1,0 +1,2 @@
+set_tag=6       src_mac=00:11:22:33:44:aa
+set_tag=6       dst_mac=00:11:22:33:44:aa

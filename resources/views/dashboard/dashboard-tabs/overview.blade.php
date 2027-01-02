@@ -2,7 +2,7 @@
     <div class="col-xl-6 col12">
         <div class="card mb-4">
             <div class="card-header  d-flex">
-                <div class="mr-auto">
+                <div class="me-auto">
                     <h5>
                         Aggregate Traffic Statistics
                     </h5>
@@ -22,7 +22,7 @@
             <div class="alert alert-info mb-16" role="alert">
                 <div class="d-flex align-items-center">
                     <div class="text-center"><i class="fa fa-info-circle fa-2x "></i></div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         You have {{ $c->routeServerFiltersInProduction()->count() }} active route server filter(s) configured.
                         <a href="{{ route('rs-filter@list', [ 'cust' => Auth::getUser()->customer ] ) }}">Click here</a> to view/edit them.
                     </div>
@@ -42,7 +42,7 @@
                             Please <a href="{{ route( 'logo@manage') }}">click here</a> to change it.
                         </div>
                         <div class="col-sm-6">
-                            <img class="img-responsive" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" />
+                            <img class="img-fluid" src="{{ url( 'logos/' . $logo->shardedPath() ) }}" />
                         </div>
                     @else
                         <div class="alert alert-danger mt-4" role="alert">
@@ -50,7 +50,7 @@
                                 <div class="text-center">
                                     <i class="fa fa-exclamation-triangle fa-2x"></i>
                                 </div>
-                                <div class="col-sm-12">
+                                <div class="flex-grow-1 ms-3">
                                     No logo uploaded which means it is not currently displayed on our public
                                     website.
                                     Please <a href="{{ route( 'logo@manage' ) }}">click here</a>
@@ -72,18 +72,18 @@
 
             <div class="col-12">
                 <h4>Your Top Peers</h4>
-                <div class="mb-4 tw:text-sm">
+                <div class="mb-4 small">
                     Your top peers {{ \Carbon\Carbon::parse( $p2pstats[0]->day )->diffForHumans() }}.
                     See all <a href="{{ route( 'statistics@p2p-table' ) }}">here</a>.
                 </div>
 
                 <table  class="table table-sm table-hover" >
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                     <tr>
                         <th>
                             Peer
                         </th>
-                        <th class="tw:text-right">
+                        <th class="text-end">
                             Total Traffic
                         </th>
                         <th>
@@ -96,7 +96,7 @@
                         <td>
                             {{ $p2p->peer->abbreviatedName }}
                         </td>
-                        <td class="tw:text-right tw:font-mono">
+                        <td class="text-end font-monospace">
                             {{ \IXP\IXP::scaleBytes( (float) $p2p->total_traffic() ) }}
                         </td>
                         <td>

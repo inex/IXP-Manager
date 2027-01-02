@@ -11,7 +11,7 @@
 
         {!! AlertContainer::html() !!}
 
-        <div class=" tw:w-full tw:max-w-md tw:mx-auto">
+        <div class="w-100 ixp-narrow mx-auto">
             <div class="card">
                 <div class="card-header">
                     <h3>

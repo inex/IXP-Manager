@@ -10,61 +10,43 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                @if( !Auth::user()->isSuperUser() )
-                <a class="navbar-brand" href="{{ route('statistics@p2p-table') }}">
-                @else
-                <a class="navbar-brand" href="{{ route( 'statistics@p2p-table', $c ? [ 'custid' => $c->id ] : [] ) }}">
-                @endif
+            <div id="filter-row" class="ixp-filters">
+                <a class="ixp-filters-title" href="{{ route( 'statistics@p2p-table', Auth::user()->isSuperUser() && $c ? [ 'custid' => $c->id ] : [] ) }}">
                     P2P Table:
                 </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
-                        <form class="navbar-form navbar-left form-inline d-block d-lg-flex" action="{{ route('statistics@p2p-table:post' ) }}" method="post">
-
+                        <form action="{{ route('statistics@p2p-table:post' ) }}" method="post">
                             @if( !Auth::user()->isSuperUser() )
                                 <input type="hidden" name="custid" value="{{ $c->id }}" />
                             @else
-                                <li class="nav-item">
-                                    <div class="nav-link d-flex ">
-                                        <label for="metric" class="col-sm-4 col-lg-4">Customer:</label>
-                                        <select id="metric" class="form-control chzn-select col-xl-7 col-lg-6" name="custid">
+                                <div class="ixp-filter">
+                                        <label for="metric">Customer:</label>
+                                        <select id="metric" class="form-select chzn-select col-xl-7 col-lg-6" name="custid">
                                             <option value="" disabled selected><em>Select a customer...</em></option>
                                             @foreach( $customers as $id => $cust )
                                                 <option value="{{ $id }}" {{ $c && $c->id == $id ? 'selected' : '' }}>{{ $cust->getFormattedName() }}</option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                </li>
+                                </div>
                             @endif
-
-                            <li class="nav-item">
-                                <div class="nav-link d-flex ">
-                                    <label for="metric" class="col-sm-4 col-lg-4">Day:</label>
-                                    <select id="metric" class="form-control" name="day">
+                            <div class="ixp-filter">
+                                    <label for="metric">Day:</label>
+                                    <select id="metric" class="form-select" name="day">
                                         @foreach( $days as $option )
                                             <option value="{{ $option }}" {!! $day === $option ? 'selected="selected"' : '' !!}>{{ $option }}</option>
                                         @endforeach
                                     </select>
-                                </div>
-                            </li>
-
+                            </div>
                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                            <li class="nav-item float-right">
-                                <input class="btn btn-white ml-2" type="submit" name="submit" value="Submit" />
-                            </li>
+                            <div class="ixp-filter">
+                                <input class="btn btn-white ms-2" type="submit" name="submit" value="Submit" />
+                            </div>
                             @if( $c )
-                            <li class="nav-item float-right">
-                                <a class="btn btn-white ml-2" href="{{ route( 'statistics@p2ps-get', [ 'customer' => $c->id ] ) }}">Legacy P2P View</a>
-                            </li>
+                            <div class="ixp-filter">
+                                <a class="btn btn-white ms-2" href="{{ route( 'statistics@p2ps-get', [ 'customer' => $c->id ] ) }}">Legacy P2P View</a>
+                            </div>
                             @endif
                         </form>
-                    </ul>
-                </div>
-            </nav>
+            </div>
 
             @if( $c )
                 @if( !$c->isIPvXEnabled(4) && !$c->isIPvXEnabled(6) )
@@ -73,14 +55,14 @@
                             <div class="text-center">
                                 <i class="fa fa-info-circle fa-2x"></i>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="flex-grow-1 ms-3">
                                 No virtual lan interfaces found with IPv4 <strong>or</strong> IPv6 active.
                             </div>
                         </div>
                     </div>
                 @else
                     <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
-                        <thead class="thead-dark">
+                        <thead class="table-light">
                             @if( $c->isIPvXEnabled(4) && $c->isIPvXEnabled(6) )
                             <tr>
                                 <th></th>
@@ -122,7 +104,7 @@
                                 <tr>
                                     <td>{{ $s->peer_id }}</td>
                                     <td>{{ $s->peer->abbreviatedName }}</td>
-                                    <td class="tw:text-center tw:align-middle">
+                                    <td class="text-center align-middle">
                                         <a href="{{ route( "statistics@p2p-totals",
                                                 ['srcCust' => $c->id,
                                                  'dstCust' => $s->peer->id,
@@ -132,19 +114,19 @@
                                         </a>
                                     </td>
                                     @if( $c->isIPvXEnabled(4) && $c->isIPvXEnabled(6) )
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv4_total_in  + $s->ipv6_total_in + $s->ipv4_total_out + $s->ipv6_total_out }}</td>
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv4_total_in  + $s->ipv6_total_in }}</td>
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv4_total_out + $s->ipv6_total_out }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv4_total_in  + $s->ipv6_total_in + $s->ipv4_total_out + $s->ipv6_total_out }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv4_total_in  + $s->ipv6_total_in }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv4_total_out + $s->ipv6_total_out }}</td>
                                     @endif
                                     @if( $c->isIPvXEnabled(4) )
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv4_total_in + $s->ipv4_total_out }}</td>
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv4_total_in }}</td>
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv4_total_out }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv4_total_in + $s->ipv4_total_out }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv4_total_in }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv4_total_out }}</td>
                                     @endif
                                     @if( $c->isIPvXEnabled(6) )
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv6_total_in + $s->ipv6_total_out }}</td>
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv6_total_in }}</td>
-                                    <td class="tw:slashed-zero tw:lining-nums tw:tabular-nums" align="right">{{ $s->ipv6_total_out }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv6_total_in + $s->ipv6_total_out }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv6_total_in }}</td>
+                                    <td class="ixp-number" align="right">{{ $s->ipv6_total_out }}</td>
                                     @endif
                                 </tr>
                             @endforeach
@@ -159,7 +141,7 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             @if( $c )
                                 No records for found for {{ $day }}.
 

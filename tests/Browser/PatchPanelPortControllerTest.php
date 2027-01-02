@@ -117,10 +117,10 @@ class PatchPanelPortControllerTest extends DuskTestCase
             $this->waitForModal( $browser, '#notes-modal' );
             $browser->select( '#notes-modal-body-pi-status', PhysicalInterface::STATUS_CONNECTED )
                 ->press( '#notes-modal-btn-confirm' );
-            $this->waitForModal( $browser, '.bootbox-confirm' );
+            $this->waitForDialog( $browser );
             $browser->assertSee( 'You have not entered a colocation reference.' )
-                ->click( '.bootbox-confirm .bootbox-cancel' )
-                ->waitUntilMissing( '.bootbox-confirm' )
+                ->click( self::DIALOG_CANCEL )
+                ->waitUntilMissing( self::DIALOG )
                 ->type( '#notes-modal-body-colo-ref', 'XC-1234 & "B"' )
                 ->press( '#notes-modal-btn-confirm' )
                 ->waitForText( 'The patch panel port has been set to: Connected' )
@@ -496,7 +496,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
                 $upload = function() use ( $browser, $pp, $ppp, $path ): void {
                     $this->visitPorts( $browser, $pp->id );
                     $this->chooseAction( $browser, $ppp, 'Attach file...' );
-                    $this->waitForModal( $browser, '.bootbox' );
+                    $this->waitForDialog( $browser );
                     $browser->attach( '#upload input[type="file"]', $path );
                 };
 
@@ -535,7 +535,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
                 $this->assertTrue( (bool) $file->refresh()->is_private );
 
                 $browser->click( '.btn-delete-file' );
-                $this->waitForModal( $browser, '.bootbox' );
+                $this->waitForDialog( $browser );
                 $browser->assertSee( 'Do you really want to delete this file?' )
                     ->press( 'Delete' )
                     ->waitForText( 'Patch Panel Port File deleted.' );
@@ -746,7 +746,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
 
             // 3. split it: the customer keeps the first port
             $this->chooseAdminAction( $browser, $p3, 'Split Port' );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->assertSee( 'The slave port (F4) will be removed from the master port (F3)' )
                 ->press( 'Split' )
                 ->waitForText( 'Patch Panel port splited.' );
@@ -769,16 +769,16 @@ class PatchPanelPortControllerTest extends DuskTestCase
 
             // closing the dialog changes nothing
             $this->chooseAdminAction( $browser, $ppp, 'Delete Port' );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->assertSee( 'Do you really want to delete this port?' )
-                ->click( '.bootbox .modal-footer .btn-secondary' )
-                ->waitUntilMissing( '.bootbox' );
+                ->click( self::DIALOG . ' .modal-footer .btn-secondary' )
+                ->waitUntilMissing( self::DIALOG );
             $this->assertModelExists( $ppp );
 
             $browser->refresh()->waitFor( '#table-ppp' );
             $this->chooseAdminAction( $browser, $ppp, 'Delete Port' );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->click( '.bootbox .btn-danger' )
+            $this->waitForDialog( $browser );
+            $browser->click( self::DIALOG . ' .btn-danger' )
                 ->waitForText( 'Patch Panel port deleted.' );
             $this->assertModelMissing( $ppp );
             $this->assertSame( 5, $pp->patchPanelPorts()->count() );

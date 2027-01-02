@@ -20,26 +20,26 @@
 
 @section( 'page-header-postamble' )
     @if( $check && $isSuperUser )
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
 
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-c-dir@list', [ 'cust' => $cust ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Root Directory"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Root Directory"
             >
                 <i class="fa fa-home"></i>
             </a>
 
             <a id="add-dir" class="btn btn-white" href="{{ route('docstore-c-dir@create', [ 'cust' => $cust, 'parent_dir_id' => $dir->id ?? null] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Create Directory"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Create Directory"
             >
                 <i class="fa fa-plus"></i> <i class="fa fa-folder"></i>
             </a>
 
             <a id="add-file" class="btn btn-white" href="{{ route('docstore-c-file@upload', [ 'cust' => $cust, 'docstore_customer_directory_id' => $dir ? $dir->id : null ] ) }}"
-               data-toggle="tooltip" data-placement="bottom" title="Upload File"
+               data-bs-toggle="tooltip" data-bs-placement="bottom" title="Upload File"
             >
                 <i class="fa fa-plus"></i> <i class="fa fa-file"></i>
             </a>
@@ -57,27 +57,27 @@
     @endif
 
     @if( $dir && $dir->description )
-        <div class="row tw:my-8 tw:p-4 tw:border-2 tw:border-gray-500 tw:rounded-lg tw:bg-gray-200">
+        <div class="card card-body bg-light my-4">
             {!! clean( @\parsedown( $dir->description ) ) !!}
         </div>
     @endif
 
     <div class="docstore">
-        <table class="tw:mt-8">
+        <table class="mt-4">
             <tbody>
                 @if( $dir )
                     <tr>
                         <td class="top icon">
                             @if( $dir )
-                                <a class="tw:text-black" href="{{ route('docstore-c-dir@list', [ 'cust' => $cust ,'dir' => $dir->parentDirectory ? $dir->parentDirectory->id : null] ) }}">
-                                    <i class="fa fa-lg fa-square-caret-left tw:inline-block tw:w-full"></i>
+                                <a class="text-body" href="{{ route('docstore-c-dir@list', [ 'cust' => $cust ,'dir' => $dir->parentDirectory ? $dir->parentDirectory->id : null] ) }}">
+                                    <i class="fa fa-lg fa-square-caret-left d-inline-block w-100"></i>
                                 </a>
                             @endif
                         </td>
                         <td class="top icon">
-                            <i class="fa fa-lg fa-folder-open tw:inline-block tw:w-full"></i>
+                            <i class="fa fa-lg fa-folder-open d-inline-block w-100"></i>
                         </td>
-                        <td class="top tw:px-4 tw:w-auto">
+                        <td class="top px-3">
                             {{ $dir->name }}
                         </td>
                         <td class="top meta">&nbsp;</td>
@@ -91,9 +91,9 @@
                         <tr>
                             <td class="{{ 'top' }} icon"></td>
                             <td class="{{ 'top' }} icon">
-                                <i class="fa fa-lg fa-folder tw:inline-block tw:w-full"></i>
+                                <i class="fa fa-lg fa-folder d-inline-block w-100"></i>
                             </td>
-                            <td class="{{ 'top' }} tw:px-4 tw:py-2 tw:w-auto">
+                            <td class="{{ 'top' }} px-3 py-2">
                                 <a href="{{ route('docstore-c-dir@list-patch-panel-port-file', [ 'cust' => $cust  ] ) }}">
                                     Patch Panel Port Files
                                 </a>
@@ -109,9 +109,9 @@
                         <tr>
                             <td class="{{ 'top' }} icon"></td>
                             <td class="{{ 'top' }} icon">
-                                <i class="fa fa-lg fa-folder tw:inline-block tw:w-full"></i>
+                                <i class="fa fa-lg fa-folder d-inline-block w-100"></i>
                             </td>
-                            <td class="{{ 'top' }} tw:px-4 tw:py-2 tw:w-auto">
+                            <td class="{{ 'top' }} px-3 py-2">
                                 <a href="{{ route('docstore-c-dir@list-patch-panel-port-history-file', [ 'cust' => $cust  ] ) }}">
                                     Patch Panel Port Files History
                                 </a>
@@ -131,9 +131,9 @@
                     <tr>
                         <td class="{{ $i ? '' : 'top' }} icon"></td>
                         <td class="{{ $i ? '' : 'top' }} icon">
-                            <i class="fa fa-lg fa-folder tw:inline-block tw:w-full"></i>
+                            <i class="fa fa-lg fa-folder d-inline-block w-100"></i>
                         </td>
-                        <td class="{{ $i ? '' : 'top' }} tw:px-4 tw:py-2 tw:w-auto">
+                        <td class="{{ $i ? '' : 'top' }} px-3 py-2">
                             <a href="{{ route('docstore-c-dir@list', [ 'cust' => $cust , 'dir' => $subdir[ 'id' ] ] ) }}">
                                 {{ $subdir['name'] }}
                             </a>
@@ -143,10 +143,10 @@
                         <td class="{{ $i ? '' : 'top' }} meta">
                             @if( $check && $isSuperUser )
                                 <div class="dropdown">
-                                    <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <button class="btn btn-light btn-sm my-0 py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         &middot;&middot;&middot;
                                     </button>
-                                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                    <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item" href="{{ route( "docstore-c-dir@edit", [ 'cust' => $cust, 'dir' => $subdir[ 'id' ] ] ) }}">
                                           Edit
                                         </a>
@@ -164,39 +164,39 @@
                 @endforeach
 
                 @foreach( $files as $file )
-                    <tr class="">
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} icon"></td>
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} icon">
-                            <i class="fa fa-lg fa-file tw:inline-block tw:w-full"></i>
+                    <tr>
+                        <td class="{{ $i ? '' : 'top' }} icon"></td>
+                        <td class="{{ $i ? '' : 'top' }} icon">
+                            <i class="fa fa-lg fa-file d-inline-block w-100"></i>
                         </td>
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} tw:px-4 tw:w-auto">
+                        <td class="{{ $i ? '' : 'top' }} px-3">
                             <a href="{{ route($file->isViewable() ? 'docstore-c-file@view' : 'docstore-c-file@download', [ 'cust' => $cust, 'file' => $file->id ] ) }}"
                                 @if( trim( $file->description ) )
-                                    data-toggle="tooltip" data-placement="top" data-html="true" title="{{ clean( @\parsedown( $file->description ) ) }}"
+                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title="{{ clean( @\parsedown( $file->description ) ) }}"
                                 @endif>{{ $file->name }}
                             </a>
                         </td>
 
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} meta tw:text-center">
+                        <td class="{{ $i ? '' : 'top' }} meta text-center">
                             @if( $check && $isSuperUser )
-                                <span class="tw:w-full tw:inline-block tw:border-gray-200 tw:border-1 tw:rounded-sm tw:bg-gray-200 tw:px-1 tw:text-xs tw:text-gray-700">
+                                <span class="badge text-bg-light border fw-normal">
                                     {{ \IXP\Models\User::$PRIVILEGES_ALL[ $file->min_privs ] }}
                                 </span>
                             @endif
                         </td>
 
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} meta">
-                            <span class="tw:text-gray-700 tw:text-sm tw:align-middle tw:border-gray-200 tw:border-1 tw:rounded-sm tw:bg-gray-200 tw:px-1">
+                        <td class="{{ $i ? '' : 'top' }} meta">
+                            <span class="badge text-bg-light border fw-normal">
                                 {{ \Carbon\Carbon::parse($file->file_last_updated)->toFormattedDateString() }}
                             </span>
                         </td>
 
-                        <td class="{{ $i ? '' : 'tw:border-t-2' }} meta">
+                        <td class="{{ $i ? '' : 'top' }} meta">
                             <div class="dropdown">
-                                <button class="btn btn-light btn-sm tw:my-0 tw:py-0" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <button class="btn btn-light btn-sm my-0 py-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     &middot;&middot;&middot;
                                 </button>
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                                     @if( $file->isViewable() )
                                         <a class="dropdown-item" href="{{ route( 'docstore-c-file@download', [ 'cust' => $cust, 'file' => $file->id] ) }}">Download</a>
                                     @endif
@@ -239,52 +239,52 @@
         <div>
             <h4>Metadata for <span id="meta-filename"></span></h4>
 
-            <table class="tw:mt-8">
-                <tr class="tw:border-t-1 tw:border-blue-500">
-                    <td class="tw:text-right tw:font-bold tw:p-2">
+            <table class="mt-4">
+                <tr class="border-top">
+                    <td class="text-end fw-bold p-2">
                         Created By
                     </td>
-                    <td class="tw:pl-4 tw:font-mono tw:text-sm tw:p-2">
+                    <td class="ps-3 font-monospace small p-2">
                         <span id="meta-created-by"></span>
                     </td>
                 </tr>
-                <tr class="tw:border-t-1 tw:border-blue-500">
-                    <td class="tw:text-right tw:font-bold tw:p-2">
+                <tr class="border-top">
+                    <td class="text-end fw-bold p-2">
                         Customer
                     </td>
-                    <td class="tw:pl-4 tw:font-mono tw:text-sm tw:p-2">
+                    <td class="ps-3 font-monospace small p-2">
                         <span id="meta-customer"></span>
                     </td>
                 </tr>
-                <tr class="tw:border-t-1 tw:border-blue-500">
-                    <td class="tw:text-right tw:font-bold tw:p-2">
+                <tr class="border-top">
+                    <td class="text-end fw-bold p-2">
                         Path
                     </td>
-                    <td class="tw:pl-4 tw:font-mono tw:text-sm tw:p-2">
+                    <td class="ps-3 font-monospace small p-2">
                         <span id="meta-dspath"></span>
                     </td>
                 </tr>
-                <tr class="tw:border-t-1 tw:border-blue-500">
-                    <td class="tw:text-right tw:font-bold tw:p-2">
+                <tr class="border-top">
+                    <td class="text-end fw-bold p-2">
                         Created
                     </td>
-                    <td class="tw:pl-4 tw:font-mono tw:text-sm tw:p-2">
+                    <td class="ps-3 font-monospace small p-2">
                         <span id="meta-created-at"></span>
                     </td>
                 </tr>
-                <tr class="tw:border-t-1 tw:border-blue-500">
-                    <td class="tw:text-right tw:font-bold tw:p-2">
+                <tr class="border-top">
+                    <td class="text-end fw-bold p-2">
                         Last Modified
                     </td>
-                    <td class="tw:pl-4 tw:font-mono tw:text-sm tw:p-2">
+                    <td class="ps-3 font-monospace small p-2">
                         <span id="meta-last-modified"></span>
                     </td>
                 </tr>
-                <tr class="tw:border-t-1 tw:border-b-1 tw:border-blue-500">
-                    <td class="tw:text-right tw:font-bold tw:p-2">
+                <tr class="border-top border-bottom">
+                    <td class="text-end fw-bold p-2">
                         Size
                     </td>
-                    <td class="tw:pl-4 tw:font-mono tw:text-sm tw:p-2">
+                    <td class="ps-3 font-monospace small p-2">
                         <span id="meta-size"></span>
                     </td>
                 </tr>

@@ -13,21 +13,21 @@
             {!! AlertContainer::html() !!}
 
             <table id='customer-list' class="table table-hover ixpm-table">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
                         </th>
-                        <th class="tw:hidden tw:md:table-cell">
+                        <th class="d-none d-md-table-cell">
                             Joined
                         </th>
 
                         @if( !$associates )
-                            <th class="tw:text-right">
+                            <th class="text-end">
                                 ASN
                             </th>
                             @if( Auth::check() )
-                                <th class="hidden tw:lg:table-cell">
+                                <th class="d-none d-lg-table-cell">
                                     Peering Email
                                 </th>
                             @endif
@@ -44,14 +44,14 @@
 
                                 @if( !$associates )
                                     @if( $c->peeringpolicy !== \IXP\Models\Customer::PEERING_POLICY_OPEN )
-                                        <span class="tw:hidden tw:lg:inline tw:border-1 tw:p-1 tw:rounded-full tw:float-right tw:text-grey-dark tw:uppercase tw:text-xs">
+                                        <span class="badge d-none d-lg-inline border text-secondary float-end text-uppercase">
                                             {{ $c->peeringpolicy }}
                                         </span>
                                     @endif
 
                                     @if( $c->in_manrs )
                                         <a href="https://www.manrs.org/" target="_blank" class="hover:no-underline">
-                                            <span class="tw:hidden tw:md:inline tw:border-1 tw:border-green-500 tw:p-1 tw:rounded-full tw:text-green-500 tw:uppercase tw:text-xs tw:mx-3">
+                                            <span class="badge d-none d-md-inline border border-success text-success text-uppercase mx-2">
                                                 MANRS
                                             </span>
                                         </a>
@@ -59,12 +59,12 @@
                                 @endif
                             </td>
 
-                            <td class="tw:font-mono tw:hidden tw:md:table-cell">
+                            <td class="font-monospace d-none d-md-table-cell">
                                 {{ \Carbon\Carbon::parse( $c->datejoin )->format( 'Y-m-d' ) }}
                             </td>
 
                             @if( !$associates )
-                                <td class="tw:font-mono tw:text-right">
+                                <td class="font-monospace text-end">
                                     @if( $c->in_peeringdb )
                                         @if( Auth::check() )
                                             {!! ViewHelper::asNumber( $c->autsys, false ) !!}
@@ -79,7 +79,7 @@
                                 </td>
 
                                 @if( Auth::check() )
-                                    <td  class="hidden tw:lg:table-cell">
+                                    <td  class="d-none d-lg-table-cell">
                                         <a href="mailto:{!! ViewHelper::attr( $c->peeringemail ) !!}">
                                             {{ $c->peeringemail }}
                                         </a>

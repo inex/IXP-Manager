@@ -20,7 +20,7 @@
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
             <table id='table-cb' class="table collapse table-striped w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Description
@@ -65,7 +65,7 @@
                                 @elseif( $cb->enabled && $cb->allCoreLinksEnabled() )
                                     <i class="fa fa-check"></i>
                                 @else
-                                    <span class="badge badge-warning">
+                                    <span class="badge text-bg-warning">
                                         {{ $cb->coreLinks()->active()->count() }} / {{ $clsNb }}
                                     </span>
                                 @endif
@@ -95,7 +95,7 @@
 
     <div class="row">
         <div class="col-sm-10 offset-sm-1">
-            <p class="tw:italic">
+            <p class="fst-italic">
                 <br><br>
                 <sup>*</sup> Operational means the number of enabled core links for which both sides had a SNMP IFace operational state of 'up' the last time the switch
                 was polled (typically every 5 mins).

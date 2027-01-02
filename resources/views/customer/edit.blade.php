@@ -13,7 +13,7 @@
     {{ ucfirst( config( 'ixp_fe.lang.customer.many' ) ) }} / {{ $cust ? 'Edit' : 'Create' }}@endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/customers">
             Documentation
         </a>
@@ -39,12 +39,12 @@
                 <b>Prepopulate this form from PeeringDB by entering the network ASN here:</b>
             </p>
 
-            <div class="form-group d-flex">
-                <input type="text" class="form-control col-lg-3" id="asn-search">
-                <button class="btn btn-primary tw:ml-2" onclick="return false;" id="btn-populate">
+            <div class="d-flex gap-2">
+                <input type="text" class="form-control w-auto flex-shrink-1" id="asn-search">
+                <button class="btn btn-primary" onclick="return false;" id="btn-populate">
                     Populate
                 </button>
-                <button class="btn-success btn help-btn tw:ml-2" type="button">
+                <button class="btn-success btn help-btn" type="button">
                     Help
                 </button>
             </div>
@@ -55,7 +55,7 @@
                 <h3>
                     {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Details
                 </h3>
-                <hr class="tw:mb-6">
+                <hr class="mb-4">
 
                 {!! Former::text( 'name' )
                     ->label( 'Name' )
@@ -136,7 +136,7 @@
 
             <div class="col-lg-6 col-md-12 full-member-details" style="{{ old( 'type' ) === \IXP\Models\Customer::TYPE_ASSOCIATE || ( $cust && $cust->typeAssociate() ) ? 'display: none;' : '' }}">
                 <h3>Peering Details</h3>
-                <hr class="tw:mb-6">
+                <hr class="mb-4">
 
                 {!! Former::number( 'autsys' )
                     ->label( 'AS Number' )
@@ -210,7 +210,7 @@
         <div class="full-member-details row mt-4" style="{{ old( 'type' ) === \IXP\Models\Customer::TYPE_ASSOCIATE || ( $cust && $cust->typeAssociate() ) ? 'display: none;' : '' }}">
             <div class="col-lg-6 col-md-12">
                 <h3>NOC Details</h3>
-                <hr class="tw:mb-6">
+                <hr class="mb-4">
 
                 {!! Former::phone( 'nocphone' )
                     ->label( 'Phone' )
@@ -248,7 +248,7 @@
             @if( ViewHelper::resellerMode() )
                 <div class="col-lg-6 col-md-12">
                     <h3>Reseller Details</h3>
-                    <hr class="tw:mb-6">
+                    <hr class="mb-4">
 
                     {!! Former::checkbox( 'isReseller' )
                         ->label( '&nbsp;' )

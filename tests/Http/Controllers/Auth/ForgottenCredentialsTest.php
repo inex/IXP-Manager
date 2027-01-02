@@ -162,7 +162,7 @@ class ForgottenCredentialsTest extends TestCase
 
     private function alert( string $route ): string
     {
-        preg_match( '/alert-dismissible.*?<div class="col-sm-12">(.*?)<\/div>/s', $this->get( route( $route ) )->assertOk()->getContent(), $matches );
+        preg_match( '/class="alert .*?<div class="flex-grow-1 ms-3">(.*?)<\/div>/s', $this->get( route( $route ) )->assertOk()->getContent(), $matches );
         return trim( strip_tags( $matches[ 1 ] ?? '' ) );
     }
 }

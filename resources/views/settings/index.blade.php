@@ -5,7 +5,7 @@ IXP Manager Settings
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/settings/">
             Documentation
         </a>
@@ -19,10 +19,10 @@ IXP Manager Settings
         {!! AlertContainer::html() !!}
 
         @if( count( $errors ) )
-            <div class="tw:bg-red-100 tw:border-l-4 tw:border-red-500 tw:text-red-700 p-4 alert-dismissible mb-4" role="alert">
+            <div class="alert alert-danger mb-4" role="alert">
                 <div class="d-flex align-items-center">
                     <div class="text-center"><i class="fa fa-exclamation-triangle fa-2x "></i></div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         There were validation errors with your settings. Please correct them and try again.<br><br>
 
                         <ul>
@@ -79,7 +79,7 @@ IXP Manager Settings
                                         <div class="text-center">
                                             <i class="fa fa-question-circle fa-2x"></i>
                                         </div>
-                                        <div class="col-sm-12">{!! $content["description"] !!}</div>
+                                        <div class="flex-grow-1 ms-3">{!! $content["description"] !!}</div>
                                     </div>
                                 </div>
 
@@ -90,7 +90,7 @@ IXP Manager Settings
                                     $label = $param["name"];
 
                                     if( isset( $param["docs_url"] ) && $param["docs_url"] ) {
-                                        $label .= ' <a href="' . $param["docs_url"] . '" target="_blank"><i class="ml-2 fa fa-external-link"></i></a>';
+                                        $label .= ' <a href="' . $param["docs_url"] . '" target="_blank"><i class="ms-2 fa fa-up-right-from-square"></i></a>';
                                     }
 
                                     // value comes from config, not .env, as config() includes defaults and anything set in .env
@@ -131,7 +131,7 @@ IXP Manager Settings
                                     } // switch type
                                 @endphp
                                 @if( isset( $param["help"] ) && $param["help"] !== '' )
-                                        <div class="small"><i class="fa fa-info-circle tw:text-blue-600"></i> {!! $param["help"] !!}</div>
+                                        <div class="small"><i class="fa fa-info-circle text-primary"></i> {!! $param["help"] !!}</div>
                                     @endif
                             </div>
                             @endforeach

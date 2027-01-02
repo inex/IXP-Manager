@@ -28,8 +28,8 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
-                <div class="card-header tw:flex">
-                    <div class="mr-auto">
+                <div class="card-header d-flex">
+                    <div class="me-auto">
                         Details
                     </div>
                     @if( $isSuperUser && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\RouteServerFilter::class, 'logSubject') )

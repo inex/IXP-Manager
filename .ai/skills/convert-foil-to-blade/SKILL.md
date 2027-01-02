@@ -1,43 +1,21 @@
 ---
 name: convert-foil-to-blade
-description: "Convert IXP Manager Foil templates (resources/views/**/*.foil.php) to Blade with no change in output. Use when migrating any Foil view, layout, partial or generated-configuration template to Blade, when reviewing such a conversion, or when a view snapshot test (Tests\\Http\\ViewSnapshotTest, SkinViewSnapshotTest) fails after a template change. Covers the order of work, the Foil-to-Blade construct mapping, escaping, whitespace in generated configuration, skins, and how to prove the output is unchanged. Not for restyling pages or the Bootstrap 5 work, which come later."
+description: "Convert a Foil template (*.foil.php) to Blade with no change in output. Use for a pull request or branch that still changes Foil templates, now that ours are all Blade, or to convert the skin of an IXP. Covers the Foil-to-Blade construct mapping, escaping, and whitespace in generated configuration."
 ---
 
 # Convert Foil templates to Blade
 
-IXP Manager is moving from Foil (`*.foil.php`) to Laravel's stock Blade (`*.blade.php`). The goal of this phase is a **straight swap**: every page looks and behaves exactly as before, and every generated configuration is byte-for-byte identical. Restyling, Bootstrap 5, removing Tailwind or jQuery, and refactoring markup are separate, later work. Do not mix them in.
+IXP Manager's own templates have all been converted from Foil (`*.foil.php`) to Blade (`*.blade.php`). This is for what is left: pull requests and branches from before that, and the skins of IXPs. The result must give the same output.
 
-Read `.ai/rules/views.md` too.
+**A change to a Foil template that has since been converted:** make the same change in the `.blade.php` file, using the mapping below. Git may apply the change to the Blade file by itself without a conflict, leaving Foil code (`<?= $t->ee( ... ) ?>`) that does not work there, so look at every changed line.
 
-## The safety net
+**A whole template:** convert it, delete the `.foil.php` file, and compare the output of the two for the same data, with characters such as `<`, `&` and quotes in it. Then run `tests/Http/PagesTest.php` and `tests/Http/EscapedPagesTest.php`.
 
-Nothing is converted without proof that its output did not change:
-
-- `tests/Http/ViewSnapshotTest.php` requests every snapshotted URL as each user type (guest, custuser, custadmin, superuser) and compares the normalised output with `data/ci/known-good/views/`. The cases, and every GET route that is not snapshotted with the reason why, are in `tests/Http/ViewSnapshot/pages.php`.
-- `tests/Http/EscapingViewSnapshotTest.php` requests the pages again with `<`, `&` and quotes in every free text field. The CI fixture has none, so **only this test notices a page that stopped escaping its data**, or escapes it twice. `<x-raw>` in one of its snapshots means that something was not escaped.
-- `tests/Http/SkinViewSnapshotTest.php` does the same with the shipped skins (`inex`, `example`, `docker`).
-- Generated configuration under `/api/` and `/admin/api/` is compared **byte for byte**. Pages are compared as HTML with whitespace collapsed (see `SnapshotNormaliser`).
-- `tests/Tasks/Router/*` and `tests/Tasks/Rir/GeneratorTest.php` compare router configurations and RIR objects with `data/ci/known-good/`.
-- Dusk tests (`tests/Browser`) cover create/edit/delete flows; they are run before releases.
-
-The snapshots in `data/ci/known-good/views/` are local and not in git. Before converting anything, make sure they exist and were generated from the unconverted Foil code; if they are missing the comparison is **skipped**, which proves nothing. Git keeps no history of them, so never overwrite one before you have seen how the output differs.
-
-A snapshot difference is a failure. Either fix the template, or, if the change is intended (e.g. an escaping fix), regenerate that one snapshot with `IXP_UPDATE_VIEW_SNAPSHOTS=1`, check the diff by eye, and explain it in the commit message. Never regenerate snapshots wholesale to make a failure go away.
-
-## Order of work
-
-Work one area (one controller or feature's views) at a time, one commit per area.
-
-1. **Check coverage first.** Find every template in the area (`find resources/views/<area> -name '*.foil.php'`) and every place it is rendered: `view( '...' )` in controllers, `$t->insert( '...' )` in other templates, the frontend CRUD base views (`EloquentController::resolveTemplate()` checks `{feParams->viewFolderName}/{tpl}`, then `frontend/{tpl}`), mailables, Artisan commands and skins. If a template is not exercised by a snapshot case, **add a case first**, in `tests/Http/ViewSnapshot/pages.php` (and seed data in `database/seeders/Tests/ViewSnapshotDataSeeder.php` if needed), and generate its snapshot **from the Foil version** before converting. A template you cannot cover (e.g. it needs SNMP) must be listed as uncovered in the commit message.
-2. **Convert** the templates (mapping below), and **delete** the `.foil.php` file. A leftover Foil file is no longer used by Laravel, but would mislead whoever reads or skins it.
-3. **Run** the snapshot tests for the area (`./vendor/bin/phpunit tests/Http/ViewSnapshotTest.php --filter '<url fragment>'`), then the whole of `ViewSnapshotTest`, `EscapingViewSnapshotTest` and `SkinViewSnapshotTest`, and the area's Dusk test if there is one and Dusk is available.
-4. **Record** the commit: the exact paths to stage and a draft commit message (see `AGENTS.md`); never commit yourself.
-
-### What can include what during the transition
+## What can include what
 
 - **Blade can include Foil**: `@include( 'x' )` finds `x.foil.php` and gives it the page's variables as `$t->name`.
 - **Foil can insert Blade**: `$t->insert( 'x' )` and `insertif()` find templates as Laravel does, in the skin and then in the defaults, whichever of the two they are (`IXP\Utils\Foil\Template`). So templates can be converted in any order, and an IXP's own Foil page can still insert a partial that is now Blade.
-- **A layout is needed in both** for as long as Foil pages use it: `layouts/ixpv4` has a `.foil.php` and a `.blade.php`, which `tests/Http/BladeLayoutTest.php` compares for every kind of user. Change both or neither. `services/lg/layout` is the same, for the looking glass pages of an IXP's skin. In every other case, delete the Foil file.
+- **There is one page layout**, `layouts/ixpv4.blade.php`. `layouts/ixpv4.foil.php` only gives the sections of a skin's Foil page to it, and `tests/Http/BladeLayoutTest.php` checks that both give the same page. `services/lg/layout` is still in both, for the looking glass pages of an IXP's skin: change both or neither. In every other case, delete the Foil file.
 - If a directory has both, Laravel (`view()`, `@include`, `@extends` and Foil's `insert()`) uses the Blade one, and only Foil's own `layout()` uses the Foil one.
 - A Blade page whose layout is a Foil template in an IXP's skin still works: `IXP\Services\FoilEngine` gives the page's sections to it.
 - A Foil **partial** that a Blade page includes cannot add to the page's sections. Convert a partial that does so together with its page.
@@ -69,7 +47,7 @@ Work one area (one controller or feature's views) at a time, one commit per area
 Foil is configured with `autoescape => false`, so `<?= $x ?>` outputs raw. Blade's `{{ }}` escapes.
 
 - `<?= $t->ee( $x ) ?>` becomes `{{ $x }}`, always.
-- `<?= $x ?>` with plain data (names, numbers, IPs, dates) becomes `{{ $x }}`. With the CI data this usually renders identically; where it does not, the snapshot shows it and the commit must say that output is now escaped (an XSS hardening, intended).
+- `<?= $x ?>` with plain data (names, numbers, IPs, dates) becomes `{{ $x }}`. Where that changes the output, the commit must say that output is now escaped (an XSS hardening, intended).
 - `<?= $x ?>` where `$x` is HTML by design (Former output, `$t->insert()`, markdown rendered by Parsedown, helpers that return markup, `json_encode()` for scripts) becomes `{!! $x !!}`.
 - Inside `<script>` blocks keep exactly what Foil output: raw `<?= $x ?>` becomes `{!! $x !!}`, `ee( $x )` becomes `{{ $x }}`. Changing how JavaScript receives data is not part of this phase.
 
@@ -88,7 +66,7 @@ Watch for these in pages:
 These are compared byte for byte, and a wrong byte can break a route server or monitoring.
 
 - **Never use `{{ }}`.** Use `{!! !!}` for every echo. HTML escaping would turn `<`, `>` and `&&` in BIRD filters, and `&` in names, into entities.
-- **Newlines after echoes differ.** Raw PHP drops the newline straight after `?>`; Blade keeps it after `{{ }}` and `{!! !!}`. Directive lines (`@if`, `@foreach`, `@endif`, `@php`) drop it like raw PHP. So a Foil line ending in `<?= $x ?>` joined onto the next line, and the same line in Blade does not. Rewrite the Blade so the output is identical (e.g. put the joined text on the same line), and prove it with the byte-for-byte snapshot or known-good test.
+- **Newlines after echoes differ.** Raw PHP drops the newline straight after `?>`; Blade keeps it after `{{ }}` and `{!! !!}`. Directive lines (`@if`, `@foreach`, `@endif`, `@php`) drop it like raw PHP. So a Foil line ending in `<?= $x ?>` joined onto the next line, and the same line in Blade does not. Rewrite the Blade so the output is identical (e.g. put the joined text on the same line), and prove it with the known-good test.
 - **Laravel trims whitespace from the start of every rendered Blade template**, included ones too; Foil does not. Put the blank lines and indentation that a template starts with before the `@include` in the template that includes it, or two lines may be joined.
 - **A template's own variables share their names with the page's.** `$t->protocol` and `$protocol` are two variables in Foil but one in Blade: rename the template's own.
 - Blade drops a `#!` at the very start of a template: write `{!! '#!' !!}`.
@@ -102,12 +80,12 @@ IXP operators override templates by placing files with the same path under `reso
 - **view names do not change**: keep every template's path and name;
 - **the variables passed to a skinnable template do not change**: names and meaning. Treat them like an API response shape. Pay particular attention to partials operators are told to skin in the documentation: route server per-ASN filters (`api/v4/router/server/*/f_import_as*`, `f_export_as*`), RIR objects, Nagios and TACACS templates, MRTG `custom-header` / `custom-footer`, `content/*`, `layouts/header-documentation`, `layouts/footer-content`, `dashboard/dashboard-info`, the LoA and emails.
 
-`SkinViewSnapshotTest` must keep passing.
+`tests/Http/SkinPagesTest.php` and `tests/Utils/Foil/TemplateTest.php` must keep passing.
 
 ## Review checklist
 
-- [ ] Every template in the area had snapshot coverage before conversion, or the gap is stated in the commit.
 - [ ] The `.foil.php` files are deleted; no view was renamed.
-- [ ] `ViewSnapshotTest`, `EscapingViewSnapshotTest` and `SkinViewSnapshotTest` pass with no snapshot changed, or each changed snapshot is intended and explained.
-- [ ] Generated configuration uses `{!! !!}` only, and its byte-for-byte snapshots are unchanged.
+- [ ] The output of the two versions was compared with the same data, including characters that need escaping.
+- [ ] Generated configuration uses `{!! !!}` only, and its known-good files are unchanged.
+- [ ] `PagesTest`, `EscapedPagesTest` and `SkinPagesTest` pass.
 - [ ] No markup, CSS class, JavaScript or behaviour change beyond the conversion.

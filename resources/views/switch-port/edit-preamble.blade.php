@@ -1,7 +1,7 @@
 @if( $data[ 'params'][ 'isAdd'] )
     <div class="alert alert-danger" role="alert">
         <div class="d-flex align-items-center">
-            <div class="mr-4 text-center">
+            <div class="me-4 text-center">
                 <i class="fa fa-exclamation-circle fa-2x"></i>
             </div>
             <div>
@@ -19,7 +19,7 @@
 @else
     <div class="alert alert-info" role="alert">
         <div class="d-flex align-items-center">
-            <div class="mr-4 text-center">
+            <div class="me-4 text-center">
                 <i class="fa fa-question-circle fa-2x"></i>
             </div>
             <div>

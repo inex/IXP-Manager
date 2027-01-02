@@ -3,7 +3,7 @@
         Users
     </h3>
     <table class="table table-striped w-100">
-        <thead class="thead-dark">
+        <thead class="table-light">
             <tr>
                 <th>
                     Username (history)
@@ -32,7 +32,7 @@
                     </td>
                     <td>
                         @if( ( $nb = $user->customers->count() ) > 1 )
-                            <a href="{{ route( 'user@edit' , [ 'u' => $user->id ] ) }}" class="badge badge-info">
+                            <a href="{{ route( 'user@edit' , [ 'u' => $user->id ] ) }}" class="badge text-bg-info">
                                 Multiple ({{ $nb }})
                             </a>
                         @else

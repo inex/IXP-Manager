@@ -85,7 +85,7 @@
                                     $changed    = $log->models[ 'changed' ];
                                 @endphp
                                 <table class="table table-striped">
-                                    <thead class="thead-dark">
+                                    <thead class="table-light">
                                         <tr>
                                             <th>
                                                 Field
@@ -115,7 +115,7 @@
                                                     </b>
                                                 </td>
                                                 @if( $new )
-                                                    <td class="{{ isset( $changed[ $key ] ) ? 'tw:bg-gray-500': '' }} ">
+                                                    <td class="{{ isset( $changed[ $key ] ) ? 'bg-warning-subtle': '' }} ">
                                                         {{ $new[ $key ] }}
                                                     </td>
                                                 @endif

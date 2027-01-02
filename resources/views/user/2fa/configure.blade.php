@@ -21,7 +21,7 @@
                         engineering and password brute force attacks and secures your logins from attackers exploiting weak
                         or stolen credentials.
                     </p>
-                    <p class="tw:pb-8 tw:border-b-2">
+                    <p class="pb-4 border-bottom">
                         <b>IXP Manager</b> supports a Time-based One-time Password (TOTP) algorithm specified in
                         <a href="https://tools.ietf.org/html/rfc6238">RFC 6238</a> and is compatible with all major
                         two factor authentication apps.

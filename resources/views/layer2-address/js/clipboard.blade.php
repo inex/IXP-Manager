@@ -22,7 +22,7 @@
      * display a tooltip on the Clipboard button
      */
     function setTooltip( btn, message ) {
-        $( btn ).attr( 'data-original-title', message )
+        $( btn ).attr( 'data-bs-original-title', message )
             .tooltip( 'show' );
     }
 

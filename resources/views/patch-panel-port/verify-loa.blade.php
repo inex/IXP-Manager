@@ -11,7 +11,7 @@
                 <div class="text-center">
                     <i class="fa fa-exclamation-triangle fa-2x"></i>
                 </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                     <b>Verification Failed!</b> We could not verify the LoA details you sent.
                     <b>Contact us before proceeding with this cross connect installation!</b>
                 </div>
@@ -23,7 +23,7 @@
                 <div class="text-center">
                     <i class="fa fa-check-circle fa-2x"></i>
                 </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                     <b>Verification Succeeded!</b> This is a valid LoA for a new cross connect
                     where our circuit ID is {{ $ppp->circuitReference() }}.
                     Please proceed with this cross connect installation with the following details.

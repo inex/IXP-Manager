@@ -18,7 +18,7 @@
             ->label( 'Subject' )
             ->required() !!}
 
-        <div class="form-group">
+        <div class="mb-3">
             <div class="card mt-4">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">
@@ -54,7 +54,7 @@
 
     @else
 
-        <div class="form-group">
+        <div class="mb-3">
             <div class="card mt-4">
                 <div class="card-header">
                     <ul class="nav nav-tabs card-header-tabs">

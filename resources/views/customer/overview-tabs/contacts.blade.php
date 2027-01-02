@@ -1,6 +1,6 @@
 
 <table class="table table-striped table-responsive-ixp-action collapse w-100">
-    <thead class="thead-dark">
+    <thead class="table-light">
         <tr>
             <th>
                 Name
@@ -16,7 +16,7 @@
             </th>
             <th>
                 Actions
-                <a id="contacts-add-btn" class="btn btn-white btn-sm ml-2" href="{{ route( 'contact@create', [ 'cust' => $c->id ] ) }}">
+                <a id="contacts-add-btn" class="btn btn-white btn-sm ms-2" href="{{ route( 'contact@create', [ 'cust' => $c->id ] ) }}">
                     <i class="fa fa-plus"></i>
                 </a>
             </th>
@@ -40,7 +40,7 @@
                 </td>
                 <td>
                     @foreach( $co->contactRoles as $group )
-                        <span class="badge badge-info">
+                        <span class="badge text-bg-info">
                             {{ $group->name }}
                         </span>
                     @endforeach

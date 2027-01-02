@@ -36,7 +36,7 @@ use IXP\Observers\DocstoreCustomerDirectoryObserver;
 use IXP\Observers\DocstoreCustomerFileObserver;
 use IXP\Observers\DocstoreDirectoryObserver;
 use IXP\Observers\DocstoreFileObserver;
-use IXP\Utils\Former\Framework\TwitterBootstrap4;
+use IXP\Utils\Former\Framework\TwitterBootstrap5;
 
 /**
  * App Service Provider
@@ -65,7 +65,7 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        Former::framework( TwitterBootstrap4::class );
+        Former::framework( TwitterBootstrap5::class );
         // our versions of Former's form elements, where we have one, replace its own
         $this->app->make( 'former.dispatcher' )->addRepository( 'IXP\\Utils\\Former\\Fields\\' );
         // observer for docstore directory

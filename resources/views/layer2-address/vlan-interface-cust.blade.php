@@ -22,7 +22,7 @@
                  <div class="text-center">
                  <i class="fa fa-exclamation-circle fa-2x "></i>
                  </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                  You have reached the maximum number of allowed MAC addresses for this port.
                  Delete a MAC address to enable adding new MAC addresses.
                 </div>
@@ -32,7 +32,7 @@
 
             <div id="list-area" class="collapse">
                 <table id='layer-2-interface-list' class="table table-striped w-100" data-searching="false" data-paging="false" data-ordering="false" data-info="false">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th style="vertical-align: middle;">
                                 MAC Address

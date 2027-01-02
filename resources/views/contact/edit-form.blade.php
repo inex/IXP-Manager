@@ -61,16 +61,16 @@
             </div>
 
             <div class="col-lg-6">
-                <div class="form-group row" >
+                <div class="row mb-3" >
                     @if( $data[ 'params'][ "allGroups" ] && isset( $data[ 'params'][ "allGroups" ][ 'ROLE' ] ) )
                         <div class="collapse">
-                            <label class="control-label col-lg-3 col-sm-3">&nbsp;
+                            <label class="col-form-label col-lg-3 col-sm-3">&nbsp;
                                 Role&nbsp;
                             </label>
                         </div>
                         <div>
                             @foreach( $data[ 'params'][ "allGroups" ][ 'ROLE' ] as $role )
-                                <div class="form-group row">
+                                <div class="row mb-3">
                                     <div class="col-sm-6 col-md-6 col-lg-8 col-xl-6">
                                         <div class="form-check form-check-inline">
                                             <input id='role_{{ $role[ 'id' ] }}' type='checkbox' name='roles[]' {{ in_array( $role[ 'id' ], $checkedRoles, false ) ? 'checked' : '' }} value='{{ $role[ 'id' ] }}'>
@@ -86,7 +86,7 @@
                 </div>
 
                 @if( !$isCustAdmin )
-                    <div class="form-group col-sm-12">
+                    <div class="mb-3 col-sm-12">
                         <div class="card mt-4">
                             <div class="card-header">
                                 <ul class="nav nav-tabs card-header-tabs">
@@ -118,19 +118,19 @@
 
                 @if( $isSuperUser )
                     @if( ( $data[ 'params' ][ "allGroups" ] && count( $data[ 'params' ][ "allGroups" ] ) > 1 ) || ( count( $data[ 'params'][ "allGroups" ] ) == 1 && !isset( $data[ 'params'][ "allGroups" ]['ROLE'] ) ) )
-                        <div class="form-group">
-                            <label for="mayauthorize" class="control-label col-lg-2 col-sm-4">&nbsp;Groups&nbsp;</label>
-                            <table class="table table-no-border">
+                        <div class="mb-3">
+                            <label for="mayauthorize" class="col-form-label col-lg-2 col-sm-4">&nbsp;Groups&nbsp;</label>
+                            <table class="table table-borderless">
                                 @foreach( $data[ 'params'][ "allGroups" ] as $gname => $gvalue )
                                     @if( $gname !== "ROLE" && config('contact_group.types.' . $gname ) )
-                                        <tr class="tw:border-b-1 tw:border-b-solid tw:border-b-gray-200">
+                                        <tr class="border-bottom">
                                             <td>
-                                                <label for="mayauthorize" class="control-label col-lg-2 col-sm-4" style="display: grid">&nbsp;{{ $gname }}&nbsp;</label>
+                                                <label for="mayauthorize" class="col-form-label col-lg-2 col-sm-4" style="display: grid">&nbsp;{{ $gname }}&nbsp;</label>
                                             </td>
 
                                                 <td>
                                                     @foreach( $gvalue as $ggroup )
-                                                    <div class="form-group row">
+                                                    <div class="row mb-3">
                                                         <div class="col-sm-6 col-md-6 col-lg-8 col-xl-6">
                                                             <div class="form-check form-check-inline">
                                                                 <input id='role_{{ $ggroup[ 'id' ] }}' type='checkbox' {{ in_array( $ggroup[ 'id' ], $checkedRoles, false ) ? 'checked' : '' }} name='roles[]' value='{{ $ggroup[ 'id' ] }}'>

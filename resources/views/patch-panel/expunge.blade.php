@@ -31,7 +31,7 @@
                         <div class="text-center">
                             <i class="fa fa-triangle-exclamation fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             Expunging a patch panel will <strong>delete all ports, historical records, notes and attachments</strong> associated with it.
                         </div>
                     </div>

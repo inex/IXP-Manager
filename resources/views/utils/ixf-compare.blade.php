@@ -16,7 +16,7 @@
     <h3>{{ count( $results['aonly'] ) }} Network(s) only at {{ request()->input( 'sourcea_dd' ) }}:</h3>
 
     <table id="aonly" class="table table-striped table-responsive-ixp-with-header w-100">
-        <thead class="thead-dark">
+        <thead class="table-light">
             <tr>
                 <th>Name</th>
                 <th>ASN</th>
@@ -29,7 +29,7 @@
             @foreach( $results['aonly'] as $asn => $details )
 
                 <tr>
-                    <td>{{ $details['name'] }} <a class="tw:text-gray-500 tw:text-xs tw:border-1 tw:border-gray-500 tw:rounded-md tw:ml-4" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td>
+                    <td>{{ $details['name'] }} <a class="badge border text-secondary ms-2" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td>
                     <td>{!! ViewHelper::asNumber( $asn ) !!}</td>
                     <td>{{ ViewHelper::scaleSpeed( $details['speed'] ) }}</td>
                 </tr>
@@ -44,7 +44,7 @@
     <h3>{{ count( $results['bonly'] ) }} Network(s) only at {{ request()->input( 'sourceb_dd' ) }}:</h3>
 
     <table id="bonly" class="table table-striped table-responsive-ixp-with-header w-100">
-        <thead class="thead-dark">
+        <thead class="table-light">
         <tr>
             <th>Name</th>
             <th>ASN</th>
@@ -57,7 +57,7 @@
         @foreach( $results['bonly'] as $asn => $details )
 
             <tr>
-                <td>{{ $details['name'] }} <a class="tw:text-gray-500 tw:text-xs tw:border-1 tw:border-gray-500 tw:rounded-md tw:ml-4" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
+                <td>{{ $details['name'] }} <a class="badge border text-secondary ms-2" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
                 <td>{!! ViewHelper::asNumber( $asn ) !!}</td>
                 <td>{{ ViewHelper::scaleSpeed( $details['speed'] ) }}</td>
             </tr>
@@ -72,7 +72,7 @@
     <h3>{{ count( $results['shared'] ) }} Network(s) at both {{ request()->input( 'sourcea_dd' ) }} and {{ request()->input( 'sourceb_dd' ) }}:</h3>
 
     <table id="shared" class="table table-striped table-responsive-ixp-with-header w-100">
-        <thead class="thead-dark">
+        <thead class="table-light">
             <tr>
                 <th>Name</th>
                 <th>ASN</th>
@@ -86,7 +86,7 @@
         @foreach( $results['shared'] as $asn => $details )
 
             <tr>
-                <td>{{ $details['name'] }} <a class="tw:text-gray-500 tw:text-xs tw:border-1 tw:border-gray-500 tw:rounded-md tw:ml-4" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
+                <td>{{ $details['name'] }} <a class="badge border text-secondary ms-2" target="_blank" href="https://www.peeringdb.com/asn/{{ $asn }}">PDB</a></td></td>
                 <td>{!! ViewHelper::asNumber( $asn ) !!}</td>
                 <td>{{ ViewHelper::scaleSpeed( $details['aspeed'] ) }}</td>
                 <td>{{ ViewHelper::scaleSpeed( $details['bspeed'] ) }}</td>

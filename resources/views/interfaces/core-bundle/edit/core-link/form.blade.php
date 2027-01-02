@@ -7,7 +7,7 @@
     <div id="core-links">
         <div class="card mt-4">
             <div class="card-header d-flex">
-                <div class="mr-auto">
+                <div class="me-auto">
                     <h4>
                         New Core Link:
                     </h4>
@@ -50,7 +50,7 @@
                         ->label( 'Enabled' )
                         ->addClass( 'new-core-link-input' )
                         ->value( 1 )
-                        ->class( "ml-1" )
+                        ->class( "ms-1" )
                         ->check( true ) !!}
 
                     @if( $cb->typeECMP() )
@@ -58,7 +58,7 @@
                             ->id( "bfd-1" )
                             ->label( 'BFD' )
                             ->addClass( 'new-core-link-input' )
-                            ->class( "ml-1" )
+                            ->class( "ms-1" )
                             ->value( 1 ) !!}
 
                         {!! Former::text( 'cl-details[1][subnet]' )

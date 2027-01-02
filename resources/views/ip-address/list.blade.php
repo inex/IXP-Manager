@@ -25,47 +25,39 @@
                         <div class="text-center">
                             <i class="fa fa-info-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             <b>No VLAN exists and so you cannot add IP addresses yet.</b>
                             Start by <a href="{{ route('vlan@list') }}">adding a VLAN</a>.
                         </div>
                     </div>
                 </div>
             @else
-                <div class="card mb-4 bg-light">
-                    <div class="card-body">
-                        <div class="form-inline">
-                            <div class="form-group row tw:pl-16">
-                                <label for="vlan" class="col-sm-2 col-form-label">
-                                    VLAN
-                                </label>
-                                <div class="col-sm-10">
-                                    <select id="vlan" name="vlan" class="form-control tw:min-w-full">
-                                        <option></option>
-                                        @foreach( $vlans as $v )
-                                            <option value="{{ $v->id }}" {{ $vlan && $v->id === $vlan->id ? 'selected' : '' }}>{{ $v->name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-
-                            @if( $vlan )
-                                <div class="btn-group btn-group-sm">
-                                    <a class="btn btn-white" href="{{ route( 'ip-address@list', [ 'vlanid' => $vlan->id, 'protocol' => ( $protocol === 4 ? 6 : 4 ) ] ) }}">
-                                        Switch to IPv{{ $protocol === 4 ? 6 : 4 }}
-                                    </a>
-
-                                    <a class="btn btn-white" href="{{ route ('ip-address@create', [ 'protocol' => $protocol, 'vlan' => $vlan->id  ]) }}">
-                                        <span class="fa fa-plus"></span>
-                                    </a>
-
-                                    <a class="btn btn-danger" href="{{ route ('ip-address@delete-by-network', [ 'vlan' => $vlan->id ]) }}">
-                                        <span class="fa fa-trash"></span>
-                                    </a>
-                                </div>
-                            @endif
-                        </div>
+                <div class="ixp-filters">
+                    <div class="ixp-filter">
+                        <label for="vlan">VLAN</label>
+                        <select id="vlan" name="vlan" class="form-select">
+                            <option></option>
+                            @foreach( $vlans as $v )
+                                <option value="{{ $v->id }}" {{ $vlan && $v->id === $vlan->id ? 'selected' : '' }}>{{ $v->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
+
+                    @if( $vlan )
+                        <div class="btn-group">
+                            <a class="btn btn-white" href="{{ route( 'ip-address@list', [ 'vlanid' => $vlan->id, 'protocol' => ( $protocol === 4 ? 6 : 4 ) ] ) }}">
+                                Switch to IPv{{ $protocol === 4 ? 6 : 4 }}
+                            </a>
+
+                            <a class="btn btn-white" href="{{ route ('ip-address@create', [ 'protocol' => $protocol, 'vlan' => $vlan->id  ]) }}">
+                                <span class="fa fa-plus"></span>
+                            </a>
+
+                            <a class="btn btn-danger" href="{{ route ('ip-address@delete-by-network', [ 'vlan' => $vlan->id ]) }}">
+                                <span class="fa fa-trash"></span>
+                            </a>
+                        </div>
+                    @endif
                 </div>
             @endif
 
@@ -77,8 +69,8 @@
                     </p>
                 @endif
             @else
-                <table id='ip-address-list' class="table collapse table-stripped" width="100%">
-                    <thead class="thead-dark">
+                <table id='ip-address-list' class="table collapse table-striped" width="100%">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 IP Address

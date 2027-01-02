@@ -1,5 +1,5 @@
 <table class="table table-striped table-responsive-ixp-action collapse w-100">
-    <thead class="thead-dark">
+    <thead class="table-light">
     <tr>
         <th>
             Username

@@ -49,8 +49,8 @@
             ->inline()
             ->blockHelp( "Marking a console inactive will exclude it from, for example, Nagios configuration generation." ) !!}
 
-        <div class="form-group col-lg-8 col-sm-12">
-            <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="mb-3 col-lg-8 col-sm-12">
+            <div class="offset-lg-2 offset-sm-2">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

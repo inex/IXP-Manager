@@ -1,11 +1,12 @@
-<nav id="navbar-header" class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <button class="navbar-toggler d-block-sm d-md-none" type="button" id="sidebarCollapse" >
-        <i id="menu-icon" class="fa fa-bars"></i>
+<nav id="navbar-header" class="navbar navbar-expand-xl bg-dark ixp-header" data-bs-theme="dark">
+<div class="container-fluid">
+    <button class="btn btn-dark d-lg-none" type="button" id="sidebarCollapse" data-bs-toggle="offcanvas" data-bs-target="#side-navbar" aria-controls="side-navbar" aria-label="Menu">
+        <i class="fa fa-bars"></i>
     </button>
 
     @include( 'layouts/ixp-logo-header' )
 
-    <button id="navbar-ixp" class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button id="navbar-ixp" class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <i class="fa fa-ellipsis-v"></i>
     </button>
 
@@ -13,9 +14,9 @@
     @if( ViewHelper::isNotPending2FA( Auth::getUser() ) )
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+        <ul class="navbar-nav me-auto">
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle center-dd-caret d-flex {{ !request()->is( 'customer/details', 'customer/associates', 'switch/configuration' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle {{ !request()->is( 'customer/details', 'customer/associates', 'switch/configuration' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Information
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -38,7 +39,7 @@
             </li>
 
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle center-dd-caret d-flex {{ !request()->is( 'lg', 'peering-matrix' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle {{ !request()->is( 'lg', 'peering-matrix' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     Peering
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -60,7 +61,7 @@
             @include( 'layouts/header-documentation' )
 
             <li class="nav-item dropdown {{ !request()->is( 'statistics/*', 'weather-map/*' ) ?: 'active' }}">
-                <a class="nav-link dropdown-toggle center-dd-caret d-flex" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     Statistics
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -124,8 +125,8 @@
 
         </ul>
 
-        <form id="div-header-select-customer" class="form-inline my-2 my-lg-0">
-            <select id="menu-select-customer" type="select" name="id" class="chzn-select col-xl-7 col-lg-6">
+        <form id="div-header-select-customer" class="me-xl-2 my-2 my-xl-0">
+            <select id="menu-select-customer" type="select" name="id" class="form-select">
                 <option></option>
                 @foreach( $dd_customer_id_name as $k => $i )
                     <option value="{{ $k }}">{{ $i[ 'name' ] }}</option>
@@ -133,12 +134,12 @@
             </select>
         </form>
 
-        <ul class="navbar-nav mt-lg-0">
+        <ul class="navbar-nav">
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle center-dd-caret d-flex {{ !request()->is( 'profile', 'api-key/list', 'admin/customer-note/unread-notes' ) ?: 'active' }}" href="#" id="my-account" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle {{ !request()->is( 'profile', 'api-key/list', 'admin/customer-note/unread-notes' ) ?: 'active' }}" href="#" id="my-account" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     My Account
                 </a>
-                <ul class="dropdown-menu dropdown-menu-right" id="my-account-dd">
+                <ul class="dropdown-menu dropdown-menu-end" id="my-account-dd">
                     <a id="profile" class="dropdown-item {{ !request()->is( 'profile' ) ?: 'active' }}" href="{{ route( 'profile@edit' ) }}">
                       Profile
                     </a>
@@ -209,4 +210,5 @@
 
     @endif
 
+</div>
 </nav>

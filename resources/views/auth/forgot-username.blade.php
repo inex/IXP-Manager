@@ -8,9 +8,9 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <div class="tw:text-center tw:my-6">
+            <div class="text-center my-4">
                 @if( config( "identity.biglogo" ) )
-                    <img alt="IXP Manager Logo" class="tw:inline img-fluid tw:w-full tw:max-w-sm tw:mx-auto" src="{!! ViewHelper::attr( config( "identity.biglogo" ) ) !!}" />
+                    <img alt="IXP Manager Logo" class="ixp-narrow" src="{!! ViewHelper::attr( config( "identity.biglogo" ) ) !!}" />
                 @else
                     <h2>
                         [Your Logo Here]
@@ -25,26 +25,26 @@
 
     <div class="row">
         <div class="col-12">
-            <div class="tw:w-full tw:max-w-sm tw:mx-auto">
+            <div class="ixp-narrow">
                 {!! Former::open()->method( 'POST' )
                     ->action( route( 'forgot-password@username-email' ) )
-                    ->class( "tw:bg-white tw:shadow-md tw:rounded-sm tw:px-8 tw:pt-6 tw:pb-8 tw:mb-6" ) !!}
+                    ->class( "card card-body p-4 mb-4" ) !!}
 
-                <p class="tw:mb-6 tw:text-grey-dark tw:font-bold">
+                <p class="mb-4 text-secondary fw-bold">
                     Please enter your email address and we will send you any related username(s) by email.
                 </p>
 
-                <div class="tw:mb-16">
-                    <label class="control-label" for="email">
+                <div class="mb-5">
+                    <label class="col-form-label" for="email">
                         Email
                     </label>
                     <input name="email" class="form-control" id="email" type="text" placeholder="name@example.com" autofocus value="{{ old('email') }}">
                     @foreach( $errors->get( 'email' ) as $err )
-                        <p class="tw:text-red-500 tw:text-xs tw:italic tw:mt-2">{{ $err }}</p>
+                        <p class="text-danger small fst-italic mt-2">{{ $err }}</p>
                     @endforeach
                 </div>
 
-                <div class="tw:flex tw:items-center tw:justify-between">
+                <div class="d-flex align-items-center justify-content-between">
                     <a href="{{ route( "forgot-password@show-form" ) }}">
                         Forgot Password?
                     </a>

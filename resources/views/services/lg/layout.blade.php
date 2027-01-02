@@ -13,10 +13,10 @@
             <a class="btn btn-white" href="{{ url('lg') }}">
                 <span class="fa fa-list"></span>
             </a>
-            <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+            <button class="btn btn-white dropdown-toggle" type="button" id="dropdownMenu1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                 {!! $lg ? e( $lg->router()->name ) : 'Select a router...' !!}
             </button>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
                 @foreach( $routers as $type => $subRouters )
                     <div class="dropdown-divider"></div>
                     <h6 class="dropdown-header">
@@ -64,7 +64,7 @@
     @if( $lg )
         <div class="card mb-4">
             <div class="card-body bg-light d-flex">
-                <div class="mr-auto">
+                <div class="me-auto">
                     {{ $lg->router()->software() }}
                     {{ $status->status->version }}
                     &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -81,7 +81,7 @@
 
                     @if( isset( $content->api->from_cache ) && $content->api->from_cache )
                         &nbsp;&nbsp;|&nbsp;&nbsp;
-                        <span class="badge badge-info">
+                        <span class="badge text-bg-info">
                             Cached data. Maximum age: {{ $content->api->ttl_mins }} mins.
                         </span>
                     @endif

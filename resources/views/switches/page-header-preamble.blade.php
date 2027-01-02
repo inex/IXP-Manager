@@ -14,11 +14,11 @@
                 </a>
             @endif
 
-            <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 List Mode: {{ \IXP\Models\Switcher::$VIEW_MODES[ $data[ 'params']['vtype'] ] }}
             </button>
 
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 @foreach( \IXP\Models\Switcher::$VIEW_MODES as $index => $mode )
                     <a class="dropdown-item {{ $data[ 'params']['vtype'] !== $index ?: "active" }}" href="{{ route( "switch@list" , [ "vtype" => $index ] ) }}">{{ $mode }}</a>
                 @endforeach

@@ -62,8 +62,8 @@
             ->blockHelp( "The IX-F export <a href='https://docs.ixpmanager.org/latest/features/ixf-export/'>is documented here</a>. In summary, if this is a peering LAN for your members, 
                 then it should be exported. If it has another puporse, such as for quarantine procedures or testing, then it should not be exported." ) !!}
 
-        <div class="form-group col-sm-8">
-            <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="mb-3 col-sm-8">
+            <div class="offset-lg-2 offset-sm-2">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">
@@ -102,7 +102,7 @@
 
         {!! Former::close() !!}
 
-        <div class="alert alert-info tw:mt-8" role="alert">
+        <div class="alert alert-info mt-4" role="alert">
             When choosing a VLAN / 802.1q tag, note that while it is technically possible to use the same VLAN tag across different infrastructures,
             this is a bad idea in IXP Manager. Some components expect unique tags for peering LANs.
             See <a href="https://github.com/inex/IXP-Manager/issues/517" target="_blank">this GitHub issue as one example for this</a>.

@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-sm-12">
         <table class="table table-bordered table-striped collapse" style="width: 100%">
-            <thead class="thead-dark">
+            <thead class="table-light">
                 <tr>
                     <th>
                         Member
@@ -51,7 +51,7 @@
                                     <td>
                                         @foreach( $protos as $proto )
                                             @if( isset( $peer[ $vlan ][ $proto ] ) )
-                                                <span class="badge {{ ( $peer[ $vlan ][ $proto ] )? "badge-success" : "badge-danger" }}" >
+                                                <span class="badge {{ ( $peer[ $vlan ][ $proto ] )? "text-bg-success" : "text-bg-danger" }}" >
                                                     IPv{{ $proto }}
                                                 </span>
                                             @endif
@@ -75,7 +75,7 @@
                                         <i id="peering-notes-icon-{{ $cid }}" class="fa fa-star" {!! isset( $peers[ $cid ][ "notes" ] ) && strlen( $peers[ $cid ][ "notes" ] ) ?: "style='color:lightgrey'" !!}></i> Notes
                                     </button>
 
-                                    <button id="dropdown-mark-peering-{{ $cid }}" class="btn btn-sm {{ isset( $peers[ $cid ] ) && ( $peers[ $cid ][ "peered"] || $peers[ $cid ][ "rejected" ] ) ? "btn-info" : "btn-white" }} dropdown-toggle" data-toggle="dropdown"></button>
+                                    <button id="dropdown-mark-peering-{{ $cid }}" class="btn btn-sm {{ isset( $peers[ $cid ] ) && ( $peers[ $cid ][ "peered"] || $peers[ $cid ][ "rejected" ] ) ? "btn-info" : "btn-white" }} dropdown-toggle" data-bs-toggle="dropdown"></button>
 
                                     <div class="dropdown-menu" >
                                         <form id="form-mark-peered-{{ $cid }}" method="POST" action="{{ route('peering-manager@mark-peering', [ 'peer' => $cid ] ) }}">

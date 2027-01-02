@@ -43,7 +43,7 @@
                 <div class="card-header">
                     Details for {{ $feParams->titleSingular }} {{ !isset( $data[ 'item' ]['id'] ) ?: '(DB ID: ' . $data[ 'item' ]['id'] . ')' }}
                     @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( $feParams->model, 'logSubject' ) && Auth::check() && Auth::user()->isSuperUser() )
-                        <a class="btn btn-white btn-sm float-right" href="{{ route( 'log@list', [ 'model' => explode( "IXP\\Models\\", $feParams->model )[1], 'model_id' => $data[ 'item' ]['id'] ] ) }}">
+                        <a class="btn btn-white btn-sm float-end" href="{{ route( 'log@list', [ 'model' => explode( "IXP\\Models\\", $feParams->model )[1], 'model_id' => $data[ 'item' ]['id'] ] ) }}">
                             View logs
                         </a>
                     @endif
@@ -146,15 +146,15 @@
 
                                                         @elseif( $cconf[ 'type' ] ===  $data[ 'col_types' ][ 'YES_NO'] )
 
-                                                            {!! $data[ 'item' ][ $col ] ? "<label class='label label-success'>Yes</label>" : "<label class='label label-danger'>No</label>" !!}
+                                                            {!! $data[ 'item' ][ $col ] ? "<label class='badge text-bg-success'>Yes</label>" : "<label class='badge text-bg-danger'>No</label>" !!}
 
                                                         @elseif( $cconf[ 'type'] === $data[ 'col_types' ][ 'INVERSE_YES_NO'] )
 
-                                                            {!! !$data[ 'item' ][ $col ] ? "<label class='label label-success'>Yes</label>" : "<label class='label label-danger'>No</label>" !!}
+                                                            {!! !$data[ 'item' ][ $col ] ? "<label class='badge text-bg-success'>Yes</label>" : "<label class='badge text-bg-danger'>No</label>" !!}
 
                                                         @elseif( $cconf[ 'type' ] ===  $data[ 'col_types' ][ 'YES_NO_NULL'] )
 
-                                                            {!! $data[ 'item' ][ $col ] === null ? 'Unknown' : ( $data[ 'item' ][ $col ] ? "<label class='label label-success'>Yes</label>" : "<label class='label label-danger'>No</label>" ) !!}
+                                                            {!! $data[ 'item' ][ $col ] === null ? 'Unknown' : ( $data[ 'item' ][ $col ] ? "<label class='badge text-bg-success'>Yes</label>" : "<label class='badge text-bg-danger'>No</label>" ) !!}
 
                                                         @elseif( $cconf[ 'type'] === $data[ 'col_types' ][ 'SCRIPT'] )
 
@@ -186,13 +186,13 @@
 
                                                                         @foreach( $exploded as $explode )
 
-                                                                            <span class="badge badge-success">{{ $explode }} </span>{!! $cconf[ 'explode' ][ 'replace' ] !!}
+                                                                            <span class="badge text-bg-success">{{ $explode }} </span>{!! $cconf[ 'explode' ][ 'replace' ] !!}
 
                                                                         @endforeach
 
                                                                     @else
 
-                                                                        <span class="badge badge-success">{{ $data[ 'item' ][ $col ] }}</span>
+                                                                        <span class="badge text-bg-success">{{ $data[ 'item' ][ $col ] }}</span>
 
                                                                     @endif
 
@@ -201,23 +201,23 @@
                                                                     @foreach( $data[ 'item' ][ $col ] as $item )
 
                                                                         @if( isset( $cconf[ 'array' ][ 'index' ] ) )
-                                                                            <span class="badge badge-success">{{ $item[ $cconf[ 'array' ][ 'index' ] ] }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
+                                                                            <span class="badge text-bg-success">{{ $item[ $cconf[ 'array' ][ 'index' ] ] }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
 
                                                                         @elseif( isset( $cconf[ 'array' ][ 'array_index' ] ) )
-                                                                            <span class="badge badge-success">
+                                                                            <span class="badge text-bg-success">
                                                                                 @foreach( $cconf[ 'array' ][ 'array_index' ] as $index )
                                                                                     {{ $item[ $index ] }}
                                                                                 @endforeach
                                                                             </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
                                                                         @else
-                                                                            <span class="badge badge-success">{{ $item }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
+                                                                            <span class="badge text-bg-success">{{ $item }} </span>{!! $cconf[ 'array' ][ 'replace' ] !!}
                                                                         @endif
 
                                                                     @endforeach
 
                                                                 @else
 
-                                                                    <span class="badge badge-success">{{ $data[ 'item' ][ $col ] }}</span>
+                                                                    <span class="badge text-bg-success">{{ $data[ 'item' ][ $col ] }}</span>
 
                                                                 @endif
 

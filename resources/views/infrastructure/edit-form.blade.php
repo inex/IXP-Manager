@@ -63,7 +63,7 @@
                         . "<a href=\"https://docs.ixpmanager.org/latest/features/ixf-export/\" target=\"_blank\">IX-F Export documentation</a>."
                 ) !!}
 
-        <div class="form-group row">
+        <div class="row mb-3">
             <div class="col-sm-8">
                 <div class="card">
                     <div class="card-header">

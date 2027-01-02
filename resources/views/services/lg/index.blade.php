@@ -14,7 +14,7 @@
                 <ul class="nav nav-tabs">
                     @foreach( $tabRouters as $infra => $router )
                         <li class="nav-item">
-                            <a class="nav-link {{ !($infra === array_key_first( $tabRouters ) ) ?: 'active' }}" href="#{!! ViewHelper::attr( Str::kebab( strtolower( $infra ) ) ) !!}" data-toggle="tab">
+                            <a class="nav-link {{ !($infra === array_key_first( $tabRouters ) ) ?: 'active' }}" href="#routers-{{ $loop->iteration }}" data-bs-toggle="tab">
                                 {{ $infra }}
                             </a>
                         </li>
@@ -35,7 +35,7 @@
             window.document.location = $( this ).data( "href");
         });
 
-        $( document ).on( 'mouseenter', '[data-toggle="tab"], [data-toggle="pill"]', function () {
+        $( document ).on( 'mouseenter', '[data-bs-toggle="tab"], [data-bs-toggle="pill"]', function () {
             $( this ).tab( 'show' );
         });
     </script>

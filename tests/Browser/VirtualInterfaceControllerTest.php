@@ -961,6 +961,29 @@ class VirtualInterfaceControllerTest extends DuskTestCase
         });
     }
 
+    /**
+     * The MD5 secret only changes when the button beside it is used, and not by clicking in the field itself.
+     */
+    public function testMd5SecretGenerator(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/interfaces/vlan/edit/1' )
+                ->type( '#ipv4bgpmd5secret', 'soopersecret4' )
+                ->type( '#ipv6bgpmd5secret', 'soopersecret6' )
+                ->click( '#ipv4bgpmd5secret' )
+                ->click( '#ipv6bgpmd5secret' )
+                ->assertInputValue( '#ipv4bgpmd5secret', 'soopersecret4' )
+                ->assertInputValue( '#ipv6bgpmd5secret', 'soopersecret6' )
+                // first copies the other secret, and then makes a new one
+                ->click( '#generator-ipv4' )
+                ->assertInputValue( '#ipv4bgpmd5secret', 'soopersecret6' )
+                ->click( '#generator-ipv4' )
+                ->assertInputValue( '#ipv6bgpmd5secret', 'soopersecret6' );
+
+            $this->assertMatchesRegularExpression( '/^[a-zA-Z0-9]{12}$/', $browser->inputValue( '#ipv4bgpmd5secret' ) );
+        } );
+    }
+
     public function testViRateLimitAndAutoneg()
     {
         $this->browse( function ( Browser $browser ) {

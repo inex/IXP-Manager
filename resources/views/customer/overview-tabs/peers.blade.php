@@ -3,12 +3,12 @@
         <div class="card-header">
             <ul class="nav nav-pills card-header-pills">
                 <li class="nav-item" id="peering-potential-li" role="potential-peers" >
-                    <a class="nav-link active" data-toggle="tab" href="#potential-peers">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#potential-peers">
                       Potential Peers
                     </a>
                 </li>
                 <li class="nav-item"  id="peering-peers-li" role="peered-peers">
-                    <a class="nav-link" data-toggle="tab" href="#peered-peers">
+                    <a class="nav-link" data-bs-toggle="tab" href="#peered-peers">
                       Peers
                     </a>
                 </li>

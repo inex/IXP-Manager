@@ -30,15 +30,15 @@
                     {!! Former::hidden( 'hostname' ) !!}
                 @endif
 
-                <div class="form-group row">
-                    <label for="cabinetid" class="control-label col-lg-4 col-sm-4">
+                <div class="row mb-3">
+                    <label for="cabinetid" class="col-form-label col-lg-4 col-sm-4">
                         Rack
                     </label>
                     <div class="col-lg-8 col-sm-6">
                         @php
                             $cabinetid = old('cabinetid') ?? ( $data[ 'params'][ 'object'][ 'cabinetid' ] ?? null );
                         @endphp
-                        <select class="form-control" id="cabinetid" name="cabinetid" required>
+                        <select class="form-select" id="cabinetid" name="cabinetid" required>
                             <option value="" disabled="disabled" selected="selected">
                                 Choose a rack {{ $cabinetid }}
                             </option>
@@ -52,7 +52,7 @@
                                 </optgroup>
                             @endforeach
                         </select>
-                        <small class="form-text text-muted former-help-text tw:collapse">
+                        <small class="form-text text-muted former-help-text">
                             The rack / cabinet where this switch is located.
                         </small>
                     </div>
@@ -158,8 +158,8 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="mb-3">
+            <div class="offset-lg-2 offset-sm-2">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

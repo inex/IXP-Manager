@@ -88,10 +88,10 @@ return array(
 	////////////////////////////////////////////////////////////////////
 
 	// The framework to be used by Former
-	'framework'               => 'TwitterBootstrap4',
+	'framework'               => 'TwitterBootstrap5',
 
-    'TwitterBootstrap4'       => array(
-        // Map Former-supported viewports to Bootstrap 4 equivalents
+    'TwitterBootstrap5'       => array(
+        // Map Former-supported viewports to Bootstrap 5 equivalents
         'viewports'   => array(
             'large'  => 'lg',
             'medium' => 'md',

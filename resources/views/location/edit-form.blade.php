@@ -95,8 +95,8 @@
             </div>
         </div>
 
-        <div class="form-group">
-            <div class="col-lg-offset-2 col-sm-8">
+        <div class="mb-3">
+            <div class="offset-lg-2 col-sm-8">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

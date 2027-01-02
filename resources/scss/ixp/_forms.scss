@@ -1,0 +1,37 @@
+// Forms made with Former (see IXP\Utils\Former\Framework\TwitterBootstrap5), and Select2.
+
+.col-form-label { font-weight: 600; }
+
+// Required fields
+label sup { color: var(--bs-danger); }
+
+// Shown by the Help button
+.former-help-text { display: none; }
+
+.form-check-input[type="checkbox"] { margin-right: .5rem; }
+
+.ixp-form-actions {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-gray-100);
+    text-align: center;
+}
+
+.error-border-select { border: 1px solid var(--bs-danger) !important; }
+.valid-border-select { border: 1px solid var(--bs-success) !important; }
+
+.select2-container { max-width: 100%; }
+
+// Files to upload are dropped here
+.droppable {
+    margin: .75rem 0;
+    padding: 1.25rem;
+    border: 2px dashed var(--bs-gray-400);
+    border-radius: var(--bs-border-radius);
+    background: var(--bs-gray-100);
+    color: var(--bs-secondary-color);
+    text-align: center;
+
+    &.hover { border-color: var(--bs-primary); background: var(--bs-gray-200); }
+}

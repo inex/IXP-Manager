@@ -6,54 +6,42 @@
 
 @section( 'content' )
     <div>
-        <nav id="filter-row" class="col-md-12 navbar navbar-expand-lg navbar-light d-block bg-light mb-4 shadow-sm">
-            <button class="navbar-toggler float-right" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <div id="filter-row" class="ixp-filters">
+            {!! Former::vertical_open()->method( 'get' )
+                ->id( 'form' )
+                ->action( route( 'log@list' ) ) !!}
 
-            <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                {!! Former::open()->method( 'get' )
-                    ->id( 'form' )
-                    ->class( 'form-inline tw:py-4' )
-                    ->action( route( 'log@list' ) )
-                    ->customInputWidthClass( 'col-lg-3 col-md-3 col-sm-3' ) !!}
+            {!! Former::text( 'model_id' )
+                ->label( '' )
+                ->placeholder( 'Model ID' ) !!}
 
-                {!! Former::text( 'model_id' )
-                    ->label( '' )
-                    ->class( 'tw:mt-2' )
-                    ->placeholder( 'Model ID' ) !!}
+            {!! Former::text( 'created_at' )
+                ->label( '' )
+                ->placeholder( 'yyyy-mm-dd hh' ) !!}
 
-                {!! Former::text( 'created_at' )
-                    ->label( '' )
-                    ->addClass( 'tw:ml-4 tw:mt-2' )
-                    ->placeholder( 'yyyy-mm-dd hh' ) !!}
+            {!! Former::select( 'model' )
+                ->label( '' )
+                ->fromQuery( $models, fn ($row) => e( $row->model ) )
+                ->placeholder( 'Model' ) !!}
 
-                {!! Former::select( 'model' )
-                    ->label( '' )
-                    ->fromQuery( $models, fn ($row) => e( $row->model ) )
-                    ->placeholder( 'Model' )
-                    ->addClass( 'tw:ml-4 tw:mt-2' ) !!}
+            {!! Former::select( 'user' )
+                ->label( '' )
+                ->fromQuery( $users, fn ($row) => e( $row->username ) )
+                ->placeholder( 'User' ) !!}
 
-                {!! Former::select( 'user' )
-                    ->label( '' )
-                    ->fromQuery( $users, fn ($row) => e( $row->username ) )
-                    ->placeholder( 'User' )
-                    ->addClass( 'tw:ml-4 tw:mt-2' ) !!}
+            {!! Former::select( 'action' )
+                ->label( '' )
+                ->fromQuery( \IXP\Models\Log::$ACTIONS )
+                ->placeholder( 'Action' ) !!}
 
-                {!! Former::select( 'action' )
-                    ->label( '' )
-                    ->fromQuery( \IXP\Models\Log::$ACTIONS )
-                    ->placeholder( 'Action' )
-                    ->addClass( 'tw:ml-4 tw:mt-2' ) !!}
+            {!! Former::primary_submit( 'Search' )->id( 'btn-submit' ) !!}
+            {!! Former::secondary_link( 'Reset' )->href( route( 'log@list' ) ) !!}
 
-                {!! Former::primary_submit( 'Search' )->id( 'btn-submit' )->class( "tw:ml-4 tw:mt-2" ) !!}
-                {!! Former::secondary_link( 'Reset' )->href( route( 'log@list' ) )->class( "tw:ml-4 tw:mt-2" ) !!}
-
-                {!! Former::close() !!}
-            </div>
-        </nav>
-        <table id='log-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
-            <thead class="thead-dark">
+            {!! Former::close() !!}
+        </div>
+        <div class="table-responsive">
+        <table id='log-list' class="table table-striped" width="100%">
+            <thead class="table-light">
                 <tr>
                     <th>
                         Model
@@ -118,6 +106,7 @@
                 @endif
             </tbody>
         </table>
+        </div>
         {!! $logs->onEachSide(0)->links() !!}
     </div>
 @endsection

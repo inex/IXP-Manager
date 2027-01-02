@@ -22,11 +22,6 @@
         $( "#scheduled_at_area"   ).toggleClass( 'collapse',     $( this ).val() == {!! \IXP\Models\AtlasRun::SCHEDULED_AT_DATETIME !!} ? false : true );
     });
 
-    /**
-     * Remove some CSS classes added by default by Former for a better display
-     */
-    $( "#scheduled_date" ).parent().find( '.form-group' ).removeClass().find( '.col-lg-4' ).removeClass();
-
     $( document ).ready(function() {
 
         // Hide or show the scheduled date input depending on the user choice

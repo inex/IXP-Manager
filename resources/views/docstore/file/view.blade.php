@@ -2,11 +2,11 @@
 
 @section( 'page-header-preamble' )
     Document Store
-    :: <a class="tw:font-normal" href="{{ route( 'docstore-dir@list', [ 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
+    :: <a class="fw-normal" href="{{ route( 'docstore-dir@list', [ 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
         <a id="add-file" class="btn btn-white" href="{{ route('docstore-file@download', ['file' => $file ] ) }}">
             Download
         </a>
@@ -20,8 +20,8 @@
 
 {!! AlertContainer::html() !!}
 
-<h3 class="tw:mt-4">Viewing File: {{ $file->name }}</h3>
-<div class="tw:mt-8 tw:border-1 tw:p-5 tw:rounded-lg tw:border-gray-200 tw:bg-gray-100 tw:text-black">
+<h3 class="mt-3">Viewing File: {{ $file->name }}</h3>
+<div class="mt-4 border p-3 rounded bg-light text-body">
 @if( \Illuminate\Support\Str::endsWith( $file->name, '.md' ) )
 {!! clean( @\parsedown( $content ) ) !!}@else
 <pre>{{ trim( $content ) }}</pre>

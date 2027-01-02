@@ -301,8 +301,8 @@ class DocstoreControllersTest extends DuskTestCase
             // metadata
             $browser->visit( $list );
             $this->chooseFromMenu( $browser, $info );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->waitForTextIn( '.bootbox', 'Metadata for notes.md' )
+            $this->waitForDialog( $browser );
+            $browser->waitForTextIn( self::DIALOG, 'Metadata for notes.md' )
                 ->assertSeeIn( '#meta-created-by', 'travis' )
                 ->assertSeeIn( '#meta-dspath', $file->path )
                 ->assertSeeIn( '#meta-size', (string) strlen( 'Some **contents**' ) );
@@ -315,8 +315,8 @@ class DocstoreControllersTest extends DuskTestCase
                 ->click( "tr:has( a[href=\"{$delete}\"] ) .dropdown button" )
                 ->waitForLink( 'Show SHA256' )
                 ->clickLink( 'Show SHA256' );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->assertSeeIn( '.bootbox code', $file->sha256 );
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG . ' code', $file->sha256 );
 
             // logs of downloads: the file was viewed once above
             if( !$forCustomer ) {
@@ -333,13 +333,13 @@ class DocstoreControllersTest extends DuskTestCase
             $rows = $this->storedRows( $file::class );
             $browser->visit( $list );
             $this->chooseFromMenu( $browser, $delete );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->assertSeeIn( '.bootbox', 'Do you really want to delete this file?' )
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'Do you really want to delete this file?' )
                 ->press( 'Close' )
-                ->waitUntilMissing( '.bootbox' );
+                ->waitUntilMissing( self::DIALOG );
             $this->assertSame( $rows, $this->storedRows( $file::class ) );
             $this->chooseFromMenu( $browser, $delete );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitForText( 'deleted.' );
             unset( $rows[ $file->id ] );
@@ -362,7 +362,7 @@ class DocstoreControllersTest extends DuskTestCase
         $this->browseAs( 'travis', function( Browser $browser ) use ( $forCustomer, $file ): void {
             $browser->visit( $this->url( $forCustomer, 'dir@list', [ 'dir' => 1 ] ) );
             $this->chooseFromMenu( $browser, route( $forCustomer ? 'docstore-c-file-api@info' : 'docstore-file-api@info', $file->id ) );
-            $browser->waitForTextIn( '.bootbox', 'Metadata for notes.md' )
+            $browser->waitForTextIn( self::DIALOG, 'Metadata for notes.md' )
                 ->assertSeeIn( '#meta-created-by', 'User no longer exists in database.' )
                 ->assertSee( 'Some emphasised text' );
         } );
@@ -379,14 +379,14 @@ class DocstoreControllersTest extends DuskTestCase
 
             $browser->visit( $this->url( $forCustomer, 'dir@list' ) );
             $this->chooseFromMenu( $browser, $delete );
-            $this->waitForModal( $browser, '.bootbox' );
-            $browser->assertSeeIn( '.bootbox', 'All subdirectories and all files within those directories will also be deleted!' )
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'All subdirectories and all files within those directories will also be deleted!' )
                 ->press( 'Close' )
-                ->waitUntilMissing( '.bootbox' );
+                ->waitUntilMissing( self::DIALOG );
             $this->assertCount( 3, $this->storedRows( $class ) );
 
             $this->chooseFromMenu( $browser, $delete );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitForText( 'deleted.' )
                 ->assertSeeIn( '.docstore', 'Folder 2' )
@@ -413,13 +413,13 @@ class DocstoreControllersTest extends DuskTestCase
                 ->assertSeeIn( '.docstore', $file->customer->name )
                 ->assertSeeIn( '.docstore', $other->customer->name );
             $this->chooseFromMenu( $browser, $purge );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Close' )
-                ->waitUntilMissing( '.bootbox' );
+                ->waitUntilMissing( self::DIALOG );
             $this->assertSame( $directories, $this->storedRows( DocstoreCustomerDirectory::class ) );
 
             $this->chooseFromMenu( $browser, $purge );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitForText( 'purged.' )
                 ->assertDontSeeIn( '.docstore', $file->customer->name )

@@ -12,14 +12,19 @@ export default defineConfig({
         port: 5173,
         origin: 'http://localhost:5173', // Fixes absolute asset URLs
     },
+    css: {
+        preprocessorOptions: {
+            // Bootstrap 5 itself still uses what Sass has deprecated
+            scss: { quietDeps: true, silenceDeprecations: [ 'import' ] },
+        },
+    },
     plugins: [
         laravel({
             input: [
-                'resources/scss/ixp-pack.scss',
+                'resources/scss/ixp.scss',
                 'resources/js/ixp-pack.js',
                 'resources/js/jquery-fileuploader.js',
                 'resources/js/clipboard.js',
-                'resources/js/moment.js',
             ],
             refresh: true,
         }),

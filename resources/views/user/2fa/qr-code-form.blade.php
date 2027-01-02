@@ -21,22 +21,22 @@
                     <p>
                         Two factor authentication (2FA) strengthens access security by requiring two authentication methods to verify your identity. Two factor authentication protects against phishing, social engineering and password brute force attacks and secures your logins from attackers exploiting weak or stolen credentials.
                     </p>
-                    <p class="tw:pb-8 tw:border-b-2">
+                    <p class="pb-4 border-bottom">
                         <b>IXP Manager</b> supports a Time-based One-time Password (TOTP) algorithm specified in
                         <a href="https://tools.ietf.org/html/rfc6238">RFC 6238</a> and is compatible with all major
                         two factor authentication apps.
                     </p>
-                    <p class="tw:pt-4">
+                    <p class="pt-3">
                         To enable two factor authentication on your account, you need to do the following steps.
                     </p>
                     <p>
                         <b>Step 1:</b> Set up your two factor authentication by scanning the barcode below.
                     </p>
-                    <div class="tw:mx-auto">
+                    <div class="mx-auto">
                         {!! $qrCodeImg !!}
                     </div>
                     <p>
-                        Alternatively, you can enter this code manually into your authenticator application: <b class="tw:font-mono">{{ $ps->getSecret() }}</b>
+                        Alternatively, you can enter this code manually into your authenticator application: <b class="font-monospace">{{ $ps->getSecret() }}</b>
                     </p>
                     @if( !$ps->enabled() )
                         <p>
@@ -98,7 +98,7 @@
 
                             {!! Former::close() !!}
                         </div>
-                        <div class="form-group col-sm-12">
+                        <div class="mb-3 col-sm-12">
                             <div class="bg-light p-4 mt-4 shadow-sm text-center col-lg-12">
                                 <a href="{{ route( "profile@edit" ) }}" class="mb-2 mb-sm-0 btn-secondary btn">Go Back</a>
                             </div>

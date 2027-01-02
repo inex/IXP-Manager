@@ -1,15 +1,12 @@
-<div class="tab-content well">
+<div class="tab-content well" id="looking-glasses">
     @foreach( $tabRouters as $infra => $info )
-        @php
-            $formatedName = Str::kebab( strtolower( $infra ) );
-        @endphp
-        <div class="tab-pane {{ !($infra === array_key_first( $tabRouters ) ) ?: 'active show' }}" id="{!! ViewHelper::attr( $formatedName ) !!}">
+        <div class="tab-pane {{ !($infra === array_key_first( $tabRouters ) ) ?: 'active show' }}" id="routers-{{ $loop->iteration }}">
             <div class="card">
                 <div class="card-header">
                     <ul class="nav nav-pills card-header-pills">
                         @foreach( $info as $protocol => $routers )
                             <li class="nav-item" >
-                                <a class="nav-link {{ !($protocol === array_key_first( $info ) ) ?: 'active' }}" data-toggle="pill" href="#{!! ViewHelper::attr( $formatedName . '-' . $protocol ) !!}">
+                                <a class="nav-link {{ !($protocol === array_key_first( $info ) ) ?: 'active' }}" data-bs-toggle="pill" href="#routers-{{ $loop->parent->iteration }}-ipv{{ $protocol }}">
                                     IPv{{ $protocol }}
                                 </a>
                             </li>
@@ -20,7 +17,7 @@
                 <div class="card-body">
                     <div class="tab-content">
                         @foreach( $info as $protocol => $routers )
-                            <div id="{!! ViewHelper::attr( $formatedName . '-' . $protocol ) !!}" class="tab-pane {{ !($protocol === array_key_first( $info ) ) ?: 'active show' }}">
+                            <div id="routers-{{ $loop->parent->iteration }}-ipv{{ $protocol }}" class="tab-pane {{ !($protocol === array_key_first( $info ) ) ?: 'active show' }}">
                                 <table class="table table-striped hover table-router">
                                     <thead class="table-dark">
                                         <tr>

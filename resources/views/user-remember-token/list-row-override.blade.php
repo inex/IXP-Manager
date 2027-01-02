@@ -6,7 +6,7 @@ see http://www.foilphp.it/docs/DATA/PASS-DATA.html --}}
     <td>
         {{ $row['device'] }}
         @if( $row['token'] === $data['session_token'] )
-            <span class="badge badge-info ml-2">Current</span>
+            <span class="badge text-bg-info ms-2">Current</span>
         @endif
     </td>
     <td>

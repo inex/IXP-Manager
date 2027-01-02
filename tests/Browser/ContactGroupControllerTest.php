@@ -110,7 +110,7 @@ class ContactGroupControllerTest extends DuskTestCase
         $browser->visit( '/admin/contact-group/list' )
             ->waitFor( '#table-list_wrapper' )
             ->click( "#d2f-list-delete-{$group->id}" );
-        $this->waitForModal( $browser, '.bootbox' );
+        $this->waitForDialog( $browser );
         $browser->press( 'Delete' )
             ->waitForText( $message );
     }

@@ -20,10 +20,10 @@
         <a class="btn btn-white" href="{{ route( 'virtual-interface@list' ) }}" title="list">
             <i class="fa fa-table-list"></i>
         </a>
-        <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fa fa-plus"></i>
         </button>
-        <ul class="dropdown-menu dropdown-menu-right">
+        <ul class="dropdown-menu dropdown-menu-end">
             <a class="dropdown-item" href="{{ route( 'virtual-interface@wizard' ) }}" >
                 Create Interface Wizard...
             </a>
@@ -48,7 +48,7 @@
                     <div class="text-center">
                         <i class="fa fa-question-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         <b>Instructions: </b> You are strongly advised to review <a href="https://docs.ixpmanager.org/latest/usage/interfaces/">the documentation</a> before adding / editing interfaces
                         on a production system.
                     </div>

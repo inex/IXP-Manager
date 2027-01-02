@@ -8,7 +8,7 @@
 
 @section( 'page-header-postamble' )
 
-<div class="btn-group btn-group-sm ml-auto" role="group">
+<div class="btn-group btn-group-sm ms-auto" role="group">
     <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/users/">
         Documentation
     </a>
@@ -36,7 +36,7 @@
                         <div class="text-center">
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             Select a user on the list below and a privilege to add the user to your member account
                         </div>
                     </div>
@@ -46,8 +46,9 @@
                     The following user(s) have been found:<br><br>
                 </h4>
 
+                <div class="table-responsive">
                 <table id="list-user" class="table table-striped table-hover" width="100%">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th></th>
                             <th>
@@ -78,7 +79,7 @@
                             <tr>
                                 <td>
                                     {!! Former::radios( 'user-' . $user->id )
-                                        ->class( 'radio-button tw:ml-4' )
+                                        ->class( 'radio-button ms-3' )
                                         ->label( '' )
                                         ->value( $user->id )
                                         ->id( 'user-' . $user->id ) !!}
@@ -103,6 +104,7 @@
                         @endforeach
                     </tbody>
                 </table>
+                </div>
 
                 {!! Former::hidden( 'user_id' )
                     ->id( 'user_id' )

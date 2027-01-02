@@ -60,7 +60,7 @@
                     </div>
                     <div class="card-body">
                         <table id='table-ip' class="table table-striped" width="100%">
-                            <thead class="thead-dark">
+                            <thead class="table-light">
                                 <tr>
                                     <th>
                                         IP Addresses
@@ -90,11 +90,11 @@
                                 <div class="text-center">
                                     <i class="fa fa-exclamation-triangle fa-2x"></i>
                                 </div>
-                                <div class="col-sm-12 d-flex">
-                                    <b class="mr-auto my-auto">
+                                <div class="flex-grow-1 ms-3 d-flex">
+                                    <b class="me-auto my-auto">
                                         Delete all the IP addresses displayed above?
                                     </b>
-                                    <a class="btn btn-danger mr-4" id="delete" href="#">
+                                    <a class="btn btn-danger me-4" id="delete" href="#">
                                         Delete
                                     </a>
                                 </div>

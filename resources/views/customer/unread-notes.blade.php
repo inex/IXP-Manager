@@ -24,7 +24,7 @@
                     <div class="text-center">
                         <i class="fa fa-info-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         @if( count( $notes ) )
                             The following customers have new or updated notes that you have not seen.
                         @else
@@ -35,7 +35,7 @@
             </div>
             @if( count( $notes ) )
                 <table class="table table-striped table-responsive-ixp" id="list-table-notes" width="100%">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 Customer

@@ -5,7 +5,7 @@
             <div class="text-center">
                 <i class="fa fa-exclamation-circle fa-2x"></i>
             </div>
-            <div class="col-sm-12">
+            <div class="flex-grow-1 ms-3">
                 The Virtual Interface belongs to a Core Bundle: ensure you match any changes to MTU, 802.1q framing, etc. to the other half which can be
                 <a href="{{ route('core-bundle@edit' , [ 'cb' => $cb->id ]) }}"> accessed by clicking here </a>
             </div>
@@ -43,8 +43,8 @@
                                 <div class="text-center">
                                   <i class="fa fa-exclamation-circle fa-2x"></i>
                                 </div>
-                                <div class="col-sm-12">
-                                  <b class="label label-warning">WARNING</b>
+                                <div class="flex-grow-1 ms-3">
+                                  <b class="badge text-bg-warning">WARNING</b>
                                   802.1q framing is not set but there is more than one VLAN interface:
                                 </div>
                             </div>
@@ -64,8 +64,8 @@
                                 <div class="text-center">
                                     <i class="fa fa-exclamation-circle fa-2x"></i>
                                 </div>
-                                <div class="col-sm-12">
-                                    <b class="label label-warning">WARNING</b>
+                                <div class="flex-grow-1 ms-3">
+                                    <b class="badge text-bg-warning">WARNING</b>
                                     LAG framing is not set but there is more than one physical interface. This may be intended but should be verified:
                                 </div>
                             </div>
@@ -89,8 +89,8 @@
                     </div>
 
                     @if( $vi && $vi->bundleName() )
-                        <div class="form-group row">
-                            <label for="custid" class="control-label col-sm-4">
+                        <div class="row mb-3">
+                            <label for="custid" class="col-form-label col-sm-4">
                                 Bundle Name
                             </label>
                             <div class="col-sm-6">
@@ -106,12 +106,12 @@
                     @endif
 
                     @if( $vi && $vi->type() )
-                        <div class="form-group row">
-                            <label class="control-label col-sm-4">
+                        <div class="row mb-3">
+                            <label class="col-form-label col-sm-4">
                                 Type
                             </label>
                             <div class="col-sm-6">
-                                <span class="badge @if( $vi->typePeering() ) badge-success @elseif( $vi->typeFanout() )badge-secondary @elseif( $vi->typeReseller() )badge-dark @else badge-info @endif">
+                                <span class="badge @if( $vi->typePeering() ) text-bg-success @elseif( $vi->typeFanout() )text-bg-secondary @elseif( $vi->typeReseller() )text-bg-dark @else text-bg-info @endif">
                                     {{ $vi->resolveType() }}
                                 </span>
 
@@ -120,13 +120,13 @@
                                         $pi = $vi->physicalInterfaces[ 0 ]; /** @var \IXP\Models\PhysicalInterface $pi */
                                     @endphp
                                     @if( $pi->fanoutPhysicalInterface && $vi->typePeering() )
-                                        <span class="ml-2">
+                                        <span class="ms-2">
                                             <a href="{{ route( 'virtual-interface@edit' , [ 'vi' => $pi->fanoutPhysicalInterface->virtualinterfaceid ] ) }}" >
                                                 See fanout port
                                             </a>
                                         </span>
                                     @elseif( $pi->peeringPhysicalInterface &&  $vi->typeFanout() )
-                                        <span class="ml-2">
+                                        <span class="ms-2">
                                             <a href="{{ route( 'virtual-interface@edit' , [ 'vi' => $pi->peeringPhysicalInterface->virtualinterfaceid ] ) }}" >
                                                 See peering port
                                             </a>
@@ -174,7 +174,7 @@
                     } elseif( $vi ) {
                         $bbtn  = '<a href="' . route( "customer@overview" , [ 'cust' => $vi->customer->id, "tab" => "ports" ] ) . '" class="btn btn-secondary mb-2 mb-md-2 mb-lg-0">Return to ' . e( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) . ' Overview</a>';
                         $related = ViewHelper::resellerMode() && ( count( $vi->peeringPhysicalInterface() ) || count( $vi->fanoutPhysicalInterface() ) ) ? "data-related='1'" : '';
-                        $bbtn .= '<a class="collapse btn btn-danger mb-2 mb-md-2 mt-lg-2 ml-1 btn-delete-vi"  id="delete-vi-' . $vi->id . '" href="' . route( 'virtual-interface@delete', [ 'vi' => $vi->id ]  ) . '" ' . $related . ' >Delete Interface</a>';
+                        $bbtn .= '<a class="collapse btn btn-danger mb-2 mb-md-2 mt-lg-2 ms-1 btn-delete-vi"  id="delete-vi-' . $vi->id . '" href="' . route( 'virtual-interface@delete', [ 'vi' => $vi->id ]  ) . '" ' . $related . ' >Delete Interface</a>';
                     } else {
                         $bbtn = '<a href="' . route( 'virtual-interface@list' ) . '" class="btn btn-secondary mmb-2 mb-md-2 mb-lg-0" >Cancel</a>';
                     }

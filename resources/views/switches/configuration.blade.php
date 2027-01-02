@@ -12,10 +12,10 @@
 @section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle d-flex center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {!! $switch ? e( $switch->infrastructureModel->name ) : e( $infra->name ?? "All Infrastructures" ) !!}
             </button>
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ $switch ? "" : ( !$infra ? "active" : "" ) }}" href="{{ route( "switch@configuration", [ "infra" => 0 ] ) }}">
                     All Infrastructures
                 </a>
@@ -29,11 +29,11 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle d-flex center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $vlan->name ?? "All VLANs" }}
             </button>
 
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ !$vlan ? "active" : "" }}" href="{{ route( "switch@configuration", [ "vlan" => 0 ] ) }}">
                     All VLANs
                 </a>
@@ -47,10 +47,10 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle d-flex center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {!! $switch ? e( $switch->cabinet->location->name ) : e( $location->name ?? "All Facilities" ) !!}
             </button>
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ $switch ? "" : ( $location ?: "active" ) }}" href="{{ route( "switch@configuration", [ "location" => 0 ] ) }}">
                     All Facilities
                 </a>
@@ -64,10 +64,10 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle d-flex center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $switch->name  ?? "All switches" }}
             </button>
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ !$switch ? "active" : "" }}" href="{{ route( "switch@configuration", [ "switch" => 0 ] ) }}">All Switch</a>
                 <div class="dropdown-divider"></div>
                 @foreach( $switches as $optionSwitch )
@@ -79,10 +79,10 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-white dropdown-toggle d-flex center-dd-caret" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 {{ $speed ? ViewHelper::scaleBits( $speed * 1000000, 0 ) : "All speeds" }}
             </button>
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 <a class="dropdown-item {{ !$speed ? "active" : "" }}" href="{{ route( "switch@configuration", [ "speed" => 0 ] ) }}">
                   All Speed
                 </a>
@@ -111,7 +111,7 @@
             @endif
 
             <table id="list-configuration" class="table table-striped table-bordered w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             ID
@@ -211,7 +211,7 @@
                                 @foreach( explode( "," , $conf[ "portstatus" ] ) as $portstatus )
                                     {{ \IXP\Models\PhysicalInterface::$STATES[ $portstatus ] ?? '' }}
                                     @if( $conf[ "rate_limit" ] )
-                                        <span class="badge badge-info" data-toggle="tooltip" title="Rate Limited">RL</span>
+                                        <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
                                     @endif
                                     <br>
                                 @endforeach

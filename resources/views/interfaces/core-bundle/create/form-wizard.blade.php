@@ -36,7 +36,7 @@
                 ->actionButtonsCustomClass( "grey-box") !!}
                 <div class="card col-sm-12">
                     <div class="card-body row">
-                        <div class="col-lg-6 col-md-12 tw:mt-4">
+                        <div class="col-lg-6 col-md-12 mt-3">
                             <h4>
                                 General Core Bundle Settings:
                             </h4>
@@ -102,7 +102,7 @@
                                 ->blockHelp( 'Will cease graphing and other IXP Manager features. Otherwise, informational unless you are provisioning your switches from IXP Manager.' ) !!}
                         </div>
 
-                        <div class="col-lg-6 col-md-12 tw:mt-4">
+                        <div class="col-lg-6 col-md-12 mt-3">
                             <h4>
                                 Virtual Interface Settings:
                             </h4>
@@ -189,7 +189,7 @@
 
                 <div id="div-links" class="card mt-4 collapse">
                     <div class="card-header d-flex">
-                        <div class="mr-auto">
+                        <div class="me-auto">
                             <h3>
                                 Core Links:
                             </h3>
@@ -198,7 +198,7 @@
 
                     <div class="card-body" id="core-links-area"></div>
 
-                    <div class="form-group col-sm-12">
+                    <div class="mb-3 col-sm-12">
                         <div class="p-4 text-center col-lg-12">
                             <button id="add-new-core-link" type="button" class="btn btn-secondary" title="Add Core link">
                                 Add another core link to the bundle...

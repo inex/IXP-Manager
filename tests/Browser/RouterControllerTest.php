@@ -325,10 +325,10 @@ class RouterControllerTest extends DuskTestCase
             // nothing changes if they close the dialog
             $this->findRouter( $browser, $router );
             $browser->assertSeeIn( '#router-list', '10 minutes ago' )
-                ->assertVisible( '#router-list .badge-danger .fa-cog' );
+                ->assertVisible( '@update-overdue' );
             $this->openAction( $browser, $router, 'pause' );
             $browser->press( 'Close' )
-                ->waitUntilMissing( '.bootbox' );
+                ->waitUntilMissing( self::DIALOG );
             $this->assertSame( $before, $this->rowWithoutTimestamp( $router->refresh() ) );
 
             $this->confirmAction( $browser, $router, 'pause', 'Pause', "Automatic updates for router {$router->handle} paused." );
@@ -336,19 +336,19 @@ class RouterControllerTest extends DuskTestCase
 
             // it can be resumed from the menu, or by clicking the paused badge
             $this->findRouter( $browser, $router );
-            $browser->assertVisible( '#router-list .badge-warning .fa-pause' );
+            $browser->assertVisible( "#btn-resume-badge-{$router->id} .fa-pause" );
             $this->confirmAction( $browser, $router, 'resume', 'Resume', "Automatic updates for router {$router->handle} resumed." );
             $this->assertEquals( $before, $this->rowWithoutTimestamp( $router->refresh() ) );
 
             $router->pause_updates = true;
             $router->save();
             $this->findRouter( $browser, $router );
-            $browser->click( '#router-list a.badge-warning' );
+            $browser->click( "#btn-resume-badge-{$router->id}" );
             $this->confirmDialog( $browser, 'Resume', "Automatic updates for router {$router->handle} resumed." );
             $this->assertEquals( $before, $this->rowWithoutTimestamp( $router->refresh() ) );
 
             $this->findRouter( $browser, $router );
-            $browser->assertMissing( '#router-list .badge-warning' );
+            $browser->assertMissing( "#btn-resume-badge-{$router->id}" );
             $this->confirmAction( $browser, $router, 'reset-ts', 'Reset', "Update timestamps for router {$router->handle} set to null." );
             $this->assertEquals( [ ...$before, 'last_update_started' => null, 'last_updated' => null ], $this->rowWithoutTimestamp( $router->refresh() ) );
             $this->findRouter( $browser, $router );
@@ -434,8 +434,8 @@ class RouterControllerTest extends DuskTestCase
         $browser->click( "#router-list a[href$='/router/view/{$router->id}'] + button" )
             ->waitFor( ".dropdown-menu.show .btn-{$action}" )
             ->click( ".dropdown-menu.show .btn-{$action}" );
-        $this->waitForModal( $browser, '.bootbox' );
-        $this->assertCount( 1, $browser->elements( '.bootbox' ), 'One dialog opens' );
+        $this->waitForDialog( $browser );
+        $this->assertCount( 1, $browser->elements( self::DIALOG ), 'One dialog opens' );
     }
 
     private function confirmAction( Browser $browser, Router $router, string $action, string $button, string $message ): void
@@ -447,7 +447,7 @@ class RouterControllerTest extends DuskTestCase
 
     private function confirmDialog( Browser $browser, string $button, string $message ): void
     {
-        $this->waitForModal( $browser, '.bootbox' );
+        $this->waitForDialog( $browser );
         $browser->waitForReload( fn( Browser $browser ) => $browser->press( $button ) )
             ->waitForText( $message )
             ->assertPathIs( '/admin/router/list' );

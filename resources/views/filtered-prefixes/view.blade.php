@@ -6,11 +6,11 @@
 @section( 'page-header-postamble' )
     @if( $cust->routeServerClient() && $cust->irrdbFiltered() )
         <div class="btn-group btn-group-sm" role="group">
-            <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 View / Update IRRDB Entries
             </button>
 
-            <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+            <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
                 @if( $cust->isIPvXEnabled( 4 ) )
                     <a class="dropdown-item" href="{{ route( "irrdb@list", [ "cust" => $cust->id, "type" => "asn", "protocol" => 4 ] ) }}">IPv4 IRRDB ASNs</a>
                     <a class="dropdown-item" href="{{ route( "irrdb@list", [ "cust" => $cust->id, "type" => "prefix", "protocol" => 4 ] ) }}">IPv4 IRRDB Prefixes</a>
@@ -47,12 +47,12 @@
                     <b>Bad news!</b> We found {{ count( $filteredPrefixes ) }} prefix(es) that are currently being filtered.
                 </p>
 
-                <p class="tw:my-6">
+                <p class="my-4">
                     These are listed below with the reason for the filtering and the route server where filtering has been applied.
                 </p>
 
                 <table class="table">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <th>Prefix</th>
                         <th>Filtered Because</th>
                         <th>Filtered On Router(s)</th>
@@ -67,14 +67,14 @@
                             @endphp
                             <tr>
                                 <td>
-                                  <span class="tw:font-mono">
+                                  <span class="font-monospace">
                                       {!! ViewHelper::whoisPrefix( $network ) !!}
                                   </span>
                                 </td>
                                 <td>
                                     @foreach( $detail['reasons'] as $r )
                                         @if( $lcinfo = BirdHelper::translateBgpFilteringLargeCommunity( substr( $r, strpos( $r, ':' ) ) ) )
-                                            <span class="badge badge-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
+                                            <span class="badge text-bg-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
                                         @else
                                             {{ $r }}
                                         @endif
@@ -84,7 +84,7 @@
                                 <td>
                                     @foreach( $detail['routers'] as $handle => $protocol )
                                         <a href="{{ route( 'lg::route-protocol', [ 'handle' => $handle, 'protocol' => $protocol ] ) }}" target="_ixpm_lg">
-                                            <span class="tw:inline-block tw:bg-grey-lighter tw:rounded-full tw:px-3 tw:py-1 tw:text-sm tw:mr-2 tw:my-1">
+                                            <span class="badge rounded-pill text-bg-light border me-2 my-1">
                                                 {{ $handle }}
                                             </span>
                                         </a>
@@ -95,7 +95,7 @@
                     </tbody>
                 </table>
 
-                <div class="alert alert-info tw:text-xs tw:mt-16">
+                <div class="alert alert-info small mt-5">
                     <p>
                         Note that we cache this information for 15 minutes. The above prefix(es) were found at
                         {{ $found_at->format('H:i:s') }} and will not be refreshed until {{ $found_at->addMinutes(15)->format('H:i:s') }}.

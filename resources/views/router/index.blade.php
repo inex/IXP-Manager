@@ -20,7 +20,7 @@
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
             <table id='router-list' class="table table-striped table-responsive-ixp-with-header w-100">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             Handle
@@ -74,14 +74,14 @@
                             <td>
 
                                 @if( $router->pause_updates )
-                                    <a class="badge badge-warning tw:mr-2 btn-resume" id="btn-resume-badge-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume">
+                                    <a class="badge text-bg-warning me-2 btn-resume" id="btn-resume-badge-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume">
                                         <i class="fa fa-pause"></i>
                                     </a>
                                 @endif
 
                                 @if( $router->isUpdating() )
 
-                                    <span class="badge {{ $router->isUpdateTakingLongerThanSeconds( 300 ) ? 'badge-danger' : 'badge-info' }}">
+                                    <span class="badge {{ $router->isUpdateTakingLongerThanSeconds( 300 ) ? 'text-bg-danger' : 'text-bg-info' }}" dusk="{{ $router->isUpdateTakingLongerThanSeconds( 300 ) ? 'update-overdue' : 'updating' }}">
                                         <i class="fa fa-spin fa-cog"></i>
                                     </span>
                                     {{ $router->last_update_started->diffForHumans() }}
@@ -92,7 +92,7 @@
                                         {{ $router->last_updated ? $router->last_updated->diffForHumans() : '(unknown)' }}
                                     </span>
                                     @if( $router->last_updated && $router->lastUpdatedGreaterThanSeconds( 86400 ) )
-                                        <span class="badge badge-danger">
+                                        <span class="badge text-bg-danger">
                                             <i class="fa fa-exclamation-triangle" title="Last updated more than 1 day ago"></i>
                                         </span>
                                     @endif
@@ -105,9 +105,9 @@
                                         <i class="fa fa-eye"></i>
                                     </a>
 
-                                    <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
+                                    <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></button>
 
-                                    <div class="dropdown-menu dropdown-menu-right">
+                                    <div class="dropdown-menu dropdown-menu-end">
 
                                         <a target="_blank" class="dropdown-item" href="{{ route('apiv4-router-gen-config', [ 'handle' => $router->handle ] ) }}">
                                             <i class="fa fa-file"></i> View Configuration

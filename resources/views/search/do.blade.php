@@ -12,12 +12,10 @@
                     <form class="form-inline" method="get" action="{{ route( 'search' ) }}">
                         <div class="input-group">
                             <input type="text" class="form-control" aria-label="Search" placeholder="Search for..." name="search" value="{{ $search }}">
-                            <div class="input-group-append">
-                                <button class="btn btn-white" type="submit">Search</button>
-                                <button class="btn btn-white" type="button" data-toggle="modal" data-target="#searchHelpModal">
-                                    <span class="fa fa-question-circle"></span>
-                                </button>
-                            </div>
+                            <button class="btn btn-white" type="submit">Search</button>
+                            <button class="btn btn-white" type="button" data-bs-toggle="modal" data-bs-target="#searchHelpModal">
+                                <span class="fa fa-question-circle"></span>
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -59,7 +57,7 @@
                                 @foreach( $results as $cust )
                                     <div class="list-group-item">
                                         <div>
-                                            <b class="mr-2">
+                                            <b class="me-2">
                                                 <a style="font-size: x-large" href="{{ route( "customer@overview" , [ 'cust' => $cust->id ] ) }}">
                                                     {{ $cust->abbreviatedName }} - AS{{ $cust->autsys }}
                                                 </a>
@@ -108,7 +106,7 @@
                         <div class="text-center">
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             Sorry, we couldn't find any results matching with "{{ $search }}"
                         </div>
                     </div>

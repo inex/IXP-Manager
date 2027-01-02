@@ -49,8 +49,8 @@
             ->blockHelp( $file ? "You only need to choose a file here if you wish to replace the existing one. Do not select a file to edit other details but leave the current file in place."
                 : "Select the file you wish to upload." ) !!}
 
-        <div class="form-group">
-            <div class="col-lg-offset-2 col-sm-offset-2">
+        <div class="mb-3">
+            <div class="offset-lg-2 offset-sm-2">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

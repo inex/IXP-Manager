@@ -16,67 +16,47 @@
             {!! AlertContainer::html() !!}
 
             @if( count( $ports ) )
-                <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                    <a class="navbar-brand" href="#">
+                <div id="filter-row" class="ixp-filters">
+                    <a class="ixp-filters-title" href="#">
                         With selected:
                     </a>
-
-                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-
-                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                        <ul class="navbar-nav">
-                            <form class="navbar-form navbar-left form-inline">
-                                <li class="nav-item mr-2">
-                                    <div class="form-group">
-                                        <a href="#" class="btn btn-danger input-sp-action" id="poll-group-delete">
+                            <form>
+                                <div class="ixp-filter">
+                                    <a href="#" class="btn btn-danger input-sp-action" id="poll-group-delete">
                                             Delete
                                         </a>
-                                    </div>
-                                </li>
-                                |
-                                <li class="nav-item mr-2">
-                                    <div class="nav-link d-flex ">
+                                </div>
+                                <div class="ixp-filter">
                                         <label for="shared-type">Set type:</label>
-                                        <select id="shared-type" name="shared-type" class="form-control input-sp-action">
+                                        <select id="shared-type" name="shared-type" class="form-select input-sp-action">
                                             <option value="" label="Choose a type">Choose a type</option>
                                             @foreach( \IXP\Models\SwitchPort::$TYPES as $idx => $name )
                                                 <option value="{{ $idx }}" label="{{ $name }}">{{ $name }}</option>
                                             @endforeach
                                         </select>
-                                    </div>
-                                </li>
-                                |
-                                <li class="nav-item mr-2">
-                                    <div class="nav-link">
+                                </div>
+                                <div class="ixp-filter">
                                         <a href="#" class="btn btn-success input-sp-action" id="poll-group-active">
                                             Set Active
                                         </a>
-                                    </div>
-                                </li>
-                                |
-                                <li class="nav-item mr-2">
-                                    <div class="nav-link">
+                                </div>
+                                <div class="ixp-filter">
                                         <a href="#" class="btn btn-warning input-sp-action" id="poll-group-inactive">
                                             Set Inactive
                                         </a>
-                                    </div>
-                                </li>
-                                <div id="loading" class="form-group" style="margin-left: 10px"></div>
+                                </div>
+                                <div id="loading" class="mb-3" style="margin-left: 10px"></div>
                             </form>
-                        </ul>
-                    </div>
-                </nav>
+                </div>
             @endif
 
             <table id="list-port" class="table table-bordered table-hover">
-                <thead class="thead-dark">
+                <thead class="table-light">
                     <tr>
                         <th>
                             <div class="d-flex">
                                 <input type="checkbox" name="select-all" id="select-all" value="" />
-                                <i id="checkbox-reverse" style="cursor: pointer" class="fa fa-retweet ml-2"></i>
+                                <i id="checkbox-reverse" style="cursor: pointer" class="fa fa-retweet ms-2"></i>
                             </div>
                         </th>
                         <th>
@@ -142,14 +122,14 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div id="port-type-state-{{ $port[ "port"]->id }}" class="text-secondary ml-1 float-left" style="width: 25px; height: 25px"></div>
+                                    <div id="port-type-state-{{ $port[ "port"]->id }}" class="text-secondary ms-1 float-start" style="width: 25px; height: 25px"></div>
                                 </td>
 
                                 <td>
                                     @if( $port[ "bullet" ] ===  "new" )
-                                        <span class="badge badge-success">New</span>
+                                        <span class="badge text-bg-success">New</span>
                                     @elseif( $port[ "bullet" ] ===  "db" )
-                                        <span class="badge badge-danger">DB Only</span>
+                                        <span class="badge text-bg-danger">DB Only</span>
                                     @endif
                                 </td>
                             </tr>

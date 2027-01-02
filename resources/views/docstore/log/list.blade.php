@@ -6,13 +6,13 @@
 
 @section( 'page-header-preamble' )
     Document Store
-    / <a class="tw:font-normal" href="{{ route( 'docstore-dir@list', [ 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
+    / <a class="fw-normal" href="{{ route( 'docstore-dir@list', [ 'dir' => $file->directory ] ) }}">{!! $file->directory ? e( $file->directory->name ) : 'Root Directory' !!}</a>
     / {{ $unique ? 'Unique' : 'All' }} Logs
 @endsection
 
 @section( 'page-header-postamble' )
     @if( Auth::check() && Auth::user()->isSuperUser() )
-        <div class="btn-group btn-group-sm ml-auto" role="group">
+        <div class="btn-group btn-group-sm ms-auto" role="group">
             <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
                 Documentation
             </a>
@@ -24,9 +24,9 @@
     <div class="row">
         <div class="col-md-12">
             {!! AlertContainer::html() !!}
-            <h3 class="tw:my-4">
+            <h3 class="my-3">
                 {{ $unique ? 'Unique' : 'All' }} Downloads for: {{ $file->name }}
-                <small class="tw:ml-8 tw:text-sm">
+                <small class="ms-4 small">
                     [Switch to @if( $unique )
                         <a href="{{ route( 'docstore-log@list', [ 'file' => $file ] ) }}">All Downloads</a>]
                     @else
@@ -42,9 +42,9 @@
                 </p>
             @endif
 
-            <div class="tw:mt-8">
+            <div class="mt-4">
                 <table id="table-logs" class="table collapse table-striped">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 Downloaded By

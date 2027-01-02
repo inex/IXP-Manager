@@ -20,7 +20,7 @@
                             <div class="text-center">
                                 <i class="fa fa-question-circle fa-2x"></i>
                             </div>
-                            <div class="col-sm-12">
+                            <div class="flex-grow-1 ms-3">
                                 <b>NB:</b> Billing update notifications have been enabled. As such, any changes to the below form will be
                                 emailed to
                                 <a href="mailto:{!! ViewHelper::attr( config( 'ixp_fe.customer.billing_updates_notify' ) ) !!}">{{ config( 'ixp_fe.customer.billing_updates_notify' ) }}</a>
@@ -44,7 +44,7 @@
                 <div class="row">
                     <div class="col-lg-6 col-md-12">
                         <h3>Registration Details</h3>
-                        <hr class="tw:mb-6">
+                        <hr class="mb-4">
 
                         {!! Former::text( 'registeredName' )
                             ->label( 'Registered Name' )
@@ -94,8 +94,8 @@
                             ->addClass( 'chzn-select' )
                             ->blockHelp( '' ) !!}
 
-                        <div class="form-group">
-                            <div class="col-lg-offset-2 col-sm-10">
+                        <div class="mb-3">
+                            <div class="offset-lg-2 col-sm-10">
                                 <div class="card mt-4">
                                     <div class="card-header">
                                         <ul class="nav nav-tabs card-header-tabs">
@@ -131,7 +131,7 @@
                     @if( ViewHelper::isBilledByIXP( $c ) )
                         <div class="col-lg-6 col-md-12 full-member-details">
                             <h3>Billing Details</h3>
-                            <hr class="tw:mb-6">
+                            <hr class="mb-4">
 
                             {!! Former::text( 'billingContactName' )
                                 ->label( 'Contact' )
@@ -224,8 +224,8 @@
                                 ->label( 'VAT Number' )
                                 ->blockHelp( '' ) !!}
 
-                            <div class="form-group">
-                                <div class="col-lg-offset-2 col-sm-10">
+                            <div class="mb-3">
+                                <div class="offset-lg-2 col-sm-10">
                                     <div class="card mt-4">
                                         <div class="card-header">
                                             <ul class="nav nav-tabs card-header-tabs">

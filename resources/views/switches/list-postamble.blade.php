@@ -3,7 +3,7 @@
         <div class="text-center">
             <i class="fa fa-question-circle fa-2x"></i>
         </div>
-        <div class="col-sm-12">
+        <div class="flex-grow-1 ms-3">
             <p>
                 This section of <b>IXP Manager</b> allows you to add, edit and generally manage your switches. You can add new switches via the <i class="fa fa-plus"></i> button on the top right.
             </p>

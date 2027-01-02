@@ -7,12 +7,12 @@
             as received from protocol <code>{{ $name }}</code>
         @endif
     </h4>
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div class="modal-body">
     @if( isset( $content->routes ) )
         @foreach( $content->routes as $r )
-          <table class="table table-striped text-monospace" style="font-size: 14px;">
+          <table class="table table-striped font-monospace" style="font-size: 14px;">
               <tbody>
                   <tr>
                       <td>
@@ -30,11 +30,11 @@
                           {{ $r->gateway }}
                           &nbsp;&nbsp;
                           @if( $r->primary )
-                              <span class="badge badge-success">
+                              <span class="badge text-bg-success">
                                   PRIMARY
                               </span>
                           @else
-                              <span class="badge badge-warning">
+                              <span class="badge text-bg-warning">
                                   NOT PRIMARY
                               </span>
                           @endif
@@ -142,7 +142,7 @@
                                   <tt>{{ implode(':',$c) }}</tt>
     
                                   @if( $cinfo = BirdHelper::translateBgpCommunity( implode(':',$c) ) )
-                                      <span class="badge badge-{{ $cinfo[1] }}">{{ $cinfo[0] }}</span>
+                                      <span class="badge text-bg-{{ $cinfo[1] }}">{{ $cinfo[0] }}</span>
                                   @endif
                                   <br>
                               @endforeach
@@ -160,7 +160,7 @@
     
                                   @if( $lg->router()->asn === $c[0] )
                                       @if( $lcinfo = BirdHelper::translateBgpFilteringLargeCommunity( ':' . $c[1] . ':' . $c[2] ) )
-                                          <span class="badge badge-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
+                                          <span class="badge text-bg-{{ $lcinfo[1] }}">{{ $lcinfo[0] }}</span>
                                       @endif
                                   @endif
     
@@ -176,5 +176,5 @@
     @endif
 </div>
 <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
 </div>

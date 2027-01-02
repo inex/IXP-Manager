@@ -1,6 +1,6 @@
 <script type="module">
     $( document ).ready(function() {
-        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-bs-toggle="tooltip"]').tooltip();
 
         $('.table-responsive-ixp-no-header').dataTable( {
             stateSave: true,

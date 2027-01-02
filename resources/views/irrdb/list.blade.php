@@ -16,11 +16,11 @@
 
 @section( 'page-header-postamble' )
       <div class="btn-group btn-group-sm" role="group">
-          <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               View / Update IRRDB Entries
           </button>
 
-          <div class="dropdown-menu dropdown-menu-right scrollable-dropdown">
+          <div class="dropdown-menu dropdown-menu-end scrollable-dropdown">
               @if( $customer->isIPvXEnabled( 4 ) )
                   <a class="dropdown-item {{ !request()->is( "irrdb/*/asn/4" ) ?: 'active' }}" href="{{ route( "irrdb@list", [ "cust" => $customer->id, "type" => "asn", "protocol" => 4 ] ) }}">IPv4 IRRDB ASNs</a>
                   <a class="dropdown-item {{ !request()->is( "irrdb/*/prefix/4" ) ?: 'active' }}" href="{{ route( "irrdb@list", [ "cust" => $customer->id, "type" => "prefix", "protocol" => 4 ] ) }}">IPv4 IRRDB Prefixes</a>
@@ -85,7 +85,7 @@
               </div>
           @endif
           <table id='irrdb-list' class="table collapse table-striped table-responsive-ixp-with-header" width="100%">
-              <thead class="thead-dark">
+              <thead class="table-light">
                   <tr>
                       <th>
                           {{ $type === "asn" ? 'ASN' : 'Prefix' }}
@@ -116,7 +116,7 @@
           </table>
 
           @if( $updatedIrrdb )
-              <div class="alert alert-info tw:mt-16">
+              <div class="alert alert-info mt-5">
                   <p>
                       Note that we cache this information for 15 minutes. The above prefix(es) were found at
                       {{ $updatedIrrdb['found_at']->format('Y-m-d H:i:s') }} and will not be refreshed until {{ $updatedIrrdb['found_at']->copy()->addMinutes(15)->format('H:i:s') }}.

@@ -19,8 +19,8 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
-                <div class="card-header tw:flex">
-                    <div class="mr-auto">
+                <div class="card-header d-flex">
+                    <div class="me-auto">
                         Details
                     </div>
                     @if( !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\VlanInterface::class, 'logSubject') )
@@ -63,16 +63,16 @@
                                     </b>
                                 </td>
                                 <td>
-                                    {!! $vli->ipv4enabled ? '<span class="badge badge-success">Enabled</span>' : '<span class="badge badge-danger">Disabled</span>' !!}
+                                    {!! $vli->ipv4enabled ? '<span class="badge text-bg-success">Enabled</span>' : '<span class="badge text-bg-danger">Disabled</span>' !!}
                                     @if( $vli->ipv4enabled )
                                         <br><br>
                                         {{ $vli->ipv4address->address }}
                                         <br>
                                         {{ $vli->ipv4hostname }}
                                         <br>
-                                        {!! $vli->ipv4canping ? '<span class="badge badge-success">Can Ping</span>' : '' !!}
+                                        {!! $vli->ipv4canping ? '<span class="badge text-bg-success">Can Ping</span>' : '' !!}
                                         &nbsp;
-                                        {!! $vli->ipv4monitorrcbgp ? '<span class="badge badge-success">Monitor RC BGP</span>' : '' !!}
+                                        {!! $vli->ipv4monitorrcbgp ? '<span class="badge text-bg-success">Monitor RC BGP</span>' : '' !!}
                                         <br>
                                     @endif
                                     <br/>
@@ -162,7 +162,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    {!! $vli->mcastenabled ? '<span class="badge badge-success">Enabled</span>' : '<span class="badge badge-danger">Disabled</span>' !!}
+                                    {!! $vli->mcastenabled ? '<span class="badge text-bg-success">Enabled</span>' : '<span class="badge text-bg-danger">Disabled</span>' !!}
                                 </td>
                             </tr>
                             <tr>
@@ -182,16 +182,16 @@
                                     </b>
                                 </td>
                                 <td>
-                                    {!! $vli->ipv6enabled ? '<span class="badge badge-success">Enabled</span>' : '<span class="badge badge-danger">Disabled</span>' !!}
+                                    {!! $vli->ipv6enabled ? '<span class="badge text-bg-success">Enabled</span>' : '<span class="badge text-bg-danger">Disabled</span>' !!}
                                     @if( $vli->ipv6enabled )
                                         <br><br>
                                         {{ $vli->ipv6address->address }}
                                         <br>
                                         {{ $vli->ipv6hostname }}
                                         <br>
-                                        {!! $vli->ipv6canping ? '<span class="badge badge-success">Can Ping</span>' : '' !!}
+                                        {!! $vli->ipv6canping ? '<span class="badge text-bg-success">Can Ping</span>' : '' !!}
                                         &nbsp;
-                                        {!! $vli->ipv6monitorrcbgp ? '<span class="badge badge-success">Monitor RC BGP</span>' : '' !!}
+                                        {!! $vli->ipv6monitorrcbgp ? '<span class="badge text-bg-success">Monitor RC BGP</span>' : '' !!}
                                         <br>
                                     @endif
                                     <br/>

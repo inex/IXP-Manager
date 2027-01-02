@@ -23,7 +23,7 @@
                 <div class="text-center">
                     <i class="fa fa-exclamation-circle fa-2x"></i>
                 </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                     <b>Warning:</b> the looking glass functionality is currently disabled and thus this <em>Live Status</em> feature will not work.
                     Additionally, the <em>Looking Glass</em> links will not appear in IXP Manager. To enable looking glass functionality, first
                     configure it <a href="https://docs.ixpmanager.org/latest/features/looking-glass/">as per the documentation</a> and ensure you set the
@@ -38,7 +38,7 @@
                 <div class="text-center">
                     <i class="fa fa-question-circle fa-2x"></i>
                 </div>
-                <div class="col-sm-12">
+                <div class="flex-grow-1 ms-3">
                     <p>
                         This page performs a live query of all routers configured with an API interface and reports live data.
                     </p>
@@ -55,7 +55,7 @@
         </div>
 
         <table id='router-list' class="table table-striped" width="100%">
-            <thead class="thead-dark">
+            <thead class="table-light">
                 <tr>
                     <th>
                         Handle

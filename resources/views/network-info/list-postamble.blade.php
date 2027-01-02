@@ -3,7 +3,7 @@
         <div class="text-center">
             <i class="fa fa-question-circle fa-2x"></i>
         </div>
-        <div class="col-sm-12">
+        <div class="flex-grow-1 ms-3">
             <p>
                 Some functionality of <b>IXP Manager</b> requires network information for VLANs that represent peering LANs. An example of this is
                 the <a href="https://docs.ixpmanager.org/latest/features/ixf-export/">IX-F Member Export</a>. Please add the network address and network

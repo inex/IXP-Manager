@@ -30,13 +30,12 @@ use IXP\Models\Customer;
 use IXP\Models\User;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Tests\Http\ViewSnapshot\SnapshotNormaliser;
-use Tests\Http\ViewSnapshot\ViewSnapshotTestCase;
+use Tests\Http\Pages\PagesTestCase;
 
 /**
- * While pages are being converted, there is a layout for Foil pages and one for Blade pages. They must be the same.
+ * The layout for Foil pages, which only the skins of IXPs still have, must be the same as the one for Blade pages.
  */
-class BladeLayoutTest extends ViewSnapshotTestCase
+class BladeLayoutTest extends PagesTestCase
 {
     #[Override]
     protected function skin(): ?string
@@ -50,7 +49,7 @@ class BladeLayoutTest extends ViewSnapshotTestCase
         parent::setUp();
 
         Route::middleware( 'web' )->get( 'layout-test/{engine}', fn( string $engine ): string =>
-            view()->file( __DIR__ . "/ViewSnapshot/views/layout-page.{$engine}.php" )->render()
+            view()->file( __DIR__ . "/Pages/views/layout-page.{$engine}.php" )->render()
         );
     }
 
@@ -107,10 +106,9 @@ class BladeLayoutTest extends ViewSnapshotTestCase
         $pages = [];
 
         foreach( [ 'foil', 'blade' ] as $engine ) {
-            $started = time();
             $request = $this->withSession( $session );
             $page    = ( isset( $model ) ? $request->actingAs( $model ) : $request )->get( "layout-test/{$engine}" )->assertOk()->getContent();
-            $pages[ $engine ] = new SnapshotNormaliser( $started, time(), base_path() )->normalise( $page, SnapshotNormaliser::MODE_HTML );
+            $pages[ $engine ] = $this->normalise( $page );
         }
 
         $this->assertMatchesRegularExpression( "#{$contains}#", $pages[ 'foil' ] );
@@ -119,5 +117,15 @@ class BladeLayoutTest extends ViewSnapshotTestCase
         }
 
         $this->assertSame( $pages[ 'foil' ], $pages[ 'blade' ] );
+    }
+
+    /**
+     * Ignore white space, and the time that the page took.
+     */
+    private function normalise( string $html ): string
+    {
+        $html = preg_replace( '/\b\d+\.\d{3}\b/', '{seconds}', preg_replace( '/\s+/', ' ', $html ) );
+
+        return preg_replace( '/\s*(<[^>]*>)\s*/', "\n$1\n", $html );
     }
 }

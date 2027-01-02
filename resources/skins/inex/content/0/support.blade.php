@@ -6,34 +6,34 @@
 
 @section( 'content' )
 
-<div class="container tw:mx-auto">
+<div class="container">
 
-<div class="tw:bg-blue-lightest tw:border-t tw:border-b tw:border-blue-500 tw:text-blue-dark tw:px-6 tw:mb-8" role="alert">
-    <div class="tw:flex tw:flex-wrap">
-        <div class="tw:flex-1 tw:px-6 tw:py-2 tw:m-2">
-            <p class="tw:font-bold">Technical Support</p>
-            <p class="tw:text-sm">
+<div class="alert alert-info" role="alert">
+    <div class="row">
+        <div class="col-md py-2">
+            <p class="fw-bold">Technical Support</p>
+            <p class="small">
                 <a href="mailto:operations@inex.ie">operations@inex.ie</a><br>
                 +353 1 531 3339
             </p>
         </div>
-        <div class="tw:flex-1 tw:px-6 tw:py-2 tw:m-2">
-            <p class="tw:font-bold">Billing / Accounts</p>
-            <p class="tw:text-sm">
+        <div class="col-md py-2">
+            <p class="fw-bold">Billing / Accounts</p>
+            <p class="small">
                 <a href="mailto:accounts@inex.ie">accounts@inex.ie</a><br>
                 +353 1 433 2052
             </p>
         </div>
-        <div class="tw:flex-1 tw:px-6 tw:py-2 tw:m-2">
-            <p class="tw:font-bold">Sales / Marketing</p>
-            <p class="tw:text-sm">
+        <div class="col-md py-2">
+            <p class="fw-bold">Sales / Marketing</p>
+            <p class="small">
                 <a href="mailto:sales@inex.ie">sales@inex.ie</a><br>
             </p>
         </div>
     </div>
 </div>
 
-<p class="tw:mb-6">
+<p class="mb-4">
     Regular technical support at INEX is provided on an office hours basis from 08:00 to 18:00 GMT,
     Monday through Friday. The normal communications channel for technical support is email to
     <a href="mailto:operations@inex.ie">operations@inex.ie</a>. INEX aims for 4 hour turnaround on all
@@ -41,7 +41,7 @@
 
 </p>
 
-<h3 class="tw:mb-2">Emergency 24x7x365 Support</h3>
+<h3 class="mb-2">Emergency 24x7x365 Support</h3>
 
 <p>
     An 24-hour support hotline is available on +353-1-5313339 for emergency

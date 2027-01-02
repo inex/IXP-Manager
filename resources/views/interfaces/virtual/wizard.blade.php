@@ -11,10 +11,10 @@
         <a class="btn btn-white" href="{{ route( 'virtual-interface@list' ) }}" title="list">
             <span class="fa fa-table-list"></span>
         </a>
-        <button type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <button type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <i class="fa fa-plus"></i>
         </button>
-        <ul class="dropdown-menu dropdown-menu-right">
+        <ul class="dropdown-menu dropdown-menu-end">
             <a class="dropdown-item" href="{{ route( 'virtual-interface@wizard' ) }}" >
                 Create Interface Wizard...
             </a>

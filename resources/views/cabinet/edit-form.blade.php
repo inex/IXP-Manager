@@ -42,8 +42,8 @@
             ->addClass( 'chzn-select' )
             ->blockHelp( "Some racks have their U's labelled - please indicate if you count these from top to bottom or from bottom to top." ) !!}
 
-        <div class="form-group">
-            <div class="col-lg-offset-2 col-lg-8">
+        <div class="mb-3">
+            <div class="offset-lg-2 col-lg-8">
                 <div class="card mt-4">
                     <div class="card-header">
                         <ul class="nav nav-tabs card-header-tabs">

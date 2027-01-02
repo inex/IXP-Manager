@@ -79,7 +79,7 @@ class NetworkInfoControllerTest extends DuskTestCase
                 ->visit( '/admin/network-info/list' )
                 ->waitFor( '#table-list_wrapper' )
                 ->click( "a[href$='/network-info/delete/{$info->id}']" );
-            $this->waitForModal( $browser, '.bootbox' );
+            $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitForText( 'Network Information deleted.' );
             $this->assertSame( $others, $this->rows( NetworkInfo::class ) );

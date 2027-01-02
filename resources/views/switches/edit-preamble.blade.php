@@ -4,7 +4,7 @@
             <div class="text-center">
                 <i class="fa fa-question-circle fa-2x"></i>
             </div>
-            <div class="col-sm-12">
+            <div class="flex-grow-1 ms-3">
                 Please complete the details below and click next. The hostname and SNMP community entered below will be used to poll the switch for its details and available ports.
             </div>
         </div>
@@ -17,7 +17,7 @@
             <div class="text-center">
                 <i class="fa fa-exclamation-circle fa-2x"></i>
             </div>
-            <div class="col-sm-12">
+            <div class="flex-grow-1 ms-3">
                 <h4>Use of this method is strongly discouraged!</h4>
                 <p>
                     While it is possible to add switches without SNMP polling, this is discouraged as the IXP Manager switch and switch port management facility is designed to pull the correct information from switches.

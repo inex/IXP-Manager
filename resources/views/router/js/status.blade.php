@@ -1,6 +1,8 @@
-{!! app(\Illuminate\Foundation\Vite::class)(['resources/js/moment.js']) !!}
 <script type="module">
     const lgEnabled = {!! $lgEnabled ? 'true' : 'false' !!};
+
+    // the Swedish format is YYYY-MM-DD HH:mm:ss
+    const formatDate = date => new Date( date ).toLocaleString( 'sv-SE' );
 
     let table = $('#router-list').on( 'init.dt', function () {
         let handles   = {!! \Illuminate\Support\Js::encode( $routersWithApi ) !!};
@@ -22,8 +24,8 @@
                 .done(function (data) {
                     $('#' + handle + '-version').text( data.status.version );
                     $('#' + handle + '-api-version').text( data.api.version );
-                    $('#' + handle + '-last-updated').text( moment( data.status.last_reconfig ).format( "YYYY-MM-DD HH:mm:ss" ) );
-                    $('#' + handle + '-last-reboot').text( moment( data.status.last_reboot ).format( "YYYY-MM-DD HH:mm:ss" ) );
+                    $('#' + handle + '-last-updated').text( formatDate( data.status.last_reconfig ) );
+                    $('#' + handle + '-last-reboot').text( formatDate( data.status.last_reboot ) );
 
                     // reset datatables
                     table.api().rows().invalidate().draw();
@@ -62,13 +64,13 @@
                         table.api().rows().invalidate().draw();
                     })
                     .fail(function () {
-                        $( '#' + handle + '-bgp-sessions' ).html( '<i class="badge badge-danger">Error</i>' );
+                        $( '#' + handle + '-bgp-sessions' ).html( '<i class="badge text-bg-danger">Error</i>' );
                     });
                 })
                 .fail(function () {
                     let numFetchedErrors = $('#fetched-errors');
                     numFetchedErrors.text( parseInt( numFetchedErrors.text() ) + 1 );
-                    $( '#' + handle + '-version' ).html( '<i class="badge badge-danger">Error</i>' );
+                    $( '#' + handle + '-version' ).html( '<i class="badge text-bg-danger">Error</i>' );
                 })
                 .always( function() {
                     let numFetched       = parseInt( $( '#fetched' ).text() );
@@ -84,7 +86,7 @@
                         let vdiv = $("#daemon-stats");
 
                         for( let v in versions.bird ) {
-                            vdiv.append( $( '<span class="badge badge-secondary">' ).text( `${v}:\u00a0\u00a0${versions.bird[v]}` ), '&nbsp;&nbsp;' );
+                            vdiv.append( $( '<span class="badge text-bg-secondary">' ).text( `${v}:\u00a0\u00a0${versions.bird[v]}` ), '&nbsp;&nbsp;' );
                         }
 
                         vdiv.show();

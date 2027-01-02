@@ -75,6 +75,15 @@ abstract class DuskTestCase extends BaseTestCase
      */
     public static bool $leftDirtyDatabase = false;
 
+    /** The dialog that asks a question or shows a message, and its parts: see waitForDialog(). */
+    protected const string DIALOG = '.bootbox';
+
+    protected const string DIALOG_ACCEPT = '.bootbox .bootbox-accept';
+
+    protected const string DIALOG_CANCEL = '.bootbox .bootbox-cancel';
+
+    protected const string DIALOG_INPUT = '.bootbox .bootbox-input-text';
+
     use CreatesApplication;
     use DatabaseTruncation;
     use ServesApplication;
@@ -189,6 +198,14 @@ abstract class DuskTestCase extends BaseTestCase
         $browser->waitFor( $selector )
             ->waitUntil( "getComputedStyle( document.querySelector( '{$selector}.show' ) ).opacity === '1'"
                 . " && [ 'none', 'matrix(1, 0, 0, 1, 0, 0)' ].includes( getComputedStyle( document.querySelector( '{$selector} .modal-dialog' ) ).transform )" );
+    }
+
+    /**
+     * Wait for the dialog that asks a question, or shows a message, to open.
+     */
+    protected function waitForDialog( Browser $browser ): void
+    {
+        $this->waitForModal( $browser, self::DIALOG );
     }
 
     /**

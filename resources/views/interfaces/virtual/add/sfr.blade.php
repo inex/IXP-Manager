@@ -17,7 +17,7 @@
         <div class="col-md-12 table">
             @if( $vi->sflowReceivers()->count() )
                 <table id="table-sflr" class="table table-striped table-responsive-ixp-no-header">
-                    <thead class="thead-dark">
+                    <thead class="table-light">
                         <tr>
                             <th>
                                 Target IP
@@ -64,7 +64,7 @@
                         <div class="text-center">
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
-                        <div class="col-sm-12">
+                        <div class="flex-grow-1 ms-3">
                             There are no sflow receivers defined for this virtual interface.
                             <a class="btn btn-white" href="{{ route('sflow-receiver@create' , [ 'vi' => $vi->id ] ) }}">
                                 Create one now...

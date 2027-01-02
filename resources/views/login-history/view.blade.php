@@ -9,14 +9,14 @@
             <div class="text-center">
                 <i class="fa fa-question-circle fa-2x"></i>
             </div>
-            <div class="col-sm-12">
+            <div class="flex-grow-1 ms-3">
                 Login history for <b>{{ $user->username }}</b>. <em>Typically logs older than six months are expunged.</em>
             </div>
         </div>
     </div>
 
     <table id="table-list" class="table collapse table-striped table-responsive-ixp-with-header w-100">
-        <thead class="thead-dark">
+        <thead class="table-light">
             <tr>
                 <th>
                     {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}

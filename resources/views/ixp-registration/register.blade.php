@@ -14,7 +14,7 @@ Register on IXP Manager Community
 @endsection
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group">
+    <div class="btn-group btn-group-sm ms-auto" role="group">
     </div>
 @endsection
 
@@ -25,7 +25,7 @@ Register on IXP Manager Community
             <div class="text-center">
                 <i class="fa fa-info fa-2x"></i>
             </div>
-            <div class="col-sm-12">
+            <div class="flex-grow-1 ms-3">
 
                 <p>It really helps the core IXP Manager team at INEX to know that the community is growing. Every new user builds our momentum to keep developing and supporting the platform.</p>
 
@@ -59,7 +59,7 @@ Register on IXP Manager Community
                     <h3>
                         Organization Details
                     </h3>
-                    <hr class="tw:mb-6">
+                    <hr class="mb-4">
 
                     {!! Former::text( 'website' )
                             ->label( "Your IXP's Homepage" )
@@ -99,23 +99,23 @@ Register on IXP Manager Community
 
                 @foreach( $infrastructures as $infrastructure )
                 <div class="col-lg-12 mt-4 mb-sm-0">
-                    <div class="row tw:flex tw:items-center tw:justify-between">
+                    <div class="row d-flex align-items-center justify-content-between">
                         <h4>
                             Infrastructure: {{ $infrastructure->name }}
                         </h4>
 
                         <!-- Right-aligned action icons -->
-                        <div class="tw:flex tw:items-center tw:gap-2">
+                        <div class="d-flex align-items-center gap-2">
                             @if( $infrastructure->peeringdb_ix_id != null )
-                                <a target="_blank" class="tw:inline-block tw:border-1 tw:border-red-lighter tw:p-1 tw:rounded-full tw:text-red-lighter tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2" href="https://www.peeringdb.com/ix/{{ $infrastructure->peeringdb_ix_id }}">PDB #{{ $infrastructure->peeringdb_ix_id }}</a>
+                                <a target="_blank" class="badge rounded-pill border border-danger text-danger text-uppercase me-2" href="https://www.peeringdb.com/ix/{{ $infrastructure->peeringdb_ix_id }}">PDB #{{ $infrastructure->peeringdb_ix_id }}</a>
                             @endif
                             @if( $infrastructure->ixf_ix_id != null )
-                                <a target="_blank" class="tw:inline-block tw:border-1 tw:border-red-lighter tw:p-1 tw:rounded-full tw:text-red-lighter tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2" href="https://ixpdb.euro-ix.net/en/explore/ixp/{{ $infrastructure->ixf_ix_id }}">IX-F #{{ $infrastructure->ixf_ix_id }}</a>
+                                <a target="_blank" class="badge rounded-pill border border-danger text-danger text-uppercase me-2" href="https://ixpdb.euro-ix.net/en/explore/ixp/{{ $infrastructure->ixf_ix_id }}">IX-F #{{ $infrastructure->ixf_ix_id }}</a>
                             @endif
                         </div>
                     </div>
 
-                    <hr class="tw:mb-6">
+                    <hr class="mb-4">
 
                     {!! Former::text( 'infrastructure[' . $infrastructure->id . '][fullname]' )
                             ->label( 'Full name of infrastructure <sup>*</sup>' )

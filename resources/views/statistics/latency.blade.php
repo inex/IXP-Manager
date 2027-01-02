@@ -31,23 +31,15 @@
     <div class="row">
         {!! AlertContainer::html() !!}
         <div class="col-md-12">
-            <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand">
+            <div id="filter-row" class="ixp-filters">
+                <a class="ixp-filters-title">
                   Latency Graphs for {{ $vli->vlan->name }} on {{ $ip }}
                 </a>
-
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
                         @if( $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV4 ) && $vli->canGraphForLatency( IXP\Services\Grapher\Graph::PROTOCOL_IPV6 ) )
-                            <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
-                                <li class="nav-item">
-                                    <div class="nav-link d-flex ">
-                                        <label for="select_protocol" class="col-sm-4 col-lg-4">Protocol:</label>
-                                        <select id="select_protocol" name="protocol" class="form-control">
+                            <form>
+                                <div class="ixp-filter">
+                                        <label for="select_protocol">Protocol:</label>
+                                        <select id="select_protocol" name="protocol" class="form-select">
                                             @foreach( IXP\Services\Grapher\Graph::PROTOCOLS_REAL as $pvalue => $pname )
                                                 @if( $vli->canGraphForLatency( $pvalue ) )
                                                     <option value="{{ $pvalue }}" {{ ( $protocol === $pvalue ) ? ' selected ' : '' }}  >
@@ -56,19 +48,15 @@
                                                 @endif
                                             @endforeach
                                         </select>
-                                    </div>
-                                </li>
+                                </div>
                             </form>
                         @endif
-                    </ul>
-                </div>
-
                 @if( Auth::check() && $isSuperUser )
-                    <button type="button" class="btn btn-white pull-right" data-toggle="modal" data-target="#grapher-backend-info-modal">
+                    <button type="button" class="btn btn-white" data-bs-toggle="modal" data-bs-target="#grapher-backend-info-modal">
                         Backend Info
                     </button>
                 @endif
-            </nav>
+            </div>
         </div>
 
         <div class="col-md-12">
@@ -77,7 +65,7 @@
                     <div class="text-center">
                         <i class="fa fa-info-circle fa-2x"></i>
                     </div>
-                    <div class="col-sm-12">
+                    <div class="flex-grow-1 ms-3">
                         Latency graphs are a tool for monitoring network latency and are an invaluable asset when diagnosing some IXP issues.
                         <b>While they should never be used as a tool for monitoring IXP latency or packet loss</b> (as routers de-prioritise ICMP requests
                         and/or may not have a suitably powerful management plane), they can act as an extremely useful tool for identifying and diagnosing
@@ -103,13 +91,11 @@
 
     @if( Auth::check() && $isSuperUser )
         <div class="modal" tabindex="-1" role="dialog" id="grapher-backend-info-modal">
-            <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-dialog modal-xl">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">Grapher Backend Information</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         @foreach( $graph::PERIODS_DESC as $pvalue => $pname )
@@ -126,7 +112,7 @@
                         <pre>{{ print_r( $graph->toc() ) }}</pre>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" class="btn btn-primary">Save changes</button>
                     </div>
                 </div>

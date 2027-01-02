@@ -1,4 +1,4 @@
-<div class="card tw:my-6">
+<div class="card my-4">
     <div class="card-body">
         <h3>
             Virtual Interfaces
@@ -13,7 +13,7 @@
             </em>
         </p>
 
-        <div class="" id="area-vi">
+        <div id="area-vi">
             <table id="table-virtual-interface" class="table table-bordered">
                 @foreach( $cb->virtualInterfaces() as $side => $vi )
                                         <tr>

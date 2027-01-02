@@ -7,15 +7,15 @@
 @endphp
 
 @section( 'page-header-postamble' )
-    <div class="btn-group btn-group-sm ml-auto" role="group" aria-label="...">
+    <div class="btn-group btn-group-sm ms-auto" role="group" aria-label="...">
         <a class="btn btn-white" href="{{ route('statistics@member', [ 'cust' => $c->id ] ) }}">
             Port Graphs
         </a>
         <div class="btn-group btn-group-sm">
-            <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <i class="fa fa-cog"></i>
             </button>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
                 <a class="dropdown-item" href="{{ route( 'diagnostics@customer', [ 'customer' => $c->id ] ) }}">
                     Run diagnostics...
                 </a>
@@ -38,10 +38,10 @@
         </div>
 
         <div class="btn-group btn-group-sm">
-            <button class="btn btn-white dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <i class="fa fa-pencil"></i>
             </button>
-            <div class="dropdown-menu dropdown-menu-right">
+            <div class="dropdown-menu dropdown-menu-end">
                 <a class="dropdown-item" href="{{ route( 'customer@edit' , [ 'cust' => $c->id ] ) }}">
                     Edit {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Details
                 </a>
@@ -116,27 +116,27 @@
 
 @section( 'content' )
     {!! AlertContainer::html() !!}
-    <div class="tw:bg-white shadow-sm tw:p-6">
+    <div class="card card-body">
         <div class="row">
             <div class="{{ ViewHelper::logoManagementEnabled() && $logo  ? "col-md-9 col-lg-7" : "col-12" }}">
                 <h3>
                     {{ $c->getFormattedName() }}
-                    <span class="tw:text-sm">
+                    <span class="small">
                         @include( 'customer/cust-type', [ 'cust' => $c ] )
                     </span>
                 </h3>
 
-                <p class="tw:mt-2">
+                <p class="mt-2">
                     @if( $c->corpwww )
                         <a href="{!! ViewHelper::attr( $c->corpwww ) !!}" target="_blank">
                             {{ ViewHelper::nakedUrl( $c->corpwww ) }}
                         </a>
-                        <span class="tw:text-gray-600">
+                        <span class="text-secondary">
                             -
                         </span>
                     @endif
 
-                    <span class="tw:text-gray-600">
+                    <span class="text-secondary">
                          joined {{ \Carbon\Carbon::parse( $c->datejoin )->format('Y') }}
                         @if( $r = $c->resellerObject )
                            - resold via <a href="{{ route( "customer@overview" , [ 'cust' => $r->id ] ) }}">{{ $r->abbreviatedName }}</a>
@@ -144,11 +144,11 @@
                     </span>
                 </p>
 
-                <p class="tw:mt-6">
+                <p class="mt-4">
                     @if( !$c->typeAssociate() )
                         @if( $c->in_manrs )
-                            <a href="https://www.manrs.org/" target="_blank" class="tw:hover:no-underline">
-                                <span class="tw:inline-block tw:border-1 tw:border-green-500 tw:rounded-full tw:text-green-500 tw:font-semibold tw:uppercase tw:text-xs tw:px-3 tw:py-1 tw:mr-3">
+                            <a href="https://www.manrs.org/" target="_blank" class="text-decoration-none">
+                                <span class="badge rounded-pill border border-success text-success text-uppercase me-2">
                                     MANRS
                                 </span>
                             </a>
@@ -157,16 +157,16 @@
 
                     @if( $c->tags->isNotEmpty() )
                         @foreach( $c->tags as $tag )
-                            <span class="badge badge-secondary">
+                            <span class="badge text-bg-secondary">
                                 {{ $tag->display_as }}
                             </span>
                         @endforeach
 
-                        <a class="btn btn-white btn-sm tw:rounded-full tw:text-xs" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
+                        <a class="btn btn-white btn-sm rounded-pill small" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
                             Edit tags...
                         </a>
                     @elseif( \IXP\Models\CustomerTag::all()->count() )
-                        <a class="btn btn-white btn-sm tw:rounded-full tw:border-gray-500 tw:text-gray-500 tw:text-xs" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
+                        <a class="btn btn-white btn-sm rounded-pill" href="{{ route( 'customer-tag@link-customer', [ 'cust' => $c->id ] ) }}">
                             Add tags...
                         </a>
                     @endif
@@ -174,8 +174,8 @@
             </div>
 
             @if( ViewHelper::logoManagementEnabled() && $logo )
-                <div class="col-md-3 col-lg-5 col-12 tw:mt-6 tw:md:mt-0 tw:text-center align-self-center">
-                    <img class="img-fluid tw:lg:inline-block tw:align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
+                <div class="col-md-3 col-lg-5 col-12 mt-4 mt-md-0 text-center align-self-center">
+                    <img class="img-fluid align-middle" src="{{ url( 'logos/' . $logo->shardedPath() ) }}">
                 </div>
             @endif
         </div>
@@ -185,19 +185,19 @@
         <div class="card-header">
             <ul class="nav nav-tabs card-header-tabs">
                 <li class="nav-item">
-                    <a class="nav-link {{ ( !$tab || $tab === 'overview' ) ? ' active ' : '' }}" data-toggle="tab" href="#overview">
+                    <a class="nav-link {{ ( !$tab || $tab === 'overview' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#overview">
                         Overview
                     </a>
                 </li>
                 <li role="details" class="nav-item" >
-                    <a class="nav-link {{ ( $tab === 'details' ) ? ' active ' : '' }}" data-toggle="tab" href="#details">
+                    <a class="nav-link {{ ( $tab === 'details' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#details">
                         Details
                     </a>
                 </li>
 
                 @if( ViewHelper::resellerMode() && $c->isReseller )
                     <li role="resold-customers" class="nav-item">
-                        <a class="nav-link {{ ( $tab === 'resold-customers' ) ? ' active ' : '' }}" data-toggle="tab" href="#resold-customers" data-toggle="tab">
+                        <a class="nav-link {{ ( $tab === 'resold-customers' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#resold-customers" data-bs-toggle="tab">
                             Resold {{ ucfirst( config( 'ixp_fe.lang.customer.many' ) ) }}
                         </a>
                     </li>
@@ -205,14 +205,14 @@
 
                 @if( !$c->typeAssociate() && count( $c->virtualInterfaces ) )
                     <li role="ports" class="nav-item ">
-                        <a class="nav-link {{ ( $tab === 'ports' ) ? ' active ' : '' }}" data-toggle="tab" href="#ports">
+                        <a class="nav-link {{ ( $tab === 'ports' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#ports">
                             Ports
                         </a>
                     </li>
 
                     @if( $c->hasPrivateVLANs() )
                         <li role="private-vlans" class="nav-item ">
-                            <a class="nav-link {{ ( $tab === 'private-vlans' ) ? ' active ' : '' }}" data-toggle="tab" href="#private-vlans">
+                            <a class="nav-link {{ ( $tab === 'private-vlans' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#private-vlans">
                                 Private VLANs
                             </a>
                         </li>
@@ -220,47 +220,47 @@
                 @endif
 
                 <li role="users" class="nav-item ">
-                    <a class="nav-link {{ ( $tab === 'users' ) ? ' active ' : '' }}" data-toggle="tab" href="#users">
+                    <a class="nav-link {{ ( $tab === 'users' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#users">
                         Users
                     </a>
                 </li>
 
                 <li role="contacts" class="nav-item ">
-                    <a class="nav-link {{ ( $tab === 'contacts' ) ? ' active ' : '' }}" data-toggle="tab" href="#contacts">
+                    <a class="nav-link {{ ( $tab === 'contacts' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#contacts">
                         Contacts
                     </a>
                 </li>
 
                 <li role="logins" class="nav-item">
-                    <a class="nav-link {{ ( $tab === 'logins' ) ? ' active ' : '' }}" data-toggle="tab" href="#logins">
+                    <a class="nav-link {{ ( $tab === 'logins' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#logins">
                         Logins
                     </a>
                 </li>
 
                 <li role="notes" class="nav-item ">
-                    <a class="nav-link {{ ( $tab === 'notes' ) ? ' active ' : '' }}" data-toggle="tab" href="#notes" id="tab-notes">
+                    <a class="nav-link {{ ( $tab === 'notes' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#notes" id="tab-notes">
                         Notes
                         @if( $notesInfo[ "unreadNotes"] > 0 )
-                            <span id="notes-unread-indicator" class="badge badge-success">{{ $notesInfo[ "unreadNotes"] }}</span>
+                            <span id="notes-unread-indicator" class="badge text-bg-success">{{ $notesInfo[ "unreadNotes"] }}</span>
                         @endif
                     </a>
                 </li>
 
                 <li role="cross-connects" class="nav-item ">
-                    <a class="nav-link {{ ( $tab === 'cross-connects' ) ? ' active ' : '' }}" data-toggle="tab" href="#cross-connects">
+                    <a class="nav-link {{ ( $tab === 'cross-connects' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#cross-connects">
                         Cross Connects
                     </a>
                 </li>
 
                 <li role="peers" class="nav-item">
-                    <a class="nav-link peers-tab {{ ( $tab === 'peers' ) ? ' active ' : '' }}" data-toggle="tab" href="#peers">
+                    <a class="nav-link peers-tab {{ ( $tab === 'peers' ) ? ' active ' : '' }}" data-bs-toggle="tab" href="#peers">
                         Peers
                     </a>
                 </li>
 
                 @if( !config( 'ixp_fe.frontend.disabled.console-server-connection' ) && $c->consoleServerConnections->count() )
                     <li role="console-server-connections" class="nav-item ">
-                        <a class="nav-link {{ ( $tab === 'console-server-connections' ) ? 'active' : '' }}" data-toggle="tab" href="#console-server-connections">
+                        <a class="nav-link {{ ( $tab === 'console-server-connections' ) ? 'active' : '' }}" data-bs-toggle="tab" href="#console-server-connections">
                             OOB Access
                         </a>
                     </li>
@@ -356,7 +356,7 @@
                 </div>
 
                 <div id="peers" class="tab-pane peers-tab fade {{ ( $tab === 'peers' ) ? ' active show ' : '' }}">
-                    <p class="tw:text-center">
+                    <p class="text-center">
                         <br/>
                         <b>Data loading please wait...</b>
                     </p>
@@ -401,7 +401,7 @@
                 ],
             } ).show();
 
-            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                 $($.fn.dataTable.tables(true)).DataTable()
                     .columns.adjust()
                     .responsive.recalc();

@@ -1,0 +1,35 @@
+name: CI Frontend Build
+
+# The built CSS and JavaScript are committed for releases, so that servers do not need Node. Check that they match their
+# sources on the release branches only: during development, they do not have to be committed to main.
+
+on:
+  push:
+    branches: [ 'release-v*' ]
+  pull_request:
+    branches: [ 'release-v*' ]
+
+permissions:
+  contents: read
+
+jobs:
+  ci-frontend:
+
+    runs-on: ubuntu-24.04
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: '.nvmrc'
+    - name: Install the exact versions in package-lock.json
+      run: npm ci --ignore-scripts --no-audit --no-fund
+    - name: Build
+      run: npm run build
+    - name: Compare with what is committed
+      run: |
+        if [ -n "$(git status --porcelain public/build)" ]; then
+          git status --short public/build
+          echo '::error::public/build is not up to date. Run "npm ci && npm run build", and commit public/build.'
+          exit 1
+        fi

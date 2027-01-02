@@ -22,8 +22,8 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="card">
-                <div class="card-header tw:flex">
-                    <div class="mr-auto">
+                <div class="card-header d-flex">
+                    <div class="me-auto">
                         Details
                     </div>
 
@@ -105,7 +105,7 @@
                                         $total                      = $pp->availableOnTotalPort( $availableForUsePortCount, $portCount,false );
                                     @endphp
                                     <a href="{{ route ( 'patch-panel-port@list-for-patch-panel' , [ 'pp' => $pp->id ] ) }}">
-                                    <span title="" class="badge badge-{{ $pp->cssClassPortCount( $portCount, $availableForUsePortCount ) }}">
+                                    <span title="" class="badge text-bg-{{ $pp->cssClassPortCount( $portCount, $availableForUsePortCount ) }}">
                                             @if( $duplex )
                                                 {{ $totalDivide }}
                                             @else
@@ -115,7 +115,7 @@
 
                                         @if( $duplex )
                                             &nbsp;
-                                            <span class="badge badge-info">
+                                            <span class="badge text-bg-info">
                                                 {{ $total }}
                                             </span>
                                         @endif

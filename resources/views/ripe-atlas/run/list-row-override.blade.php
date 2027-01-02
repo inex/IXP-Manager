@@ -14,15 +14,15 @@
         {{ Router::$PROTOCOLS[ $row[ 'protocol' ] ] }}
     </td>
     <td>
-        <span class='badge badge-secondary' data-toggle='tooltip' data-placement='top' title='Number of ATLAS measurements created'>
+        <span class='badge text-bg-secondary' data-bs-toggle='tooltip' data-bs-placement='top' title='Number of ATLAS measurements created'>
             {{ $row[ 'nb_am_created' ] }} / {{ $row[ 'nb_am' ] }}
         </span>
 
-        <span class='badge badge-secondary' data-toggle='tooltip' data-placement='top' title='Number of ATLAS measurements started'>
+        <span class='badge text-bg-secondary' data-bs-toggle='tooltip' data-bs-placement='top' title='Number of ATLAS measurements started'>
             {{ $row[ 'nb_am_started' ] }} / {{ $row[ 'nb_am' ] }}
         </span>
 
-        <span class='badge badge-secondary' data-toggle='tooltip' data-placement='top' title='Number of ATLAS measurements completed'>
+        <span class='badge text-bg-secondary' data-bs-toggle='tooltip' data-bs-placement='top' title='Number of ATLAS measurements completed'>
             {{ $row[ 'nb_am_stopped' ] }} / {{ $row[ 'nb_am' ] }}
         </span>
     </td>
@@ -39,7 +39,7 @@
         @if( $row[ 'started_at' ] && $row[ 'nb_am_created' ] !== 0 )
             {{ Carbon\Carbon::parse( $row['started_at'] ) }}
         @else
-            <span class="badge badge-info">
+            <span class="badge text-bg-info">
                 Waiting for run Action
             </span>
         @endif
@@ -49,7 +49,7 @@
         @if( $row[ 'completed_at' ] )
             {{ Carbon\Carbon::parse( $row['completed_at'] ) }}
         @else
-            <span class="badge badge-info">
+            <span class="badge text-bg-info">
                 Running
             </span>
         @endif
@@ -73,9 +73,9 @@
                 <i class="fa fa-trash"></i>
             </a>
 
-            <button id="d2f-more-options" type="button" class="btn btn-white dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button id="d2f-more-options" type="button" class="btn btn-white dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             </button>
-            <ul class="dropdown-menu dropdown-menu-right">
+            <ul class="dropdown-menu dropdown-menu-end">
                 <a class="dropdown-item atlas-run-action {{ ( $row[ 'completed_at' ] || $row[ 'started_at' ] ) && $row[ 'nb_am_created' ] !== 0 ? 'disabled' : '' }}" name="atlas-run-measurements-run"
                    href="{{ route( 'ripe-atlas/measurements@run-measurements' , [ 'atlasrun' => $row[ 'id' ] ] ) }}" title='Run atlas measurements' data-method='post' >
                     Run Measurements

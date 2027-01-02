@@ -23,13 +23,13 @@
             info:   false,
         } );
 
-        $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             $($.fn.dataTable.tables( true ) ).DataTable()
                 .columns.adjust()
                 .responsive.recalc();
         });
 
-        $('[data-toggle="tooltip"]').tooltip( { container: 'body' } );
+        $('[data-bs-toggle="tooltip"]').tooltip( { container: 'body' } );
 
         //////////////////////////////////////////////////////////////////////////////////////
         // action bindings:
@@ -169,11 +169,11 @@
         $("#modal-peering-request-content .readonlyChange" ).attr( "readonly", true );
 
         // delete the previous error from the form
-        $( "#form-peering-request div" ).removeClass( "has-error" );
-        $( ".help-block" ).remove();
+        $( "#form-peering-request .is-invalid" ).removeClass( "is-invalid" );
+        $( "#form-peering-request .invalid-feedback" ).remove();
 
         // close all tooltips
-        $('[data-toggle="tooltip"]').tooltip( 'hide' );
+        $('[data-bs-toggle="tooltip"]').tooltip( 'hide' );
 
         let custid  = $( '#peerid' ).val();
         let url     = "{!! route('peering-manager@send-peering-email') !!}";
@@ -197,13 +197,7 @@
                 // manage the form error returned by laravel request
                 $.each( jqXHR.responseJSON.errors , function( index, value ) {
                     console.log( index + ": " + value );
-                    let currentdiv = $( "#" + index ).parent().closest('div');
-
-                    currentdiv.parent().closest('div').addClass( "has-error" );
-                    currentdiv.append( $('<span>')
-                        .addClass('help-block')
-                        .css('display', 'inline')
-                        .text(' ' + value) );
+                    $( "#" + index ).addClass( "is-invalid" ).after( $( '<div>' ).addClass( 'invalid-feedback' ).text( value ) );
                     $( ".btn-footer-modal" ).removeAttr( 'disabled', 'disabled' ).removeClass( 'disabled' );
                     $("#modal-peering-request-content .readonlyChange"   ).attr( "readonly", false);
                 });

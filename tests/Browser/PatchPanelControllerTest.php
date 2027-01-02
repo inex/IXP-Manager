@@ -367,7 +367,7 @@ class PatchPanelControllerTest extends DuskTestCase
         $this->openActionMenu( $browser );
 
         $browser->click( $menuItem );
-        $this->waitForModal( $browser, '.bootbox' );
+        $this->waitForDialog( $browser );
         $browser->press( $button );
     }
 

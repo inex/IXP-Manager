@@ -1,15 +1,16 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-xl bg-dark ixp-header" data-bs-theme="dark">
+<div class="container-fluid">
     @include( 'layouts/ixp-logo-header' )
 
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <i class="fa fa-ellipsis-v"></i>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+        <ul class="navbar-nav me-auto">
             @if( config( 'ixp_fe.customer.details_public') )
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {{ !request()->is( 'customer/details', 'customer/associates' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle {{ !request()->is( 'customer/details', 'customer/associates' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Information
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -32,7 +33,7 @@
 
             @if( !config('ixp_fe.frontend.disabled.lg' ) && ixp_min_auth( config( 'ixp.peering-matrix.min-auth' ) ) && !config( 'ixp_fe.frontend.disabled.peering-matrix', false ) )
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {{ !request()->is( 'lg', 'peering-matrix' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <a class="nav-link dropdown-toggle {{ !request()->is( 'lg', 'peering-matrix' ) ?: 'active' }}" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         Peering
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -51,7 +52,7 @@
             @endif
 
             <li class="nav-item dropdown {{ !request()->is( 'statistics/*', 'weather-map/*' ) ?: 'active' }}">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     Statistics
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -121,7 +122,7 @@
                 </a>
             </li>
         </ul>
-        <ul class="navbar-nav mt-lg-0">
+        <ul class="navbar-nav">
             <li class="nav-item">
                 @if( Auth::check() )
                     @include( 'layouts/menus/nav/logout', [
@@ -136,4 +137,5 @@
             </li>
         </ul>
     </div>
+</div>
 </nav>

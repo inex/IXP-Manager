@@ -52,8 +52,8 @@
                         ->addClass( 'chzn-select' )
                         ->blockHelp( 'A route server filter can apply to both IPv4 and IPv6 or just a specific protocol.' ) !!}
 
-                    <div class="form-group row">
-                        <label for="advertised_prefix" class="control-label col-sm-4 col-md-4 col-lg-3">Advertise Prefix</label>
+                    <div class="row mb-3">
+                        <label for="advertised_prefix" class="col-form-label col-sm-4 col-md-4 col-lg-3">Advertise Prefix</label>
                         <div class="col-lg-4 col-md-6 col-sm-6">
                             <div id="area_advertised_prefix"></div>
                             @if( $errors->has( 'advertised_prefix' ) )
@@ -76,8 +76,8 @@
                         ->addClass( 'chzn-select' )
                         ->blockHelp( 'Please see below for an explanation of the possible actions.' ) !!}
 
-                    <div class="form-group row">
-                        <label for="received_prefix" class="control-label col-sm-4 col-md-4 col-lg-3">Received Prefix</label>
+                    <div class="row mb-3">
+                        <label for="received_prefix" class="col-form-label col-sm-4 col-md-4 col-lg-3">Received Prefix</label>
                         <div class="col-lg-4 col-md-6 col-sm-6" >
                             <div id="area_received_prefix"></div>
                             @if( $errors->has( 'received_prefix' ) )
@@ -116,7 +116,7 @@
 
     <div class="alert alert-info mt-4 former-help-text" role="alert">
         <div class="d-flex align-items-center">
-            <div class="mr-4 text-center">
+            <div class="me-4 text-center">
                 <i class="fa fa-question-circle fa-2x"></i>
             </div>
             <div>

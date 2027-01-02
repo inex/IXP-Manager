@@ -4,9 +4,9 @@
 
 <div class="d-flex row">
     <div class="col-md-6">
-        <div class="tw:rounded-sm tw:p-4 tw:shadow-md tw:border-1 tw:border-grey-light">
-            <header class="tw:pb-2 tw:pl-2 d-flex tw:border-b-1 tw:border-gray-300">
-                <div class="mr-auto">
+        <div class="card card-body">
+            <header class="pb-2 ps-2 d-flex border-bottom">
+                <div class="me-auto">
                     <h3>
                         Registration Details
                     </h3>
@@ -73,9 +73,9 @@
         </div>
 
         @if( $rdetails->notes )
-            <div class="tw:mt-8 tw:rounded-sm tw:p-4 tw:shadow-md tw:border-1 tw:border-grey-light">
-                <header class="tw:pb-2 tw:pl-2 tw:flex tw:border-b-1 tw:border-gray-300">
-                    <div class="mr-auto">
+            <div class="card card-body mt-4">
+                <header class="pb-2 ps-2 d-flex border-bottom">
+                    <div class="me-auto">
                         <h3>
                             Registration Details - Notes
                         </h3>
@@ -96,9 +96,9 @@
                 $bdetails = $c->companyBillingDetail /** @var $bdetails \IXP\Models\CompanyBillingDetail  */;
             @endphp
 
-            <div class="tw:rounded-sm tw:p-4 tw:shadow-md tw:border-1 tw:border-grey-light">
-                <header class="tw:pb-2 tw:pl-2 tw:flex tw:border-b-1 tw:border-gray-300">
-                    <div class="mr-auto">
+            <div class="card card-body">
+                <header class="pb-2 ps-2 d-flex border-bottom">
+                    <div class="me-auto">
                         <h3>
                             Billing Details
                         </h3>
@@ -221,9 +221,9 @@
             </div>
 
             @if( $bdetails->notes )
-                <div class="tw:mt-8 tw:rounded-sm tw:p-4 tw:shadow-md tw:border-1 tw:border-grey-light">
-                    <header class="tw:pb-2 tw:pl-2 tw:flex tw:border-b-1 tw:border-gray-300">
-                        <div class="mr-auto">
+                <div class="card card-body mt-4">
+                    <header class="pb-2 ps-2 d-flex border-bottom">
+                        <div class="me-auto">
                             <h3>
                                 Billing Details - Notes
                             </h3>
