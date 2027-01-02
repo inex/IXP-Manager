@@ -52,15 +52,30 @@ class SendApiKeyExpiryRemindersTest extends TestCase
             'user_id' => $user->id,
             'api_key' => 'random-string',
             'expires' => Carbon::today()->addDays(14)->setTime(12, 0, 0),
-            'description' => 'API key',
+            'description' => 'Legacy key',
         ]);
+
+        $newKey = ApiKey::forceCreate( [
+            'user_id'          => $user->id,
+            'token_identifier' => 'abc123',
+            'token_hash'       => 'hash',
+            'expires'          => Carbon::today()->addDays( 14 )->setTime( 12, 0, 0 ),
+            'description'      => 'New key',
+        ] );
 
         ( new SendApiKeyExpiryReminders() )->handle();
 
         Mail::assertSent(ExpiringSoon::class, function( Mailable $mail ) use( $user ) {
+            // (that it is sent does not show that it can be made)
+            $text = strip_tags( $mail->render() );
+            $this->assertStringContainsString( 'Legacy key random... (expires: 2026-07-01)', $text );
+            $this->assertStringContainsString( 'New key abc123 (expires: 2026-07-01)', $text );
+            $this->assertStringNotContainsString( 'random-string', $text );
+
             return $mail->hasTo($user->email);
         });
 
+        $newKey->delete();
         $key->delete();
         $user->delete();
 

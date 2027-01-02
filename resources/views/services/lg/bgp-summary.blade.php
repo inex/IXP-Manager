@@ -6,10 +6,10 @@
     @endsection
 @section( 'content' )
     @parent
-    <table class="table table-striped table-sm font-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary">
+    <table class="table table-striped table-sm font-monospace" style="font-size: 14px;width: 100%;" id="bgpsummary" data-ixp-list data-paging="false" data-order='[[ 2, "asc" ]]' data-language='{ "emptyTable": "No BGP sessions found" }' >
         <thead class="table-light">
             <tr>
-                <th>
+                <th data-type="ip-address">
                     Neighbor
                 </th>
                 <th>
@@ -18,7 +18,7 @@
                 <th class="text-end">
                     ASN&nbsp;
                 </th>
-                <th>
+                <th data-orderable="false">
                     Table
                 </th>
                 <th class="text-end">
@@ -151,117 +151,9 @@
 @section( 'scripts' )
     @parent
 
-<script type="module">
-
-    // http://stackoverflow.com/questions/12449890/reload-content-in-modal-twitter-bootstrap
-    $(document).on('hidden.bs.modal', function (e) {
-        $(e.target).removeData('bs.modal');
-    });
-
-    let protocols = {!! Js::from( $content->protocols ) !!};
-    function spacifyNumber( n, s ) {
-        return "" + ' '.repeat( s - n.length ) + "" + String(n);
-    }
-    $('#bgpsummary').removeClass( 'display' ).addClass('table');
-
-    $(document).ready(function() {
-
-        $('#bgpsummary').DataTable({
-            stateSave: true,
-            stateDuration : DATATABLE_STATE_DURATION,
-            responsive: true,
-            paging: false,
-            order: [[ 2, "asc" ]],
-            columnDefs: [
-                { type: 'ip-address', targets: [ 0 ] },
-                { type: 'string', targets: [ 1 ] },
-                { type: 'num', targets: [ 2 ] },
-                { type: 'string', targets: [ 3 ], "orderable": false },
-                { type: 'num', targets: [ 4 ] },
-                { type: 'num', targets: [ 5 ] },
-                { type: 'num', targets: [ 6 ] },
-                {},
-            ],
-            language: {
-                emptyTable: 'No BGP sessions found'
-            },
-        });
-    });
-
-    // $('a[id|="sourceSelector"]').on( 'click', function(){
-         // Unused JS?
-        // if( $("#net").val().trim() == "" ) {
-        //     return;
-        // }
-        // $("#submit").prop('disabled', true);
-        //$.get('{{-- = url('/lg') . '/' . $t->ee( $t->lg->router()->handle, "js" ) --}}///route/' + encodeURIComponent($("#net").val().trim()) + '/' +
-        //         source + '/' + encodeURIComponent( $("#source").val() ), function(html) {
-        //     $('#route-modal .modal-content').html(html);
-        //     $('#route-modal').modal('show', {backdrop: 'static'});
-        //  });
-        // $("#submit").prop('disabled', false);
-    // });
-
-    $('a[id|="protocol_details"]').on( 'click', function(){
-        let pname = $(this).attr('data-protocol');
-        let p = protocols[pname];
-        $('#title_p_name'   ).text( pname );
-        $('#p_name'         ).text( pname );
-        $('#p_bird_protocol').text( p.bird_protocol );
-        $('#p_table'        ).text( p.table );
-        $('#p_state '       ).text( p.state );
-        $('#p_state_changed').text( p.state_changed );
-        $('#p_connection'   ).text( p.connection );
-        $('#p_description'  ).text( p.description );
-        $('#p_preference'   ).text( p.preference );
-        $('#p_input_filter' ).text( p.input_filter );
-        $('#p_output_filter').text( p.output_filter );
-        if( p.import_limit ) {
-            $('#p_import_limit').text(p.import_limit);
-        } else {
-            $('#p_o_import_limit').hide();
-            $('#p_o_route_limit_at').hide();
-        }
-        $('#p_limit_action' ).text( p.limit_action );
-        $('#p_routes_imported'  ).text( p.routes ? ( p.routes.imported ?? 0 ) : 0 );
-        $('#p_routes_exported'  ).text( p.routes ? ( p.routes.exported ?? 0 ) : 0 );
-        $('#p_routes_preferred' ).text( p.routes ? ( p.routes.preferred ?? 0 ) : 0 );
-        $('#p_import_updates_received'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.import_updates.received ?? 0) : 0, 10 ) );
-        $('#p_import_updates_rejected'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.import_updates.rejected ?? 0) : 0, 10 ) );
-        $('#p_import_updates_filtered'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.import_updates.filtered ?? 0) : 0, 10 ) );
-        $('#p_import_updates_ignored'   ).text( spacifyNumber( p.route_changes ? (p.route_changes.import_updates.ignored ?? 0) : 0, 10 ) );
-        $('#p_import_updates_accepted'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.import_updates.accepted ?? 0) : 0, 10 ) );
-        $('#p_import_withdraws_received').text( spacifyNumber( p.route_changes ? (p.route_changes.import_withdraws.received ?? 0) : 0, 10 ) );
-        $('#p_import_withdraws_rejected').text( spacifyNumber( p.route_changes ? (p.route_changes.import_withdraws.rejected ?? 0) : 0, 10 ) );
-        $('#p_import_withdraws_ignored' ).text( spacifyNumber( p.route_changes ? (p.route_changes.import_withdraws.ignored ?? 0) : 0, 10 ) );
-        $('#p_import_withdraws_accepted').text( spacifyNumber( p.route_changes ? (p.route_changes.import_withdraws.accepted ?? 0) : 0, 10 ) );
-        $('#p_export_updates_received'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.export_updates.received ?? 0) : 0, 10 ) );
-        $('#p_export_updates_rejected'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.export_updates.rejected ?? 0) : 0, 10 ) );
-        $('#p_export_updates_filtered'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.export_updates.filtered ?? 0) : 0, 10 ) );
-        $('#p_export_updates_accepted'  ).text( spacifyNumber( p.route_changes ? (p.route_changes.export_updates.accepted ?? 0) : 0, 10 ) );
-        $('#p_export_withdraws_received').text( spacifyNumber( p.route_changes ? (p.route_changes.export_withdraws.received ?? 0) : 0, 10 ) );
-        $('#p_export_withdraws_accepted').text( spacifyNumber( p.route_changes ? (p.route_changes.export_withdraws.accepted ?? 0) : 0, 10 ) );
-        $('#p_bgp_state'            ).text( p.bgp_state );
-        $('#p_neighbor_address'     ).text( p.neighbor_address );
-        $('#p_neighbor_as'          ).text( p.neighbor_as );
-        $('#p_neighbor_id'          ).text( p.neighbor_id );
-        if( p.neighbor_capabilities instanceof Array && p.neighbor_capabilities.length ) {
-            $('#p_neighbor_capabilities').text( p.neighbor_capabilities.join(' ') );
-        } else {
-            $('#p_neighbor_capabilities').text( 'n/a' );
-        }
-        if( p.bgp_session instanceof Array && p.bgp_session.length ) {
-            $('#p_bgp_session').text( p.bgp_session.join(' ') );
-        } else {
-            $('#p_bgp_session').text( 'n/a' );
-        }
-        $('#p_source_address'   ).text( p.source_address );
-        $('#p_route_limit_at'   ).text( p.route_limit_at );
-        $('#p_import_limit2'    ).text( p.import_limit );
-        $('#p_hold_timer'       ).text( p.hold_timer );
-        $('#p_keepalive'        ).text( p.keepalive );
-        $('#protocol-info-modal').modal('show', {backdrop: 'static'});
-    });
-</script>
+    @include( 'layouts/page-script', [
+        'script' => 'lg/bgp-summary',
+        'data'   => $content->protocols,
+    ] )
 
 @endsection

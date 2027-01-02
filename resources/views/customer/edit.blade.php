@@ -41,12 +41,12 @@
 
             <div class="d-flex gap-2">
                 <input type="text" class="form-control w-auto flex-shrink-1" id="asn-search">
-                <button class="btn btn-primary" onclick="return false;" id="btn-populate">
+                <button class="btn btn-primary" type="button" id="btn-populate">
                     Populate
                 </button>
-                <button class="btn-success btn help-btn" type="button">
+                <a class="btn btn-success" id="peeringdb-help" target="_blank" href="{{ documentation_url( 'features/peeringdb/#population-of-data-when-adding-customers' ) }}">
                     Help
-                </button>
+                </a>
             </div>
         </div>
 
@@ -58,6 +58,7 @@
                 <hr class="mb-4">
 
                 {!! Former::text( 'name' )
+                    ->dataIxpCopyTo( '#abbreviatedName' )
                     ->label( 'Name' )
                     ->placeholder( "Acme Internet Access" )
                     ->required()
@@ -134,7 +135,7 @@
                 @endif
             </div>
 
-            <div class="col-lg-6 col-md-12 full-member-details" style="{{ old( 'type' ) === \IXP\Models\Customer::TYPE_ASSOCIATE || ( $cust && $cust->typeAssociate() ) ? 'display: none;' : '' }}">
+            <div class="col-lg-6 col-md-12 full-member-details">
                 <h3>Peering Details</h3>
                 <hr class="mb-4">
 
@@ -190,7 +191,7 @@
 
                 {!! Former::select( 'irrdb' )
                     ->label( 'IRRDB Source' )
-                    ->placeholder( 'Choose a IRRDB Source' )
+                    ->placeholder( 'Choose an IRRDB Source' )
                     ->fromQuery( $irrdbs, fn (IrrdbConfig $model ) => e( $model->source ) )
                     ->addClass( 'chzn-select-deselect' )
                     ->blockHelp( "The IRRDB source sets the database where IXP Manager queries the customer's IRR data from. See "
@@ -207,7 +208,7 @@
 
         <div class="flow-root"></div>
 
-        <div class="full-member-details row mt-4" style="{{ old( 'type' ) === \IXP\Models\Customer::TYPE_ASSOCIATE || ( $cust && $cust->typeAssociate() ) ? 'display: none;' : '' }}">
+        <div class="full-member-details row mt-4">
             <div class="col-lg-6 col-md-12">
                 <h3>NOC Details</h3>
                 <hr class="mb-4">
@@ -258,6 +259,7 @@
                         ->blockHelp( 'Check this if this customer is (also) a reseller.' ) !!}
 
                     {!! Former::checkbox( 'isResold' )
+                        ->dataIxpCheckedShows( '#reseller-area' )
                         ->label( '&nbsp;' )
                         ->text( 'Resold Customer' )
                         ->value( 1 )
@@ -268,7 +270,7 @@
                         {!! Former::select( 'reseller' )
                             ->label( 'Reseller' )
                             ->fromQuery( $resellers, fn ( Customer $model ) => e( $model->name ) )
-                            ->placeholder( 'Choose an reseller' )
+                            ->placeholder( 'Choose a reseller' )
                             ->addClass( 'chzn-select' )
                             ->blockHelp( '' ) !!}
                     </div>
@@ -289,5 +291,12 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'customer/js/edit' )
+    @include( 'layouts/page-script', [
+        'script' => 'customer/edit',
+        'data'   => [
+            'associate'    => (string) \IXP\Models\Customer::TYPE_ASSOCIATE,
+            'peeringDbUrl' => url( 'admin/api/v4/customer/query-peeringdb/asn' ),
+            'irrdbUrl'     => route( 'irrdb-config-api@create' ),
+        ],
+    ] )
 @endsection

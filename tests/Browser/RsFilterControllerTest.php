@@ -157,7 +157,7 @@ class RsFilterControllerTest extends DuskTestCase
         $browser->click( "#form-revert #submit-revert" )
             ->waitFor(self::DIALOG)
             ->waitForText( 'Are you sure you want to revert your changes?' )
-            ->click( "#submit-revert-confirm" )
+            ->click( self::DIALOG_ACCEPT )
             ->waitForLocation( "/rs-filtering/" . $customer->id )
             ->assertSee( "Staged changes reverted." )
             ->assertSee( "You have no filters in production." );
@@ -183,7 +183,7 @@ class RsFilterControllerTest extends DuskTestCase
         $browser->press( '#form-commit #submit-commit' )
             ->waitFor( self::DIALOG )
             ->waitForText( 'Are you sure you want to commit your changes to production?' )
-            ->click( '#submit-commit-confirm' )
+            ->click( self::DIALOG_ACCEPT )
             ->waitForLocation( '/rs-filtering/' . $customer->id )
             ->assertSee( "Staged changes commited. There is no information available as to how often the route servers are updated." )
             ->assertSee( "Your filters are in sync with our production configuration." );
@@ -202,7 +202,7 @@ class RsFilterControllerTest extends DuskTestCase
         $browser->press( '#delete-rsf-' . $rsFilter->id )
             ->waitFor( self::DIALOG )
             ->waitForText( 'Do you want to delete this route server filter?' )
-            ->press( "#delete-rsf-confirm" )
+            ->click( self::DIALOG_ACCEPT )
             ->waitForLocation( "/rs-filtering/" . $customer->id )
             ->assertSee( "Route server filter deleted." )
             ->assertSee( "Your filters are not in sync with our production configuration. You can continue editing or:" )
@@ -215,7 +215,7 @@ class RsFilterControllerTest extends DuskTestCase
         // Commit changes, confirm action - now there's no staged or production rules. CustomerPolicy::commitRsFilters
         $browser->press( "#form-commit #submit-commit" )
             ->waitForText( 'Are you sure you want to commit your changes to production?' )
-            ->click( "#submit-commit-confirm" )
+            ->click( self::DIALOG_ACCEPT )
             ->waitForLocation( "/rs-filtering/" . $customer->id )
             ->assertSee( "Staged changes commited. There is no information available as to how often the route servers are updated." )
             ->assertSee( "You have no filters in production." )
@@ -353,7 +353,7 @@ class RsFilterControllerTest extends DuskTestCase
 
         $browser->press( "#form-commit #submit-commit" )
             ->waitForText( 'Are you sure you want to commit your changes to production?' )
-            ->click( "#submit-commit-confirm" )
+            ->click( self::DIALOG_ACCEPT )
             ->waitForLocation( "/rs-filtering/" . $customer->id )
             ->assertSee( "Staged changes commited. There is no information available as to how often the route servers are updated." )
             ->assertSee( "Your filters are in sync with our production configuration." );
@@ -608,13 +608,21 @@ class RsFilterControllerTest extends DuskTestCase
 
             $this->edit( $browser, $filter );
             $browser->script( "
-                window.done = 0;
-                $( document ).ajaxStop( () => window.done++ );
-                $( '#vlan_id' ).val( '1' ).change();
-                $( '#vlan_id' ).val( '0' ).change();
-                $( '#vlan_id' ).val( '1' ).change();
+                const original = window.fetch;
+                window.requests = 0;
+                window.waiting  = 0;
+                window.fetch = ( ...request ) => {
+                    window.requests++;
+                    window.waiting++;
+                    return original( ...request ).finally( () => setTimeout( () => window.waiting--, 200 ) );
+                };
+                const vlan = document.querySelector( '#vlan_id' );
+                [ '1', '0', '1' ].forEach( value => {
+                    vlan.value = value;
+                    vlan.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+                } );
             " );
-            $browser->waitUntil( 'window.done > 0 && $.active === 0' )
+            $browser->waitUntil( 'window.requests > 3 && window.waiting === 0' )
                 ->assertSelected( 'peer_id', (string)self::PEER_WITHOUT_LIST )
                 ->assertInputValue( 'received_prefix', '192.0.2.0/24' );
             $this->save( $browser );

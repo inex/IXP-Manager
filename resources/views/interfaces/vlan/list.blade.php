@@ -8,7 +8,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table-vli' class="table table-striped table-responsive-ixp-with-header collapse w-100">
+            <table id='table-vli' class="table table-striped collapse w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -20,10 +20,10 @@
                         <th>
                             Route Server
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             IPv4
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             IPv6
                         </th>
                         <th>
@@ -64,7 +64,8 @@
                                     <a class="btn btn-white"  href="{{ route( 'vlan-interface@edit' , [ 'vli' => $vli->id ] ) }}" title="Edit">
                                         <i class="fa fa-pencil"></i>
                                     </a>
-                                    <a class="btn btn-white btn-delete" href="{{ route( 'vlan-interface@delete', [ 'vli' =>  $vli->id ] ) }}" title="Delete">
+                                    <a class="btn btn-white btn-delete" href="{{ route( 'vlan-interface@delete', [ 'vli' =>  $vli->id ] ) }}" title="Delete"
+                                        @include( 'interfaces/common/confirm-delete', [ 'name' => 'VLAN Interface' ] )>
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>
@@ -76,20 +77,4 @@
         </div>
 
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'interfaces/virtual/js/interface' )
-
-    <script type="module">
-        $(document).ready(function() {
-            /**
-             * on click event to delete a VLAN Interface
-             */
-            $( ".btn-delete" ).click( function(e) {
-                e.preventDefault();
-                deletePopup( $( this ), 'vli');
-            });
-        });
-    </script>
 @endsection

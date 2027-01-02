@@ -236,25 +236,25 @@
                                                                             @endif
 
                                                                             @if( $ppp->statePrewired() )
-                                                                                <a class="dropdown-item btn-change-status" id="prewired-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="prewired-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Unset Prewired
                                                                                 </a>
                                                                             @endif
 
                                                                             @if( $ppp->stateOther() )
-                                                                                <a class="dropdown-item btn-change-status" id="other-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="other-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Set Available
                                                                                 </a>
                                                                             @endif
 
                                                                             @if( $ppp->stateAvailable() )
-                                                                                <a class="dropdown-item btn-change-status" id="reserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="reserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
                                                                                     Mark as Reserved
                                                                                 </a>
                                                                             @endif
 
                                                                             @if( $ppp->stateReserved() )
-                                                                                <a class="dropdown-item btn-change-status" id="unreserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                                                                                <a class="dropdown-item btn-change-status" data-ixp-submit id="unreserved-{{ $ppp->id }}" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                                                                                     Unreserve
                                                                                 </a>
                                                                             @endif
@@ -557,7 +557,7 @@
                                             </div>
                                             <div class="card-body">
                                                 @if( $listFile->count() > 0 )
-                                                    <table class="table table-bordered table-striped table-responsive-ixp-no-header w-100">
+                                                    <table class="table table-bordered table-striped w-100" data-ixp-list="plain">
                                                         <thead class="table-light">
                                                             <tr>
                                                                 <th>
@@ -584,13 +584,13 @@
                                                         @foreach( $listFile as $file )
                                                             @if( $isSuperUser || !$file->is_private )
                                                                 <tr id="file_row_{{ $file->id }}">
-                                                                    <td class="d-flex">
-                                                                        <div class="me-auto">
-                                                                            {{ $file->nameTruncated() }}
-                                                                        </div>
-                                                                        <div>
+                                                                    <td>
+                                                                        <div class="d-flex align-items-center gap-3">
+                                                                            <div class="me-auto text-break">
+                                                                                {{ $file->nameTruncated() }}
+                                                                            </div>
                                                                             <i id="file-private-state-{{ $file->id }}"
-                                                                               class="float-end fa fa-{{ $file->is_private ? 'lock' : 'unlock' }} fa-lg"></i>
+                                                                               class="fa fa-{{ $file->is_private ? 'lock' : 'unlock' }}"></i>
                                                                         </div>
                                                                     </td>
                                                                     <td>
@@ -618,7 +618,7 @@
                                                                             </a>
 
                                                                             @if( $isSuperUser )
-                                                                                <a class='btn btn-white btn-delete-file' data-object-id='{{ $file->id }}' href="{{ route( $isHistory ? 'patch-panel-port-history-file@delete' : 'patch-panel-port-file@delete', [ 'file' => $file->id ] ) }}" title="Delete">
+                                                                                <a class='btn btn-white' data-object-id='{{ $file->id }}' href="{{ route( $isHistory ? 'patch-panel-port-history-file@delete' : 'patch-panel-port-file@delete', [ 'file' => $file->id ] ) }}" title="Delete" data-ixp-confirm="Do you really want to delete this file?" data-ixp-title="Delete File">
                                                                                     <i class="fa fa-trash"></i>
                                                                                 </a>
                                                                                 @if( !$isHistory && !config( 'ixp_fe.frontend.disabled.logs' ) && method_exists( \IXP\Models\PatchPanelPortFile::class, 'logSubject') )
@@ -653,5 +653,5 @@
 
 @section( 'scripts' )
     @include( 'patch-panel-port/js/action-dd' )
-    @include( 'patch-panel-port/js/view' )
+    @include( 'layouts/page-script', [ 'script' => 'patch-panel-port/view' ] )
 @endsection

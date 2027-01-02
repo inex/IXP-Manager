@@ -1,15 +1,14 @@
 Hi,
 
 You or someone in your organisation requested a LoA on the
-following cross connect to {{ env( 'IDENTITY_ORGNAME' ) }}.
+following cross connect to {{ config( 'identity.orgname' ) }}.
 
 
 ```
 Facility:       {{ $ppp->patchPanel->cabinet->location->name }}
 Rack:           {{ $ppp->patchPanel->cabinet->colocation }}
 Patch panel:    {{ $ppp->patchPanel->name }}
-Port:           {{ $ppp->name() }} @if( $ppp->duplexSlavePorts()->count() ) *(duplex port)* @endif
-
+Port:           {{ $ppp->name() }}
 Colo Reference: {{ $ppp->colo_circuit_ref }}
 Type:           {{ $ppp->patchPanel->cableType() }}
 Connector:      {{ $ppp->patchPanel->connectorType() }}

@@ -44,7 +44,7 @@
         {!! Former::file( 'uploadedFile' )
             ->id( 'uploadedFile' )
             ->label( ( $file ? 'Replace' : 'Upload' ) . ' File' )
-            ->class( 'form-control border-0 shadow-none' )
+            ->dataIxpDrop( ViewHelper::maxFileUploadSize() )
             ->multiple( false )
             ->blockHelp( $file ? "You only need to choose a file here if you wish to replace the existing one. Do not select a file to edit other details but leave the current file in place."
                 : "Select the file you wish to upload." ) !!}
@@ -102,23 +102,5 @@
 @endsection
 
 @section( 'scripts' )
-
-    <script type="module">
-        @if( $file )
-            $( document ).ready( function() {
-                $('#uploadedFile').on( 'input', function( e ) {
-                    $('#sha256').removeAttr('disabled').val('');
-                });
-            });
-        @endif
-
-        $( document ).ready( function() {
-            $("#uploadedFile").on( 'input', function() {
-                if( $( "#name" ).val() === '' ) {
-                    $( "#name" ).val( this.files[0].name );
-                }
-            });
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'docstore/upload' ] )
 @endsection
-

@@ -15,7 +15,6 @@
         "infer-conventions",
         "laravel-best-practices",
         "testing-best-practices",
-        "configuring-horizon",
         "socialite-development",
         "telescope-debugging",
         "psalm-security-analysis",

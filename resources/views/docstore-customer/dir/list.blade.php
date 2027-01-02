@@ -150,7 +150,7 @@
                                         <a class="dropdown-item" href="{{ route( "docstore-c-dir@edit", [ 'cust' => $cust, 'dir' => $subdir[ 'id' ] ] ) }}">
                                           Edit
                                         </a>
-                                        <a class="dropdown-item btn-delete" data-object-type="dir" href="{{ route('docstore-c-dir@delete', [ 'dir' => $subdir[ 'id' ] ] ) }}">
+                                        <a class="dropdown-item" href="{{ route('docstore-c-dir@delete', [ 'dir' => $subdir[ 'id' ] ] ) }}" data-ixp-confirm="Do you really want to delete this directory?" data-ixp-title="Delete directory" data-ixp-detail="All subdirectories and all files within those directories will also be deleted!">
                                           Delete
                                         </a>
                                     </div>
@@ -201,10 +201,9 @@
                                         <a class="dropdown-item" href="{{ route( 'docstore-c-file@download', [ 'cust' => $cust, 'file' => $file->id] ) }}">Download</a>
                                     @endif
                                     @if( $check && $isSuperUser )
-                                        <a class="dropdown-item btn-meta" href="{{ route( "docstore-c-file-api@info", [ "file" => $file ] ) }}">Metadata</a>
+                                        <a class="dropdown-item btn-meta" href="{{ route( "docstore-c-file-api@info", [ "file" => $file ] ) }}" data-ixp-metadata="#file-metadata-template">Metadata</a>
                                     @endif
-                                    <a class="dropdown-item" href="#"
-                                       onclick="bootbox.alert({ message: 'SHA checksums can be used to check the authenticity / integrity of files.<br><br>{!! $file->sha256 ? "SHA256 checksum: [<code>" . e( $file->sha256 ) . "</code>]" : "there is no sha256 checksum registered for this file." !!}', size: 'large' }); return false;">Show SHA256</a>
+                                    <a class="dropdown-item" href="#" data-ixp-title="SHA256" data-ixp-show="{{ $file->sha256 ?: 'There is no checksum registered for this file.' }}" data-ixp-detail="SHA checksums can be used to check the authenticity / integrity of files.">Show SHA256</a>
 
                                     @if( $check && $isSuperUser )
                                         <div class="dropdown-divider"></div>
@@ -214,7 +213,7 @@
                                             </a>
                                         @endif
                                         <a class="dropdown-item" href="{{ route( "docstore-c-file@edit", [ 'cust' => $cust , "file" => $file ] ) }}">Edit</a>
-                                        <a class="dropdown-item btn-delete" data-object-type="file" href="{{ route( "docstore-c-file@delete", [ "file" => $file ] ) }}">Delete</a>
+                                        <a class="dropdown-item" href="{{ route( "docstore-c-file@delete", [ "file" => $file ] ) }}" data-ixp-confirm="Do you really want to delete this file?" data-ixp-title="Delete file">Delete</a>
                                     @endif
                                 </div>
                             </div>
@@ -229,71 +228,60 @@
     </div>
 
     <template id="file-metadata-template">
-        <!-- meta-filename -->
-        <!-- meta-created-by -->
-        <!-- meta-customer -->
-        <!-- meta-dspath -->
-        <!-- meta-created-at -->
-        <!-- meta-last-modified -->
-        <!-- meta-size -->
         <div>
-            <h4>Metadata for <span id="meta-filename"></span></h4>
+            <h4>Metadata for <span data-field="file_name"></span></h4>
 
-            <table class="mt-4">
-                <tr class="border-top">
+            <table class="table mt-4">
+                <tr>
                     <td class="text-end fw-bold p-2">
                         Created By
                     </td>
                     <td class="ps-3 font-monospace small p-2">
-                        <span id="meta-created-by"></span>
+                        <span data-field="created_by" data-default="User no longer exists in database."></span>
                     </td>
                 </tr>
-                <tr class="border-top">
+                <tr>
                     <td class="text-end fw-bold p-2">
                         Customer
                     </td>
                     <td class="ps-3 font-monospace small p-2">
-                        <span id="meta-customer"></span>
+                        <span data-field="customer"></span>
                     </td>
                 </tr>
-                <tr class="border-top">
+                <tr>
                     <td class="text-end fw-bold p-2">
                         Path
                     </td>
                     <td class="ps-3 font-monospace small p-2">
-                        <span id="meta-dspath"></span>
+                        <span data-field="dspath"></span>
                     </td>
                 </tr>
-                <tr class="border-top">
+                <tr>
                     <td class="text-end fw-bold p-2">
                         Created
                     </td>
                     <td class="ps-3 font-monospace small p-2">
-                        <span id="meta-created-at"></span>
+                        <span data-field="created_at"></span>
                     </td>
                 </tr>
-                <tr class="border-top">
+                <tr>
                     <td class="text-end fw-bold p-2">
                         Last Modified
                     </td>
                     <td class="ps-3 font-monospace small p-2">
-                        <span id="meta-last-modified"></span>
+                        <span data-field="last_modified"></span>
                     </td>
                 </tr>
-                <tr class="border-top border-bottom">
+                <tr>
                     <td class="text-end fw-bold p-2">
                         Size
                     </td>
                     <td class="ps-3 font-monospace small p-2">
-                        <span id="meta-size"></span>
+                        <span data-field="size"></span>
                     </td>
                 </tr>
             </table>
         </div>
     </template>
 
-@endsection
-
-@section( 'scripts' )
-    @include( 'docstore-customer/dir/js/list' )
 @endsection

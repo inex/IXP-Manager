@@ -84,7 +84,7 @@ class CustomerTagController extends EloquentController
             'listOrderBy'       => 'tag',
             'listOrderByDir'    => 'ASC',
             'viewFolderName'    => 'customer/tag',
-            'extraDeleteMessage' => "<b>This tag will be removed from all " . config( 'ixp_fe.lang.customer.many' ) . " tagged with it.</b>",
+            'extraDeleteMessage' => "This tag will be removed from all " . config( 'ixp_fe.lang.customer.many' ) . " tagged with it.",
             'documentation'     => 'https://docs.ixpmanager.org/latest/usage/customer-tags/',
             'listColumns'    => [
                 'tag'               => 'Tag',

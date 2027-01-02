@@ -41,7 +41,7 @@
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-l">
                                     @foreach( [ 'duplex' => 'Duplex', 'simplex' => 'Simplex' ] as $mode => $name )
-                                        <a class="dropdown-item btn-set-unused-ports" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-duplex', [ 'pp' => $pp->id, 'mode' => $mode ] ) }}">
+                                        <a class="dropdown-item" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-duplex', [ 'pp' => $pp->id, 'mode' => $mode ] ) }}" data-ixp-submit>
                                             {{ $name }}
                                         </a>
                                     @endforeach
@@ -60,7 +60,7 @@
                                     <ul class="dropdown-menu dropdown-menu-l">
                                         @foreach( PatchPanelPort::$INITIAL_PORT_STATES as $state => $name )
                                             @continue( $scope === 'reserved' && $state === PatchPanelPort::STATE_RESERVED )
-                                            <a class="dropdown-item btn-set-unused-ports" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-state', [ 'pp' => $pp->id, 'scope' => $scope, 'state' => $state ] ) }}">
+                                            <a class="dropdown-item" tabindex="-1" href="{{ route( 'patch-panel@set-unused-ports-state', [ 'pp' => $pp->id, 'scope' => $scope, 'state' => $state ] ) }}" data-ixp-submit>
                                                 {{ $name }}
                                             </a>
                                         @endforeach
@@ -108,6 +108,7 @@
                         ->actionButtonsCustomClass( "grey-box") !!}
 
                     {!! Former::text( 'name' )
+                        ->dataIxpCopyTo( '#colo_reference' )
                         ->label( 'Name' )
                         ->blockHelp( "The name / reference for the patch panel, displayed throughout IXP Manager. "
                             . "Using the co-location provider's reference is probably the sanest / least confusing option." ) !!}
@@ -147,7 +148,7 @@
 
                     {!! Former::number( 'numberOfPorts' )
                         ->label( ( $pp ? 'Add ' : '' ) . 'Number of Ports' )
-                        ->append( '<button class="btn-white btn rounded-end" id="icon-nb-port" type="button"><i class="nb-port fa fa-info-circle"></i></button>' )
+                        ->append( '<button class="btn-white btn rounded-end" id="icon-nb-port" type="button" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-placement="left" title="Help - Number of Ports" data-bs-content="Note that duplex ports should be entered as two ports."><i class="nb-port fa fa-info-circle"></i></button>' )
                         ->min( 0 )
                         ->blockHelp(
                             $pp ? 'There are ' . $pp->patchPanelPorts()->count() . " ports in this panel already. Enter the number of ports <b> you want to add</b> above."
@@ -188,7 +189,7 @@
 
                     {!! Former::date( 'installation_date' )
                         ->label( 'Installation Date' )
-                        ->append( '<button class="btn-white btn rounded-end" id="date-today" type="button">Today</button>' )
+                        ->append( '<button class="btn-white btn rounded-end" id="date-today" type="button" data-ixp-fill="#installation_date" data-ixp-value="' . date( 'Y-m-d' ) . '">Today</button>' )
                         ->value( date( 'Y-m-d' ) ) !!}
 
                     {!! Former::select( 'colo_pp_type' )
@@ -252,8 +253,4 @@
         </div>
     </div>
 
-@endsection
-
-@section( 'scripts' )
-    @include( 'patch-panel/js/edit' )
 @endsection

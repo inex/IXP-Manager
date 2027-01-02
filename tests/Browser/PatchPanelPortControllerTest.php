@@ -92,7 +92,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
             // choosing the switch port offers to change the status of its physical interface
             $browser->select( 'switch_port_id', self::CUSTOMER_SWITCH_PORT_ID )
                 ->waitFor( '#pi_status_area' )
-                ->waitUntil( "\$( '#pi_status' ).val() === '" . PhysicalInterface::STATUS_CONNECTED . "'" )
+                ->waitUntil( "document.querySelector( '#pi_status' ).value === '" . PhysicalInterface::STATUS_CONNECTED . "'" )
                 ->select( 'pi_status', PhysicalInterface::STATUS_XCONNECT )
                 ->select( 'state', PatchPanelPort::STATE_AWAITING_XCONNECT )
                 ->type( 'ticket_ref', 'TICKET-1' )
@@ -115,6 +115,16 @@ class PatchPanelPortControllerTest extends DuskTestCase
             // 2. set connected: a missing colocation reference must be confirmed
             $this->chooseAction( $browser, $ppp, 'Set Connected' );
             $this->waitForModal( $browser, '#notes-modal' );
+            $browser->assertSee( 'Consider adding details' )->assertDontSee( 'cease request' );
+            foreach( [ 1600, 500 ] as $width ) {
+                $browser->resize( $width, 1200 )->pause( 400 );
+                $this->assertSame( [], $browser->script( <<<'JS'
+                    const body = document.querySelector( '#notes-modal-body' ).getBoundingClientRect();
+                    return [ ...document.querySelectorAll( '#notes-modal-body input, #notes-modal-body .ts-wrapper, #notes-modal-body textarea' ) ]
+                        .filter( field => field.getBoundingClientRect().right > body.right ).map( field => field.outerHTML );
+                    JS )[ 0 ], "Fields that do not fit in the dialog, with a width of {$width}" );
+            }
+            $browser->resize( 1600, 1200 )->pause( 400 );
             $browser->select( '#notes-modal-body-pi-status', PhysicalInterface::STATUS_CONNECTED )
                 ->press( '#notes-modal-btn-confirm' );
             $this->waitForDialog( $browser );
@@ -425,7 +435,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
             $this->assertSame( $before, $ppp->refresh()->getAttributes() );
 
             // shortcuts on the form
-            $browser->click( '.btn-today[data-parent-id="connected_at"]' )
+            $browser->click( '[data-ixp-fill="#connected_at"]' )
                 ->assertInputValue( 'connected_at', now()->format( 'Y-m-d' ) )
                 ->select( 'switch', self::SWITCH_ID )
                 ->press( '#reset-switch' );
@@ -500,7 +510,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
                     $browser->attach( '#upload input[type="file"]', $path );
                 };
 
-                // 1. upload, make private and delete again in the upload dialog
+                // 1. upload, which is private, make public and delete again in the upload dialog
                 $upload();
                 $browser->waitForTextIn( '#upload-ul', 'File uploaded.' )
                     ->assertSeeIn( '#upload-ul', $name );
@@ -508,12 +518,13 @@ class PatchPanelPortControllerTest extends DuskTestCase
                 $file = PatchPanelPortFile::sole();
                 $this->assertSame( $ppp->id, $file->patch_panel_port_id );
                 $this->assertSame( $name, $file->name );
-                $this->assertFalse( (bool) $file->is_private );
+                $this->assertTrue( (bool) $file->is_private );
                 $this->assertSame( 'A test file', Storage::get( 'files/' . $file->path() ) );
 
-                $browser->click( "#uploaded-file-toggle-private-{$file->id}" )
-                    ->waitFor( "#uploaded-file-toggle-private-{$file->id}.fa-lock" );
-                $this->assertTrue( (bool) $file->refresh()->is_private );
+                $browser->assertPresent( "#uploaded-file-toggle-private-{$file->id}.fa-lock" )
+                    ->click( "#uploaded-file-toggle-private-{$file->id}" )
+                    ->waitFor( "#uploaded-file-toggle-private-{$file->id}.fa-unlock" );
+                $this->assertFalse( (bool) $file->refresh()->is_private );
 
                 $browser->click( "#uploaded-file-delete-{$file->id}" )
                     ->waitUntilMissing( "#uploaded-file-{$file->id}" );
@@ -529,12 +540,15 @@ class PatchPanelPortControllerTest extends DuskTestCase
 
                 // 3. the same actions on the port's page
                 $browser->visit( route( 'patch-panel-port@view', $ppp ) )
-                    ->assertSee( $name )
+                    ->assertSee( $name );
+                $heights = $browser->script( "return [ ...document.querySelectorAll( '#file_row_{$file->id} td' ) ].map( cell => cell.offsetHeight );" )[ 0 ];
+                $this->assertCount( 1, array_unique( $heights ), 'The cells of a file are as high as its row' );
+                $browser->assertPresent( "#file-private-state-{$file->id}.fa-lock" )
                     ->click( ".file-toggle-private[data-object-id='{$file->id}']" )
-                    ->waitFor( "#file-private-state-{$file->id}.fa-lock" );
-                $this->assertTrue( (bool) $file->refresh()->is_private );
+                    ->waitFor( "#file-private-state-{$file->id}.fa-unlock" );
+                $this->assertFalse( (bool) $file->refresh()->is_private );
 
-                $browser->click( '.btn-delete-file' );
+                $browser->click( "[data-ixp-confirm][href$='/file/delete/{$file->id}']" );
                 $this->waitForDialog( $browser );
                 $browser->assertSee( 'Do you really want to delete this file?' )
                     ->press( 'Delete' )
@@ -817,7 +831,7 @@ class PatchPanelPortControllerTest extends DuskTestCase
                 ->assertSee( 'public.txt' )
                 ->assertDontSee( 'private.txt' )
                 ->assertDontSee( 'Change State' )
-                ->assertMissing( '.btn-delete-file' )
+                ->assertMissing( "[data-ixp-confirm][href*='/file/delete/']" )
                 ->visit( route( 'patch-panel-port@view', $other ) )
                 ->assertSee( '404' )
                 ->assertDontSee( $other->circuitReference() );
@@ -927,5 +941,27 @@ class PatchPanelPortControllerTest extends DuskTestCase
     private function optionValues( Browser $browser, string $select ): array
     {
         return $browser->script( "return [ ...document.querySelectorAll( '#{$select} option' ) ].map( o => o.value );" )[ 0 ];
+    }
+
+    public function testUploadFails(): void
+    {
+        $pp  = $this->createPatchPanel();
+        $ppp = $this->port( $pp, 1 );
+        $this->allocate( $ppp );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $pp, $ppp ): void {
+            $this->fakeResponses( $browser, [ 'patch-panel-port/file/upload' => null ] );
+
+            $this->visitPorts( $browser, $pp->id );
+            $this->chooseAction( $browser, $ppp, 'Attach file...' );
+            $this->waitForDialog( $browser );
+            $browser->attach( '#upload input[type="file"]', __FILE__ )
+                ->waitForTextIn( '#upload-ul', 'Upload Error: Server Error (404)' )
+                ->assertSeeIn( '#upload-ul', basename( __FILE__ ) );
+            $this->assertSame( 0, PatchPanelPortFile::count() );
+
+            $browser->press( 'Close' )
+                ->waitUntilMissing( self::DIALOG );
+        }, [ '/no-such-page' ] );
     }
 }

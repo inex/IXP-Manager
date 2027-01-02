@@ -28,28 +28,5 @@
 @endsection
 
 @section( 'scripts' )
-<script type="module">
-    $( '[data-bs-toggle="popover"]' ).popover();
-
-    /**
-     * Show the results of the types that are chosen, and the sets that have any of them (or have no results at all)
-     */
-    function toggleInformation() {
-        $( '.result-toggle' ).each( function() {
-            $( `.result-line[data-status="${ $( this ).data( 'status' ) }"]` ).toggleClass( 'd-none', $( this ).hasClass( 'severity-disabled' ) );
-        } );
-
-        $( '.result-set' ).each( function() {
-            const lines = $( this ).find( '.result-line' );
-            $( this ).toggleClass( 'd-none', lines.length > 0 && lines.not( '.d-none' ).length === 0 );
-        } );
-    }
-
-    $( '.result-toggle' ).on( 'click', function() {
-        $( this ).toggleClass( 'severity-disabled' );
-        toggleInformation();
-    } );
-
-    toggleInformation();
-</script>
+    @include( 'layouts/page-script', [ 'script' => 'diagnostics/results' ] )
 @endsection

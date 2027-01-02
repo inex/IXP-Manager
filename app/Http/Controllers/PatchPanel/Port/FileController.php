@@ -136,12 +136,13 @@ class FileController extends Controller
                 'uploaded_at'           => now(),
                 'uploaded_by'           => Auth::getUser()->username,
                 'size'                  => Storage::size( $path ),
+                'is_private'            => true, // until someone decides that the customer can see it
                 'storage_location'      => $hash
             ] );
 
             Log::notice( sprintf( "File [%d|%s] uploaded by %s for the patch panel port [%d|%s]", $pppf->id, $pppf->name, $r->user()->username, $ppp->id, $ppp->name() ) );
 
-            return response()->json( [ 'success' => true, 'message' => 'File uploaded.', 'id' => $pppf->id ] );
+            return response()->json( [ 'success' => true, 'message' => 'File uploaded.', 'id' => $pppf->id, 'isPrivate' => $pppf->is_private ] );
         }
 
         return response()->json( [ 'success' => false, 'message' => 'Could not save file to storage location' ] );

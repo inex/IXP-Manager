@@ -30,13 +30,5 @@
 
 @section( 'scripts' )
     @parent
-    <script type="module">
-        $(".table-router tbody tr").click(function() {
-            window.document.location = $( this ).data( "href");
-        });
-
-        $( document ).on( 'mouseenter', '[data-bs-toggle="tab"], [data-bs-toggle="pill"]', function () {
-            $( this ).tab( 'show' );
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'lg/index' ] )
 @endsection

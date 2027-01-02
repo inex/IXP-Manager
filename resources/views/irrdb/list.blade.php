@@ -84,10 +84,10 @@
                   @endif
               </div>
           @endif
-          <table id='irrdb-list' class="table collapse table-striped table-responsive-ixp-with-header" width="100%">
+          <table id='irrdb-list' class="table collapse table-striped" width="100%" data-ixp-list data-paging="false">
               <thead class="table-light">
                   <tr>
-                      <th>
+                      <th @if( $type !== "asn" ) data-type="ip-address" @endif>
                           {{ $type === "asn" ? 'ASN' : 'Prefix' }}
                       </th>
                       <th>
@@ -101,7 +101,7 @@
               <tbody>
                   @foreach( $irrdbList as $irrdb )
                       <tr>
-                          <td>
+                          <td @if( $type === "asn" ) data-order="{{ $irrdb[ "asn" ] }}" @endif>
                               {!! $type === "asn" ? ViewHelper::asNumber( $irrdb[ "asn" ] ) : ViewHelper::whoisPrefix( $irrdb[ "prefix" ] ) !!}
                           </td>
                           <td>
@@ -136,23 +136,4 @@
           @endif
       </div>
   </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $(document).ready( function() {
-            $('.table-responsive-ixp-with-header').show();
-
-            $('.table-responsive-ixp-with-header').DataTable( {
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                responsive: true,
-                paging: false,
-                columnDefs: [
-                    { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }
-                ],
-            } );
-        });
-    </script>
 @endsection

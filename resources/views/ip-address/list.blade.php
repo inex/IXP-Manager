@@ -35,7 +35,7 @@
                 <div class="ixp-filters">
                     <div class="ixp-filter">
                         <label for="vlan">VLAN</label>
-                        <select id="vlan" name="vlan" class="form-select">
+                        <select id="vlan" name="vlan" class="form-select chzn-select" data-placeholder="Select a VLAN..." data-ixp-go="{{ url( 'admin/ip-address/list' ) }}/{{ $protocol }}/{vlan}">
                             <option></option>
                             @foreach( $vlans as $v )
                                 <option value="{{ $v->id }}" {{ $vlan && $v->id === $vlan->id ? 'selected' : '' }}>{{ $v->name }}</option>
@@ -69,10 +69,10 @@
                     </p>
                 @endif
             @else
-                <table id='ip-address-list' class="table collapse table-striped" width="100%">
+                <table id='ip-address-list' class="table collapse table-striped" width="100%" data-ixp-list data-page-length="50">
                     <thead class="table-light">
                         <tr>
-                            <th>
+                            <th data-type="ip-address">
                                 IP Address
                             </th>
                             <th>
@@ -103,7 +103,7 @@
                                         <a class="btn btn-white {{ $ip[ 'viid' ] ?: 'disabled' }}" href="{{ $ip[ 'viid' ] ? route( 'virtual-interface@edit' , [ 'vi' => $ip[ 'viid' ] ] ) : '#' }}" title="See interface">
                                             <i class="fa fa-eye"></i>
                                         </a>
-                                        <a class="btn btn-white delete-ip {{ !$ip[ 'vliid' ] ?: 'disabled' }}" href="{{ !$ip[ 'viid' ] ? route( "ip-address@delete" , [ 'id' => $ip[ 'id' ] ] ) : '#' }}" title="Delete">
+                                        <a class="btn btn-white delete-ip {{ !$ip[ 'vliid' ] ?: 'disabled' }}" href="{{ !$ip[ 'viid' ] ? route( "ip-address@delete" , [ 'id' => $ip[ 'id' ] ] ) : '#' }}" title="Delete" data-ixp-confirm="Do you really want to delete this IP address?" data-ixp-title="Delete IP Address" data-ixp-fields='{ "protocol": "{{ $protocol }}" }'>
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </div>
@@ -115,8 +115,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'ip-address/js/list' )
 @endsection

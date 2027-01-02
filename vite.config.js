@@ -1,11 +1,9 @@
+import { globSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
     base: './',
-    optimizeDeps: {
-        include: ['jquery', 'select2'],
-    },
     server: {
         cors: true, // Enables Access-Control-Allow-Origin headers
         host: 'localhost', // Ensures consistent IPv4/IPv6 resolution (or use '0.0.0.0' to listen on all interfaces)
@@ -23,8 +21,7 @@ export default defineConfig({
             input: [
                 'resources/scss/ixp.scss',
                 'resources/js/ixp-pack.js',
-                'resources/js/jquery-fileuploader.js',
-                'resources/js/clipboard.js',
+                ...globSync( 'resources/js/pages/**/*.js' ), // the scripts of one page
             ],
             refresh: true,
         }),

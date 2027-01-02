@@ -1,4 +1,4 @@
-<table class="w-100 table table-striped table-responsive-ixp collapse">
+<table class="w-100 table table-striped collapse" data-ixp-list="plain">
     <thead class="table-light">
         <tr>
             <th>
@@ -34,7 +34,7 @@
                         {{ $rc->name }}
                     </a>
                 </td>
-                <td>
+                <td data-order="{{ (int)$rc->autsys }}">
                     {!! ViewHelper::asNumber( $rc->autsys ) !!}
                 </td>
                 @if( $isSuperUser )

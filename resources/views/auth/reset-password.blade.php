@@ -96,7 +96,3 @@
         </div>
     </div>
 @endsection
-
-@section( 'scripts' )
-@include( 'auth/js/show-password-policy' )
-@endsection

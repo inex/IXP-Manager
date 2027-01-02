@@ -425,8 +425,8 @@ class UserController extends Controller
             $redirect = session( "user_post_store_redirect" );
             session()->forget( "user_post_store_redirect" );
 
-            if( strpos( $redirect, "customer/overview" ) ) {
-                return $redirect;
+            if( preg_match( '#/customer/overview/(\d+)(?:/([a-z-]+))?#', (string)$redirect, $from ) ) {
+                return route( 'customer@overview', [ 'cust' => $from[ 1 ], 'tab' => $from[ 2 ] ?? 'users' ] );
             }
         }
 

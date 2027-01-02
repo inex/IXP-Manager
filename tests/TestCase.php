@@ -74,6 +74,15 @@ abstract class TestCase extends BaseTestCase
         }
     }
 
+    #[Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // the built CSS and JavaScript may be older than the templates: see docs/dev/frontend.md
+        $this->withoutVite();
+    }
+
     /**
      * Utility function to get a customer user
      *

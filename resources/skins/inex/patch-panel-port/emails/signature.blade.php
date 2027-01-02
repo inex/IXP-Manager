@@ -2,7 +2,7 @@
 @if( trim( $ppp->patchPanel->locationDescription() ) !== '' || trim( $ppp->patchPanel->location_notes ) !== '' )
 #### Notes for the Colocation Provider
 
-{{ env( 'IDENTITY_ORGNAME' ) }}'s records include the following notes to help identify the above patch panel:
+{{ config( 'identity.orgname' ) }}'s records include the following notes to help identify the above patch panel:
 
 @if( trim( $ppp->patchPanel->locationDescription() ) !== '' )
 {{ $ppp->patchPanel->locationDescription() }}

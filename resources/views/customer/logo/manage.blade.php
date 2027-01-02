@@ -68,6 +68,7 @@
 
                     {!! Former::file( 'logo' )
                         ->label( 'Upload a PNG logo' )
+                        ->dataIxpDrop( ViewHelper::maxFileUploadSize() )
                         ->accept( 'png' ) !!}
 
                     {!! Former::actions(
@@ -93,7 +94,7 @@
                             <b class="me-auto my-auto">
                                 Delete your logo ...
                             </b>
-                            <a id="btn-delete" class="btn btn-danger me-4 " href="{{ route( "logo@delete" , [ 'id' => $c->id ] ) }}">
+                            <a id="btn-delete" class="btn btn-danger me-4 " href="{{ route( "logo@delete" , [ 'id' => $c->id ] ) }}" data-ixp-confirm="Do you really want to delete this logo?" data-ixp-title="Delete Logo">
                                 Remove My Logo
                             </a>
                         </div>
@@ -102,8 +103,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'customer/logo/js/manage' )
 @endsection

@@ -383,7 +383,9 @@ if( !config( 'ixp_fe.frontend.disabled.logs' ) ){
 /// Route Server Filters
 ///
 
-Route::get( 'admin/rs-filters/list-customers', 'RsFilterController@listCustomers' )->name( 'rs-filters@list-customers' );
+if( !config( 'ixp_fe.frontend.disabled.rs-filters' ) ) {
+    Route::get( 'admin/rs-filters/list-customers', 'RsFilterController@listCustomers' )->name( 'rs-filters@list-customers' );
+}
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////

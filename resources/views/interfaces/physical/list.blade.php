@@ -8,7 +8,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table' class="collapse table table-striped w-100">
+            <table id='table' class="collapse table table-striped w-100" data-ixp-list data-page-length="100">
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -26,16 +26,16 @@
                         <th>
                             Status
                         </th>
-                        <th>
+                        <th data-order-data="6">
                             Speed
                         </th>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             Raw Speed
                         </th>
-                        <th>
+                        <th data-order-data="8">
                             Rate Limit
                         </th>
-                        <th>
+                        <th data-visible="false" data-searchable="false">
                             Raw Rate Limit
                         </th>
                         <th>
@@ -98,7 +98,8 @@
                                     <a class="btn btn-white" href="{{ route ( 'physical-interface@edit', [ 'pi' => $pi['id'] ] ) }}" title="Edit">
                                         <i class="fa fa-pencil"></i>
                                     </a>
-                                    <a class="btn btn-white btn-delete" @if( ViewHelper::resellerMode() && ( $pi['ppid'] || $pi['fpid'] ) ) data-related="1" @endif data-type="{{ $pi['type'] }}" href="{{ route( 'physical-interface@delete', [ 'pi' => $pi[ 'id' ] ] ) }}" title="Delete">
+                                    <a class="btn btn-white btn-delete" href="{{ route( 'physical-interface@delete', [ 'pi' => $pi[ 'id' ] ] ) }}" title="Delete"
+                                        @include( 'interfaces/common/confirm-delete', [ 'name' => 'Physical Interface', 'type' => $pi[ 'type' ], 'related' => ViewHelper::resellerMode() && ( $pi[ 'ppid' ] || $pi[ 'fpid' ] ) ] )>
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>
@@ -109,8 +110,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'interfaces/physical/js/list' )
 @endsection

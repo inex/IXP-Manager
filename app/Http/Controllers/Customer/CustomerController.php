@@ -97,8 +97,10 @@ class CustomerController extends Controller
      */
     public function list( Request $r ): View
     {
+        $this->resetFilters( $r, [ 'cust-list-state', 'cust-list-type', 'cust-list-reseller-type', 'cust-list-current-only', 'cust-list-tag' ] );
+
         if( ( $state = $r->state ) !== null ) {
-            if( isset( Customer::$CUST_STATUS_TEXT[ $state ] ) ) {
+            if( $state === 'active' || isset( Customer::$CUST_STATUS_TEXT[ $state ] ) ) {
                 $r->session()->put( "cust-list-state", $state );
             } else {
                 $r->session()->remove( "cust-list-state" );
@@ -181,6 +183,8 @@ class CustomerController extends Controller
                         ->where( 't.customer_tag_id', $tid );
                 } )->when( $state && isset( Customer::$CUST_STATUS_TEXT[ $state ] ), function( Builder $q ) use( $state ) {
                     return $q->where( 'cust.status', $state );
+                } )->when( $state === 'active', function( Builder $q ) {
+                    return $q->whereRaw( Customer::SQL_CUST_ACTIVE );
                 } )->when( $type && isset( Customer::$CUST_TYPES_TEXT[ $type ] ), function( Builder $q ) use( $type ) {
                     return $q->where( 'cust.type', $type );
                 } )->when( $resellerType === 'resold', function( Builder $q ) {

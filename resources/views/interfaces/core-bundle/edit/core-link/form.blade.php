@@ -2,7 +2,8 @@
     {!! Former::horizontal_open()->method( 'POST' )
         ->id( 'core-link-form' )
         ->action( route( 'core-link@store', [ 'cb' => $cb->id ] ) )
-        ->customInputWidthClass( 'col-sm-6' )
+        ->customInputWidthClass( 'col-lg-4 col-sm-6' )
+        ->customLabelWidthClass( 'col-sm-6 col-lg-3' )
         ->actionButtonsCustomClass( "grey-box") !!}
     <div id="core-links">
         <div class="card mt-4">

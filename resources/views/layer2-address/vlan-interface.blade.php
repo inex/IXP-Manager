@@ -44,8 +44,8 @@
 
             <div id="message"></div>
 
-            <div id="list-area" class="collapse">
-                <table id='layer-2-interface-list' class="table table-striped w-100">
+            <div id="list-area">
+                <table id='layer-2-interface-list' class="table table-striped w-100" data-ixp-list data-responsive="false">
                     <thead class="table-light">
                         <tr>
                             <th>
@@ -79,7 +79,7 @@
                                         <a class="btn btn-white btn-view-l2a" id="view-l2a-{{ $l2a->id }}" data-object-mac="{!! ViewHelper::attr( $l2a->mac ) !!}" href="#" title="View">
                                             <i class="fa fa-eye"></i>
                                         </a>
-                                        <a class="btn btn-white btn-delete" data-object-id="{{ $l2a->id }}" href="{{ route( 'l2-address@delete' , [ 'l2a' => $l2a->id, 'showFeMessage' => true  ]  ) }}"  title="Delete">
+                                        <a class="btn btn-white" data-object-id="{{ $l2a->id }}" href="{{ route( 'l2-address@delete' , [ 'l2a' => $l2a->id, 'showFeMessage' => true  ]  ) }}"  title="Delete" data-ixp-confirm="Do you really want to delete this MAC Address?" data-ixp-title="Delete MAC Address" data-ixp-background>
                                             <i class="fa fa-trash"></i>
                                         </a>
                                     </div>
@@ -95,6 +95,8 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'layer2-address/js/clipboard' )
-    @include( 'layer2-address/js/vlan-interface' )
+    @include( 'layouts/page-script', [
+        'script' => 'layer2-address/vlan-interface',
+        'data'   => [ 'url' => route( 'l2-address@create', [ 'showFeMessage' => true ] ), 'id' => $vli->id ],
+    ] )
 @endsection

@@ -164,7 +164,7 @@ class SwitchUserControllerTest extends DuskTestCase
             $browser->visit( 'user/list' )
                 ->click( "#btn-delete-" . $testSuperUser->id )
                 ->waitForText("Are you sure you want to delete this user")
-                ->click('#btn-delete-user-submit')
+                ->click( self::DIALOG_ACCEPT )
                 ->waitForText("Users")
                 ->assertRouteIs("user@list");
         } );
@@ -237,7 +237,7 @@ class SwitchUserControllerTest extends DuskTestCase
             $browser->visit( 'user/list' )
                 ->click( "#btn-delete-" . $testSuperUser->id )
                 ->waitForText("Are you sure you want to delete this user")
-                ->click('#btn-delete-user-submit')
+                ->click( self::DIALOG_ACCEPT )
                 ->waitForText("Users")
                 ->assertRouteIs("user@list");
 

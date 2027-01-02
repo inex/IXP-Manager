@@ -22,10 +22,10 @@
         </div>
     </div>
 
-    <table class="table table-striped table-sm font-monospace"  style="font-size: 14px;" id="routes">
+    <table class="table table-striped table-sm font-monospace"  style="font-size: 14px;" id="routes" data-ixp-list data-paging="false" data-responsive="false" data-language='{ "emptyTable": "No routes found" }' >
         <thead class="table-light">
             <tr>
-                <th>
+                <th data-type="ip-address">
                     Network
                 </th>
                 <th>
@@ -60,7 +60,7 @@
                 @endphp
 
                 <tr>
-                    <td>
+                    <td data-order="{{ $r->network }}">
                         @php
                             // need to split the ip/netmask so we don't urlencode() the '/' between them:
                             list( $ip, $mask ) = explode( '/', $r->network );
@@ -71,7 +71,7 @@
                                 'mask' => $mask,
                                 'table' => "master".((int)$lg->router()->software === \IXP\Models\Router::SOFTWARE_BIRD2 ? $lg->router()->protocol()[-1] : '')
                         ] ) }}"
-                           data-bs-toggle="modal" data-bs-target="#route-modal">
+                           data-route-details>
                             {{ $r->network }}
                         </a>
                     </td>
@@ -126,9 +126,8 @@
                         @php
                             [$net, $mask] = explode('/',$r->network);
                         @endphp
-                        <a class="btn btn-white btn-sm" style="font-size: 14px;" data-bs-toggle="modal"
-                            href="{{ route( $routeName, [ 'handle' => $lg->router()->handle, 'net' => $net, 'mask' => $mask, $routeSource => $name ] ) }}"
-                            data-bs-target="#route-modal">Details</a>
+                        <a class="btn btn-white btn-sm" style="font-size: 14px;" data-route-details
+                            href="{{ route( $routeName, [ 'handle' => $lg->router()->handle, 'net' => $net, 'mask' => $mask, $routeSource => $name ] ) }}">Details</a>
                     </td>
                 </tr>
             @endforeach
@@ -145,39 +144,6 @@
 
 @section( 'scripts' )
     @parent
-    <script type="module">
-        $('#routes').removeClass( 'display' ).addClass( 'table' );
-
-        $(document).ready(function() {
-            $('#routes').DataTable({
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                paging: false,
-                order: [[ 0, "asc" ]],
-                language: {
-                    emptyTable: "No routes found",
-                },
-                columnDefs: [
-                    { type: 'ip-address', targets: 0 },
-                    { type: 'ip-address', targets: 0 },
-                    { type: 'int', targets: 0 },
-                    { type: 'string', targets: 0 }
-                ]
-            });
-
-            $('body').on('click', '[data-bs-toggle="modal"]', function() {
-                $( $( this ).data( "target" )+' .modal-content').html( `
-                    <div class="text-center">
-                        <div class="spinner-border m-5" style="width: 5rem; height: 5rem;" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                ` );
-
-                $( $( this ).data( "target" ) + ' .modal-content').load( $( this ).attr( 'href' ) );
-            });
-        });
-
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'lg/routes' ] )
 
 @endsection

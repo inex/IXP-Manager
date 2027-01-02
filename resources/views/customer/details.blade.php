@@ -12,7 +12,7 @@
         <div class="col-12">
             {!! AlertContainer::html() !!}
 
-            <table id='customer-list' class="table table-hover ixpm-table">
+            <table id='customer-list' class="table table-hover" data-ixp-list data-responsive="false" data-page-length="100">
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -92,17 +92,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $(document).ready( function() {
-            $( '#customer-list' ).dataTable( {
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                responsive: false,
-                "iDisplayLength": 100
-            }).show();
-        });
-    </script>
 @endsection

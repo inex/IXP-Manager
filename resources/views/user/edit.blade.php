@@ -88,7 +88,7 @@
 
                             <div id="extra-message"></div>
 
-                            <table class="table table-striped mt-4 collapse">
+                            <table class="table table-striped mt-4 collapse" data-ixp-list="plain">
                                 <thead class="table-light">
                                     <tr>
                                         <th>
@@ -131,8 +131,8 @@
                                                 {{ $c2u->extra_attributes['created_by']['type'] ?? '' }}
                                             </td>
                                             <td>
-                                                <a class="btn btn-white btn-delete btn-delete-c2u" id="btn-delete-c2u-{{ $c2u->id }}" data-object-id='{{ count( $customersToUser ) > 1 ? $c2u->id : $c2u->user_id }}'
-                                                   href="{{ count( $customersToUser ) > 1 ? route( 'customer-to-user@delete', [ 'c2u' => $c2u->id ] ) : route('user@delete', [ 'u' => $c2u->user_id ] ) }}" title="Delete">
+                                                <a class="btn btn-white" id="btn-delete-c2u-{{ $c2u->id }}"
+                                                   href="{{ count( $customersToUser ) > 1 ? route( 'customer-to-user@delete', [ 'c2u' => $c2u->id ] ) : route('user@delete', [ 'u' => $c2u->user_id ] ) }}" title="Delete" data-ixp-confirm="Do you really want to unlink this {{ config( 'ixp_fe.lang.customer.one' ) }} from this user?" data-ixp-title="Delete {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} To User">
                                                     <i class="fa fa-trash"></i>
                                                 </a>
                                             </td>
@@ -194,7 +194,7 @@
                             <b class="me-auto my-auto">
                                 If you are sure you want to delete the user:
                             </b>
-                            <a class="btn btn-danger me-4 btn-delete btn-delete-user" id="btn-delete-{{ $user->id }}" data-object-id='{{ $user->id }}' data-nb-c2u="{{ $user->customers()->count() }}" href="{{ route( 'user@delete', [ 'u' => $user->id ] ) }}" title="Delete">
+                            <a class="btn btn-danger me-4" id="btn-delete-{{ $user->id }}" href="{{ route( 'user@delete', [ 'u' => $user->id ] ) }}" title="Delete" data-ixp-confirm="Are you sure you want to delete this user and its {{ $user->customers()->count() }} {{ config( 'ixp_fe.lang.customer.one' ) }} links?" data-ixp-title="Delete User">
                                 Delete User
                             </a>
                         </div>
@@ -231,5 +231,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'user/js/edit' )
+    @include( 'layouts/page-script', [ 'script' => 'user/edit', 'data' => [ 'url' => route( 'customer-to-user@privs' ) ] ] )
 @endsection

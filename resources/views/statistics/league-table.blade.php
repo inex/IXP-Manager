@@ -42,7 +42,12 @@
                         </form>
             </div>
 
-            <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
+            @php
+                // amounts of data, or rates
+                $packets = in_array( $category, [ 'pkts', 'errs', 'discs' ], true );
+                $unit    = $metric === 'data' ? ( $packets ? 'p' : 'B' ) : ( $packets ? 'pps' : 'bps' );
+            @endphp
+            <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%" data-ixp-list data-page-length="100" data-order='[[ 6, "desc" ]]' data-responsive="false">
                 <thead class="table-light">
                     <tr>
                         <th></th>
@@ -53,20 +58,20 @@
                         <th colspan="3">Year</th>
                     </tr>
                     <tr>
-                        <th></th>
+                        <th data-visible="false"></th>
                         <th>Member</th>
-                        <th>In</th>
-                        <th>Out</th>
-                        <th>Total</th>
-                        <th>In</th>
-                        <th>Out</th>
-                        <th>Total</th>
-                        <th>In</th>
-                        <th>Out</th>
-                        <th>Total</th>
-                        <th>In</th>
-                        <th>Out</th>
-                        <th>Total</th>
+                        <th data-ixp-unit="{{ $unit }}">In</th>
+                        <th data-ixp-unit="{{ $unit }}">Out</th>
+                        <th data-ixp-unit="{{ $unit }}">Total</th>
+                        <th data-ixp-unit="{{ $unit }}">In</th>
+                        <th data-ixp-unit="{{ $unit }}">Out</th>
+                        <th data-ixp-unit="{{ $unit }}">Total</th>
+                        <th data-ixp-unit="{{ $unit }}">In</th>
+                        <th data-ixp-unit="{{ $unit }}">Out</th>
+                        <th data-ixp-unit="{{ $unit }}">Total</th>
+                        <th data-ixp-unit="{{ $unit }}">In</th>
+                        <th data-ixp-unit="{{ $unit }}">Out</th>
+                        <th data-ixp-unit="{{ $unit }}">Total</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -135,8 +140,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'statistics/js/league-table' )
 @endsection

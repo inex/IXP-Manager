@@ -73,5 +73,13 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'peering-manager/js/index' )
+    @include( 'layouts/page-script', [
+        'script' => 'peering-manager/index',
+        'data'   => [
+            'heading'  => '### ' . now()->format( 'Y-m-d' ) . ' - ' . Auth::getUser()->username . " \n\n\n",
+            'formUrl'  => route( 'peering-manager@form-email-frag' ),
+            'notesUrl' => route( 'peering-manager@notes' ),
+            'sendUrl'  => route( 'peering-manager@send-peering-email' ),
+        ],
+    ] )
 @endsection

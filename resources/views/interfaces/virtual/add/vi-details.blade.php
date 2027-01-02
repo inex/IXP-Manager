@@ -73,13 +73,14 @@
                     @endif
 
                     {!! Former::checkbox( 'lag_framing' )
+                        ->dataIxpCheckedShows( '#fastlacp-area' )
                         ->label( '&nbsp;' )
                         ->text( 'Link aggregation / LAG framing' )
                         ->inline()
                         ->blockHelp( 'Indicates if operators / provisioning systems should enable LAG framing such as LACP. <br/><br/>Mandatory where there is more than one phsyical interface.<br/><br/> Otherwise optional where a member requests a single member LAG for ease of upgrades.' )
                         ->value( 1 ) !!}
 
-                    <div id='fastlacp-area' style="{{ old( 'fastlacp' ) || ( $vi && $vi->lag_framing ) ? "" : "display: none" }}">
+                    <div id="fastlacp-area">
                         {!! Former::checkbox( 'fastlacp' )
                             ->label( '&nbsp;' )
                             ->text( 'Use Fast LACP' )
@@ -173,8 +174,8 @@
                         $bbtn = '<a href="' . route( 'core-bundle@edit', [ 'cb' => $cb->id ] ) . '" class="btn btn-secondary mb-2 mb-md-2 mb-lg-0">Return to Core Bundle</a>';
                     } elseif( $vi ) {
                         $bbtn  = '<a href="' . route( "customer@overview" , [ 'cust' => $vi->customer->id, "tab" => "ports" ] ) . '" class="btn btn-secondary mb-2 mb-md-2 mb-lg-0">Return to ' . e( ucfirst( config( 'ixp_fe.lang.customer.one' ) ) ) . ' Overview</a>';
-                        $related = ViewHelper::resellerMode() && ( count( $vi->peeringPhysicalInterface() ) || count( $vi->fanoutPhysicalInterface() ) ) ? "data-related='1'" : '';
-                        $bbtn .= '<a class="collapse btn btn-danger mb-2 mb-md-2 mt-lg-2 ms-1 btn-delete-vi"  id="delete-vi-' . $vi->id . '" href="' . route( 'virtual-interface@delete', [ 'vi' => $vi->id ]  ) . '" ' . $related . ' >Delete Interface</a>';
+                        $confirm = view( 'interfaces/common/confirm-delete', [ 'name' => 'Virtual Interface', 'fields' => [ 'user' => $vi->custid ], 'related' => ViewHelper::resellerMode() && ( count( $vi->peeringPhysicalInterface() ) || count( $vi->fanoutPhysicalInterface() ) ) ] )->render();
+                        $bbtn .= '<a class="collapse btn btn-danger mb-2 mb-md-2 mt-lg-2 ms-1" id="delete-vi-' . $vi->id . '" href="' . route( 'virtual-interface@delete', [ 'vi' => $vi->id ]  ) . '" ' . $confirm . ' >Delete Interface</a>';
                     } else {
                         $bbtn = '<a href="' . route( 'virtual-interface@list' ) . '" class="btn btn-secondary mmb-2 mb-md-2 mb-lg-0" >Cancel</a>';
                     }

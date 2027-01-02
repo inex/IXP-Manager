@@ -26,10 +26,4 @@
             </div>
         </div>
     </div>
-
-    @include( 'customer/js/overview/peers', [ "peers" => $peers ] )
-@else
-    <script type="module">
-        $( '.peers-tab' ).remove();
-    </script>
 @endif

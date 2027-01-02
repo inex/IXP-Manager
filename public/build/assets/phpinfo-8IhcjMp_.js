@@ -1,0 +1,1 @@
+import{o as e}from"./dom-DqhyWwyM.js";var t=e(`#if-phpinfo`),n=()=>t.style.height=`${t.contentDocument.documentElement.scrollHeight}px`;t.addEventListener(`load`,n),t.contentDocument?.readyState===`complete`&&n();

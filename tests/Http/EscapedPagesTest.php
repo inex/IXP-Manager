@@ -25,6 +25,8 @@ declare(strict_types=1);
 namespace Tests\Http;
 
 use Illuminate\Support\Facades\DB;
+use IXP\Models\Customer;
+use IXP\Models\SwitchPort;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Http\Pages\PagesTestCase;
@@ -126,5 +128,18 @@ class EscapedPagesTest extends PagesTestCase
         $content = preg_replace( '/data-bs-html="true" title="[^"]*"/', '', $content );
         $this->assertStringNotContainsString( '&amp;lt;x-raw', $content, 'Data is escaped twice' );
         $this->assertDoesNotMatchRegularExpression( '/&amp;(#\d+|[a-z]+);/i', $content, 'An HTML entity is escaped, and so is shown as text' );
+    }
+
+    /**
+     * The interfaces of a customer that is not active, of which the test data has none with ports.
+     */
+    public function testOrphanedInterfacesEscapeTheirData(): void
+    {
+        Customer::whereId( 2 )->update( [ 'status' => Customer::STATUS_SUSPENDED ] );
+
+        $content = (string)$this->assertPageLoads( 'superuser', '/admin/interfaces/virtual/list-orphaned' )->getContent();
+
+        $this->assertStringContainsString( e( SwitchPort::findOrFail( 3 )->name ), $content );
+        $this->assertStringNotContainsString( '<x-raw>', $content, 'Data is not escaped' );
     }
 }

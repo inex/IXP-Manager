@@ -18,7 +18,7 @@
                     Core Bundle:
                 </a>
                 <div>
-                    <form  action="{{ route( "statistics@core-bundle", [ "cb" => $cb->id ] ) }}" method="GET">
+                    <form data-ixp-go="{{ url( 'statistics/core-bundle' ) }}/{form-select-corebundleid}?category={form-select-category}&side={form-select-side}">
                             <div class="ixp-filter">
                                     <select id="form-select-corebundleid" name="cbid" class="form-select" >
                                         @foreach( $cbs as $cbl )
@@ -47,7 +47,7 @@
                 <a class="ixp-filters-title">
                     Graph Options:
                 </a>
-                        <form  action="{{ route( "statistics@core-bundle", [ "cb" => $cb->id ] ) }}" method="GET">
+                        <form data-ixp-go="{{ url( 'statistics/core-bundle' ) }}/{form-select-corebundleid}?category={form-select-category}&side={form-select-side}">
                             <div class="ixp-filter">
                                     <label for="category">Side:</label>
                                     <select id="form-select-side" name="category" class="form-select">
@@ -131,24 +131,5 @@
             </div>
         </div>
     </div>
-
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        let base_route     = "{!! url( '' ) !!}/statistics/core-bundle";
-        let sel_corebundle = $("#form-select-corebundleid");
-        let sel_category   = $("#form-select-category");
-        let sel_side       = $("#form-select-side");
-
-        function changeGraph() {
-            window.location = `${base_route}/${sel_corebundle.val()}?category=${sel_category.val()}&side=${sel_side.val()}`;
-        }
-
-        sel_corebundle.on(  'change', changeGraph );
-        sel_category.on( 'change', changeGraph );
-        sel_side.on( 'change', changeGraph );
-
-    </script>
 
 @endsection

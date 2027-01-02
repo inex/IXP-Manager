@@ -69,7 +69,3 @@
     </div>
 
 @endsection
-
-@section( 'scripts' )
-    @include( 'patch-panel/js/edit' )
-@endsection

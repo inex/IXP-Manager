@@ -109,7 +109,7 @@
                                 <b class="me-auto my-auto">
                                     If you are sure you want to delete this {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}:
                                 </b>
-                                <a class="btn btn-danger me-4" id="delete-customer" href="#">
+                                <a class="btn btn-danger me-4" id="delete-customer" href="#notes-modal" data-bs-toggle="modal">
                                     Delete
                                 </a>
                             </div>
@@ -145,13 +145,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $( "#delete-customer" ).on( 'click', function(e){
-            e.preventDefault();
-            $('#notes-modal').modal('show');
-        });
-    </script>
 @endsection

@@ -26,7 +26,7 @@
                 <a class="ixp-filters-title" href="{{ route( "statistics@vlan" ) }}">
                     Graph Options:
                 </a>
-                        <form>
+                        <form data-ixp-go="{{ route( 'statistics@vlan' ) }}/{form-select-vlanid}/{form-select-protocol}/{form-select-category}">
                             <div class="ixp-filter">
                                     <label for="form-select-vlanid">VLAN:</label>
                                     <select id="form-select-vlanid" name="vlanid" class="form-select" >
@@ -73,22 +73,4 @@
             @endforeach
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        let base_route   = "{!! route( 'statistics@vlan' ) !!}";
-        let sel_vlanid   = $("#form-select-vlanid");
-        let sel_protocol = $("#form-select-protocol");
-        let sel_category = $("#form-select-category");
-
-        function changeGraph() {
-            window.location = `${base_route}/${sel_vlanid.val()}/${sel_protocol.val()}/${sel_category.val()}`;
-        }
-
-        sel_vlanid.on(  'change',  changeGraph );
-        sel_protocol.on( 'change', changeGraph );
-        sel_category.on( 'change', changeGraph );
-
-    </script>
 @endsection

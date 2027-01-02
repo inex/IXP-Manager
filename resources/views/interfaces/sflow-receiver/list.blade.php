@@ -19,7 +19,7 @@
             </div>
 
             {!! AlertContainer::html() !!}
-            <table id='table-sflr' class="table table-striped table-responsive-ixp-with-header collapse w-100">
+            <table id='table-sflr' class="table table-striped collapse w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -28,7 +28,7 @@
                         <th>
                             Source Switch
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             Destination IP
                         </th>
                         <th>
@@ -66,7 +66,8 @@
                                         <i class="fa fa-pencil"></i>
                                     </a>
 
-                                    <a class="btn btn-white btn-delete-sflr btn-delete" href="{{ route( 'sflow-receiver@delete', [ 'sflr' => $sflr->id ] ) }}" title="Delete">
+                                    <a class="btn btn-white" href="{{ route( 'sflow-receiver@delete', [ 'sflr' => $sflr->id ] ) }}" title="Delete"
+                                        @include( 'interfaces/common/confirm-delete', [ 'name' => 'Sflow Receiver' ] )>
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>
@@ -77,20 +78,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'interfaces/virtual/js/interface' )
-
-    <script type="module">
-        $(document).ready(function() {
-            /**
-             * on click event to delete a sflow receiver
-             */
-            $( ".btn-delete" ).click( function(e) {
-                e.preventDefault();
-                deletePopup( $( this ), 'sflr' );
-            });
-        });
-    </script>
 @endsection

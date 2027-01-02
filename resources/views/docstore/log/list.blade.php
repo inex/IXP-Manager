@@ -43,7 +43,7 @@
             @endif
 
             <div class="mt-4">
-                <table id="table-logs" class="table collapse table-striped">
+                <table id="table-logs" class="table collapse table-striped" data-ixp-list data-responsive="false">
                     <thead class="table-light">
                         <tr>
                             <th>
@@ -101,20 +101,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $( document ).ready( function() {
-            $('#table-logs').dataTable( {
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                responsive: false,
-                columnDefs: [
-                    { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }
-                ],
-            } ).show();
-        });
-    </script>
 @endsection

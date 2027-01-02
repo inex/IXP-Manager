@@ -1,0 +1,1 @@
+import{s as e}from"./dom-DqhyWwyM.js";import{n,t}from"./interfaces-LJKw3Hho.js";var{urls:r,ports:i}=e(`interfaces/wizard`);t(i),n(r);

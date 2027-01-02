@@ -12,7 +12,7 @@
 
         <div class="btn-group btn-group-sm">
             <button class="btn btn-white dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                {{ $state ? 'State: ' . \IXP\Models\Customer::$CUST_STATUS_TEXT[ $state ] : "Limit to state..." }}
+                {{ $state ? 'State: ' . ( \IXP\Models\Customer::$CUST_STATUS_TEXT[ $state ] ?? 'Active' ) : "Limit to state..." }}
             </button>
             <div class="dropdown-menu">
                 <a class="dropdown-item  {{ $state ?: "active" }}" href="{{ route( 'customer@list', [ 'state' => 0 ] ) }}">
@@ -20,6 +20,10 @@
                 </a>
 
                 <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item {{ $state === 'active' ? 'active' : '' }}" href="{{ route( 'customer@list', [ 'state' => 'active' ] ) }}">
+                    Active (Normal or Not Connected)
+                </a>
 
                 @foreach( \IXP\Models\Customer::$CUST_STATUS_TEXT as $optionState => $text )
                     <a class="dropdown-item {{ (int)$state !== $optionState ? "" : "active" }}" href="{{ route( 'customer@list', [ 'state' => $optionState ] ) }}">
@@ -95,7 +99,7 @@
 
 @section( 'content' )
     {!! AlertContainer::html() !!}
-        <table id='customer-list' class="table collapse table-striped no-wrap responsive shadow-sm w-100" >
+        <table id='customer-list' class="table collapse table-striped shadow-sm w-100" data-ixp-list>
             <thead class="table-light">
                 <tr>
                     <th>
@@ -132,11 +136,9 @@
                             {{ $c->name }}
                         </a>
                     </td>
-                    <td>
+                    <td data-order="{{ (int)$c->autsys }}">
                         @if( $c->autsys )
-                            <a href="#">
-                                {!! ViewHelper::asNumber( $c->autsys ) !!}
-                            </a>
+                            {!! ViewHelper::asNumber( $c->autsys ) !!}
                         @endif
                     </td>
                     <td>
@@ -168,20 +170,4 @@
             @endforeach
             <tbody>
         </table>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $(document).ready( function() {
-            $('#customer-list').dataTable( {
-                responsive: true,
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                columnDefs: [
-                    { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }
-                ],
-            } ).show();
-        });
-    </script>
 @endsection

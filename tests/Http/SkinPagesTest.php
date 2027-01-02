@@ -24,6 +24,7 @@ declare(strict_types=1);
 
 namespace Tests\Http;
 
+use IXP\Mail\User\UserCreated;
 use IXP\Models\PatchPanelPort;
 use IXP\Tasks\Rir\Generator as RirGenerator;
 use Override;
@@ -110,5 +111,29 @@ class SkinPagesTest extends PagesTestCase
     public function testSkinnedLetterOfAgencyRenders(): void
     {
         $this->assertStringContainsString( 'INEX', view( 'patch-panel-port/loa', [ 'ppp' => PatchPanelPort::findOrFail( 2 ) ] )->render() );
+    }
+
+    /**
+     * The labels in the welcome email to new users are bold, without a skin and with INEX's.
+     *
+     * (Markdown ignores the asterisks of bold text if there is a space just inside of them.)
+     */
+    #[DataProvider( 'welcomeEmailSkins' )]
+    public function testWelcomeEmailLabels( string $skin ): void
+    {
+        $email = new UserCreated( $this->getCustUser() )->render();
+
+        foreach( [ 'Website:', 'Username:', 'Password:' ] as $label ) {
+            $this->assertMatchesRegularExpression( "#<strong[^>]*>{$label}</strong>#", $email );
+        }
+        $this->assertStringNotContainsString( '**', $email );
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function welcomeEmailSkins(): array
+    {
+        return [ 'default' => [ '' ], 'inex' => [ 'inex' ] ];
     }
 }

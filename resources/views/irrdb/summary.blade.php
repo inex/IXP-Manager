@@ -23,7 +23,7 @@
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
 
-            <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
+            <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%" data-ixp-list data-page-length="100">
                 <thead class="table-light">
                     <tr>
                         <th>{{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}</th>
@@ -105,8 +105,4 @@
 
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'irrdb/js/summary' )
 @endsection

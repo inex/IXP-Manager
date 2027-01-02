@@ -184,9 +184,12 @@ class SwitchPortController extends EloquentController
     #[\Override]
     public function list( Request $param ) : View
     {
-        $switch = false;
-        if( $param->switchid !== null ) {
-            if(  $switch = Switcher::find( $param->switchid ) ) {
+        $this->resetFilters( $param, [ 'switch-port-list' ] );
+
+        $switch   = false;
+        $switchid = $param->switchid ?? $param->switch; // (links use either)
+        if( $switchid !== null ) {
+            if(  $switch = Switcher::find( $switchid ) ) {
                 $param->session()->put( "switch-port-list", $switch->id );
             } else {
                 $param->session()->remove( "switch-port-list" );

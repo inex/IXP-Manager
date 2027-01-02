@@ -138,12 +138,12 @@ class CustomerNotesControllerTest extends DuskTestCase
             $this->assertRowMatches( [ 'customer_id' => self::CUSTOMER_ID, 'title' => 'Second', 'note' => 'Another', 'private' => false ], $second );
 
             // delete the first one
-            $browser->click( "#co-notes-table-row-{$note->id} .btn-delete-note" );
+            $browser->click( "#co-notes-table-row-{$note->id} [data-ixp-title='Delete Note']" );
             $this->waitForDialog( $browser );
             $browser->press( 'Close' )
                 ->waitUntilMissing( self::DIALOG );
             $this->assertTrue( $note->exists() );
-            $browser->click( "#co-notes-table-row-{$note->id} .btn-delete-note" );
+            $browser->click( "#co-notes-table-row-{$note->id} [data-ixp-title='Delete Note']" );
             $this->waitForDialog( $browser );
             $browser->press( 'Delete' )
                 ->waitUntilMissing( "#co-notes-table-row-{$note->id}" )
@@ -280,7 +280,7 @@ class CustomerNotesControllerTest extends DuskTestCase
                 ->assertMissing( "#co-notes-table-row-{$private->id}" )
                 ->assertMissing( '#btn-create-note' )
                 ->assertMissing( '.btn-edit-note' )
-                ->assertMissing( '.btn-delete-note' )
+                ->assertMissing( '[data-ixp-title="Delete Note"]' )
                 ->assertMissing( '.btn-watch' )
                 ->waitUsing( 5, 100, fn(): bool => isset( $this->preferences( 'imcustadmin' )[ 'last_read' ][ self::CUSTOMER_ID ] ) );
 
@@ -346,5 +346,23 @@ class CustomerNotesControllerTest extends DuskTestCase
     private function preferences( string $username ): array
     {
         return User::whereUsername( $username )->firstOrFail()->prefs[ 'notes' ] ?? [];
+    }
+
+    /**
+     * A note can be added with the keyboard only.
+     */
+    public function testTitleHasTheFocusAndEnterSaves(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $this->visitNotes( $browser );
+            $browser->click( '#co-notes-add-link' );
+            $this->waitForModal( $browser, '#co-notes-dialog' );
+            $browser->waitUntil( "document.activeElement.id === 'co-notes-ftitle'" )
+                ->type( 'note', self::NOTE )
+                ->type( 'title', self::TITLE )
+                ->waitForReload( fn( Browser $browser ) => $browser->keys( '#co-notes-ftitle', '{enter}' ) );
+
+            $this->assertRowMatches( [ 'customer_id' => self::CUSTOMER_ID, 'title' => self::TITLE, 'note' => self::NOTE ], CustomerNote::orderByDesc( 'id' )->firstOrFail() );
+        } );
     }
 }

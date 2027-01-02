@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='router-list' class="table table-striped table-responsive-ixp-with-header w-100">
+            <table id='router-list' class="table table-striped w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -34,7 +34,7 @@
                         <th>
                             Pair
                         </th>
-                        <th>
+                        <th data-type="ip-address">
                             Peering IP
                         </th>
                         <th>
@@ -74,7 +74,7 @@
                             <td>
 
                                 @if( $router->pause_updates )
-                                    <a class="badge text-bg-warning me-2 btn-resume" id="btn-resume-badge-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume">
+                                    <a class="badge text-bg-warning me-2 btn-resume" id="btn-resume-badge-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume" data-ixp-confirm="Do you want to resume automatic updates for this router?" data-ixp-title="Resume Router" data-ixp-button="Resume" data-ixp-method="post">
                                         <i class="fa fa-pause"></i>
                                     </a>
                                 @endif
@@ -128,7 +128,7 @@
                                             <i class="fa fa-pencil"></i> Edit Router
                                         </a>
 
-                                        <a class="dropdown-item btn-delete" id="btn-delete-{{ $router->id }}" href="{{ route('router@delete' , [ 'router' => $router->id ] ) }}" title="Delete">
+                                        <a class="dropdown-item btn-delete" id="btn-delete-{{ $router->id }}" href="{{ route('router@delete' , [ 'router' => $router->id ] ) }}" title="Delete" data-ixp-confirm="Do you want to delete this router?" data-ixp-title="Delete Router" data-ixp-button="Delete Router">
                                             <i class="fa fa-trash"></i> Delete Router
                                         </a>
 
@@ -138,16 +138,16 @@
                                         </h6>
 
                                         @if( $router->pause_updates )
-                                            <a class="dropdown-item btn-resume" id="btn-resume-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume">
+                                            <a class="dropdown-item btn-resume" id="btn-resume-{{ $router->id }}" href="{{ route('router@resume' , [ 'router' => $router->id ] ) }}" title="Resume" data-ixp-confirm="Do you want to resume automatic updates for this router?" data-ixp-title="Resume Router" data-ixp-button="Resume" data-ixp-method="post">
                                                 <i class="fa fa-play"></i> Resume Updates
                                             </a>
                                         @else
-                                            <a class="dropdown-item btn-pause" id="btn-pause-{{ $router->id }}" href="{{ route('router@pause' , [ 'router' => $router->id ] ) }}" title="Pause">
+                                            <a class="dropdown-item btn-pause" id="btn-pause-{{ $router->id }}" href="{{ route('router@pause' , [ 'router' => $router->id ] ) }}" title="Pause" data-ixp-confirm="Do you want to pause this router from automatic updates?" data-ixp-title="Pause Router" data-ixp-button="Pause" data-ixp-method="post">
                                                 <i class="fa fa-pause"></i> Pause Updates
                                             </a>
                                         @endif
 
-                                        <a class="dropdown-item btn-reset-ts" id="btn-reset-ts-{{ $router->id }}" href="{{ route('router@resetUpdateTimestamps' , [ 'router' => $router->id ] ) }}" title="Reset">
+                                        <a class="dropdown-item btn-reset-ts" id="btn-reset-ts-{{ $router->id }}" href="{{ route('router@resetUpdateTimestamps' , [ 'router' => $router->id ] ) }}" title="Reset" data-ixp-confirm="Do you want to reset the update timestamps for this router? This is typically something you may need to do when an update script fails or you have corrected an issue." data-ixp-title="Reset Router Update Timestamps" data-ixp-button="Reset" data-ixp-method="post">
                                             <i class="fa fa-clock"></i> Reset Update Timestamps
                                         </a>
 
@@ -161,8 +161,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'router/js/index' )
 @endsection

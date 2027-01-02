@@ -26,7 +26,7 @@
     <div class="row">
         <div class="col-sm-12">
             {!! AlertContainer::html() !!}
-            <table id='table-vi' class="collapse table table-striped no-wrap table-responsive-ixp-with-header w-100">
+            <table id='table-vi' class="collapse table table-striped w-100" data-ixp-list>
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -43,9 +43,6 @@
                         </th>
                         <th>
                             Speed
-                        </th>
-                        <th>
-                            Raw Speed
                         </th>
                         <th>
                             Action
@@ -75,21 +72,17 @@
                                         }
                                     @endphp
                                 </td>
-                                <td>
+                                <td data-order="{{ $vi['rate_limit'] ?: $vi[ 'speed' ] }}">
                                     {{ ViewHelper::scaleBits( ( $vi['rate_limit'] ?: $vi[ 'speed' ] ) * 1000 * 1000, 0 ) }}
                                     @if( $vi['rate_limit'] )
                                         <span class="badge text-bg-info" data-bs-toggle="tooltip" title="Rate Limited">RL</span>
                                     @endif
                                 </td>
-                                <td>
-                                    {{ $vi['rate_limit'] ?: $vi[ 'speed' ] }}
-                                </td>
                             @else
                                 <td></td>
                                 <td></td>
                                 <td></td>
-                                <td></td>
-                                <td></td>
+                                <td data-order="0"></td>
                             @endif
                             <td>
                                 <div class="btn-group btn-group-sm" role="group">
@@ -97,7 +90,8 @@
                                         <i class="fa fa-pencil"></i>
                                     </a>
 
-                                    <a class="btn btn btn-white btn-delete" href="{{ route( 'virtual-interface@delete', [ 'vi' => $vi[ 'id' ] ] ) }}" @if( ViewHelper::resellerMode() && ( $vi[ 'peering' ] || $vi[ 'fanout' ] ) ) data-related="1" @endif @if( $vi[ 'switchport' ] ) data-type="{{ explode( ',', $vi[ 'switchporttype' ] )[0] }}" @endif title="Delete Virtual Interface">
+                                    <a class="btn btn btn-white btn-delete" href="{{ route( 'virtual-interface@delete', [ 'vi' => $vi[ 'id' ] ] ) }}" title="Delete Virtual Interface"
+                                        @include( 'interfaces/common/confirm-delete', [ 'name' => 'Virtual Interface', 'type' => explode( ',', $vi[ 'switchporttype' ] ?? '' )[ 0 ], 'related' => ViewHelper::resellerMode() && ( $vi[ 'peering' ] || $vi[ 'fanout' ] ) ] )>
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>
@@ -108,20 +102,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'interfaces/virtual/js/interface' )
-
-    <script type="module">
-        $(document).ready(function() {
-            /**
-             * on click event to delete a Virtual Interface
-             */
-            $( '.btn-delete' ).click( function( e ){
-                e.preventDefault();
-                deletePopup( $( this ), 'vi');
-            });
-        });
-    </script>
 @endsection

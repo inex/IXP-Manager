@@ -28,7 +28,7 @@
                 </div>
             @endif
 
-            <table id="table-list" class="table collapse table-striped w-100">
+            <table id="table-list" class="table collapse table-striped w-100" data-ixp-list="plain">
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -89,20 +89,4 @@
             </table>
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $( document ).ready( function() {
-            $('#table-list').dataTable( {
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                responsive: true,
-                ordering: false,
-                searching: false,
-                paging:   false,
-                info:   false,
-            } ).show();
-        });
-    </script>
 @endsection

@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 use IXP\Models\{
+    Customer,
     PhysicalInterface,
     VirtualInterface,
     VlanInterface
@@ -33,6 +34,7 @@ use IXP\Models\{
 use Laravel\Dusk\Browser;
 
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
 use Tests\Trait\ModifiesEnv;
 
 /**
@@ -47,6 +49,7 @@ use Tests\Trait\ModifiesEnv;
  */
 class VirtualInterfaceControllerTest extends DuskTestCase
 {
+    use FillsForms;
     use ModifiesEnv;
 
     /**
@@ -577,8 +580,8 @@ class VirtualInterfaceControllerTest extends DuskTestCase
                 ->uncheck( "mcastenabled"   )
                 ->uncheck( "busyhost"       )
                 ->uncheck( "rsclient"    )
-                ->uncheck( 'irrdbfilter' )
                 ->uncheck( 'rsmorespecifics' )
+                ->uncheck( 'irrdbfilter' )
                 ->select( 'ipv4address',       "10.1.0.1"          )
                 ->select( 'ipv6address',       '2001:db8:1::1'     )
                 ->type( 'ipv4hostname',        'v4-2.example.com'  )
@@ -962,6 +965,58 @@ class VirtualInterfaceControllerTest extends DuskTestCase
     }
 
     /**
+     * Lists sort speeds by their value, and not as text, which puts "10 Gbits" before "100 Mbits" and "2 Gbits" after both.
+     */
+    public function testListsSortBySpeed(): void
+    {
+        // speeds that sort differently as text, one that is rate limited, and an interface without any ports
+        foreach( [ 1 => 100000, 2 => 25000, 7 => 2000 ] as $id => $speed ) {
+            PhysicalInterface::whereId( $id )->update( [ 'speed' => $speed ] );
+        }
+        PhysicalInterface::whereId( 3 )->update( [ 'rate_limit' => 500 ] );
+        VirtualInterface::create( [ 'custid' => 2 ] );
+
+        // those of customers that are not active are orphaned
+        Customer::whereIn( 'id', [ 2, 3, 4, 5 ] )->update( [ 'status' => Customer::STATUS_SUSPENDED ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            foreach( [
+                '/admin/interfaces/virtual/list'          => '#table-vi',
+                '/admin/interfaces/virtual/list-orphaned' => '#table-vi',
+                '/admin/interfaces/physical/list'         => '#table',
+                '/switch/configuration'                   => '#list-configuration',
+                '/admin/switch/port-report/1'             => '#list-port',
+            ] as $url => $table ) {
+                $browser->visit( $url )->waitFor( "{$table} tbody td" )->assertDontSee( 'Raw Speed' );
+
+                $column = 1 + $browser->script( "return [ ...document.querySelectorAll( '{$table} thead th' ) ].findIndex( th => th.innerText.trim().startsWith( 'Speed' ) );" )[ 0 ];
+                $this->assertGreaterThan( 0, $column, "{$url} has no speeds" );
+
+                $speeds = fn(): array => $browser->script( <<<JS
+                    const units = { '': 1, K: 1e3, M: 1e6, G: 1e9, T: 1e12 };
+                    return [ ...document.querySelectorAll( '{$table} tbody td:nth-child({$column})' ) ].map( td => {
+                        const [ , number, unit ] = td.innerText.trim().match( /^([\\d.]+)\\s*([KMGT]?)/ ) ?? [ null, 0, '' ];
+                        return number * units[ unit ];
+                    } );
+                    JS )[ 0 ];
+
+                foreach( [ 'sort', 'rsort' ] as $sort ) {
+                    $browser->click( "{$table} thead th:nth-child({$column})" );
+
+                    $expected = $speeds();
+                    $sort( $expected );
+                    $this->assertGreaterThan( 2, count( array_unique( $expected ) ), "{$url} needs different speeds" );
+
+                    for( $i = 0; $i < 20 && $speeds() !== $expected; $i++ ) {
+                        $browser->pause( 50 ); // sorting may take a moment
+                    }
+                    $this->assertSame( $expected, $speeds(), "{$url} {$sort}" );
+                }
+            }
+        } );
+    }
+
+    /**
      * The MD5 secret only changes when the button beside it is used, and not by clicking in the field itself.
      */
     public function testMd5SecretGenerator(): void
@@ -1170,4 +1225,80 @@ class VirtualInterfaceControllerTest extends DuskTestCase
         });
     }
 
+    /**
+     * Interfaces can be deleted from each of their lists.
+     */
+    public function testDeleteFromTheLists(): void
+    {
+        // those of a customer that is not active are orphaned
+        Customer::whereId( 2 )->update( [ 'status' => Customer::STATUS_SUSPENDED ] );
+        $orphan = VirtualInterface::create( [ 'custid' => 2 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $orphan ): void {
+            foreach( [
+                [ 'physical/list', 'physical', PhysicalInterface::class, 7, 'Physical Interface' ],
+                [ 'vlan/list', 'vlan', VlanInterface::class, 6, 'VLAN Interface' ],
+                [ 'virtual/list-orphaned', 'virtual', VirtualInterface::class, $orphan->id, 'Virtual Interface' ],
+                [ 'virtual/list', 'virtual', VirtualInterface::class, 1, 'Virtual Interface' ],
+            ] as [ $list, $type, $class, $id, $name ] ) {
+                $button = "[data-ixp-confirm][href$='/interfaces/{$type}/delete/{$id}']";
+                $rows   = $this->rows( $class, $id );
+
+                // closing the dialog changes nothing
+                $browser->visit( "/admin/interfaces/{$list}" )->waitFor( $button )->click( $button );
+                $this->waitForDialog( $browser );
+                $browser->assertSeeIn( self::DIALOG, "Do you really want to delete this {$name}?" )
+                    ->press( 'Close' )
+                    ->waitUntilMissing( self::DIALOG );
+                $this->assertModelExists( $class::findOrFail( $id ) );
+
+                $browser->click( $button );
+                $this->waitForDialog( $browser );
+                $browser->within( self::DIALOG, fn( Browser $dialog ) => $dialog->press( 'Delete' ) )
+                    ->waitUntilMissing( self::DIALOG )
+                    ->waitForText( 'deleted' );
+                $this->assertNull( $class::find( $id ) );
+                $this->assertSame( $rows, $this->rows( $class, $id ) );
+            }
+        } );
+    }
+
+    /**
+     * Warns if the chosen IP address is in use on another VLAN.
+     */
+    public function testAddressUsedOnAnotherVlan(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $this->fakeResponses( $browser, [ 'used-across-vlans' => [ [ 'vname' => 'Other <b id="injected">VLAN</b>', 'cabbreviatedname' => 'HEAnet' ] ] ] );
+            $browser->visit( '/admin/interfaces/vlan/edit/1' )
+                ->waitUntil( "document.querySelectorAll( '#ipv4address option' ).length > 2" )
+                ->assertMissing( '#alert-ipv4address' );
+
+            $address = $browser->script( "return [ ...document.querySelectorAll( '#ipv4address option' ) ].filter( o => o.value && !o.selected )[ 0 ].value;" )[ 0 ];
+            $browser->select( '#ipv4address', $address )
+                ->waitForTextIn( '#alert-ipv4address', "{$address} is in use by HEAnet on Other <b id=\"injected\">VLAN</b>" )
+                ->assertMissing( '#injected' );
+        } );
+    }
+
+    /**
+     * A physical interface of a resold customer can have a fanout port, whose details are only shown if so.
+     */
+    public function testFanoutOfAResoldCustomer(): void
+    {
+        $this->overrideEnv( [ 'IXP_RESELLER_ENABLED' => 'true' ] );
+        Customer::whereId( 2 )->update( [ 'isReseller' => true ] );
+        Customer::whereId( 5 )->update( [ 'reseller' => 2 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/interfaces/physical/edit/7/vintid/6' )
+                ->assertMissing( '#fanout-area' )
+                ->check( '#fanout' )
+                ->waitFor( '#fanout-area' )
+                ->assertInputValue( 'fanout-checked', '1' )
+                ->uncheck( '#fanout' )
+                ->waitUntilMissing( '#fanout-area' )
+                ->assertInputValue( 'fanout-checked', '0' );
+        } );
+    }
 }

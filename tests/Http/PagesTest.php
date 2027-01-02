@@ -25,6 +25,7 @@ declare(strict_types=1);
 namespace Tests\Http;
 
 use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route as RouteFacade;
 use IXP\Models\Customer;
 use IXP\Models\PatchPanelPort;
@@ -68,6 +69,61 @@ class PagesTest extends PagesTestCase
 
         // template code that was not compiled
         $this->assertDoesNotMatchRegularExpression( '/\{!!|!!\}|\{\{|\B@(if|elseif|else|endif|foreach|endforeach|include|section|endsection)\b/', $content );
+    }
+
+    /**
+     * Each page that the side menu links to is highlighted in it, with its submenu open.
+     */
+    public function testSideMenuShowsTheCurrentPage(): void
+    {
+        $wrong = [];
+        $seen  = [];
+        $urls  = [ route( 'customer@list' ) ];
+
+        // submenus are only there on their own pages, so look for more links on each page
+        while( $url = array_shift( $urls ) ) {
+            $seen[] = $url;
+
+            $page = \Dom\HTMLDocument::createFromString( (string)$this->assertPageLoads( 'superuser', $url )->getContent(), LIBXML_NOERROR );
+
+            $active = [];
+            foreach( $page->querySelectorAll( '#side-navbar li.active > a' ) as $link ) {
+                $active[] = $link->getAttribute( 'href' );
+            }
+
+            if( !in_array( $url, $active, true ) ) {
+                $wrong[] = $url;
+            }
+
+            // Telescope has a target, and is not ours. PHP Info is not a page of ours either.
+            foreach( $page->querySelectorAll( '#side-navbar li > a:not([target])' ) as $link ) {
+                $href = $link->getAttribute( 'href' );
+
+                if( $href !== route( 'utils/phpinfo' ) && !in_array( $href, [ ...$seen, ...$urls ], true ) ) {
+                    $urls[] = $href;
+                }
+            }
+        }
+
+        $this->assertContains( route( 'logo@logos' ), $seen );
+        $this->assertSame( [], $wrong, 'These pages are not highlighted in the side menu: see layouts/menu' );
+    }
+
+    /**
+     * Development sites only have the "dummy" backend for graphs, with samples, which has to do for every page.
+     */
+    public function testStatisticsWithSampleGraphs(): void
+    {
+        config()->set( 'grapher.backend', [ 'dummy' ] );
+
+        $urls = [];
+        foreach( self::pages() as [ $user, $url ] ) {
+            if( $user === 'superuser' && preg_match( '#^/(admin/)?statistics/#', $url ) ) {
+                $urls[] = $url;
+                $this->assertPageLoads( $user, $url );
+            }
+        }
+        $this->assertGreaterThan( 10, count( $urls ) );
     }
 
     /**
@@ -125,7 +181,42 @@ class PagesTest extends PagesTestCase
     }
 
     /**
-     * Routes registered by packages (Horizon, Telescope, Ignition, ...) are not ours to test.
+     * There is no jQuery, nor what was used with it. Skins may still have scripts that bring their own.
+     */
+    public function testNothingNeedsJquery(): void
+    {
+        $found = [];
+        foreach( [ ...File::allFiles( resource_path( 'views' ) ), ...File::allFiles( resource_path( 'js' ) ) ] as $file ) {
+            if( preg_match( '/(?<![\w$])\$\(|(?<![\w$])\$\.[a-z]|jQuery|bootbox|select2/', $file->getContents(), $match ) ) {
+                $found[ $file->getRelativePathname() ] = $match[ 0 ];
+            }
+        }
+
+        $this->assertSame( [], $found );
+    }
+
+    /**
+     * The scripts that templates load exist. (Other tests do not notice, as they run without the frontend build.)
+     */
+    public function testPageScriptsExist(): void
+    {
+        $used = [];
+        foreach( File::allFiles( resource_path( 'views' ) ) as $file ) {
+            preg_match_all( "/'script'\s*=>\s*'([^']+)'/", $file->getContents(), $matches );
+            array_push( $used, ...$matches[ 1 ] );
+        }
+
+        $this->assertNotEmpty( $used );
+        foreach( $used as $script ) {
+            $this->assertFileExists( resource_path( "js/pages/{$script}.js" ) );
+        }
+
+        $scripts = array_map( fn( $file ): string => substr( $file->getRelativePathname(), 0, -3 ), File::allFiles( resource_path( 'js/pages' ) ) );
+        $this->assertSame( [], array_values( array_diff( $scripts, $used ) ), 'These scripts are not used' );
+    }
+
+    /**
+     * Routes registered by packages (Telescope, Ignition, ...) are not ours to test.
      */
     private function isVendorRoute( Route $route ): bool
     {

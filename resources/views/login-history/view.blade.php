@@ -15,13 +15,13 @@
         </div>
     </div>
 
-    <table id="table-list" class="table collapse table-striped table-responsive-ixp-with-header w-100">
+    <table id="table-list" class="table collapse table-striped w-100" data-ixp-list>
         <thead class="table-light">
             <tr>
                 <th>
                     {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }}
                 </th>
-                <th>
+                <th data-type="ip-address">
                     IP
                 </th>
                 <th>
@@ -51,23 +51,4 @@
             @endforeach
         </tbody>
     </table>
-@endsection
-
-@section( 'scripts' )
-    <script type="module">
-        $(document).ready( function() {
-            $( '.table-responsive-ixp-with-header' ).show();
-
-            $( '.table-responsive-ixp-with-header' ).DataTable({
-                responsive: true,
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                columnDefs: [
-                    { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 },
-                ]
-            });
-        });
-
-    </script>
 @endsection

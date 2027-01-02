@@ -1,7 +1,7 @@
 
 Hi,
 
-** ACTION REQUIRED - PLEASE SEE BELOW **
+**ACTION REQUIRED - PLEASE SEE BELOW**
 
 As promised, here are the cross connect details for your new connection with INEX.
 
@@ -13,14 +13,13 @@ Rack:           {{ $ppp->patchPanel->cabinet->colocation }}
 Colo Reference: {{ $ppp->colo_circuit_ref }}
 Type:           {{ $ppp->patchPanel->cableType() }}
 Patch panel:    {{ $ppp->patchPanel->name }}
-Port:           {{ $ppp->name() }} @if( $ppp->duplexSlavePorts()->count() ) *(duplex port)* @endif
-
+Port:           {{ $ppp->name() }}
 ```
 
 **We have attached a LoA to this email also.**
 
 @if( $ppp->switchPort )
-This request is in relation the following connection:
+This request is in relation to the following connection:
 
 ```
 Switch Port:   {{ $ppp->switchPort->switcher->name }}::{{ $ppp->switchPort->name }}

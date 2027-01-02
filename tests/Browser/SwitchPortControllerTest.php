@@ -134,7 +134,7 @@ class SwitchPortControllerTest extends DuskTestCase
                 $this->assertEquals( null,              $newSp->mauAutoNegSupported     );
                 $this->assertEquals( null,              $newSp->mauAutoNegAdminState    );
 
-                $browser->type( '#table-list_filter input', 'travistest');
+                $browser->type( '.dt-search input', 'travistest');
             /**
              * Test edit Switch port form
              */
@@ -294,5 +294,68 @@ class SwitchPortControllerTest extends DuskTestCase
                 ->press( "Delete" )
                 ->waitForText( "Switch Port deleted." );
         });
+    }
+
+    /**
+     * What can be done with the ports that polling a switch finds: change the type of one or several, enable, disable and delete.
+     */
+    public function testPolledPorts(): void
+    {
+        [ $first, $second, $third ] = SwitchPort::whereSwitchid( 1 )->whereDoesntHave( 'physicalInterface' )->orderBy( 'id' )->limit( 3 )->get()->all();
+        SwitchPort::whereSwitchid( 1 )->update( [ 'type' => SwitchPort::TYPE_UNSET, 'active' => true ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $first, $second, $third ): void {
+            $url     = '/testing/switch-port/snmp-poll/1';
+            $ids     = [ $first->id, $second->id ];
+            $others  = fn(): array => SwitchPort::whereSwitchid( 1 )->whereNotIn( 'id', $ids )->orderBy( 'id' )->get( [ 'id', 'type', 'active' ] )->toArray();
+            $before  = $others();
+            $checked = fn(): int => $browser->script( "return document.querySelectorAll( '.sp-checkbox:checked' ).length;" )[ 0 ];
+            $choose  = fn() => $browser->visit( $url )->check( "#switch-port-{$first->id}" )->check( "#switch-port-{$second->id}" );
+            $change  = function( callable $action ) use ( $browser ): void {
+                $browser->script( 'window.beforeChange = true;' );
+                $action();
+                $browser->waitUntil( 'window.beforeChange === undefined && document.readyState === "complete"' );
+            };
+
+            // the type of one port is saved at once
+            $browser->visit( $url )
+                ->select( "#port-type-{$first->id}", (string)SwitchPort::TYPE_CORE )
+                ->waitFor( "#port-type-state-{$first->id} .fa-check" );
+            $this->assertSame( SwitchPort::TYPE_CORE, $first->refresh()->type );
+
+            // choose all, none, and those not chosen
+            $total = $browser->check( '#select-all' )->script( "return document.querySelectorAll( '.sp-checkbox' ).length;" )[ 0 ];
+            $this->assertSame( $total, $checked() );
+            $browser->uncheck( '#select-all' );
+            $this->assertSame( 0, $checked() );
+            $browser->check( "#switch-port-{$first->id}" )->click( '#checkbox-reverse' );
+            $this->assertSame( $total - 1, $checked() );
+            $browser->assertNotChecked( "#switch-port-{$first->id}" );
+
+            // nothing happens if none is chosen
+            $browser->visit( $url )->click( '#poll-group-inactive' );
+            $this->waitForDialog( $browser );
+            $browser->assertSeeIn( self::DIALOG, 'You have to select at least 1 port' )
+                ->click( self::DIALOG_ACCEPT )
+                ->waitUntilMissing( self::DIALOG );
+            $this->assertSame( 0, SwitchPort::whereSwitchid( 1 )->whereActive( false )->count() );
+
+            $choose();
+            $change( fn() => $browser->select( '#shared-type', (string)SwitchPort::TYPE_PEERING ) );
+            $this->assertSame( [ SwitchPort::TYPE_PEERING, SwitchPort::TYPE_PEERING ], SwitchPort::findMany( $ids )->pluck( 'type' )->all() );
+
+            $choose();
+            $change( fn() => $browser->click( '#poll-group-inactive' ) );
+            $this->assertSame( 0, SwitchPort::whereIn( 'id', $ids )->whereActive( true )->count() );
+
+            $choose();
+            $change( fn() => $browser->click( '#poll-group-active' ) );
+            $this->assertSame( 2, SwitchPort::whereIn( 'id', $ids )->whereActive( true )->count() );
+
+            $choose();
+            $change( fn() => $browser->click( '#poll-group-delete' ) );
+            $this->assertCount( 0, SwitchPort::findMany( $ids ) );
+            $this->assertSame( $before, $others() );
+        } );
     }
 }

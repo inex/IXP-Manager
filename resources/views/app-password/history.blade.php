@@ -37,7 +37,7 @@
                 </div>
             @else
 
-                <table id="table-list" class="table collapse table-striped" width="100%">
+                <table id="table-list" class="table collapse table-striped" width="100%" data-ixp-list>
                         <thead class="table-light">
                         <tr>
                             <th>
@@ -64,27 +64,4 @@
             
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-<script type="module">
-    let tableList = $( '#table-list' );
-    
-    tableList.dataTable({
-        stateSave: true,
-        stateDuration : DATATABLE_STATE_DURATION,
-        responsive: true,
-        "aLengthMenu": [ [ 20, 50, 100, 500, -1 ], [ 20, 50, 100, 500, "All" ] ],
-    
-        columnDefs: [
-            { responsivePriority: 1, targets: 0 },
-            { responsivePriority: 2, targets: -1 }
-        ],
-    
-        "aoColumns": [
-            { 'bSortable': true, "bSearchable": true },
-            { 'bSortable': true, "bSearchable": true }
-        ]
-    }).show();
-</script>
 @endsection

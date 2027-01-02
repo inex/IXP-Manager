@@ -46,10 +46,12 @@
 
     @if( !$allocating && !$prewired )
         {!! Former::text( 'number' )
+                        ->readonly()
             ->label( 'Patch Panel Port Name' )
             ->forceValue( e( $pppname ) ) !!}
 
         {!! Former::text( 'patch_panel' )
+                        ->readonly()
             ->label( 'Patch Panel' ) !!}
 
         {!! Former::text( 'cabinet_name' )
@@ -180,7 +182,7 @@
     {!! Former::select( 'state' )
         ->label( 'Patch Panel Port Status' )
         ->options( $states )
-        ->placeholder( 'Choose a states' )
+        ->placeholder( 'Choose a state' )
         ->addClass( 'chzn-select' )
         ->blockHelp( 'The state of the patch panel port.' )
         ->disabled( $prewired ? true : false ) !!}
@@ -268,22 +270,22 @@
         @if( !$allocating )
             {!! Former::date( 'assigned_at' )
                 ->label( 'Assigned At' )
-                ->append( '<button class="btn-white btn btn-today" data-parent-id="assigned_at" type="button">Today</button>' )
+                ->append( '<button class="btn-white btn" type="button" data-ixp-fill="#assigned_at" data-ixp-value="' . now()->format( 'Y-m-d' ) . '">Today</button>' )
                 ->blockHelp( 'help text' ) !!}
 
             {!! Former::date( 'connected_at' )
                 ->label( 'Connected At' )
-                ->append( '<button class="btn-white btn btn-today" data-parent-id="connected_at" type="button">Today</button>' )
+                ->append( '<button class="btn-white btn" type="button" data-ixp-fill="#connected_at" data-ixp-value="' . now()->format( 'Y-m-d' ) . '">Today</button>' )
                 ->blockHelp( 'help text' ) !!}
 
             {!! Former::date( 'cease_requested_at' )
                 ->label( 'Ceased Requested At' )
-                ->append( '<button class="btn-white btn btn-today" data-parent-id="cease_requested_at" type="button">Today</button>' )
+                ->append( '<button class="btn-white btn" type="button" data-ixp-fill="#cease_requested_at" data-ixp-value="' . now()->format( 'Y-m-d' ) . '">Today</button>' )
                 ->blockHelp( 'help text' ) !!}
 
             {!! Former::date( 'ceased_at' )
                 ->label( 'Ceased At' )
-                ->append( '<button class="btn-white btn btn-today" data-parent-id="ceased_at" type="button"">Today</button>' )
+                ->append( '<button class="btn-white btn" type="button" data-ixp-fill="#ceased_at" data-ixp-value="' . now()->format( 'Y-m-d' ) . '">Today</button>' )
                 ->blockHelp( 'help text' ) !!}
 
             {!! Former::text( 'last_state_change' )
@@ -346,5 +348,24 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'patch-panel-port/js/edit' )
+    @include( 'layouts/page-script', [
+        'script' => 'patch-panel-port/edit',
+        'data'   => [
+            'id'           => $ppp->id,
+            'isDuplex'     => (bool)$hasDuplex,
+            'isPrewired'   => (bool)$prewired,
+            'isAllocating' => (bool)$allocating,
+            'heading'      => '### ' . now()->format( 'Y-m-d' ) . ' - ' . Auth::getUser()->username . " \n\n\n\n",
+            'switches'     => collect( $switches )->map( fn( $s ) => [ 'id' => $s->id, 'name' => $s->name ] )->values(),
+            'customers'    => collect( $customers )->map( fn( $c ) => [ 'id' => $c->id, 'name' => $c->name ] )->values(),
+            'customerName' => config( 'ixp_fe.lang.customer.one' ),
+            'types'        => \IXP\Models\SwitchPort::$TYPES,
+            'current'      => $ppp->switchPort ? [ 'id' => $ppp->switch_port_id, 'switchId' => $ppp->switchPort->switchid, 'name' => $ppp->switchPort->name, 'type' => $ppp->switchPort->type ] : null,
+            'urls'         => [
+                'switch'     => url( 'admin/api/v4/switch' ),
+                'switchPort' => url( 'admin/api/v4/switch-port' ),
+                'customer'   => url( 'admin/api/v4/customer' ),
+            ],
+        ],
+    ] )
 @endsection

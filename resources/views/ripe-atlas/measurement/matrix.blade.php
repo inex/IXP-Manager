@@ -20,7 +20,7 @@
 
     <div class="row">
         <div class="col-sm-12">
-            <table id="table-am" class="collapse hover-highlight table-bordered atlas-matrix">
+            <table id="table-am" class="hover-highlight table-bordered atlas-matrix">
                 <thead>
                 <tr>
                     <th class="border-end-0 ps-2">
@@ -81,5 +81,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'ripe-atlas/measurement/js/matrix' )
+    @include( 'layouts/page-script', [ 'script' => 'ripe-atlas/matrix' ] )
 @endsection

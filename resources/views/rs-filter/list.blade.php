@@ -65,13 +65,13 @@
                             <div class="float-end d-flex">
                                 <form id="form-revert" action="{{ route( 'rs-filter@revert', [ 'cust' => $c->id ] ) }}" method="post">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                    <button type="submit" class="btn btn-warning me-4" id="submit-revert"  title="Revert Changes">
+                                    <button type="submit" class="btn btn-warning me-4" id="submit-revert"  title="Revert Changes" data-ixp-confirm="Are you sure you want to revert your changes?" data-ixp-form="#form-revert" data-ixp-button="Revert">
                                         Revert
                                     </button>
                                 </form>
                                 <form id="form-commit" action="{{ route( 'rs-filter@commit', [ 'cust' => $c->id ] ) }}" method="post">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
-                                    <button type="submit" class="btn btn-warning me-4" id="submit-commit"  title="Commit Changes to Production">
+                                    <button type="submit" class="btn btn-warning me-4" id="submit-commit"  title="Commit Changes to Production" data-ixp-confirm="Are you sure you want to commit your changes to production? {{ config( 'ixp_fe.rs-filters.ttl' ) }}" data-ixp-title="Commit Changes" data-ixp-form="#form-commit" data-ixp-button="Commit">
                                         Commit
                                     </button>
                                 </form>
@@ -87,7 +87,7 @@
             @endif
 
             @if( $rsFilters->count() )
-                <table id='{{ $in_sync ? 'production-table-list' : 'staged-table-list' }}' class="table table-striped table-responsive-ixp-with-header" width="100%">
+                <table id='{{ $in_sync ? 'production-table-list' : 'staged-table-list' }}' class="table table-striped" width="100%">
                     <thead class="table-light">
                         <tr>
                             <th>
@@ -191,7 +191,7 @@
                                             <button type="submit" form="form-toggle-enabled-{{ $rsf->id }}" class="btn btn-white" id="toggle-rsf-{{ $rsf->id }}" title="{{ $rsf->enabled ? "Disable" : "Enable" }}">
                                                 <i class="fa {{ $rsf->enabled ? "fa-times-circle" : "fa-check-circle" }}"></i>
                                             </button>
-                                            <a class="btn btn-white delete-rsf" id="delete-rsf-{{ $rsf->id }}" data-object-id="{{ $rsf->id }}"  href="{{ route( 'rs-filter@delete' , [ 'rsf' => $rsf->id ]  ) }}" title="Delete">
+                                            <a class="btn btn-white" id="delete-rsf-{{ $rsf->id }}" data-object-id="{{ $rsf->id }}"  href="{{ route( 'rs-filter@delete' , [ 'rsf' => $rsf->id ]  ) }}" title="Delete" data-ixp-confirm="Do you want to delete this route server filter?" data-ixp-title="Delete Route Server Filter">
                                                 <i class="fa fa-trash"></i>
                                             </a>
                                             <button type="submit" name="up" value="1" form="form-change-order-{{ $rsf->id }}" class="btn btn-white" id="change-rsf-order-up-{{ $rsf->id }}" title="Move Up" {{ $rsFilters->first()->id !== $rsf->id ?: "disabled" }}>
@@ -242,7 +242,7 @@
 
                 @if( $rsFiltersProd->count() )
                 {{-- / note - we name the ABOVE table production-table-list if the tables are in sync --}}
-                    <table id='production-table-list' class="table table-striped table-responsive-ixp-with-header" width="100%">
+                    <table id='production-table-list' class="table table-striped" width="100%">
                         <thead class="table-light">
                         <tr>
                             <th>
@@ -359,8 +359,4 @@
 
     @include( 'rs-filter/introduction' )
 
-@endsection
-
-@section( 'scripts' )
-    @include( 'rs-filter/js/list' )
 @endsection

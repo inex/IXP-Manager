@@ -35,7 +35,7 @@
                 ->customLabelWidthClass( 'col-sm-3' )
                 ->actionButtonsCustomClass( "grey-box") !!}
 
-            <div id="div-well" class="collapse">
+            <div id="div-well">
                 <div class="row">
                     <div class="col-md-12 col-lg-4 mt-md-4">
                         <h3>
@@ -71,6 +71,7 @@
                             ->inline() !!}
 
                         {!! Former::checkbox( 'ipv6enabled' )
+                            ->dataIxpCheckedShows( '#ipv6-area' )
                             ->label('&nbsp;')
                             ->text( 'IPv6 Enabled' )
                             ->blockHelp( ' ' )
@@ -78,6 +79,7 @@
                             ->inline() !!}
 
                         {!! Former::checkbox( 'ipv4enabled' )
+                            ->dataIxpCheckedShows( '#ipv4-area' )
                             ->label('&nbsp;')
                             ->text( 'IPv4 Enabled' )
                             ->blockHelp( ' ' )
@@ -164,6 +166,7 @@
                             ->inline() !!}
 
                         {!! Former::checkbox( 'irrdbfilter' )
+                            ->dataIxpCheckedShows( '#div-rsmorespecifics' )
                             ->label('&nbsp')
                             ->text( 'Apply IRRDB Filtering' )
                             ->blockHelp( "<strong>Strongly recommended!</strong> Filter routes learned on route servers based on the " . e( config( 'ixp_fe.lang.customer.owner' ) ) . " IRRDB entries." )
@@ -171,7 +174,7 @@
                             ->check( true )
                             ->inline() !!}
 
-                        <div id="div-rsmorespecifics" style="{{ old( 'irrdbfilter' ) || ( $vli && $vli->irrdbfilter ) ?: 'display: none;' }}">
+                        <div id="div-rsmorespecifics">
                             {!! Former::checkbox( 'rsmorespecifics' )
                                 ->label('&nbsp;')
                                 ->text( 'IRRDB - Allow More Specifics?' )
@@ -216,8 +219,15 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/common/js/interface-functions' )
-    @include( 'interfaces/common/js/pi-form-logic' )
-    @include( 'interfaces/common/js/vli-form-logic' )
-    @include( 'interfaces/virtual/js/wizard' )
+    @include( 'layouts/page-script', [
+        'script' => 'interfaces/wizard',
+        'data'   => [
+            'urls'  => [ 'vlans' => url( 'admin/api/v4/vlan' ), 'used' => route( 'vlan@used-across-vlans' ) ],
+            'ports' => [
+                'url'         => url( 'admin/api/v4/switch' ),
+                'types'       => [ \IXP\Models\SwitchPort::TYPE_UNSET, \IXP\Models\SwitchPort::TYPE_RESELLER, \IXP\Models\SwitchPort::TYPE_PEERING, \IXP\Models\SwitchPort::TYPE_CORE ],
+                'fanoutTypes' => [ \IXP\Models\SwitchPort::TYPE_UNSET, \IXP\Models\SwitchPort::TYPE_FANOUT ],
+            ],
+        ],
+    ] )
 @endsection

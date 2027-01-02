@@ -53,6 +53,7 @@
                                     ) !!}
 
                             {!! Former::text( 'description' )
+                                ->dataIxpCopyTo( '#graph_title' )
                                 ->label( 'Description' )
                                 ->placeholder( 'Description' )
                                 ->required( true )
@@ -222,6 +223,17 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/core-bundle/js/cb-functions' )
-    @include( 'interfaces/core-bundle/js/create-wizard' )
+    @include( 'layouts/page-script', [
+        'script' => 'core-bundle/create',
+        'data'   => [
+            'switches'  => collect( $switches )->map( fn( $s ) => [ 'id' => $s->id, 'name' => $s->name ] )->values(),
+            'switchUrl' => url( 'admin/api/v4/switch' ),
+            'portTypes' => [ \IXP\Models\SwitchPort::TYPE_UNSET, \IXP\Models\SwitchPort::TYPE_CORE ],
+            'types'     => [
+                'ecmp'  => \IXP\Models\CoreBundle::TYPE_ECMP,
+                'l2lag' => \IXP\Models\CoreBundle::TYPE_L2_LAG,
+                'l3lag' => \IXP\Models\CoreBundle::TYPE_L3_LAG,
+            ],
+        ],
+    ] )
 @endsection

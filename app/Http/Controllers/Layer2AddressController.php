@@ -100,8 +100,8 @@ class Layer2AddressController extends EloquentController
                 'customer'          => ucfirst( config( 'ixp_fe.lang.customer.one' ) ),
                 'switchport'        => 'Interface(s)',
                 'vlan'              => 'VLAN',
-                'ip4'               => 'IPv4',
-                'ip6'               => 'IPv6',
+                'ip4'               => [ 'title' => 'IPv4', 'sort-type' => 'ip-address' ],
+                'ip6'               => [ 'title' => 'IPv6', 'sort-type' => 'ip-address' ],
                 'mac'               => 'MAC Address',
                 'organisation'      => 'Manufacturer'
             ],

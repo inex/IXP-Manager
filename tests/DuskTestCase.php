@@ -28,6 +28,7 @@ use Database\Seeders\Tests\CiTestDataSeeder;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Laravel\Dusk\TestCase as BaseTestCase;
 
+use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Facebook\WebDriver\Chrome\ChromeOptions;
 
 use Facebook\WebDriver\Remote\{
@@ -76,13 +77,13 @@ abstract class DuskTestCase extends BaseTestCase
     public static bool $leftDirtyDatabase = false;
 
     /** The dialog that asks a question or shows a message, and its parts: see waitForDialog(). */
-    protected const string DIALOG = '.bootbox';
+    protected const string DIALOG = '.ixp-dialog';
 
-    protected const string DIALOG_ACCEPT = '.bootbox .bootbox-accept';
+    protected const string DIALOG_ACCEPT = '.ixp-dialog-accept';
 
-    protected const string DIALOG_CANCEL = '.bootbox .bootbox-cancel';
+    protected const string DIALOG_CANCEL = '.ixp-dialog-cancel';
 
-    protected const string DIALOG_INPUT = '.bootbox .bootbox-input-text';
+    protected const string DIALOG_INPUT = '.ixp-dialog-input';
 
     use CreatesApplication;
     use DatabaseTruncation;
@@ -184,10 +185,39 @@ abstract class DuskTestCase extends BaseTestCase
             $errors = collect( $browser->driver->manage()->getLog( 'browser' ) )
                 ->where( 'level', 'SEVERE' )
                 ->pluck( 'message' )
-                ->reject( fn( string $message ): bool => Str::contains( $message, $expectedErrors ) );
+                ->reject( fn( string $message ): bool => Str::contains( $message, [ '/favicon.ico', ...$expectedErrors ] ) ); // (a browser asks for the icon by itself)
 
             $this->assertEmpty( $errors, "The browser logged errors:\n" . $errors->implode( "\n" ) );
         } );
+    }
+
+    /**
+     * Give prepared answers to requests that a page makes in the background, on every page from now on.
+     *
+     * This is for what depends on services elsewhere, such as PeeringDB and whois. It works for any way of making requests.
+     *
+     * @param array<string, string|array|null> $answers keyed by a part of the URL. An array is sent as JSON, and for null
+     *                                                  the request fails.
+     */
+    protected function fakeResponses( Browser $browser, array $answers ): void
+    {
+        $urls = array_map( fn( string|array|null $answer ): string => match( true ) {
+            $answer === null    => '/no-such-page',
+            is_array( $answer ) => 'data:application/json,' . rawurlencode( json_encode( $answer, JSON_THROW_ON_ERROR ) ),
+            default             => 'data:text/plain,' . rawurlencode( $answer ),
+        }, $answers );
+
+        $script = 'const answers = ' . json_encode( $urls, JSON_THROW_ON_ERROR ) . ';' . <<<'JS'
+            const answer = url => answers[ Object.keys( answers ).find( part => String( url ).includes( part ) ) ];
+            const open   = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function( method, url, ...rest ) {
+                return answer( url ) ? open.call( this, 'GET', answer( url ), ...rest ) : open.call( this, method, url, ...rest );
+            };
+            const original = window.fetch;
+            window.fetch = ( url, options ) => answer( url.url ?? url ) ? original( answer( url.url ?? url ) ) : original( url, options );
+            JS;
+
+        new ChromeDevToolsDriver( $browser->driver )->execute( 'Page.addScriptToEvaluateOnNewDocument', [ 'source' => "{ {$script} }" ] );
     }
 
     /**

@@ -1,4 +1,4 @@
-<table class="table border shadow-sm table-striped table-responsive-ixp-action collapse w-100">
+<table class="table border shadow-sm table-striped collapse w-100" data-ixp-list="plain">
     <thead class="table-light">
         <tr>
             <th>
@@ -67,9 +67,9 @@
                             <i class="fa fa-pencil"></i>
                         </a>
 
-                        <a class="btn btn-white btn-delete-usr btn-delete-c2u" id="btn-delete-{{ $c2u->user_id }}"
+                        <a class="btn btn-white" id="btn-delete-{{ $c2u->user_id }}"
                            href="{{ $nbCusts > 1 ? route( 'customer-to-user@delete', [ 'c2u' => $c2u->id ] ) : route(  'user@delete', [ 'u' => $c2u->user_id ] ) }}"
-                           title="Delete">
+                           title="Delete" data-ixp-confirm="Do you really want to delete this user?" data-ixp-title="Delete User">
                             <i class="fa fa-trash"></i>
                         </a>
 
@@ -92,7 +92,7 @@
                             </a>
                             @if( $isSuperUser )
                                 @if( $u2fa && $u2fa->isEnabled() )
-                                    <a id="d2f-option-remove-2fa-{{ $u2fa->id }}" class="dropdown-item remove-2fa" data-object-id="{{ $c2u->user_id }}" href="#">
+                                    <a id="d2f-option-remove-2fa-{{ $u2fa->id }}" class="dropdown-item" href="{{ route( '2fa@delete', [ 'user' => $c2u->user_id ] ) }}" data-ixp-method="post" data-ixp-confirm="Do you really want to delete the 2FA for this user?" data-ixp-title="Delete 2FA">
                                         Remove 2FA
                                     </a>
                                 @endif

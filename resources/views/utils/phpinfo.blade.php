@@ -13,9 +13,5 @@
 @endsection
 
 @section( 'scripts' )
-    <script type="module">
-        $( document ).ready(function() {
-            $( "#if-phpinfo" ).css( 'height', $('#if-phpinfo,html')[ 0 ].scrollHeight + 'px' )
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'phpinfo' ] )
 @endsection

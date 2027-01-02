@@ -5,10 +5,10 @@
 
 To whom it may concern,
 
-your user account on **{{ config( 'identity.sitename' ) }}** has been updated to give you access to another member account: {{ $c2u->customer->name }}.
+Your user account on **{{ config( 'identity.sitename' ) }}** has been updated to give you access to another member account: {{ $c2u->customer->name }}.
 
 
-The next time you login, you can act for this member by selecting them in under the *My Account* menu on the top right.
+The next time you login, you can act for this member by selecting them under the *My Account* menu on the top right.
 
 
 @if( ( $c2u->extra_attributes['created_by']['type'] ?? '' ) === 'PeeringDB' && (int)config( 'auth.peeringdb.privs' ) === \IXP\Models\User::AUTH_CUSTUSER )

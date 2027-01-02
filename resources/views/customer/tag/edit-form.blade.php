@@ -9,6 +9,7 @@
                 ->actionButtonsCustomClass( "grey-box") !!}
 
             {!! Former::text( 'tag' )
+                ->dataIxpCopyTo( '#display_as' )
                 ->label( 'Tag' )
                 ->blockHelp( "The tag to create. This is filtered to be lower case and contain alphanumeric characters only plus the dash.<br><br>"
                     . "Use the <em>Display As</em> box below to use spaces, upper case characters, etc.") !!}

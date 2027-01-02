@@ -18,23 +18,23 @@
                 <span>IXP {{ strtoupper( config( 'ixp_fe.lang.customer.one' ) ) }} ACTIONS</span>
             </h6>
 
-            <li class="{{ ( request()->is( 'admin/customer/*' ) || request()->is( 'customer-logo/*' ) ) ? 'active' : '' }}">
+            <li class="{{ !request()->is( 'admin/customer/*' ) ?: 'active' }}">
                 <a class="nav-link" href="{{ route( 'customer@list' ) }}">
                     {{ ucfirst( config( 'ixp_fe.lang.customer.many' ) ) }}
                 </a>
             </li>
 
-            @if( request()->is( 'admin/customer/*' ) || request()->is( 'admin/customer-tag/*' ) || request()->is( 'customer-logo*' ) )
+            @if( request()->is( 'admin/customer/*' ) || request()->is( 'admin/customer-tag/*' ) || request()->is( 'admin/customer-logo/*' ) )
                 <ul>
                     @if( !config( 'ixp_fe.frontend.disabled.logo', true ) )
-                        <li class="nav-sub-menu-item {{ !request()->is( 'customer-logo/logos' ) ?: 'active' }}">
+                        <li class="nav-sub-menu-item {{ !request()->is( 'admin/customer-logo/*' ) ?: 'active' }}">
                             <a href="{{ route('logo@logos' ) }}" class="nav-link">
                                 {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Logos
                             </a>
                         </li>
                     @endif
 
-                    <li class="nav-sub-menu-item {{ !request()->is( 'customer-tag/*' ) ?: 'active' }}">
+                    <li class="nav-sub-menu-item {{ !request()->is( 'admin/customer-tag/*' ) ?: 'active' }}">
                         <a class="nav-link" href="{{ route('customer-tag@list' ) }}">
                             Tags
                         </a>
@@ -84,7 +84,7 @@
 
             @if( request()->is( 'admin/patch-panel/*' ) || request()->is( 'admin/patch-panel-port/*' ) )
                 <ul>
-                    <li class="nav-sub-menu-item {{ !request()->is( 'patch-panel-port/*' ) ?: 'active' }}">
+                    <li class="nav-sub-menu-item {{ !request()->is( 'admin/patch-panel-port/*' ) ?: 'active' }}">
                         <a class="nav-link" href="{{ route('patch-panel-port@list' ) }}">
                             Patch Panel Port
                         </a>
@@ -139,7 +139,7 @@
                     <ul>
                         <li class="nav-sub-menu-item {{ !request()->is( 'admin/console-server-connection/*' ) ?: 'active' }}" >
                             <a href="{{ route('console-server-connection@list' ) }}" class="nav-link">
-                                Console Server Connections
+                                Connections
                             </a>
                         </li>
                     </ul>
@@ -155,21 +155,21 @@
             {{-- DOCSTORE --}}
 
             @if( !config( 'ixp_fe.frontend.disabled.docstore' ) )
-                <li class="{{ !request()->is( 'docstorec*' ) && request()->is( 'docstore*' ) && !request()->is( 'docstore-*' ) ? 'active' : '' }}" >
+                <li class="{{ request()->is( 'docstore', 'docstore/*', 'admin/docstore/*' ) ? 'active' : '' }}" >
                     <a href="{{ route('docstore-dir@list' ) }}" class="nav-link">
                         Document Store
                     </a>
                 </li>
 
-                @if( !config( 'ixp_fe.frontend.disabled.docstore_customer' ) && request()->is( 'docstore*' ) )
-                    <li class="nav-sub-menu-item {{ request()->is( 'docstorec*' ) ? 'active' : '' }}" >
+                @if( !config( 'ixp_fe.frontend.disabled.docstore_customer' ) && request()->is( 'docstore*', 'admin/docstore*' ) )
+                    <li class="nav-sub-menu-item {{ request()->is( 'docstorec*', 'admin/docstorec*' ) ? 'active' : '' }}" >
                         <a href="{{ route('docstore-c-dir@customers' ) }}" class="nav-link">
                             {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Documents
                         </a>
                     </li>
                 @endif
             @elseif( !config( 'ixp_fe.frontend.disabled.docstore_customer' ) )
-                <li class="{{ request()->is( 'docstorec*' ) ? 'active' : '' }}" >
+                <li class="{{ request()->is( 'docstorec*', 'admin/docstorec*' ) ? 'active' : '' }}" >
                     <a href="{{ route('docstore-c-dir@customers' ) }}" class="nav-link">
                         {{ ucfirst( config( 'ixp_fe.lang.customer.one' ) ) }} Document Store
                     </a>
@@ -292,16 +292,16 @@
                 </a>
             </li>
 
-            @if( request()->is( 'admin/router/*' ) || request()->is( 'rs-filters/list-customers' ) )
+            @if( request()->is( 'admin/router/*' ) || request()->is( 'admin/rs-filters/list-customers' ) )
                 <ul>
-                    <li class="nav-sub-menu-item {{ request()->is( 'router/status' ) ? 'active' : '' }}" >
+                    <li class="nav-sub-menu-item {{ request()->is( 'admin/router/status' ) ? 'active' : '' }}" >
                         <a href="{{ route('router@status' ) }}" class="nav-link" >
                             Live Status
                         </a>
                     </li>
 
                     @if( !config( 'ixp_fe.frontend.disabled.rs-filters') )
-                        <li class="nav-sub-menu-item {{ request()->is( 'rs-filters/list-customers' ) ? 'active' : '' }}" >
+                        <li class="nav-sub-menu-item {{ request()->is( 'admin/rs-filters/list-customers' ) ? 'active' : '' }}" >
                             <a href="{{ route('rs-filters@list-customers' ) }}" class="nav-link" >
                                 Customers with Filters
                             </a>
@@ -411,19 +411,6 @@
                     System Validation
                 </a>
             </li>
-
-            @if( Gate::allows( 'viewHorizon' ) && config( 'queue.default' ) === 'redis' )
-                <li>
-                    <a href="{{ route( 'horizon.index' ) }}" class="nav-link" target="_ixpm_horizon">
-                        Laravel Horizon
-                        @if( \IXP\Utils\Horizon::status() === \IXP\Utils\Horizon::STATUS_INACTIVE )
-                            <span class="text-danger"><i class="fa fa-exclamation-triangle"></i></span>
-                        @elseif( \IXP\Utils\Horizon::status() === \IXP\Utils\Horizon::STATUS_PAUSED )
-                            <span class="text-warning"><i class="fa fa-pause"></i></span>
-                        @endif
-                    </a>
-                </li>
-            @endif
 
             @if( Gate::allows( 'viewTelescope' ) && config( 'telescope.enabled' ) )
                 <li>

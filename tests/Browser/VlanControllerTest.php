@@ -255,4 +255,20 @@ class VlanControllerTest extends DuskTestCase
             $this->assertTrue( Vlan::whereName( 'Vlan test' )->doesntExist() );
         } );
     }
+
+    /**
+     * A private VLAN is not exported to IX-F, so it cannot be chosen.
+     */
+    public function testPrivateVlansAreNotExported(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( route( 'vlan@create' ) )
+                ->check( 'private' )
+                ->assertNotChecked( 'export_to_ixf' )
+                ->assertDisabled( '#export_to_ixf' )
+                ->uncheck( 'private' )
+                ->assertChecked( 'export_to_ixf' )
+                ->assertEnabled( '#export_to_ixf' );
+        } );
+    }
 }

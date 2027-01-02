@@ -1,0 +1,1 @@
+import{a as e,t}from"./dom-DqhyWwyM.js";e(`click`,`.tabButton`,(e,n)=>{t(`.tabButton`).forEach(e=>e.classList.toggle(`active`,e===n)),t(`.tabPanel`).forEach(e=>e.classList.toggle(`active`,`#${e.id}`===n.dataset.target))});

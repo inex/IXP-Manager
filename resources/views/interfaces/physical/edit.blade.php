@@ -195,6 +195,7 @@
                             </h3>
                             <hr>
                             {!! Former::checkbox( 'fanout' )
+                                ->dataIxpCheckedShows( '#fanout-area' )
                                 ->label( '&nbsp;' )
                                 ->text('Associate a fanout port?')
                                 ->value( 1 )
@@ -252,7 +253,12 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'interfaces/common/js/interface-functions' )
-    @include( 'interfaces/common/js/pi-form-logic' )
-    @include( 'interfaces/physical/js/edit' )
+    @include( 'layouts/page-script', [
+        'script' => 'interfaces/physical',
+        'data'   => [
+            'url'         => url( 'admin/api/v4/switch' ),
+            'types'       => [ \IXP\Models\SwitchPort::TYPE_UNSET, \IXP\Models\SwitchPort::TYPE_RESELLER, \IXP\Models\SwitchPort::TYPE_PEERING, \IXP\Models\SwitchPort::TYPE_CORE ],
+            'fanoutTypes' => [ \IXP\Models\SwitchPort::TYPE_UNSET, \IXP\Models\SwitchPort::TYPE_FANOUT ],
+        ],
+    ] )
 @endsection

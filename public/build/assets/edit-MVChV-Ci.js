@@ -1,0 +1,1 @@
+import{t}from"./directories-C7YQGJvG.js";import{o as e,s as n}from"./dom-DqhyWwyM.js";await t(e(`#pdb_facility_id`),{...n(`location/edit`),source:`PeeringDB`,item:`facility`},({id:t,name:e})=>({value:t,text:e})),e(`#btn-submit`).disabled=!1;

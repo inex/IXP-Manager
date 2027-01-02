@@ -185,6 +185,11 @@ class ConsoleServerController extends EloquentController
     #[\Override]
     protected function createPrepareForm(): array
     {
+        // active, unless the form is shown again because of a mistake
+        Former::populate( [
+            'active'        => request()->old() ? request()->old( 'active' ) : 1,
+        ] );
+
         return [
             'object'        => $this->object,
             'cabinets'      => Cabinet::selectRaw( "id, concat( name, ' [', colocation, ']') AS name" )

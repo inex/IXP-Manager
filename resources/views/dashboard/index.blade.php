@@ -113,7 +113,9 @@
                             </div>
 
                             <div id="details" class="tab-pane fade {{ ( $tab === 'details' ) ? ' show active ' : '' }}">
-                                @include( 'dashboard/dashboard-tabs/details' )
+                                <fieldset @disabled( Auth::getUser()->isCustUser() )>
+                                    @include( 'dashboard/dashboard-tabs/details' )
+                                </fieldset>
                             </div>
 
                             <div id="ports" class="tab-pane fade {{ ( $tab === 'ports' ) ? ' show active ' : '' }}">
@@ -152,28 +154,4 @@
 
 @section( 'scripts' )
 @include( 'customer/js/overview/notes', [ 'isSuperUser' => $isSuperUser ] )
-  <script type="module">
-      $('.table-responsive-ixp').dataTable( {
-          stateSave: true,
-          stateDuration : DATATABLE_STATE_DURATION,
-          responsive: true,
-          ordering: false,
-          searching: false,
-          paging:   false,
-          info:   false,
-      } ).show();
-
-      $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-          $($.fn.dataTable.tables(true)).DataTable()
-              .columns.adjust()
-              .responsive.recalc();
-      });
-
-      @if( Auth::getUser()->isCustUser() )
-      $( document ).ready(function() {
-          $( "#details input" ).attr( "disabled", "disabled" );
-          $( "#details select" ).attr( "disabled", "disabled" )
-      });
-      @endif
-  </script>
 @endsection

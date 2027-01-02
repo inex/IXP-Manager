@@ -42,6 +42,9 @@ use Tests\DuskTestCase;
  */
 class LocationControllerTest extends DuskTestCase
 {
+    /** What PeeringDB has, for these tests */
+    private const array FACILITIES = [ [ 'id' => 4, 'name' => 'Facility 4' ], [ 'id' => 7, 'name' => 'Facility <b>7</b>' ], [ 'id' => 10, 'name' => 'Facility 10' ], [ 'id' => 11, 'name' => 'Facility 11' ] ];
+
     /**
      * Test location controller - list, see CI seeded default location, create, edit with + without changes, and delete
      *
@@ -60,20 +63,22 @@ class LocationControllerTest extends DuskTestCase
                     ->press( '#login-btn'   )
                     ->waitForLocation( '/admin/dashboard'    );
 
+            $this->fakeResponses( $browser, [ 'peeringdb/fac' => self::FACILITIES ] );
+
             $browser->visit( route( 'facility@list' )   )
                     ->assertSee( 'Facilities'   )
                     ->assertSee( 'Location 1'   );
 
             $browser->visit( route( 'facility@create' )     )
                     ->assertSee( 'Create Facility' )
-                    ->waitForText( "Choose the matching PeeringDB facility..." );
+                    ->waitFor( 'input#btn-submit:enabled' );
 
             $browser->driver->executeScript('window.scrollTo(0, 3000);');
 
             // 1. test add empty inputs
             $browser->press('Create' )
                 ->waitForLocation( route( 'facility@create' ) )
-                ->waitForText( "Choose the matching PeeringDB facility..." )
+                ->waitFor( 'input#btn-submit:enabled' )
                 ->assertSee( "The name field is required." )
                 ->assertSee( "The shortname field is required." )
                 ->assertSee( "The tag field is required." );
@@ -136,7 +141,7 @@ class LocationControllerTest extends DuskTestCase
                 ->waitForLocation( route( 'facility@edit', $location->id ) );
 
             // 4. test that form contains settings as above using assertChecked(), assertNotChecked(), assertSelected(), assertInputValue, ...
-            $browser->assertInputValue('name',                  'Infrastructure Test' )
+            $browser->waitFor( 'input#btn-submit:enabled' )->assertInputValue('name',                  'Infrastructure Test' )
                     ->assertInputValue( 'shortname',            'test'      )
                     ->assertInputValue( 'tag',                  'test tag'  )
                     ->assertSelected( 'pdb_facility_id',        4           )
@@ -182,7 +187,8 @@ class LocationControllerTest extends DuskTestCase
 
             // 7. edit again and assert that all checkboxes are unchecked and assert select values are as expected
             $browser->visit( route( 'facility@edit', $location->id ) )
-                ->assertSee( 'Edit Facility' );
+                ->assertSee( 'Edit Facility' )
+                ->waitFor( 'input#btn-submit:enabled' );
 
             $browser->assertInputValue('name',              'Infrastructure Test')
                     ->assertInputValue( 'shortname',        'test'      )
@@ -224,7 +230,8 @@ class LocationControllerTest extends DuskTestCase
 
             // 9. edit object
             $browser->visit( route( 'facility@edit', $location->id ) )
-                ->assertSee( 'Edit Facility' );
+                ->assertSee( 'Edit Facility' )
+                ->waitFor( 'input#btn-submit:enabled' );
 
             $browser->type( 'name',         'Infrastructure Test2')
                     ->type( 'shortname',        'test2'     )
@@ -327,5 +334,31 @@ class LocationControllerTest extends DuskTestCase
             ;
 
         });
+    }
+
+    /**
+     * If PeeringDB does not answer, the form can still be used and keeps the facility.
+     */
+    public function testFacilityIsKeptIfPeeringDbIsDown(): void
+    {
+        $location = Location::firstOrFail();
+        $location->update( [ 'pdb_facility_id' => 99, 'tag' => 'l1', 'city' => 'Dublin', 'country' => 'IE' ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $location ): void {
+            $this->fakeResponses( $browser, [ 'peeringdb/fac' => null ] );
+
+            $browser->visit( route( 'facility@edit', $location->id ) )
+                ->waitForText( 'We could not load the list from PeeringDB.' )
+                ->assertSelected( 'pdb_facility_id', 99 )
+                ->press( 'Save Changes' )
+                ->waitForText( 'Facility updated' );
+            $this->assertEquals( 99, $location->refresh()->pdb_facility_id );
+
+            // there is nothing to keep for a new one
+            $browser->visit( route( 'facility@create' ) )
+                ->waitForText( 'We could not load the list from PeeringDB.' )
+                ->assertDisabled( 'pdb_facility_id' )
+                ->assertEnabled( '#btn-submit' );
+        }, [ '/no-such-page', 'failed with status 404' ] );
     }
 }

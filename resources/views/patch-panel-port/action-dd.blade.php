@@ -27,21 +27,21 @@
 
             @if( $ppp->state === PatchPanelPort::STATE_PREWIRED )
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item btn-change-status" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                <a class="dropdown-item btn-change-status" data-ixp-submit href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                     Unset Prewired
                 </a>
             @endif
 
             @if( $ppp->state === PatchPanelPort::STATE_AVAILABLE )
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item btn-change-status" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
+                <a class="dropdown-item btn-change-status" data-ixp-submit href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_RESERVED ] ) }}">
                     Mark as Reserved
                 </a>
             @endif
 
             @if( $ppp->state === PatchPanelPort::STATE_RESERVED )
                 <div class="dropdown-divider"></div>
-                <a class="dropdown-item btn-change-status" href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
+                <a class="dropdown-item btn-change-status" data-ixp-submit href="{{ route( 'patch-panel-port@change-status' , [ 'ppp' => $ppp->id , 'status' => PatchPanelPort::STATE_AVAILABLE ] ) }}">
                     Unreserve
                 </a>
             @endif
@@ -104,18 +104,22 @@
         @endif
 
         @if( $isSuperUser )
-            <li id="danger-dropdown-{{ $ppp->id }}" data-master-port="{{ $ppp->number }}" data-port-prefix="{!! ViewHelper::attr( $prefix ) !!}" data-slave-port="{!! ViewHelper::attr( $slaveName ) !!}" class="dropdown-submenu">
+            <li id="danger-dropdown-{{ $ppp->id }}" class="dropdown-submenu">
                 <a class="dropdown-item submenu" tabindex="-1" href="#" >
                     Admin Actions <i class="fa fa-caret-down"></i>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-l">
                     <li class="dropdown-header">DANGER AREA</li>
-                    <a class="dropdown-item btn-delete-ppp" tabindex="-1" data-object-id="{{ $ppp->id }}" href="{{ route( 'patch-panel-port@delete', [ 'ppp' => $ppp->id ] ) }}">
+                    <a class="dropdown-item btn-delete-ppp" data-ixp-title="Delete Port"
+                       data-ixp-confirm="Do you really want to delete this port? WARNING: Deletion is permanent and will remove the port from the patch panel including all history and files."
+                       data-ixp-detail="{{ $slaveName ? 'As this is a duplex port, both individual ports will be deleted. If you do not want this, then split the port first.' : '' }}" tabindex="-1" data-object-id="{{ $ppp->id }}" href="{{ route( 'patch-panel-port@delete', [ 'ppp' => $ppp->id ] ) }}">
                       Delete Port
                     </a>
 
                     @if( $nbSlave > 0 )
-                        <a class="dropdown-item btn-split-ppp" data-object-id="{{ $ppp->id }}" tabindex="-1" href="{{ route( 'patch-panel-port@split', [ 'ppp' => $ppp->id ] ) }}">
+                        <a class="dropdown-item btn-split-ppp" data-ixp-title="Split Port" data-ixp-method="put" data-ixp-button="Split"
+                           data-ixp-confirm="Do you really want to split this port?"
+                           data-ixp-detail="The slave port ({{ $slaveName }}) will be removed from the master port ({{ $prefix . $ppp->number }}) and marked as available. If you want to split the other way ({{ $slaveName }} as master), split now and then use the move function on ({{ $prefix . $ppp->number }}) afterwards." data-object-id="{{ $ppp->id }}" tabindex="-1" href="{{ route( 'patch-panel-port@split', [ 'ppp' => $ppp->id ] ) }}">
                           Split Port
                         </a>
                     @endif

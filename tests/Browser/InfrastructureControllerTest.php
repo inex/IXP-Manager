@@ -42,6 +42,12 @@ use Tests\DuskTestCase;
  */
 class InfrastructureControllerTest extends DuskTestCase
 {
+    /** What IX-F and PeeringDB have, for these tests */
+    private const array DIRECTORIES = [
+        'ix-f/ixp'     => [ [ 'ixf_id' => 1, 'name' => 'IXP 1' ], [ 'ixf_id' => 2, 'name' => 'IXP 2' ] ],
+        'peeringdb/ix' => [ [ 'pdb_id' => 1, 'name' => 'IXP 1' ], [ 'pdb_id' => 2, 'name' => 'IXP 2' ] ],
+    ];
+
     /**
      * Infrastructure test list, create, edit with+without changes, delete
      *
@@ -60,17 +66,20 @@ class InfrastructureControllerTest extends DuskTestCase
                 ->press( '#login-btn' )
                 ->waitForLocation( '/admin/dashboard' );
 
+            $this->fakeResponses( $browser, self::DIRECTORIES );
+
             $browser->visit( route( 'infrastructure@list' ) )
                 ->assertSee( 'Infrastructures' )
                 ->assertSee( 'represents a collection of switches which form an IXP\'s peering LAN' );
 
             $browser->visit( route( 'infrastructure@create' ) )
                 ->assertSee( 'Create Infrastructure' )
-                ->waitForText( "Choose the matching IX-F IXP" );
+                ->waitFor( 'input#btn-submit:enabled' );
 
             // 1. test add empty inputs
             $browser->press( 'Create' )
                 ->waitForLocation( route( 'infrastructure@create' ) )
+                ->waitFor( 'input#btn-submit:enabled' )
                 ->assertSee( "The name field is required." )
                 ->assertSee( "The shortname field is required." );
 
@@ -85,6 +94,7 @@ class InfrastructureControllerTest extends DuskTestCase
                 ->type( 'notes', 'I am a note' )
                 ->press( 'Create' )
                 ->waitForLocation( route( 'infrastructure@create' ) )
+                ->waitFor( 'input#btn-submit:enabled' )
                 ->assertSee( "The name has already been taken" )
                 ->type( 'name', 'Infrastructure PHPUnit' )
                 ->select( 'ixf_ix_id', '1' )
@@ -205,5 +215,27 @@ class InfrastructureControllerTest extends DuskTestCase
             // 12. check if object doesn't exist anymore
             $this->assertTrue( Infrastructure::whereName( 'Infrastructure PHPUnit' )->doesntExist() );
         } );
+    }
+
+    /**
+     * If IX-F and PeeringDB do not answer, the form can still be used and keeps what was chosen.
+     */
+    public function testIdsAreKeptIfDirectoriesAreDown(): void
+    {
+        $infra = Infrastructure::firstOrFail();
+        $infra->update( [ 'country' => 'IE', 'ixf_ix_id' => 98, 'peeringdb_ix_id' => 99 ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $infra ): void {
+            $this->fakeResponses( $browser, [ 'ix-f/ixp' => null, 'peeringdb/ix' => null ] );
+
+            $browser->visit( route( 'infrastructure@edit', $infra->id ) )
+                ->waitForText( 'We could not load the list from IX-F.' )
+                ->waitForText( 'We could not load the list from PeeringDB.' )
+                ->assertSelected( 'ixf_ix_id', 98 )
+                ->assertSelected( 'peeringdb_ix_id', 99 )
+                ->press( 'Save Changes' )
+                ->waitForText( 'Infrastructure updated' );
+            $this->assertEquals( [ 98, 99 ], [ $infra->refresh()->ixf_ix_id, $infra->peeringdb_ix_id ] );
+        }, [ '/no-such-page', 'failed with status 404' ] );
     }
 }

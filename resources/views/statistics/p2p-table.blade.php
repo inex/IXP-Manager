@@ -61,7 +61,7 @@
                         </div>
                     </div>
                 @else
-                    <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%">
+                    <table id="ixpDataTable" class="table table-striped table-bordered collapse" style="width:100%" data-ixp-list data-page-length="100" data-order='[[ 5, "desc" ]]' data-responsive="false" data-state-save="false">
                         <thead class="table-light">
                             @if( $c->isIPvXEnabled(4) && $c->isIPvXEnabled(6) )
                             <tr>
@@ -79,23 +79,23 @@
                             </tr>
                             @endif
                             <tr>
-                                <th></th>
+                                <th data-visible="false"></th>
                                 <th>Member</th>
-                                <th></th>
+                                <th data-orderable="false"></th>
                                 @if( $c->isIPvXEnabled(4) && $c->isIPvXEnabled(6) )
-                                <th>Total</th>
-                                <th>In</th>
-                                <th>Out</th>
+                                <th data-ixp-unit="B">Total</th>
+                                <th data-ixp-unit="B">In</th>
+                                <th data-ixp-unit="B">Out</th>
                                 @endif
                                 @if( $c->isIPvXEnabled(4) )
-                                <th>Total</th>
-                                <th>In</th>
-                                <th>Out</th>
+                                <th data-ixp-unit="B">Total</th>
+                                <th data-ixp-unit="B">In</th>
+                                <th data-ixp-unit="B">Out</th>
                                 @endif
                                 @if( $c->isIPvXEnabled(6) )
-                                <th>Total</th>
-                                <th>In</th>
-                                <th>Out</th>
+                                <th data-ixp-unit="B">Total</th>
+                                <th data-ixp-unit="B">In</th>
+                                <th data-ixp-unit="B">Out</th>
                                 @endif
                             </tr>
                         </thead>
@@ -160,8 +160,4 @@
             @endif
         </div>
     </div>
-@endsection
-
-@section( 'scripts' )
-    @include( 'statistics/js/p2p-table' )
 @endsection

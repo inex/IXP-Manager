@@ -104,7 +104,7 @@
         <div class="card-body">
             <h5>Contact Details</h5>
             If you need to contact us, please use the <em>Support</em> link above or email us on
-            {{ env( 'IDENTITY_SUPPORT_EMAIL' ) }} or call us on {{ env( 'IDENTITY_SUPPORT_PHONE' ) }}.
+            {{ config( 'identity.support_email' ) }} or call us on {{ config( 'identity.support_phone' ) }}.
         </div>
     </div>
 @endsection

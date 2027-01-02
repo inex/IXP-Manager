@@ -1,5 +1,5 @@
 
-<div id="infra_reg_banner" class="alert alert-info mb-4" role="alert">
+<div id="infra_reg_banner" class="collapse alert alert-info mb-4" role="alert">
     <div class="d-flex align-items-center">
         <div class="text-center"><i class="fa fa-info-circle fa-2x "></i></div>
         <div class="flex-grow-1 ms-3">

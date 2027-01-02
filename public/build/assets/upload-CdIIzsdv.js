@@ -1,0 +1,1 @@
+import{o as e}from"./dom-DqhyWwyM.js";e(`#uploadedFile`).addEventListener(`change`,({target:t})=>{e(`#name`).value||=t.files[0]?.name??``,e(`#sha256`)?.disabled&&(e(`#sha256`).disabled=!1,e(`#sha256`).value=``)});

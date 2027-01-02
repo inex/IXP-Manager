@@ -1,0 +1,1 @@
+import{o,r,s}from"./dialogs-QKIhTtcN.js";import{o as a}from"./dom-DqhyWwyM.js";import{n,t}from"./requests-BS7pprOQ.js";async function e(e){let i=a(`#route-modal`),c=a(`.modal-content`,i);c.replaceChildren(s()),o(i);try{c.innerHTML=await n(e)}catch(o){r(i),t(`The details could not be loaded from the router. Please try again.`,o)}}export{e as t};

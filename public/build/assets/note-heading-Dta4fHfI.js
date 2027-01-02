@@ -1,0 +1,1 @@
+function e(e,t){let n=new AbortController,r={signal:n.signal};return e.addEventListener(`focus`,()=>{e.value=t+e.value,e.setSelectionRange(t.length,t.length)},r),e.addEventListener(`focusout`,()=>e.value=e.value.slice(t.length),r),e.addEventListener(`input`,()=>n.abort(),r),()=>n.abort()}export{e as t};

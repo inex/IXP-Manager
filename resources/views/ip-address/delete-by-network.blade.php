@@ -94,7 +94,8 @@
                                     <b class="me-auto my-auto">
                                         Delete all the IP addresses displayed above?
                                     </b>
-                                    <a class="btn btn-danger me-4" id="delete" href="#">
+                                    <a class="btn btn-danger me-4" id="delete" href="{{ route( 'ip-address@delete-by-network', [ 'vlan' => $vlan->id ] ) }}"
+                                        data-ixp-confirm="Do you really want to delete these IP addresses?" data-ixp-title="Delete IP addresses" data-ixp-fields="{{ json_encode( [ 'network' => $network ?? '' ] ) }}">
                                         Delete
                                     </a>
                                 </div>
@@ -108,5 +109,5 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'ip-address/js/delete-by-network' )
+    @include( 'layouts/page-script', [ 'script' => 'ip-address/delete-by-network' ] )
 @endsection

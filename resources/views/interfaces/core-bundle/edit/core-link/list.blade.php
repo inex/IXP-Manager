@@ -41,7 +41,7 @@
                 </tr>
             </table>
 
-            <table id="table-core-link" class="table table-bordered table-striped table-responsive-ixp-no-header" width="100%">
+            <table id="table-core-link" class="table table-bordered table-striped" width="100%" data-ixp-list="plain">
                 <thead class="table-light">
                     <tr>
                         <th>
@@ -124,7 +124,7 @@
                             @endif
                             @if( $cb->coreLinks()->count() > 1 )
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <a class="btn btn btn-white btn-delete-cl" id="btn-delete-cl-{{ $cl->id }}" href="{{ route( 'core-link@delete', [ 'cb' => $cb->id , 'cl' => $cl->id ] ) }}" title="Delete">
+                                    <a class="btn btn btn-white" id="btn-delete-cl-{{ $cl->id }}" href="{{ route( 'core-link@delete', [ 'cb' => $cb->id , 'cl' => $cl->id ] ) }}" title="Delete" data-ixp-confirm="Do you really want to delete this core link?" data-ixp-title="Delete core link">
                                         <i class="fa fa-trash"></i>
                                     </a>
                                 </div>

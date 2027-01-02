@@ -38,6 +38,7 @@
 
         {!! Former::select( 'ixf_ix_id' )
             ->id( 'ixf_ix_id' )
+            ->addClass( 'chzn-select-deselect' )
             ->label( 'IX-F DB IX ID' )
             ->placeholder( 'Please wait, loading...' )
             ->blockHelp( "Identify your IXP from the <a href=\"http://ml.ix-f.net/\">IX Federation's database</a>. If it does not exist there, "
@@ -46,6 +47,7 @@
 
         {!! Former::select( 'peeringdb_ix_id' )
             ->id( 'peeringdb_ix_id' )
+            ->addClass( 'chzn-select-deselect' )
             ->label( 'Peering DB IX ID' )
             ->placeholder( 'Please wait, loading...' )
             ->blockHelp( "Identify your IXP from <a href=\"https://www.peeringdb.com/\">PeeringDB</a>. If it does not exist there, "

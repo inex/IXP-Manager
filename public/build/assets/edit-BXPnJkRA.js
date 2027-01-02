@@ -1,0 +1,1 @@
+import{t}from"./directories-C7YQGJvG.js";import{o as e,s as n}from"./dom-DqhyWwyM.js";var{ixf:r,peeringdb:i}=n(`infrastructure/edit`);await Promise.all([t(e(`#ixf_ix_id`),{...r,source:`IX-F`,item:`IXP`},t=>({value:t.ixf_id,text:t.name})),t(e(`#peeringdb_ix_id`),{...i,source:`PeeringDB`,item:`IXP`},t=>({value:t.pdb_id,text:t.name}))]),e(`#btn-submit`).disabled=!1;

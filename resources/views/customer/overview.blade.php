@@ -371,57 +371,9 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'customer/js/overview/users' )
-    @include( 'customer/js/overview/contacts' )
     @include( 'customer/js/overview/notes', [ 'isSuperUser' => $isSuperUser ] )
-
-    <script type="module">
-        $(document).ready( function() {
-            $('.table-responsive-ixp').dataTable( {
-                responsive: true,
-                ordering: false,
-                searching: false,
-                paging:   false,
-                info:   false,
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-            } ).show();
-            
-            $('.table-responsive-ixp-action').dataTable( {
-                responsive: true,
-                ordering: false,
-                searching: false,
-                paging:   false,
-                info:   false,
-                stateSave: true,
-                stateDuration : DATATABLE_STATE_DURATION,
-                columnDefs: [
-                    { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }
-                ],
-            } ).show();
-
-            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                $($.fn.dataTable.tables(true)).DataTable()
-                    .columns.adjust()
-                    .responsive.recalc();
-            })
-
-            // Loads peers with ajax
-            let url = "{!! route( 'customer@load-peers', [ 'cust' => $c->id ] ) !!}";
-
-            $.ajax( url , {
-                type: 'get'
-            })
-            .done( function( data ) {
-                if( data.success ){
-                    // load th frag in the view
-                    $('#peers').html( data.htmlFrag );
-                }
-            })
-            .fail( function() {
-                console.error( "Error running ajax query for " + url );
-            })
-        });
-    </script>
+    @include( 'layouts/page-script', [ 'script' => 'customer/overview', 'data' => [
+        'overviewUrl' => route( 'customer@overview', [ 'cust' => $c->id ] ),
+        'peersUrl'    => route( 'customer@load-peers', [ 'cust' => $c->id ] ),
+    ] ] )
 @endsection

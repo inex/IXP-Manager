@@ -45,7 +45,7 @@ blockquote:not(.blockquote) {
     > :last-child { margin-bottom: 0; }
 }
 
-.modal-body pre, .bootbox-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.modal-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .loader {
     width: 2rem;
@@ -79,3 +79,6 @@ blockquote:not(.blockquote) {
 
     img { max-height: 100%; }
 }
+
+// A dialog that opens from another is above it
+.ixp-dialog { z-index: $zindex-modal + 5; }

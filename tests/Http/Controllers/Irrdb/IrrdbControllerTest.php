@@ -25,6 +25,7 @@ declare(strict_types=1);
 
 namespace Tests\Http\Controllers\Irrdb;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Queue;
 use IXP\Jobs\UpdateIrrdb;
 use IXP\Models\Customer;
@@ -157,5 +158,31 @@ class IrrdbControllerTest extends TestCase
 
         Queue::assertNotPushed(UpdateIrrdb::class);
         $this->assertFalse(\Cache::get('updating-irrdb-asn-4-' . $this->customer->id, false));
+    }
+
+    /**
+     * If bgpq cannot be found or fails, the page says so, and how to fix it is only for those who can.
+     */
+    public function testUpdateSaysWhatIsWrong(): void
+    {
+        $this->vli->ipv4enabled = true;
+        $this->vli->save();
+        config()->set( 'ixp.irrdb.utility', 'bgpq3' );
+        $list = route( 'irrdb@list', [ 'cust' => $this->customer->id, 'type' => 'prefix', 'protocol' => 4 ] );
+
+        foreach( [ 'not-installed' => 'IXP_IRRDB_BGPQ3_PATH to its full path', 'false' => 'Error executing command' ] as $utility => $reason ) {
+            config()->set( 'ixp.irrdb.bgpq3.path', $utility );
+
+            foreach( [ User::AUTH_SUPERUSER => true, User::AUTH_CUSTUSER => false ] as $privs => $seesReason ) {
+                $this->cust2User->privs = $privs;
+                $this->cust2User->save();
+
+                $this->actingAs( $this->user->fresh() )->post( "irrdb/update/{$this->customer->id}/prefix/4" )->assertRedirect( $list );
+                $this->assertFalse( Cache::get( 'updating-irrdb-prefix-4-' . $this->customer->id, false ) );
+
+                $page = $this->get( $list )->assertOk()->assertSee( 'The IRRDB could not be queried.' );
+                $seesReason ? $page->assertSee( $reason )->assertSee( documentation_url( 'features/irrdb/' ) ) : $page->assertDontSee( $reason );
+            }
+        }
     }
 }

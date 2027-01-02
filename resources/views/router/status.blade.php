@@ -54,7 +54,7 @@
             </p>
         </div>
 
-        <table id='router-list' class="table table-striped" width="100%">
+        <table id='router-list' class="table table-striped" width="100%" data-ixp-list data-paging="false">
             <thead class="table-light">
                 <tr>
                     <th>
@@ -130,5 +130,10 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'router/js/status' )
+    @if( $lgEnabled )
+        @include( 'layouts/page-script', [
+            'script' => 'router/status',
+            'data'   => [ 'url' => url( 'api/v4/lg' ), 'handles' => $routersWithApi ],
+        ] )
+    @endif
 @endsection

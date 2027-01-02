@@ -59,7 +59,13 @@
                 @endif
             @else
 
-                <table id="table-list" class="table collapse table-striped" width="100%">
+                @php
+                    // the first column is sorted unless another is asked for
+                    $shown = array_keys( array_filter( $feParams->listColumns, fn( $cconf ) => !is_array( $cconf ) || ( $cconf[ 'display' ] ?? true ) ) );
+                    $order = isset( $feParams->listOrderBy ) ? array_search( $feParams->listOrderBy, $shown, true ) : false;
+                @endphp
+                <table id="table-list" class="table collapse table-striped" width="100%" data-ixp-list
+                    data-order="{{ json_encode( [ $order === false ? [ 0, 'asc' ] : [ $order, strtolower( $feParams->listOrderByDir ?? 'asc' ) === 'desc' ? 'desc' : 'asc' ] ] ) }}">
                     @if( $data[ 'view' ]['listHeadOverride'] )
                         @include( $data[ 'view' ]['listHeadOverride'] )
                     @else
@@ -68,7 +74,7 @@
                                 @foreach( $feParams->listColumns as $col => $cconf )
 
                                     @if( !is_array( $cconf ) || !isset( $cconf[ 'display'] ) ||  $cconf[ 'display'] )
-                                        <th>
+                                        <th @if( isset( $cconf[ 'sort-type' ] ) ) data-type="{{ $cconf[ 'sort-type' ] }}" @endif>
                                             @if( is_array( $cconf ) )
                                                 {{ $cconf[ 'title' ] }}
                                             @else
@@ -79,7 +85,7 @@
 
                                 @endforeach
                                 @if( !isset( $feParams->hideactioncolumn ) || !$feParams->hideactioncolumn )
-                                    <th>
+                                    <th data-orderable="false" data-searchable="false">
                                         Actions
                                     </th> <!-- actions column -->
                                 @endif
@@ -312,7 +318,7 @@
                                                         <a class="btn btn-white" id="e2f-list-edit-{{ $row[ 'id' ] }}" href="{{ route($feParams->route_prefix.'@edit' , [ 'id' => $row[ 'id' ] ] ) }} " title="Edit">
                                                             <i class="fa fa-pencil"></i>
                                                         </a>
-                                                        <a class="btn btn-white btn-2f-list-delete" id='e2f-list-delete-{{ $row[ 'id' ] }}' data-object-id="{{ $row[ 'id' ] }}" href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ]  ) }}"  title="Delete">
+                                                        <a class="btn btn-white" id='e2f-list-delete-{{ $row[ 'id' ] }}' data-object-id="{{ $row[ 'id' ] }}" href="{{ route( $feParams->route_prefix.'@delete' , [ 'id' => $row[ 'id' ] ]  ) }}"  title="Delete" data-ixp-confirm="Do you really want to delete this {{ $feParams->nameSingular }}?" data-ixp-title="Delete {{ $feParams->titleSingular }}">
                                                             <i class="fa fa-trash"></i>
                                                         </a>
                                                     @endif
@@ -335,13 +341,10 @@
 @endsection
 
 @section( 'scripts' )
-    @if( isset( $data[ 'view' ][ 'listScript' ] ) )
+    @if( $data[ 'view' ][ 'listScript' ] ?? false )
         @include( $data[ 'view' ][ 'listScript' ] )
     @endif
 
-    @if( isset( $data[ 'view' ][ 'common' ] ) )
-        @include( $data[ 'view' ][ 'common' ] )
-    @endif
 
     @if( $data[ 'view' ][ 'listScriptExtra' ] )
         @include( $data[ 'view' ][ 'listScriptExtra' ] )

@@ -1,8 +1,7 @@
 # {{ config( 'identity.orgname' ) }} Operations Welcome E-mail
 
 
-**NB: this is a sample IXP Manager welcome email. You should copy this file and skin it as
-per the instructions at: https://docs.ixpmanager.org/latest/features/skinning/ **
+**NB: this is a sample IXP Manager welcome email. You should copy this file and skin it as per [the instructions]({{ documentation_url( 'features/skinning/' ) }}).**
 
 
 Dear New {{ config( 'identity.orgname' ) }} Member,
@@ -99,7 +98,7 @@ Please contact us for your account details at {{ config( 'identity.email' ) }}.
 @endif
 
 @if( config( 'auth.peeringdb.enabled' ) )
-    If your network is registered with PeeringDB, then members of your organisation with affiliated accounts on PeeringDB can log into IXP Manager using the *Login via PeeringDB* option.
+If your network is registered with PeeringDB, then members of your organisation with affiliated accounts on PeeringDB can log into IXP Manager using the *Login via PeeringDB* option.
 @endif
 
 

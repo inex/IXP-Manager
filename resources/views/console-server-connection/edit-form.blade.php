@@ -31,7 +31,7 @@
             ->label( 'Port' )
             ->blockHelp( "Enter the port number." ) !!}
 
-        <div id="autobaud-section" style="{{ $data['params']['object'] && $data['params']['object']->autobaud ? 'display: none;' : '' }}">
+        <div id="autobaud-section">
 
             {!! Former::select( 'speed' )
                 ->label( 'Speed' )
@@ -64,6 +64,7 @@
         </div>
 
         {!! Former::checkbox( 'autobaud' )
+            ->dataIxpCheckedHides( '#autobaud-section' )
             ->label( '&nbsp;' )
             ->text( 'Autobaud' )
             ->value( 1 )

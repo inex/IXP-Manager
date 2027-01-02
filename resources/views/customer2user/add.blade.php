@@ -152,6 +152,6 @@
 @endsection
 
 @section( 'scripts' )
-    @include( 'customer2user/js/add' )
+    @include( 'layouts/page-script', [ 'script' => 'customer2user/add' ] )
 @endsection
 

@@ -25,14 +25,13 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 
-use Illuminate\Support\Facades\File;
 use IXP\Models\Router;
 
 use Laravel\Dusk\Browser;
 
-use Symfony\Component\Process\Process;
 
 use Tests\DuskTestCase;
+use Tests\Trait\FakesRouterApi;
 use Tests\Trait\FillsForms;
 use Tests\Trait\ModifiesEnv;
 use Throwable;
@@ -49,20 +48,9 @@ use Throwable;
  */
 class RouterControllerTest extends DuskTestCase
 {
+    use FakesRouterApi;
     use FillsForms;
     use ModifiesEnv;
-
-    private const string ROUTER_API_DIR = 'framework/testing/router-api';
-
-    private ?Process $routerApi = null;
-
-    #[\Override]
-    protected function tearDown(): void
-    {
-        $this->routerApi?->stop();
-        File::deleteDirectory( storage_path( self::ROUTER_API_DIR ) );
-        parent::tearDown();
-    }
 
     /**
      * Test router controller - add, edit, make changes, delete
@@ -302,8 +290,9 @@ class RouterControllerTest extends DuskTestCase
                 ->pause( 500 )
                 ->click( 'a[href$="/router/view/' . $router->id . '"] + button' )
                 ->press( '#btn-delete-' . $router->id )
-                ->waitForText( 'Do you want to delete this router' )
-                ->press( 'Delete Router' );
+                ->waitForText( 'Do you want to delete this router' );
+            $this->waitForDialog( $browser );
+            $browser->press( 'Delete Router' );
 
             $browser->waitForText( 'Router deleted.' );
 
@@ -424,7 +413,7 @@ class RouterControllerTest extends DuskTestCase
     {
         $browser->visit( '/admin/router/list' )
             ->waitFor( '#router-list_wrapper' )
-            ->type( 'dt-search-input', "\"{$router->peering_ip}\"" )
+            ->type( '.dt-search input', "\"{$router->peering_ip}\"" )
             ->waitUntil( "document.querySelectorAll( '#router-list tbody tr' ).length < 5" )
             ->assertVisible( "#router-list a[href$='/router/view/{$router->id}']" );
     }
@@ -451,35 +440,5 @@ class RouterControllerTest extends DuskTestCase
         $browser->waitForReload( fn( Browser $browser ) => $browser->press( $button ) )
             ->waitForText( $message )
             ->assertPathIs( '/admin/router/list' );
-    }
-
-    /**
-     * Serve canned answers as a router's API would.
-     *
-     * @param array<string, array> $answers keyed by path
-     *
-     * @return string its URL
-     */
-    private function startRouterApi( array $answers ): string
-    {
-        $dir = storage_path( self::ROUTER_API_DIR );
-        foreach( $answers as $path => $answer ) {
-            @mkdir( dirname( "$dir/$path" ), 0777, true );
-            file_put_contents( "$dir/$path", json_encode( $answer ) );
-        }
-
-        // let the system pick a free port
-        $socket = stream_socket_server( 'tcp://127.0.0.1:0' );
-        $host   = stream_socket_get_name( $socket, false );
-        fclose( $socket );
-
-        $this->routerApi = new Process( [ PHP_BINARY, '-S', $host, '-t', $dir ], timeout: null );
-        $this->routerApi->disableOutput();
-        $this->routerApi->start();
-        for( $i = 0; $i < 50 && !@file_get_contents( "http://$host/good/status" ); $i++ ) {
-            usleep( 100_000 );
-        }
-
-        return "http://$host";
     }
 }

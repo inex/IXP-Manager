@@ -33,7 +33,7 @@
                                           {{ \IXP\Models\Customer::givenType( $type[ 'ctype' ] ) }}
                                       </td>
                                       <td class="text-end">
-                                          <a href="{{ route( "customer@list", [ 'type' => $type[ 'ctype' ] ] ) }}">
+                                          <a href="{{ route( "customer@list", [ 'reset' => 1, 'type' => $type[ 'ctype' ], 'state' => 'active', 'current-only' => 1 ] ) }}">
                                               {{ $type[ 'cnt' ] }}
                                           </a>
                                       </td>
@@ -74,7 +74,7 @@
                                                 {{ $vlanStats[ 'vlanname' ] }}
                                             </td>
                                             <td class="text-end">
-                                                <a href="{{ route( "switch@configuration", [ "vlan" => $vlanStats[ 'vlanid' ] ] ) }}">
+                                                <a href="{{ route( "switch@configuration", [ "reset" => 1, "vlan" => $vlanStats[ 'vlanid' ] ] ) }}">
                                                     {{ $vlanStats[ 'count' ] }}
                                                 </a>
                                             </td>
@@ -112,7 +112,7 @@
                                               {{ $loc[ 'name' ] }}
                                           </td>
                                           <td class="text-end">
-                                              <a href="{{ route( "switch@configuration", [ "location" => $loc[ 'id' ] ] ) }}">
+                                              <a href="{{ route( "switch@configuration", [ "reset" => 1, "location" => $loc[ 'id' ] ] ) }}">
                                                   {{ $loc[ 'count' ] }}
                                               </a>
                                           </td>
@@ -160,7 +160,7 @@
                                             @foreach( $stats[ "speeds"] as $s => $c )
                                                 <td class="text-end">
                                                     @if( isset( $speed[ $s ] ) )
-                                                        <a href="{{ route( "switch@configuration", [ "location" => $speed[ 'id' ], "speed" => $s ] ) }}">
+                                                        <a href="{{ route( "switch@configuration", [ "reset" => 1, "location" => $speed[ 'id' ], "speed" => $s ] ) }}">
                                                             {{ $speed[ $s ] }}
                                                         </a>
                                                         @php
@@ -253,7 +253,7 @@
                                             @foreach( $stats[ "speeds"] as $speed => $count )
                                                 <td class="text-end">
                                                     @if( isset( $spds[ $speed ] ) )
-                                                        <a href="{{ route( "switch@configuration", [ "infra" => $spds[ 'id' ], "speed" => $speed ] ) }}">
+                                                        <a href="{{ route( "switch@configuration", [ "reset" => 1, "infra" => $spds[ 'id' ], "speed" => $speed ] ) }}">
                                                             {{ $spds[ $speed ] }}
                                                         </a>
                                                         @php
@@ -350,7 +350,7 @@
                                                 @php
                                                     $rsclients += $vlan[ 'rsclient_count' ];
                                                 @endphp
-                                                <a href="{{ route( "switch@configuration", [ "vlan" => $vlan[ 'vlanid' ], "rs-client" => 1 ] ) }}">
+                                                <a href="{{ route( "switch@configuration", [ "reset" => 1, "vlan" => $vlan[ 'vlanid' ], "rs-client" => 1 ] ) }}">
                                                     {{ $vlan[ 'rsclient_count' ] }}
                                                 </a>
                                             </td>
@@ -429,7 +429,7 @@
                                                 @php
                                                     $ipv6 += $vlan[ 'ipv6_count' ];
                                                 @endphp
-                                                <a href="{{ route( "switch@configuration", [ "vlan" => $vlan[ 'vlanid' ], "ipv6-enabled" => 1 ] ) }}">
+                                                <a href="{{ route( "switch@configuration", [ "reset" => 1, "vlan" => $vlan[ 'vlanid' ], "ipv6-enabled" => 1 ] ) }}">
                                                     {{ $vlan[ 'ipv6_count' ] }}
                                                 </a>
                                             </td>
@@ -539,7 +539,7 @@
                                     </td>
                                     @foreach( $stats[ "speeds"] as $s => $c )
                                         <td class="text-end">
-                                            <a href="{{ route( "switch@configuration", [ "location" => $locationDetails[ 'id' ], "speed" => $s ] ) }}">
+                                            <a href="{{ route( "switch@configuration", [ "reset" => 1, "location" => $locationDetails[ 'id' ], "speed" => $s ] ) }}">
                                                 {{ $locationDetails[$s] ?? 0 }}
                                             </a>
                                         </td>

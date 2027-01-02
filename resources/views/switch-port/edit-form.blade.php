@@ -55,7 +55,43 @@
                 Former::success_button( 'Help' )->class( 'help-btn' )
             )->class( "bg-light p-4 mt-4 shadow-sm text-center" ) !!}
 
-            <div class="collapse col-sm-12 row" id="ports-area"></div>
+            <div class="collapse col-sm-12" id="ports-area">
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h3>The following ports will be created:</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <template id="port-template">
+                <tr>
+                    <td>
+                        <div class="row mb-3">
+                            <label class="port-name-label col-form-label col-lg-3 col-sm-6">Name</label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control port-name">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="row mb-3">
+                            <label class="port-type-label col-form-label col-lg-3 col-sm-6">Type</label>
+                            <div class="col-lg-5 col-sm-6">
+                                <select class="chzn-select port-type">
+                                    @foreach( \IXP\Models\SwitchPort::$TYPES as $index => $type )
+                                        <option value="{{ $index }}">{{ $type }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </template>
 
         @endif
 
