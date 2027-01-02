@@ -21,7 +21,7 @@
             ->placeholder( 'Choose a country' )
             ->addClass( 'chzn-select' )
             ->blockHelp( 'The country is shown in the <a
-                href="https://docs.ixpmanager.org/latest/features/ixf-export/">IX-F Member
+                href="' . documentation_url( 'features/ixf-export/' ) . '">IX-F Member
                 Export</a> for the IXP. For IXPs that span more than one country, this
                 should represent the head office / administrative location. Specific
                 city and country information can be added to the facility / location
@@ -62,7 +62,7 @@
                 ->blockHelp( "By default, all infrastructures (IXPs), their switches, connections, etc., are included in the IX-F export. "
                         . "Check this box if you do not want to include this infrastructure in the export.<br><br>"
                         . "If you are unsure, leave this unchecked. For more information, see the "
-                        . "<a href=\"https://docs.ixpmanager.org/latest/features/ixf-export/\" target=\"_blank\">IX-F Export documentation</a>."
+                        . "<a href=\"" . documentation_url( 'features/ixf-export/' ) . "\" target=\"_blank\">IX-F Export documentation</a>."
                 ) !!}
 
         <div class="row mb-3">

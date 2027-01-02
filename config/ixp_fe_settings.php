@@ -57,7 +57,7 @@ return [
                     'invert'     => false,
                     'rules'      => 'boolean',
                     'name'       => 'AS112 functionality',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/as112/',
+                    'docs_url'   => 'features/as112/',
                     'help'       => 'AS112 is a service which provides anycast reverse DNS lookup for several prefixes, 
                                         particularly RFC 1918 space. If you are providing an AS112 service to your members,
                                         this feature enables UI elements for that.',
@@ -70,7 +70,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Application-Specific Passwords',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/app-passwords/', // can be null
+                    'docs_url'   => 'features/app-passwords/', // can be null
                     'help'       => 'App Passwords can be used, where necessary, to bridge the gap to modern security
                                         standards where a necessary system creates a classic compliance headache, such
                                         as no direct support for Two-Factor Authentication (2FA). IXP Manager implements
@@ -85,7 +85,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Console Server Connections',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/console-servers/', // can be null
+                    'docs_url'   => 'features/console-servers/', // can be null
                     'help'       => 'An IXP would typically have out-of-band access (for emergencies, firmware upgrades, 
                                         etc) to critical infrastructure devices by means of a console server. This 
                                         module allows you to record which equipment console server ports connect to.
@@ -114,7 +114,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Database Change Logging',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/dblogs/',
+                    'docs_url'   => 'usage/dblogs/',
                     'help'       => 'Database change logging for changes made via the UI.',
                 ],
 
@@ -125,7 +125,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Customer Document Store',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/docstore/',
+                    'docs_url'   => 'features/docstore/',
                     'help'       => 'A per-member document store which allows administrators to upload documents on a 
                                         per-member basis. These can be made visible to administrators only or also to 
                                         users assigned to that specific member. Example use cases for this are member 
@@ -139,7 +139,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Document Store',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/docstore/',
+                    'docs_url'   => 'features/docstore/',
                     'help'       => 'A general document store which allows administrators to make documents generally available 
                                         for specific user classes (public, customer user, customer admin, superadmin). Example 
                                         use cases for this are member upgrade forms, distribution of board or management minutes, etc.',
@@ -152,7 +152,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Filtered Prefixes',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/route-servers/#displaying-filtered-prefixes',
+                    'docs_url'   => 'features/route-servers/#displaying-filtered-prefixes',
                     'help'       => 'This feature provides members a live view of member prefixes filtered on the IXP\'s route servers.
                                         It requires that you are using IXP Manager\'s BIRD v2 route server configuration and
                                         have enabled the looking glass.'
@@ -165,7 +165,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Looking Glass',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/looking-glass/',
+                    'docs_url'   => 'features/looking-glass/',
                     'help'       => 'IXP Manager supports full looking glass features when using the BIRD BGP daemon and 
                                         Bird\'s Eye (a simple, secure micro service for querying BIRD). This feature is a
                                         required element of some other features, such as the filtered prefixes.',
@@ -189,7 +189,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Member Logos',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#customer-logos',
+                    'docs_url'   => 'usage/customers/#customer-logos',
                     'help'       => 'Allows customer users and administrators to upload and manage their organisation\'s logo.',
                 ],
 
@@ -200,7 +200,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Peering Manager',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/peering-manager/',
+                    'docs_url'   => 'features/peering-manager/',
                     'help'       => 'The Peering Manager is a fantastic tool that allows your members to view, compose, 
                                         request and track their peering requests with other IXP members.',
                 ],
@@ -212,10 +212,10 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Peering Matrix',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/peering-matrix/',
+                    'docs_url'   => 'features/peering-matrix/',
                     'help'       => 'The peering matrix system builds up a list of who is peering with whom over your IXP. You 
                                         will need sFlow running with a 
-                                        <a href="https://docs.ixpmanager.org/latest/features/peering-matrix/#data-source-sflow-bgp-session-detection" 
+                                        <a href="' . env( 'IXP_FE_DOCUMENTATION_BASE_URL', 'https://docs.ixpmanager.org/' . DOCUMENTATION_VERSION ) . '/features/peering-matrix/#data-source-sflow-bgp-session-detection" 
                                         target="_blank">BGP detector</a> running.',
                 ],
 
@@ -265,7 +265,7 @@ return [
                     'invert'     => true,
                     'rules'      => 'boolean',
                     'name'       => 'Settings UI Interface',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/settings',
+                    'docs_url'   => 'features/settings/',
                     'help'       => 'A UI for managing settings in the .env configuration file.',
                 ],
 
@@ -495,7 +495,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'Two-factor Authentication (2fa) Enabled',
-                    'docs_url'   => 'https://docs.ixpmanager.org/usage/authentication/#two-factor-authentication-2fa',
+                    'docs_url'   => 'usage/authentication/#two-factor-authentication-2fa',
                     'help'       => 'If you disable this, 2fa will not be an option for securing user logins, and any users with existing 2fa will not be required to confirm it on login.',
                 ],
 
@@ -507,7 +507,7 @@ return [
                     'options'    => [ 'type' => 'array', 'list' => \IXP\Models\User::$PRIVILEGES_TEXT + [ 4 => 'Do not enforce for any user' ] ],
                     'name'       => "Enforce 2FA for Users >=",
                     'rules'      => 'required_if_accepted:2fa_enabled|integer|in:1,2,3,4',
-                    'docs_url'   => 'https://docs.ixpmanager.org/usage/authentication/#enforcing-2fa-for-users',
+                    'docs_url'   => 'usage/authentication/#enforcing-2fa-for-users',
                     'help'       => 'Choose between allowing users to opt into 2fa, or requiring all users with minimum selected privilege.',
                 ],
 
@@ -527,7 +527,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'PeeringDB OAuth Enabled',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/peeringdb-oauth/',
+                    'docs_url'   => 'features/peeringdb-oauth/',
                     'help'       => 'Enable OAuth with PeeringDB. Note several additional settings below are required.',
                 ],
 
@@ -537,7 +537,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'required_if_accepted:peeringdb_oauth_enabled', 'string', 'max:255', new NoIllegalChars],
                     'name'       => 'PeeringDB OAuth Client ID',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/peeringdb-oauth/',
+                    'docs_url'   => 'features/peeringdb-oauth/',
                     'help'       => 'PeeringDB OAuth client ID - you will receive this from PeeringDB',
                 ],
 
@@ -547,7 +547,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'required_if_accepted:peeringdb_oauth_enabled', 'string', 'max:255', new NoIllegalChars],
                     'name'       => 'PeeringDB OAuth Client Secret',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/peeringdb-oauth/',
+                    'docs_url'   => 'features/peeringdb-oauth/',
                     'help'       => 'PeeringDB OAuth client secret - you will receive this from PeeringDB',
                 ],
 
@@ -557,7 +557,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'required_if_accepted:peeringdb_oauth_enabled', 'url', 'max:255', new NoIllegalChars],
                     'name'       => 'PeeringDB OAuth Redirect',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/peeringdb-oauth/',
+                    'docs_url'   => 'features/peeringdb-oauth/',
                     'help'       => 'PeeringDB OAuth - post authentication redirect target on IXP Manager. Assuming your '
                                         . 'APP_URL is correct, then: <code>' . config('app.url') . '/auth/login/peeringdb/callback</code>'
                 ],
@@ -568,7 +568,7 @@ return [
                     'type'       => 'integer',
                     'name'       => 'Password Policy: Minimum password length?',
                     'rules'      => ['nullable', 'integer', new ValidPasswordMinLength(), 'max:72', new NoIllegalChars],
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
+                    'docs_url'   => 'usage/authentication/#password-policy',
                     'help'       => 'The minimum password length. When 2FA is enabled for all users, the lower limit is 8 characters. When disabled or only forced for some users the lower limit is 15 characters. The setting cannot be higher than 72 as IXP Manager uses the bcrypt hashing algorithm.',
                 ],
 
@@ -578,7 +578,7 @@ return [
                     'type'       => 'radio',
                     'name'       => 'Password Policy: Compromised password check?',
                     'rules'      => 'boolean',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
+                    'docs_url'   => 'usage/authentication/#password-policy',
                     'help'       => "Reject passwords which are known to be compromised. Passwords will be checked against the Have I Been Pwned database. The full password is not sent to a third party, but rather, the first 5 characters of it's SHA-1 hash is used to query for compromised passwords with the same prefix, and the rest of the check is performed on the IXP Manager webserver.",
                 ],
 
@@ -588,7 +588,7 @@ return [
                     'type'       => 'radio',
                     'name'       => 'Password Policy: Require mixed case?',
                     'rules'      => 'boolean',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
+                    'docs_url'   => 'usage/authentication/#password-policy',
                     'help'       => 'Choose whether passwords must contain at least one uppercase and lowercase letter. Note: Composition requirements conflict with <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank">NIST guidelines</a>.',
                 ],
 
@@ -598,7 +598,7 @@ return [
                     'type'       => 'radio',
                     'name'       => 'Password Policy: Require numbers?',
                     'rules'      => 'boolean',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
+                    'docs_url'   => 'usage/authentication/#password-policy',
                     'help'       => 'Choose whether passwords must contain at least one number. Note: Composition requirements conflict with <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank">NIST guidelines</a>.',
                 ],
 
@@ -608,7 +608,7 @@ return [
                     'type'       => 'radio',
                     'name'       => 'Password Policy: Require symbols?',
                     'rules'      => 'boolean',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/authentication#password-policy',
+                    'docs_url'   => 'usage/authentication/#password-policy',
                     'help'       => 'Choose whether passwords must contain at least one symbol. Note: Composition requirements conflict with <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank">NIST guidelines</a>.',
                 ],
 
@@ -618,7 +618,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:255', new NoIllegalChars],
                     'name'       => 'RIPE API Key for Updating RIR Objects',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/rir-objects/',
+                    'docs_url'   => 'features/rir-objects/',
                     'help'       => 'RIPE REST API key - you will receive this from your RIPE LIR portal account',
                 ],
                 
@@ -628,7 +628,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'Unsecured API Access Enabled',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/install/security/',
+                    'docs_url'   => 'install/security/',
                     'help'       => 'IXP Manager v7.1.0 introduced an admin/ prepend on APIs for securing them. For v7.1.0 only, unsecured access will be enabled by default to allow administrators migrate their API clients.',
                 ],
 
@@ -638,7 +638,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'Allow API authentication via GET parameter',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/install/security/',
+                    'docs_url'   => 'install/security/',
                     'help'       => 'This setting determines whether IXP Manager will accept API keys provided via GET parameter. It is on by default in v7.3.0, but will be disabled by default in v7.4.0.',
                 ],
             
@@ -682,7 +682,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'IX-F Export is Public',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/ixf-export/',
+                    'docs_url'   => 'features/ixf-export/',
                     'help'       => 'We strongly advise you <b>not</b> to disable public access if you are a standard IXP. Remember, the '
                                         . 'public version is essentially the same list as you would provide on your standard website\'s list of members. '
                                         . 'If you disable this, then only logged-in users can access the IX-F export.',
@@ -694,7 +694,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:255', new NoIllegalChars],
                     'name'       => 'IX-F Export Access Key',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#configuration-options',
+                    'docs_url'   => 'features/ixf-export/#configuration-options',
                     'help'       => 'If you disable public access, then you can set an access key (password) here to allow remote non-logged in access.',
                 ],
 
@@ -704,7 +704,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'IX-F Export - Exclude RFC 5398 ASNs',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-members',
+                    'docs_url'   => 'features/ixf-export/#excluding-members',
                     'help'       => 'Excludes members with documentation ASNs (64496 - 64511, 65536 - 65551)',
                 ],
 
@@ -714,7 +714,7 @@ return [
                     'type'       => 'radio',
                     'rules'      => 'boolean',
                     'name'       => 'IX-F Export - Exclude RFC 6996 ASNs',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-members',
+                    'docs_url'   => 'features/ixf-export/#excluding-members',
                     'help'       => 'Excludes members with private ASNs (64512 - 65534, 4200000000 - 4294967294)',
                 ],
 
@@ -724,7 +724,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:1024', new NoIllegalChars],
                     'name'       => 'IX-F Export - Excludes Tags',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-members',
+                    'docs_url'   => 'features/ixf-export/#excluding-members',
                     'help'       => 'You can exclude members by tag by setting this option. E.g. <code>tag1|tag2</code>',
                 ],
 
@@ -734,7 +734,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:1024', new NoIllegalChars],
                     'name'       => 'IX-F Export - Excludes ASNs',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-members',
+                    'docs_url'   => 'features/ixf-export/#excluding-members',
                     'help'       => 'You can exclude members by ASN by setting this option. E.g. <code>64496|64497|...</code>',
                 ],
 
@@ -744,7 +744,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:1024', new NoIllegalChars],
                     'name'       => 'IX-F Export - Exclude Switch Info',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-some-data',
+                    'docs_url'   => 'features/ixf-export/#excluding-some-data',
                     'help'       => 'If you need, e.g., to exclude the model and software version from switch information, you can set the following: <code>model|software</code>',
                 ],
 
@@ -754,7 +754,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:1024', new NoIllegalChars],
                     'name'       => 'IX-F Export - Exclude IXP Info',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-some-data',
+                    'docs_url'   => 'features/ixf-export/#excluding-some-data',
                     'help'       => 'If you need, e.g., to exclude some of your IXP information, you can set the following: <code>name|url</code>',
                 ],
 
@@ -764,7 +764,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:1024', new NoIllegalChars],
                     'name'       => 'IX-F Export - Exclude Member Info',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-some-data',
+                    'docs_url'   => 'features/ixf-export/#excluding-some-data',
                     'help'       => 'If you need, e.g., to exclude some member information, you can set the following: <code>peering_policy|member_type</code>',
                 ],
 
@@ -774,7 +774,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:1024', new NoIllegalChars],
                     'name'       => 'IX-F Export - Exclude Interface Info',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/ixf-export/#excluding-some-data',
+                    'docs_url'   => 'features/ixf-export/#excluding-some-data',
                     'help'       => 'If you need, e.g., to exclude some of your members\' interface information, you can set the following: <code>mac_addresses|routeserver</code>',
                 ],
 
@@ -829,7 +829,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'email', 'max:255', new NoIllegalChars],
                     'name'       => 'Billing Updates Notification',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#notification-of-billing-details-changed',
+                    'docs_url'   => 'usage/customers/#notification-of-billing-details-changed',
                     'help'       => "If a member edits their billing details in their portal, the changes can be emailed to 
                                         this address. If left blank, then no emails will be sent.",
                 ],
@@ -851,7 +851,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'between:1,32', new NoIllegalChars],
                     'name'       => 'Minimum IPv4 Subnet Size',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/route-servers/',
+                    'docs_url'   => 'features/route-servers/',
                     'help'       => 'Minimum IPv4 subnet size accepted by route servers. Should be no more specific than a /24.',
                 ],
 
@@ -861,7 +861,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'between:1,128', new NoIllegalChars],
                     'name'       => 'Minimum IPv6 Subnet Size',
-                    'docs_url'   => 'https://docs.ixpmanager.org/7.0/features/route-servers/',
+                    'docs_url'   => 'features/route-servers/',
                     'help'       => 'Minimum IPv6 subnet size accepted by route servers. Should be no more specific than a /48.',
                 ],
 
@@ -871,7 +871,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'min:1', new NoIllegalChars],
                     'name'       => 'Default IPv4 Max Prefixes',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#peering-details',
+                    'docs_url'   => 'usage/customers/#peering-details',
                     'help'       => 'Default IPv4 maximum prefix limit for router BGP sessions. IXP Manager uses this value
                                         if the VLAN interface and the member do not have a maximum prefix limit.',
                 ],
@@ -882,7 +882,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'min:1', new NoIllegalChars],
                     'name'       => 'Default IPv6 Max Prefixes',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/usage/customers/#peering-details',
+                    'docs_url'   => 'usage/customers/#peering-details',
                     'help'       => 'Default IPv6 maximum prefix limit for router BGP sessions. IXP Manager uses this value
                                         if the VLAN interface and the member do not have a maximum prefix limit.',
                 ],
@@ -906,7 +906,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:255', new IpOrHostname, new NoIllegalChars],
                     'name'       => 'RPKI Validator #1 Host',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/rpki/',
+                    'docs_url'   => 'features/rpki/',
                     'help'       => 'IP address of the first RPKI local cache / validator. This will be inserted into the generated route server configuration if RPKI is enabled.',
                 ],
 
@@ -916,7 +916,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'between:1,65535', new NoIllegalChars],
                     'name'       => 'RPKI Validator #1 Port',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/rpki/',
+                    'docs_url'   => 'features/rpki/',
                     'help'       => 'Port to connect to on the first RPKI local cache / validator. This will be inserted into the generated route server configuration if RPKI is enabled.',
                 ],
 
@@ -926,7 +926,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'string', 'max:255', new IpOrHostname, new NoIllegalChars],
                     'name'       => 'RPKI Validator #2 Host',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/rpki/',
+                    'docs_url'   => 'features/rpki/',
                     'help'       => 'IP address of the second RPKI local cache / validator. This will be inserted into the generated route server configuration if RPKI is enabled.',
                 ],
 
@@ -936,7 +936,7 @@ return [
                     'type'       => 'text',
                     'rules'      => ['nullable', 'integer', 'between:1,65535', new NoIllegalChars],
                     'name'       => 'RPKI Validator #2 Port',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/rpki/',
+                    'docs_url'   => 'features/rpki/',
                     'help'       => 'Port to connect to on the second RPKI local cache / validator. This will be inserted into the generated route server configuration if RPKI is enabled.',
                 ],
 
@@ -961,7 +961,7 @@ return [
                     ],
                     'rules'      => 'string|in:bgpq3,bgpq4',
                     'name'       => 'IRRDB utility',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/irrdb/',
+                    'docs_url'   => 'features/irrdb/',
                     'help'       => 'Software to use for IRRDB lookups. This defaults to bgpq3.',
                 ],
 
@@ -975,7 +975,7 @@ return [
 //                        }, new ExistsAndExecutable)
                     ],
                     'name'       => 'Path to bgpq3 utility',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/irrdb/',
+                    'docs_url'   => 'features/irrdb/',
                     'help'       => 'Full path to the bgpq3 executable, or an executable in $PATH.',
                 ],
 
@@ -989,7 +989,7 @@ return [
 //                        }, new ExistsAndExecutable)
                     ],
                     'name'       => 'Path to bgpq4 utility',
-                    'docs_url'   => 'https://docs.ixpmanager.org/latest/features/irrdb/',
+                    'docs_url'   => 'features/irrdb/',
                     'help'       => 'Full path to the bgpq4 executable, or an executable in $PATH.',
                 ],
 

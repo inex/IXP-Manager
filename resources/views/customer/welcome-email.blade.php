@@ -13,7 +13,7 @@
         <div class="col-md-12">
             {!! AlertContainer::html() !!}
             <div class="alert alert-info" role="alert">
-                Please see the <a target="_blank" href="https://docs.ixpmanager.org/latest/usage/customers/#welcome-emails">official documentation</a> for information on welcome emails and instructions on how to customise the content.
+                Please see the <a target="_blank" href="{{ documentation_url( 'usage/customers/#welcome-emails' ) }}">official documentation</a> for information on welcome emails and instructions on how to customise the content.
             </div>
             <legend>
                 Send Welcome Email

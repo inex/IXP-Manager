@@ -1,7 +1,7 @@
 @if( !isset( $feParams->readonly ) || !$feParams->readonly )
     <div class="btn-group btn-group-sm" role="group">
         <div class="btn-group btn-group-sm">
-            <a class="btn btn-white"  target="_blank" href="https://docs.ixpmanager.org/latest/usage/switches/">
+            <a class="btn btn-white"  target="_blank" href="{{ documentation_url( 'usage/switches/' ) }}">
                 Documentation
             </a>
             @if( isset($data[ 'params'][ "activeOnly" ] ) && $data[ 'params'][ "activeOnly" ] )

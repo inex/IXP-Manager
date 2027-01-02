@@ -2,7 +2,7 @@
 **
 ** The "Physical Interfaces" table on the virtual interface add/edit page.
 **
-** Not a standalone template - called from interfaces/virtual/add.foil.php
+** Not a standalone template - called from interfaces/virtual/add.blade.php
 **
 ************************************************************************************************************ --}}
 <div class="row mt-4">

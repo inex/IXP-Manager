@@ -22,7 +22,7 @@
     @if( $check && $isSuperUser )
         <div class="btn-group btn-group-sm ms-auto" role="group">
 
-            <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/docstore/">
+            <a target="_blank" class="btn btn-white" href="{{ documentation_url( 'features/docstore/' ) }}">
                 Documentation
             </a>
 

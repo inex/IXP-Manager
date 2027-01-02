@@ -30,7 +30,7 @@
             {!! Former::number( 'ipv4maxbgpprefix' )
                     ->label( 'Max BGP Prefixes' )
                     ->blockHelp( 'The maximum IPv4 prefixes that any router configured via IXP Manager should accept for this endpoint. '
-                            . 'See <a href="https://docs.ixpmanager.org/latest/usage/customers/#peering-details">the official documentation</a> for more details.' ) !!}
+                            . 'See <a href="' . documentation_url( 'usage/customers/#peering-details' ) . '">the official documentation</a> for more details.' ) !!}
         @endif
 
         {!! Former::checkbox( 'ipv4canping' )

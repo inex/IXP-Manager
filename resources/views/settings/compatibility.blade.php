@@ -18,7 +18,7 @@ IXP Manager Settings
         </p>
 
         <p>
-            We also have <a href="https://docs.ixpmanager.org/{{ DOCUMENTATION_VERSION }}/features/settings/" target="_blank">documentation on the
+            We also have <a href="{{ documentation_url( 'features/settings/' ) }}" target="_blank">documentation on the
             supported dotEnv features here</a>.
         </p>
 

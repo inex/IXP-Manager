@@ -81,7 +81,7 @@ class ContactGroupController extends EloquentController
             'listOrderBy'       => 'type',
             'listOrderByDir'    => 'ASC',
             'viewFolderName'    => 'contact-group',
-            'documentation'     => 'https://docs.ixpmanager.org/latest/usage/contacts/#contact-groups',
+            'documentation'     => documentation_url( 'usage/contacts/#contact-groups' ),
             'listColumns'    => [
                 'type'       => [
                     'title'             => 'Group Name',
@@ -151,7 +151,7 @@ class ContactGroupController extends EloquentController
         $types = config( "contact_group.types", false );
         
         if( $types === false ) {
-            AlertContainer::push( 'Contact groups are not configured. Please see <a href="https://docs.ixpmanager.org/latest/usage/contacts/#contact-groups">the documentation here</a>.', Alert::INFO );
+            AlertContainer::push( 'Contact groups are not configured. Please see <a href="' . documentation_url( 'usage/contacts/#contact-groups' ) . '">the documentation here</a>.', Alert::INFO );
             return redirect( route( 'contact@list' ) );
         }
         return null;

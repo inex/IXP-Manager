@@ -13,7 +13,7 @@
 
 @section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm ms-auto" role="group">
-        <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/usage/users/">
+        <a target="_blank" class="btn btn-white" href="{{ documentation_url( 'usage/users/' ) }}">
             Documentation
         </a>
 
@@ -123,7 +123,7 @@
                                                     ->fromQuery( $isSuperUser && $c2u->customer->typeInternal()  ?
                                                         User::$PRIVILEGES_TEXT : User::$PRIVILEGES_TEXT_NONSUPERUSER, 'name' )
                                                     ->addClass( 'chzn-select privs' )
-                                                    ->blockHelp( 'The user\'s privileges / access level. See <a target="_blank" href="https://docs.ixpmanager.org/latest/usage/users/#types-of-users">'
+                                                    ->blockHelp( 'The user\'s privileges / access level. See <a target="_blank" href="' . documentation_url( 'usage/users/#types-of-users' ) . '">'
                                                         . 'the official documentation here</a>.'
                                                     ) !!}
                                             </td>
@@ -164,7 +164,7 @@
                                 ->placeholder( 'Select a privilege' )
                                 ->fromQuery( $privs )
                                 ->addClass( 'chzn-select' )
-                                ->blockHelp( 'The user\'s privileges / access level. See <a target="_blank" href="https://docs.ixpmanager.org/latest/usage/users/#types-of-users">'
+                                ->blockHelp( 'The user\'s privileges / access level. See <a target="_blank" href="' . documentation_url( 'usage/users/#types-of-users' ) . '">'
                                     . 'the official documentation here</a>.'
                                 ) !!}
 

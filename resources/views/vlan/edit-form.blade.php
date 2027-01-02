@@ -43,7 +43,7 @@
             ->value( 1 )
             ->inline()
             ->blockHelp( "Selecting this checkbox means that this VLAN will appear on the <a href='". route("peering-matrix@index")."' target='_blank'>peering matrix</a>.
-                Note that this does not mean that this matrix will be populated. For that, you need to <a href='https://docs.ixpmanager.org/latest/features/peering-matrix/'>configure
+                Note that this does not mean that this matrix will be populated. For that, you need to <a href='" . documentation_url( 'features/peering-matrix/' ) . "'>configure
                 sflow support for this</a>." ) !!}
 
         {!! Former::checkbox( 'peering_manager' )
@@ -52,14 +52,14 @@
             ->value( 1 )
             ->inline()
             ->blockHelp( "Selecting this checkbox means that this VLAN will appear on the members' peering manager. 
-                Note that this does not mean that it will be populated. For that, you need to <a href='https://docs.ixpmanager.org/latest/features/peering-matrix/'>configure
+                Note that this does not mean that it will be populated. For that, you need to <a href='" . documentation_url( 'features/peering-matrix/' ) . "'>configure
                 sflow support for this</a>." ) !!}
         {!! Former::checkbox( 'export_to_ixf' )
             ->label( ' ' )
             ->text( 'Include VLAN in IX-F data export <em>(yes if peering LAN)</em>' )
             ->value( 1 )
             ->inline()
-            ->blockHelp( "The IX-F export <a href='https://docs.ixpmanager.org/latest/features/ixf-export/'>is documented here</a>. In summary, if this is a peering LAN for your members, 
+            ->blockHelp( "The IX-F export <a href='" . documentation_url( 'features/ixf-export/' ) . "'>is documented here</a>. In summary, if this is a peering LAN for your members, 
                 then it should be exported. If it has another puporse, such as for quarantine procedures or testing, then it should not be exported." ) !!}
 
         <div class="mb-3 col-sm-8">

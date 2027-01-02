@@ -8,7 +8,7 @@
 
 @section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm" role="group">
-        <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/patch-panels/">
+        <a target="_blank" class="btn btn-white" href="{{ documentation_url( 'features/patch-panels/' ) }}">
             Documentation
         </a>
         <a id="btn-filter-options" class="btn btn-white" href="{{ url()->current() }}">

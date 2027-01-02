@@ -6,7 +6,7 @@ IXP Manager Settings
 
 @section( 'page-header-postamble' )
     <div class="btn-group btn-group-sm ms-auto" role="group">
-        <a target="_blank" class="btn btn-white" href="https://docs.ixpmanager.org/latest/features/settings/">
+        <a target="_blank" class="btn btn-white" href="{{ documentation_url( 'features/settings/' ) }}">
             Documentation
         </a>
     </div>
@@ -90,7 +90,7 @@ IXP Manager Settings
                                     $label = $param["name"];
 
                                     if( isset( $param["docs_url"] ) && $param["docs_url"] ) {
-                                        $label .= ' <a href="' . $param["docs_url"] . '" target="_blank"><i class="ms-2 fa fa-up-right-from-square"></i></a>';
+                                        $label .= ' <a href="' . ( str_starts_with( $param["docs_url"], 'https://' ) ? $param["docs_url"] : documentation_url( $param["docs_url"] ) ) . '" target="_blank"><i class="ms-2 fa fa-up-right-from-square"></i></a>';
                                     }
 
                                     // value comes from config, not .env, as config() includes defaults and anything set in .env

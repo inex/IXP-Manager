@@ -106,7 +106,7 @@ class SwitchController extends EloquentController
             'listOrderByDir'    => 'ASC',
             'viewFolderName'    => 'switches',
             'addRoute'          => route( static::route_prefix() . '@create-by-snmp' ),
-            'documentation'     => 'https://docs.ixpmanager.org/latest/usage/switches/',
+            'documentation'     => documentation_url( 'usage/switches/' ),
             'listColumns'       => [
                 'name'           => 'Name',
                 'cabinet'  => [

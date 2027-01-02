@@ -29,5 +29,8 @@ Templates under `api/` and `services/grapher/` generate router, monitoring and o
 ## Skinned templates are an external contract
 IXP operators override templates in `resources/skins/{skin}/` by path. Keep template names and the variables passed to them unchanged.
 
+## Links to the documentation
+Use `documentation_url( 'features/irrdb/' )`, in PHP code too, and never a link to `docs.ixpmanager.org/latest/` or to a fixed version: it links to the version that is installed. In `config/ixp_fe_settings.php`, `docs_url` is only the path. Comments, and the generated configuration, keep `latest`.
+
 ## Configurable customer terminology
 Never hard-code "customer" or "member" in UI text. Use `config('ixp_fe.lang.customer.one|many|owner')`, wrapped in `ucfirst()` where a capital is needed.

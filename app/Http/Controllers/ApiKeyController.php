@@ -82,7 +82,7 @@ class ApiKeyController extends EloquentController
             'listOrderBy'       => 'created_at',
             'listOrderByDir'    => 'ASC',
             'viewFolderName'    => 'api-key',
-            'documentation'     => 'https://docs.ixpmanager.org/latest/features/api/',
+            'documentation'     => documentation_url( 'features/api/' ),
             'listColumns'    => [
                 'id'           => [ 'title' => 'UID', 'display' => false ],
                 'api_key'      => [

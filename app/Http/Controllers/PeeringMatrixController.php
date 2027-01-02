@@ -124,7 +124,7 @@ class PeeringMatrixController extends Controller
 
         if( !count( $vlans ) ) {
             AlertContainer::push( 'No VLANs have been enabled for the peering matrix. Please see <a href="'
-                . 'https://docs.ixpmanager.org/latest/features/peering-matrix/">these instructions</a>'
+                . documentation_url( 'features/peering-matrix/' ) . '">these instructions</a>'
                 . ' / contact our support team.', Alert::DANGER );
             return redirect( '');
         }
