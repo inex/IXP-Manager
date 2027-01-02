@@ -164,6 +164,11 @@ class DirectoryController extends Controller
     {
         $this->authorize( 'create', [ DocstoreCustomerDirectory::class, $cust ] );
 
+        if( $r->old() ) {
+            // the form was refused: keep the directory that was chosen, rather than the one in the URL
+            $r->query->remove( 'parent_dir_id' );
+        }
+
         return view( 'docstore-customer/dir/create', [
             'dir'               => false,
             'cust'              => $cust,
@@ -189,7 +194,7 @@ class DirectoryController extends Controller
 
         Former::populate([
             'name'                  => $r->old( 'name',                    $dir->name          ),
-            'description'           => $r->old( 'descripton',              $dir->description   ),
+            'description'           => $r->old( 'description',             $dir->description   ),
             'parent_dir_id'         => $r->old( 'parent_dir_id',    $dir->parent_dir_id ?? '' ),
         ]);
 
@@ -240,7 +245,7 @@ class DirectoryController extends Controller
     {
         $this->authorize( 'update', [ DocstoreCustomerDirectory::class, $dir ] );
 
-        $this->checkForm( $r );
+        $this->checkForm( $r, $dir );
 
         $dir->update( [ 'name' => $r->name, 'description' => $r->description, 'parent_dir_id' => $r->parent_dir_id ] );
 
@@ -296,9 +301,10 @@ class DirectoryController extends Controller
     /**
      * Check if the form is valid
      *
-     * @param Request $r
+     * @param Request                        $r
+     * @param DocstoreCustomerDirectory|null $dir The directory being updated, if any
      */
-    private function checkForm( Request $r ): void
+    private function checkForm( Request $r, ?DocstoreCustomerDirectory $dir = null ): void
     {
         $r->validate( [
             'name' => [ 'required', 'max:100',
@@ -319,9 +325,12 @@ class DirectoryController extends Controller
             ],
             'description'   => 'nullable',
             'parent_dir_id' => [ 'nullable', 'integer',
-                function( $attribute, $value, $fail ) {
-                    if( !DocstoreCustomerDirectory::find( $value ) ) {
+                function( $attribute, $value, $fail ) use ( $dir ) {
+                    if( !( $parent = DocstoreCustomerDirectory::find( $value ) ) ) {
                         return $fail( 'Parent directory is invalid / does not exist.' );
+                    }
+                    if( $dir && $parent->isWithin( $dir ) ) {
+                        return $fail( 'A directory cannot be moved into itself or one of its subdirectories.' );
                     }
                 }
             ]

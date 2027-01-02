@@ -73,4 +73,13 @@ class NocDetailsRequest extends FormRequest
             'nocwww'                => 'nullable|url|max:255',
         ];
     }
+
+    /**
+     * Show the errors: the dashboard opens on another tab.
+     */
+    #[\Override]
+    protected function getRedirectUrl(): string
+    {
+        return route( 'dashboard@index', [ 'tab' => 'details' ] );
+    }
 }

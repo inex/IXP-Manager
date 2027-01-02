@@ -258,10 +258,10 @@ abstract class UpdateDb
         // $fromIrrdb   => new asns/prefixes that need to be added
 
         $this->result[ 'v'.$protocol ][ 'stale' ] = $fromDb;
-        $this->result[ 'v'.$protocol ][ 'new' ]   = $fromIrrdb;
 
         // validate any remaining IRRDB prefixes/ASNs before we put them near the database
         $fromIrrdb = $this->validate( $fromIrrdb, $protocol );
+        $this->result[ 'v'.$protocol ][ 'new' ] = $fromIrrdb;
 
         $this->result['procTime'] += $this->timeElapsed();
 

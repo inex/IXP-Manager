@@ -53,7 +53,7 @@
                             <td>
                                 <a href="<?= route( 'virtual-interface@edit', [ 'vi' => $sflr->virtual_interface_id ] ) ?>">
                                     <?php if( count( $pis = $sflr->virtualInterface->physicalInterfaces ) ): ?>
-                                        <?= $t->ee( $pis[ 0 ]->switchPort->switcher->name ) ?>
+                                        <?= $t->ee( $pis[ 0 ]->switchPort?->switcher?->name ) ?>
                                     <?php endif; ?>
                                 </a>
                             </td>
@@ -76,7 +76,7 @@
                             </td>
                         </tr>
                     <?php endforeach;?>
-                <tbody>
+                </tbody>
             </table>
         </div>
     </div>

@@ -147,18 +147,18 @@ class RsFilterController extends \Illuminate\Routing\Controller
     {
         Gate::authorize( 'createRsFilter', [ RouteServerFilter::class, $cust ] );
 
-        $vlanid     = $r->old( 'vlan_id' );
+        // if it was refused as nothing was chosen, don't choose 'All' for them: null selects the placeholder
+        $vlanid     = $r->old() ? $r->old( 'vlan_id' ) : '0';
+        $peer       = $r->old() ? $r->old( 'peer_id' ) : '0';
         $protocol   = $r->old( 'protocol');
-        $peer       = $r->old( 'peer_id' );
 
         Former::populate( [
-            'peer_id'               => $peer        ?? "Null",
-            'vlan_id'               => $vlanid      ?? "Null",
-            'protocol'              => $protocol    ?? "Null",
-            'action_advertise'      => $r->old( 'action_advertise',   "Null"  ),
-            'action_receive'        => $r->old( 'action_receive',     "Null"  ),
-            'received_prefix'       => $r->old( 'received_prefix',     "*"     ),
-            'advertised_prefix'     => $r->old( 'advertised_prefix',     "*"     ),
+            // null in the database, but '0' (or '' for the protocol) in the form, is 'All'
+            'peer_id'               => $peer,
+            'vlan_id'               => $vlanid,
+            'protocol'              => $protocol    ?? '',
+            'action_advertise'      => $r->old( 'action_advertise',   array_key_first( RouteServerFilter::$ADVERTISE_ACTION_TEXT ) ),
+            'action_receive'        => $r->old( 'action_receive',     array_key_first( RouteServerFilter::$RECEIVE_ACTION_TEXT ) ),
         ] );
 
         $advertisedPrefixes = [];
@@ -184,7 +184,11 @@ class RsFilterController extends \Illuminate\Routing\Controller
             'vlans'                 => array_merge( [ '0' => [ 'id' => '0', 'name' => "All LANs" ] ], $this->getPublicPeeringVLANs( $cust->id ) ),
             'protocols'             => Router::$PROTOCOLS,
             'peers'                 => $peers,
-            'advertisedPrefixes'    => $advertisedPrefixes
+            'advertisedPrefixes'    => $advertisedPrefixes,
+            'prefixes'              => [
+                'advertised' => $r->old( 'advertised_prefix' ) ?? '*',
+                'received'   => $r->old( 'received_prefix' )   ?? '*',
+            ],
         ] );
     }
 
@@ -203,7 +207,7 @@ class RsFilterController extends \Illuminate\Routing\Controller
 
         Gate::authorize( 'createRsFilter', [ RouteServerFilter::class, $cust ] );
 
-        $rsf = RouteServerFilter::make( array_merge( $r->except( [ 'enabled', 'order_by' ] ),
+        $rsf = new RouteServerFilter( array_merge( $r->only( Store::FIELDS ),
             [
                 'enabled'       => true,
                 'order_by'      => RouteServerFilter::where( 'customer_id', $cust->id )
@@ -233,26 +237,41 @@ class RsFilterController extends \Illuminate\Routing\Controller
     {
         Gate::authorize( 'update', $rsf );
 
-        $vlanid     = $r->old( 'vlan_id',     (string)$rsf->vlan_id  ?? null );
+        // if it was refused as nothing was chosen, don't choose 'All' for them: null selects the placeholder
+        $vlanid     = $r->old() ? $r->old( 'vlan_id' ) : (string)( $rsf->vlan_id ?? '0' );
+        $peerid     = $r->old() ? $r->old( 'peer_id' ) : (string)( $rsf->peer_id ?? '0' );
         $protocol   = $r->old( 'protocol',    $rsf->protocol ?? null );
-        $peerid     = $r->old( 'peer_id',     (string)$rsf->peer_id  ?? null );
 
         Former::populate( [
-            'vlan_id'               => $vlanid      ?? "null",
-            'protocol'              => $protocol    ?? "null",
-            'peer_id'               => $peerid      ?? 'null',
-            'received_prefix_val'   => $r->old( 'received_prefix',           $rsf->received_prefix ),
-            'advertised_prefix_val' => $r->old( 'advertised_prefix',         $rsf->advertised_prefix ),
+            // null in the database, but '0' (or '' for the protocol) in the form, is 'All'
+            'vlan_id'               => $vlanid,
+            'protocol'              => $protocol    ?? '',
+            'peer_id'               => $peerid,
             'action_advertise'      => $r->old( 'action_advertise',   $rsf->action_advertise ?? 'Null' ),
             'action_receive'        => $r->old( 'action_receive',     $rsf->action_receive ?? 'Null' ),
         ] );
 
+        $vlans = $this->getPublicPeeringVLANs( $rsf->customer_id );
+        $peers = CustomerAggregator::getByVlanAndProtocol( (int)$vlanid , (int)$protocol );
+
+        // the filter's own peer and LAN may no longer be available, but must still be shown
+        if( $rsf->vlan && !in_array( $rsf->vlan_id, array_column( $vlans, 'id' ), true ) ) {
+            $vlans[] = $rsf->vlan->only( [ 'id', 'name' ] );
+        }
+        if( $rsf->peer && !in_array( $rsf->peer_id, array_column( $peers, 'id' ), true ) ) {
+            $peers[] = $rsf->peer->only( [ 'id', 'name' ] );
+        }
+
         return view( 'rs-filter/edit' )->with( [
             'rsf'       => $rsf,
             'c'         => $rsf->customer,
-            'vlans'     => array_merge( [ '0' => [ 'id' => '0', 'name' => "All LANs" ] ], $this->getPublicPeeringVLANs( $rsf->customer_id ) ),
+            'vlans'     => array_merge( [ '0' => [ 'id' => '0', 'name' => "All LANs" ] ], $vlans ),
             'protocols' => Router::$PROTOCOLS,
-            'peers'     => array_merge( [ '0' => [ 'id' => '0', 'name' => "All Peers" ] ], CustomerAggregator::getByVlanAndProtocol( (int)$vlanid , (int)$protocol ) ),
+            'peers'     => array_merge( [ '0' => [ 'id' => '0', 'name' => "All Peers" ] ], $peers ),
+            'prefixes'  => [
+                'advertised' => $r->old( 'advertised_prefix', $rsf->advertised_prefix ) ?? '*',
+                'received'   => $r->old( 'received_prefix',   $rsf->received_prefix )   ?? '*',
+            ],
         ] );
     }
 
@@ -270,7 +289,7 @@ class RsFilterController extends \Illuminate\Routing\Controller
     {
         Gate::authorize( 'update', $rsf );
 
-        $rsf->update( $r->all() );
+        $rsf->update( $r->only( Store::FIELDS ) );
 
         Log::notice( Auth::getUser()->username . ' updated a route server filter with ID ' . $rsf->id );
         AlertContainer::push( "Route Server Filter updated", Alert::SUCCESS );

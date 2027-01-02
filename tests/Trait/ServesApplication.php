@@ -30,11 +30,12 @@ use RuntimeException;
 use Symfony\Component\Process\Process;
 
 /**
- * Runs the application under test for the Dusk tests: `artisan serve` in the testing environment.
+ * Runs the application under test for the Dusk tests, with PHP's built-in web server.
  *
- * The server reads .env.testing, never a developer's .env. The tests start it themselves, rather than
- * use whatever is already listening, because they cannot tell which environment (and so which database)
- * another server is using. One server is shared by all Dusk tests in a PHPUnit run.
+ * The application runs in the testing environment, so it reads .env.testing, never a developer's .env. It does
+ * so on every request, so tests can change that file (see ModifiesEnv). The tests start the server themselves,
+ * rather than use whatever is already listening, because they cannot tell which environment (and so which
+ * database) another server is using. One server is shared by all Dusk tests in a PHPUnit run.
  */
 trait ServesApplication
 {
@@ -43,10 +44,9 @@ trait ServesApplication
     /**
      * Start the server, unless it is already running, and wait until it accepts connections.
      *
-     * @param string $url     where to serve the application; must match APP_URL in .env.ci
-     * @param string $envFile the .env.testing file the server reads, and watches for changes
+     * @param string $url where to serve the application; must match APP_URL in .env.ci
      */
-    protected static function startApplicationServer( string $url, string $envFile ): void
+    protected static function startApplicationServer( string $url ): void
     {
         if( self::$applicationServer?->isRunning() ) {
             return;
@@ -63,54 +63,27 @@ trait ServesApplication
             );
         }
 
-        // artisan serve restarts itself when the file's modification time increases, with one second
-        // resolution. Backdate it, so that a test which changes it straight away is always noticed.
-        touch( $envFile, time() - 10 );
-
-        // --tries=0: never fall back to another port, which the tests would not know about
         self::$applicationServer = new Process(
-            [ PHP_BINARY, 'artisan', 'serve', '--env=testing', "--host={$host}", "--port={$port}", '--tries=0' ],
-            dirname( $envFile ),
+            [ PHP_BINARY, '-S', "{$host}:{$port}", dirname( __DIR__ ) . '/server.php' ],
+            dirname( __DIR__, 2 ) . '/public',
             self::applicationServerEnvironment(),
             timeout: null,
         );
+        self::$applicationServer->disableOutput();
         self::$applicationServer->start();
 
-        register_shutdown_function( self::stopApplicationServer( ... ) );
+        register_shutdown_function( static function(): void {
+            self::$applicationServer?->stop();
+        } );
 
-        for( $i = 0; $i < 100; $i++ ) {
+        for( $i = 0; $i < 100 && self::$applicationServer->isRunning(); $i++ ) {
             if( self::isListening( $host, $port ) ) {
                 return;
-            }
-            if( !self::$applicationServer->isRunning() ) {
-                break;
             }
             usleep( 100_000 );
         }
 
-        self::stopApplicationServer();
-        throw new RuntimeException( "Could not start the application server for the Dusk tests:\n"
-            . self::$applicationServer->getOutput() . self::$applicationServer->getErrorOutput() );
-    }
-
-    /**
-     * Stop the server, including the PHP web server that artisan serve runs as a child process.
-     *
-     * artisan serve normally stops its child when it is told to stop itself, but Laravel does not register
-     * signal handlers in the testing environment. The child would keep running, and keep the port in use.
-     */
-    private static function stopApplicationServer(): void
-    {
-        if( $pid = self::$applicationServer?->getPid() ) {
-            $children = new Process( [ 'pgrep', '-P', (string) $pid ] );
-            $children->run();
-
-            foreach( array_filter( explode( "\n", $children->getOutput() ) ) as $child ) {
-                posix_kill( (int) $child, SIGTERM );
-            }
-        }
-
-        self::$applicationServer?->stop();
+        throw new RuntimeException( "Could not start the web server for the Dusk tests on {$host}:{$port}." );
     }
 
     /**
@@ -119,14 +92,14 @@ trait ServesApplication
      * This process has already loaded .env.testing into its own environment. If the server inherited
      * those values they would take precedence over the file, and it would ignore changes tests make to it.
      *
-     * @return array<string, false>
+     * @return array<string, string|false>
      */
     private static function applicationServerEnvironment(): array
     {
         $keep = [ ...ServeCommand::$passthroughVariables, 'HOME', 'USER', 'TMPDIR', 'LANG', 'LC_ALL' ];
         $all  = array_keys( getenv() + array_filter( $_ENV, is_scalar( ... ) ) );
 
-        return array_fill_keys( [ ...array_diff( $all, $keep ), 'APP_ENV' ], false );
+        return [ ...array_fill_keys( array_diff( $all, $keep ), false ), 'APP_ENV' => 'testing' ];
     }
 
     private static function isListening( string $host, int $port ): bool

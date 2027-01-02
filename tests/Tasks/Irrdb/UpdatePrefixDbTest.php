@@ -409,7 +409,12 @@ class UpdatePrefixDbTest extends TestCase
         $bgpq->expects( 'getPrefixList' )->with( 'AS-TEST', 4 )->andReturn( array_merge($this->getSomePrefixesForProtocol( 4, 10 ), ['invalid']) );
         $bgpq->expects( 'getPrefixList' )->with( 'AS-TEST', 6 )->andReturn( array_merge($this->getSomePrefixesForProtocol( 6, 10 ), ['invalid']) );
         $task = new UpdatePrefixDb( $bgpq, $this->customer );
-        $task->update();
+        $result = $task->update();
+
+        // 'invalid' isn't reported as added
+        $this->assertNotContains( 'invalid', $result[ 'v4' ][ 'new' ] );
+        $this->assertCount( 4, $result[ 'v4' ][ 'new' ] );
+        $this->assertCount( 4, $result[ 'v6' ][ 'new' ] );
 
         // 'invalid' isn't in IrrdbPrefixs or cached for v4
         $this->assertEquals( $this->getSomePrefixesForProtocol( 4, 10 ), $this->getPrefixesForProtocol( 4 ) );

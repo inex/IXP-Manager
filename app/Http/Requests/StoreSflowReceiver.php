@@ -58,14 +58,14 @@ class StoreSflowReceiver extends FormRequest
      *
      * @return string[]
      *
-     * @psalm-return array{virtual_interface_id: 'required|integer|exists:virtualinterface,id', dst_ip: 'required|ip', dst_port: 'required|integer'}
+     * @psalm-return array{virtual_interface_id: 'required|integer|exists:virtualinterface,id', dst_ip: 'required|ip', dst_port: 'required|integer|between:1,65535'}
      */
     public function rules(): array
     {
         return [
             'virtual_interface_id'      => 'required|integer|exists:virtualinterface,id',
             'dst_ip'                    => 'required|ip',
-            'dst_port'                  => 'required|integer',
+            'dst_port'                  => 'required|integer|between:1,65535',
         ];
     }
 }

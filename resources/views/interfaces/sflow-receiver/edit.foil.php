@@ -30,12 +30,12 @@
 
                     <?= Former::text( 'dst_ip' )
                         ->label( 'Destination IP' )
-                        ->blockHelp( 'help text' );
+                        ->blockHelp( 'The IPv4 or IPv6 address to send the sflow telemetry to.' );
                     ?>
 
                     <?= Former::number( 'dst_port' )
                         ->label( 'Destination Port' )
-                        ->blockHelp( 'help text' );
+                        ->blockHelp( 'The UDP port to send the sflow telemetry to. The standard port for sflow is 6343.' );
                     ?>
 
                     <?= Former::hidden( 'virtual_interface_id' )

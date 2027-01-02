@@ -121,7 +121,7 @@ class PatchPanelController extends Controller
     public function store( StorePatchPanel $r ): RedirectResponse
     {
         $pp = PatchPanel::create( $r->merge( [
-                'location_notes' => clean( $r->location_notes ),
+                'location_notes' => (string)$r->location_notes,
                 'port_prefix' => $r->port_prefix ?? '',
             ])->all()
         );
@@ -186,7 +186,7 @@ class PatchPanelController extends Controller
             return redirect()->back()->withInput();
         }
 
-        $r->merge( [ 'location_notes' => clean( $r->location_notes ) ]);
+        $r->merge( [ 'location_notes' => (string)$r->location_notes ]);
         $pp->update( $r->all() );
 
         // create the patch panel ports

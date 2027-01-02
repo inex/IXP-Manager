@@ -10,7 +10,7 @@
     const dd_switch_a           = $( "#switch-a" );
     const dd_switch_b           = $( "#switch-b" );
     const cb_enabled            = $( "#enabled" );
-    const input_subnet          = $( '#subnet' );
+    const input_subnet          = $( '#ipv4_subnet' );
     const input_description     = $( "#description" );
     const input_graph_title     = $( "#graph_title" );
     const div_stp               = $( '#stp-div' );

@@ -73,7 +73,7 @@ class CustomerNotesController extends Controller
         $us->prefs = $prefs;
         $us->save();
 
-        AlertContainer::push( 'All notes have been mark as read.', Alert::SUCCESS );
+        AlertContainer::push( 'All notes have been marked as read.', Alert::SUCCESS );
 
         return redirect( route( "customerNotes@unreadNotes" ) );
     }

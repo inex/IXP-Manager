@@ -159,9 +159,11 @@ class CustomerController extends Controller
                 $r->session()->remove( "cust-list-tag" );
                 $tid = false;
             }
-        } else if( $r->session()->exists( "cust-list-tag" ) ) {
+        } else if( isset( $tags[ $r->session()->get( "cust-list-tag" ) ] ) ) {
             $tid = $r->session()->get( "cust-list-tag" );
         } else {
+            // none was chosen, or it has been deleted since
+            $r->session()->remove( "cust-list-tag" );
             $tid = false;
         }
 
@@ -335,7 +337,7 @@ class CustomerController extends Controller
         $crd = $cust->companyRegisteredDetail;
 
         $dataBillingDetail = [];
-        if( !( $cust->reseller && $this->resellerMode() ) ){
+        if( !$cust->isBilledByReseller() ){
             $dataBillingDetail = [
                 'billingContactName'        => $r->old( 'billingContactName',     $cbd->billingContactName ),
                 'billingFrequency'          => $r->old( 'billingFrequency',       $cbd->billingFrequency ),
@@ -357,10 +359,12 @@ class CustomerController extends Controller
             ];
         }
 
+        $jurisdiction = $r->old( 'jurisdiction', $crd->jurisdiction );
+
         $dataRegistrationDetail = [
             'registeredName'            => $r->old( 'registeredName',             $crd->registeredName ),
             'companyNumber'             => $r->old( 'companyNumber',              $crd->companyNumber ),
-            'jurisdiction'              => $r->old( 'jurisdiction',               $crd->jurisdiction ),
+            'jurisdiction'              => $jurisdiction,
             'address1'                  => $r->old( 'address1',                   $crd->address1 ),
             'address2'                  => $r->old( 'address2',                   $crd->address2 ),
             'address3'                  => $r->old( 'address3',                   $crd->address3 ) ,
@@ -374,8 +378,11 @@ class CustomerController extends Controller
 
         return view( 'customer/billing-registration' )->with([
             'c'                             => $cust,
-            'jurisdictions'                 => CompanyRegisteredDetail::select( 'jurisdiction' )
-                ->where( 'jurisdiction', '!=', '' )->distinct()->get()->toArray(),
+            'jurisdiction'                  => (string)$jurisdiction, // Foil treats null as undefined
+            // including the one just entered, which is not in the database if the form was refused
+            'jurisdictions'                 => CompanyRegisteredDetail::where( 'jurisdiction', '!=', '' )
+                ->distinct()->pluck( 'jurisdiction' )->push( $jurisdiction )->filter()->unique()
+                ->map( fn( string $j ): array => [ 'jurisdiction' => $j ] )->values()->all(),
             'countries'                     => Countries::getList('name' )
         ]);
     }
@@ -399,7 +406,7 @@ class CustomerController extends Controller
 
         $crd->update( $r->all() );
 
-        if( !( $cust->reseller && $this->resellerMode() ) ) {
+        if( !$cust->isBilledByReseller() ) {
             // resolve name clash before saving
             $cbd->update( array_merge( $r->all(), [ 'notes' => $r->billingNotes ] ) );
         }
@@ -555,7 +562,8 @@ class CustomerController extends Controller
             }
         }
 
-        Former::populate( [
+        // if it is shown again after an error, don't put back addresses that were removed
+        Former::populate( request()->old() ? [] : [
             'to'                        => $cust->nocemail,
             'cc'                        => implode( ',', $emails ),
             'bcc'                       => config('identity.email'),

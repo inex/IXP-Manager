@@ -172,6 +172,12 @@ class PortController extends Controller
         // If we're allocating this port, set the chargable flag to the patch panel's default:
         $chargeable = $allocating && $ppp->stateAvailable() ? $ppp->patchPanel->chargeable : $ppp->isChargeable();
 
+        // only some states can be chosen when allocating or prewiring a port, so the current state may not be one of them
+        $state = isset( $states[ $ppp->state ] ) ? $ppp->state : array_key_first( $states );
+
+        // new ports have no owner (0). Usually it is the customer's cross connect.
+        $ownedBy = $allocating && !$ppp->owned_by ? PatchPanelPort::OWNED_CUST : $ppp->owned_by;
+
         if( $sp = $ppp->switchPort ) {
              $switchPorts = SwitchPort::selectRaw( 'sp.name, sp.type, sp.id' )
                 ->from( 'switchport AS sp' )
@@ -188,7 +194,7 @@ class PortController extends Controller
             'switch_port_id'            => $r->old( 'switch_port_id',          (string)$ppp->switch_port_id     ),
             'patch_panel'               => $ppp->patchPanel->name,
             'customer_id'               => $r->old( 'customer_id',             (string)$ppp->customer_id        ),
-            'state'                     => $r->old( 'state',                   (string)$ppp->state              ),
+            'state'                     => $r->old( 'state',                   (string)$state                   ),
             'notes'                     => $r->old( 'notes',                   $ppp->notes              ),
             'assigned_at'               => $r->old( 'assigned_at',             $ppp->assigned_at        ),
             'connected_at'              => $r->old( 'connected_at',            $ppp->connected_at       ),
@@ -200,7 +206,7 @@ class PortController extends Controller
             'colo_circuit_ref'          => $r->old( 'colo_circuit_ref',        $ppp->colo_circuit_ref   ),
             'ticket_ref'                => $r->old( 'ticket_ref',              $ppp->ticket_ref         ),
             'private_notes'             => $r->old( 'private_notes',           $ppp->private_notes      ),
-            'owned_by'                  => $r->old( 'owned_by',                (string)$ppp->owned_by           ),
+            'owned_by'                  => $r->old( 'owned_by',                (string)$ownedBy                 ),
             'description'               => $r->old( 'description',             $ppp->description        ),
             'colo_billing_ref'          => $r->old( 'colo_billing_ref',        $ppp->colo_billing_ref   ),
             'cabinet_name'              => $ppp->patchPanel->cabinet->name,
@@ -312,19 +318,19 @@ class PortController extends Controller
 
         $ppp->update([
             'customer_id'           => $r->customer_id,
-            'notes'                 => clean( $r->notes ),
+            'notes'                 => (string)$r->notes,
             'assigned_at'           => $assigned_at,
             'connected_at'          => $connected_at,
             'cease_requested_at'    => $cease_requested_at,
             'ceased_at'             => $ceased_at,
             'internal_use'          => (bool)$r->internal_use,
-            'chargeable'            => $r->chargeable,
+            'chargeable'            => $r->chargeable ?? $ppp->chargeable,
             'colo_circuit_ref'      => $r->colo_circuit_ref,
             'ticket_ref'            => $r->ticket_ref,
-            'private_notes'         => clean( $r->private_notes ),
-            'owned_by'              => $r->owned_by,
+            'private_notes'         => (string)$r->private_notes,
+            'owned_by'              => $r->owned_by ?? $ppp->owned_by,
             'loa_code'              => $loa_code,
-            'description'           => clean( $r->description ),
+            'description'           => (string)$r->description,
             'colo_billing_ref'      => $r->colo_billing_ref,
         ]);
 
@@ -410,8 +416,8 @@ class PortController extends Controller
     {
         $ppp->update(
             [
-                'notes'         => clean( $r->notes ),
-                'private_notes' => clean( $r->private_notes ),
+                'notes'         => (string)$r->notes,
+                'private_notes' => (string)$r->private_notes,
             ]
         );
 
@@ -422,7 +428,7 @@ class PortController extends Controller
         }
 
         if( $r->colo_circuit_ref ) {
-            $ppp->update( [ 'colo_circuit_ref' =>  clean( $r->colo_circuit_ref ) ] );
+            $ppp->update( [ 'colo_circuit_ref' => $r->colo_circuit_ref ] );
         }
 
         return response()->json( [ 'success' => true ] );

@@ -139,7 +139,7 @@
 
         <ul class="navbar-nav mt-lg-0">
             <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle center-dd-caret d-flex <?= !request()->is( 'profile', 'api-key/list', 'customer-note/unread-notes' ) ?: 'active' ?>" href="#" id="my-account" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle center-dd-caret d-flex <?= !request()->is( 'profile', 'api-key/list', 'admin/customer-note/unread-notes' ) ?: 'active' ?>" href="#" id="my-account" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     My Account
                 </a>
                 <ul class="dropdown-menu dropdown-menu-right" id="my-account-dd">
@@ -165,7 +165,7 @@
                     
                     <div class="dropdown-divider"></div>
 
-                    <a class="dropdown-item <?= !request()->is( 'customer-note/unread-notes' ) ?: 'active' ?>" href="<?= route( 'customerNotes@unreadNotes' ) ?>">Unread Notes</a>
+                    <a class="dropdown-item <?= !request()->is( 'admin/customer-note/unread-notes' ) ?: 'active' ?>" href="<?= route( 'customerNotes@unreadNotes' ) ?>">Unread Notes</a>
 
                     <?php
                     $customers = Auth::getUser()->customers()->active()->notDeleted()->get();

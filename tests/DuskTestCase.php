@@ -35,6 +35,10 @@ use Facebook\WebDriver\Remote\{
     RemoteWebDriver,
 };
 use Dotenv\Dotenv;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use IXP\Models\User;
+use Laravel\Dusk\Browser;
 use Laravel\Dusk\OperatingSystem;
 use PHPUnit\Framework\Attributes\BeforeClass;
 use Tests\Trait\ServesApplication;
@@ -46,7 +50,7 @@ use Tests\Trait\ServesApplication;
  * truncates all tables after each test, and then re-seeding with the CiTestDataSeeder.
  *
  * DatabaseTruncation is used over RefreshDatabase as in these tests Laravel is run by
- * the artisan serve command, in a separate process (see ServesApplication). Hence we are
+ * a web server in a separate process (see ServesApplication). Hence we are
  * not in a position to wrap calls in a database transaction.
  *
  * @author     Barry O'Donovan <barry@islandbridgenetworks.ie>
@@ -95,35 +99,96 @@ abstract class DuskTestCase extends BaseTestCase
         $envFile = dirname( __DIR__ ) . '/.env.testing';
         $env     = Dotenv::parse( (string) file_get_contents( $envFile ) );
 
-        static::startApplicationServer( (string) $env[ 'APP_URL' ], $envFile );
+        static::startApplicationServer( (string) $env[ 'APP_URL' ] );
 
         self::$leftDirtyDatabase = true;
 
         static::startChromeDriver([
-            '--port=9515'
+            '--port=9515',
         ]);
     }
 
     /**
      * Create the RemoteWebDriver instance.
      *
+     * To watch a test, set DUSK_SLOW to the number of milliseconds to wait before each action, e.g. DUSK_SLOW=500.
+     *
      * @return RemoteWebDriver
      */
     #[\Override]
     protected function driver(): RemoteWebDriver
     {
+        $slow    = (int) getenv( 'DUSK_SLOW' ) > 0;
         $options = (new ChromeOptions)->addArguments([
             '--disable-gpu',
-            '--headless',
+            ...( $slow ? [] : [ '--headless' ] ),
             '--lang=en-GB',
             '--window-size=1600,1200',
         ]);
 
-        return RemoteWebDriver::create(
+        $driver = $slow ? SlowWebDriver::class : RemoteWebDriver::class;
+
+        return $driver::create(
             'http://localhost:9515', DesiredCapabilities::chrome()->setCapability(
                 ChromeOptions::CAPABILITY, $options
             )
         );
+    }
+
+    /**
+     * Change configuration that is in files rather than in .env, for the web server, until the end of the test.
+     *
+     * @param array<string, mixed> $config e.g. [ 'contact_group.types' => [ 'ROLE' => 'Role' ] ]
+     */
+    protected function overrideServerConfig( array $config ): void
+    {
+        File::ensureDirectoryExists( dirname( TestingConfigServiceProvider::file() ) );
+        File::put( TestingConfigServiceProvider::file(), json_encode( $config, JSON_THROW_ON_ERROR ) );
+
+        $this->beforeApplicationDestroyed( fn() => File::delete( TestingConfigServiceProvider::file() ) );
+    }
+
+    /**
+     * Run a browser test as a logged in user, and fail if any page it visited had a JavaScript error.
+     *
+     * Failed requests (HTTP 4xx and 5xx, including AJAX) count as errors, as the browser logs them too.
+     *
+     * @param string                   $username       a seeded CI user, e.g. travis (superuser) or imcustuser
+     * @param \Closure(Browser): void  $test
+     * @param list<string>             $expectedErrors parts of browser log messages that this test causes deliberately
+     */
+    protected function browseAs( string $username, \Closure $test, array $expectedErrors = [] ): void
+    {
+        $dashboard = User::whereUsername( $username )->firstOrFail()->isSuperUser() ? '/admin/dashboard' : '/dashboard';
+
+        $this->browse( function( Browser $browser ) use ( $username, $test, $expectedErrors, $dashboard ): void {
+            $browser->resize( 1600, 1200 )
+                ->visit( '/logout' )
+                ->visit( '/login' )
+                ->type( 'username', $username )
+                ->type( 'password', 'travisci' )
+                ->press( '#login-btn' )
+                ->waitForLocation( $dashboard );
+
+            $test( $browser );
+
+            $errors = collect( $browser->driver->manage()->getLog( 'browser' ) )
+                ->where( 'level', 'SEVERE' )
+                ->pluck( 'message' )
+                ->reject( fn( string $message ): bool => Str::contains( $message, $expectedErrors ) );
+
+            $this->assertEmpty( $errors, "The browser logged errors:\n" . $errors->implode( "\n" ) );
+        } );
+    }
+
+    /**
+     * Wait for a modal to open and finish its animation, as clicks can miss a moving target.
+     */
+    protected function waitForModal( Browser $browser, string $selector ): void
+    {
+        $browser->waitFor( $selector )
+            ->waitUntil( "getComputedStyle( document.querySelector( '{$selector}.show' ) ).opacity === '1'"
+                . " && [ 'none', 'matrix(1, 0, 0, 1, 0, 0)' ].includes( getComputedStyle( document.querySelector( '{$selector} .modal-dialog' ) ).transform )" );
     }
 
     /**

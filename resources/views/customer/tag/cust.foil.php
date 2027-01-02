@@ -14,6 +14,11 @@
     <div class="row">
         <div class="col-lg-12">
             <?= $t->alerts() ?>
+            <?php if( $t->errors->any() ): ?>
+                <div class="alert alert-danger" role="alert">
+                    <?= $t->ee( $t->errors->first() ) ?>
+                </div>
+            <?php endif; ?>
             <?php if( $t->tags->count() ): ?>
                 <div class="card">
                     <div class="card-body">
@@ -56,7 +61,7 @@
                             <i class="fa fa-question-circle fa-2x"></i>
                         </div>
                         <div class="col-sm-12">
-                            No Customer tag available.
+                            No <?= $t->ee( config( 'ixp_fe.lang.customer.one' ) ) ?> tags are available.
                             <a class="btn btn-white" href="<?= route( "customer-tag@create" ) ?>">
                                 Create one
                             </a>

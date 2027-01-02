@@ -61,8 +61,9 @@
                         </div>
                         <div class="col-sm-12 d-flex">
                             <b class="mr-auto my-auto">
-                                Your filters are not in sync with our production configuration. You can continue editing or:
+                                Your filters are not in sync with our production configuration.<?= $isCustUser ? '' : ' You can continue editing or:' ?>
                             </b>
+                            <?php if( !$isCustUser ): ?>
                             <div class="pull-right d-flex">
                                 <form id="form-revert" action="<?= route( 'rs-filter@revert', [ 'cust' => $t->c->id ] ) ?>" method="post">
                                     <input type="hidden" name="_token" value="<?= csrf_token() ?>" />
@@ -77,6 +78,7 @@
                                     </button>
                                 </form>
                             </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
@@ -121,7 +123,7 @@
                                 Actions
                             </th>
                         </tr>
-                    <thead>
+                    </thead>
                     <tbody>
                         <?php foreach( $t->rsFilters as $index => $rsf ):
                             /** @var $rsf \IXP\Models\RouteServerFilter */?>
@@ -215,7 +217,7 @@
                                 </td>
                             </tr>
                         <?php endforeach;?>
-                    <tbody>
+                    </tbody>
                 </table>
             <?php else: ?>
                 <div class="alert alert-info mt-4" role="alert">
@@ -225,11 +227,13 @@
                         </div>
                         <div class="col-sm-12 d-flex">
                             <b class="mr-auto my-auto">
-                                <?= $t->in_sync ? 'No route server filters have been defined.' : 'Commit now to remove all filters from production.' ?>
+                                <?= $t->in_sync ? 'No route server filters have been defined.' : ( $isCustUser ? 'There are no staged filters.' : 'Commit now to remove all filters from production.' ) ?>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a class="btn btn-sm btn-white" href="<?= route( "rs-filter@create", [ "cust" => $t->c->id ] ) ?>">
-                                    Create Route Filter
-                                </a>
+                                <?php if( !$isCustUser ): ?>
+                                    <a class="btn btn-sm btn-white" href="<?= route( "rs-filter@create", [ "cust" => $t->c->id ] ) ?>">
+                                        Create Route Filter
+                                    </a>
+                                <?php endif; ?>
                             </b>
                         </div>
                     </div>
@@ -274,7 +278,7 @@
                             </th>
                             <th></th>
                         </tr>
-                        <thead>
+                        </thead>
                         <tbody>
                         <?php foreach( $t->rsFiltersProd as $index => $rsf ):
                             /** @var $rsf \IXP\Models\RouteServerFilter */?>
@@ -337,7 +341,7 @@
                                 </td>
                             </tr>
                         <?php endforeach;?>
-                        <tbody>
+                        </tbody>
                     </table>
                 <?php else: ?>
                     <div class="alert alert-success mt-4" role="alert">

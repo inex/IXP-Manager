@@ -556,4 +556,26 @@ class CoreBundleControllerTest extends DuskTestCase
             }
         } );
     }
+
+    /**
+     * The wizard checks the subnet of an L3-LAG before the form is submitted
+     *
+     * @throws \Throwable
+     */
+    public function testL3LagSubnetIsChecked(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $count = CoreBundle::count();
+
+            $browser->visit( route( 'core-bundle@create-wizard' ) )
+                ->select( 'type', CoreBundle::TYPE_L3_LAG )
+                ->waitFor( '#ipv4_subnet' )
+                ->type( 'ipv4_subnet', '192.0.2.999/31' )
+                ->click( '#core-bundle-submit-btn' )
+                ->waitForTextIn( '#message-cb', 'The subnet 192.0.2.999/31 is not valid!' )
+                ->assertRouteIs( 'core-bundle@create-wizard' );
+
+            $this->assertSame( $count, CoreBundle::count() );
+        } );
+    }
 }

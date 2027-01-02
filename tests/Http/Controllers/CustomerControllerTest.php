@@ -168,4 +168,30 @@ class CustomerControllerTest extends TestCase
 
         $this->assertNull(Customer::find($customer->id));
     }
+
+    /**
+     * The IXP keeps the billing details of resold customers, unless their reseller bills them.
+     */
+    public function testBillingDetailsOfResoldCustomer(): void
+    {
+        $customer = Customer::findOrFail( 5 );
+        $customer->forceFill( [ 'reseller' => 1 ] )->save();
+        config()->set( 'ixp.reseller.enabled', true );
+        $this->actingAs( $this->getSuperUser() );
+
+        foreach( [ 'Cork' => false, 'Galway' => true ] as $city => $billedByReseller ) {
+            config()->set( 'ixp.reseller.no_billing', $billedByReseller );
+
+            $page = $this->get( route( 'customer@billing-registration', $customer ) )->assertOk();
+            $billedByReseller
+                ? $page->assertDontSee( 'name="billingTownCity"', false )
+                : $page->assertSee( 'name="billingTownCity"', false );
+
+            $this->post( route( 'customer@store-billing-and-reg-details', $customer ), [ 'townCity' => $city, 'billingTownCity' => $city ] )
+                ->assertSessionHasNoErrors()
+                ->assertRedirectToRoute( 'customer@overview', [ 'cust' => $customer->id, 'tab' => 'details' ] );
+            $this->assertSame( $city, $customer->companyRegisteredDetail()->firstOrFail()->townCity );
+            $this->assertSame( 'Cork', $customer->companyBillingDetail()->firstOrFail()->billingTownCity );
+        }
+    }
 }

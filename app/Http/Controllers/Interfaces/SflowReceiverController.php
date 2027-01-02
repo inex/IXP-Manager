@@ -148,7 +148,7 @@ class SflowReceiverController extends Common
         $sflr->delete();
         AlertContainer::push( 'Sflow receiver deleted.', Alert::SUCCESS );
 
-        if( $_SERVER[ "HTTP_REFERER" ] === route( "sflow-receiver@list" ) ){
+        if( request()->headers->get( 'referer' ) === route( "sflow-receiver@list" ) ){
             return redirect( route( "sflow-receiver@list" ) );
         }
         return redirect( route( "virtual-interface@edit" , [ "vi" => $sflr->virtualInterface->id ] ) );

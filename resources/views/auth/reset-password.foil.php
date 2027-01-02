@@ -42,7 +42,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
                          Username
                      </label>
 
-                     <input name="username" class="form-control" id="username" type="text" placeholder="Username" value="<?= $t->username ? $t->ee( $t->username ) : $t->ee( old('username') ) ?>">
+                     <input name="username" class="form-control" id="username" type="text" placeholder="Username" value="<?= $t->ee( $t->username ) ?>">
                      <?php foreach( $t->errors->get( 'username' ) as $err ): ?>
                          <p class="tw:text-red-500 tw:text-xs tw:italic tw:mt-2"><?= $t->ee( $err ) ?></p>
                      <?php endforeach; ?>
@@ -52,7 +52,7 @@ $this->layout( 'layouts/ixpv4' ) ?>
                      <label class="control-label" for="token">
                          Token
                      </label>
-                     <input name="token" class="form-control" id="token" type="text" placeholder="" value="<?= $t->token ? $t->ee( $t->token ) : $t->ee( old('token') ) ?>">
+                     <input name="token" class="form-control" id="token" type="text" placeholder="" value="<?= $t->ee( $t->token ) ?>">
                      <?php foreach( $t->errors->get( 'token' ) as $err ): ?>
                          <p class="tw:text-red-500 tw:text-xs tw:italic tw:mt-2"><?= $t->ee( $err ) ?></p>
                      <?php endforeach; ?>

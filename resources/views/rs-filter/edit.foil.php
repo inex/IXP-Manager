@@ -74,9 +74,6 @@
                                 maximum prefix setting is less that 2,000.
                             </small>
                         </div>
-                        <?= Former::hidden( 'advertised_prefix_val' )
-                            ->id( 'advertised_prefix_val' )
-                        ?>
                     </div>
 
                     <?= Former::select( 'action_advertise' )
@@ -100,9 +97,6 @@
                               information as the same rules apply.
                             </small>
                         </div>
-                        <?= Former::hidden( 'received_prefix_val' )
-                            ->id( 'received_prefix_val' )
-                        ?>
                     </div>
 
                     <?= Former::select( 'action_receive' )

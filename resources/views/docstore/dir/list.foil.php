@@ -117,7 +117,7 @@
                         <td class="<?= $i ? '' : 'tw:border-t-2' ?> tw:px-4 tw:w-auto">
                             <a href="<?= route($file->isViewable() ? 'docstore-file@view' : 'docstore-file@download', ['file' => $file->id] ) ?>"
                                 <?php if( trim( $file->description ) ): ?>
-                                    data-toggle="tooltip" data-placement="top" data-html="true" title="<?= clean( @parsedown( $file->description ) ) ?>"
+                                    data-toggle="tooltip" data-placement="top" data-html="true" title="<?= $t->ee( clean( @parsedown( $file->description ) ) ) ?>"
                                 <?php endif; ?>><?= $t->ee( $file->name ) ?></a>
                         </td>
 

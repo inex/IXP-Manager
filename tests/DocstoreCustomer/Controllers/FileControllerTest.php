@@ -66,6 +66,15 @@ class FileControllerTest extends TestCase
         'filePrivs3'            => User::AUTH_CUSTADMIN,
     ];
 
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // temporary storage, not the installation's own
+        Storage::fake( 'docstore_customers' );
+    }
+
     private function makeDocstoreCustomerDirectory(int $customerId): DocstoreCustomerDirectory
     {
         $dir = new DocstoreCustomerDirectory();

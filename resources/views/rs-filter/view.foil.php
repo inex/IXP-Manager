@@ -120,7 +120,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->received_prefix ) ?>
+                                    <?= $t->ee( $rsf->received_prefix ?? '*' ) ?>
                                 </td>
                             </tr>
                             <tr>
@@ -130,7 +130,7 @@
                                     </b>
                                 </td>
                                 <td>
-                                    <?= $t->ee( $rsf->advertised_prefix ) ?>
+                                    <?= $t->ee( $rsf->advertised_prefix ?? '*' ) ?>
                                 </td>
                             </tr>
                             <tr>

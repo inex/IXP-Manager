@@ -237,6 +237,8 @@ class DocstoreCustomerDirectory extends Model
      */
     public static function getHierarchyForCustomerAndUserClass( Customer $cust, int $priv = User::AUTH_SUPERUSER, bool $showRoot = true )
     {
+        self::$dirs = []; // may still have those of another user class
+
         return Cache::remember( self::CACHE_KEY_FOR_CUSTOMER_USER_CLASS_HIERARCHY . $cust->id . '_' . $priv, 86400, function() use ( $cust, $priv, $showRoot ) {
             self::where( 'cust_id', $cust->id )->whereNull('parent_dir_id' )
                 ->orderBy('name')->get()->each( function( $sd ) use ( $priv ) {
@@ -296,6 +298,22 @@ class DocstoreCustomerDirectory extends Model
                 $query->where( 'min_privs', '<=', $priv );
             } )
             ->get()->isNotEmpty();
+    }
+
+    /**
+     * Is this directory the given one, or anywhere inside it?
+     */
+    public function isWithin( self $dir ): bool
+    {
+        $seen = [];
+        for( $d = $this; $d && !in_array( $d->id, $seen, true ); $d = $d->parentDirectory ) {
+            if( $d->id === $dir->id ) {
+                return true;
+            }
+            $seen[] = $d->id;
+        }
+
+        return false;
     }
 
     /**

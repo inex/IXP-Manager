@@ -61,7 +61,7 @@
                             <?php endif; ?>
 
                             <li class="nav-item">
-                                <a class="nav-link <?php if( $t->tab === 'cross-connect' ): ?>active<?php endif; ?>" data-toggle="tab" href="#cross-connects" data-toggle="tab">
+                                <a class="nav-link <?php if( $t->tab === 'cross-connects' ): ?>active<?php endif; ?>" data-toggle="tab" href="#cross-connects" data-toggle="tab">
                                   Cross Connects
                                 </a>
                             </li>

@@ -307,7 +307,7 @@
                                             </span><br />
                                         <?php endforeach; ?>
                                         <?php if( config( 'ixp_fe.layer2-addresses.customer_can_edit' ) ): ?>
-                                            <a href="<?= route( "layer2-address@forVlanInterface", [ "vli" => $vli->id ] ) ?>">
+                                            <a href="<?= route( $t->isSuperUser ? "layer2-address@forVlanInterface" : "layer2-address@forCustomerVlanInterface", [ "vli" => $vli->id ] ) ?>">
                                               Edit
                                             </a>
                                         <?php endif; ?>

@@ -9,17 +9,17 @@
             { responsivePriority: 1, targets: 0 },
             { responsivePriority: 2, targets: -1 }
         ],
-        fnDrawCallback: function( oSettings ) {
-            $( '.btn-reset-ts' ).click( resetRouterTimestamp );
-            $( '.btn-resume' ).click( resumeRouterUpdates );
-            $( '.btn-pause' ).click( pauseRouterUpdates );
-            $( '.btn-delete' ).click( deleteRouter );
-        },
         initComplete: function () {
             $('div.dataTables_filter input', this.api().table().container()).attr('name', 'dt-search-input');
         },
     } );
 
+    // set on the table, as its rows come and go each time it is drawn
+    $( '#router-list' )
+        .on( 'click', '.btn-reset-ts', resetRouterTimestamp )
+        .on( 'click', '.btn-resume', resumeRouterUpdates )
+        .on( 'click', '.btn-pause', pauseRouterUpdates )
+        .on( 'click', '.btn-delete', deleteRouter );
 
 
     function deleteRouter( e ) {

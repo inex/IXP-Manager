@@ -77,7 +77,7 @@
                         location.reload();
                     })
                     .fail( function(){
-                        alert( `Couldn't add MAC address. API / AJAX / network error` );
+                        alert( `Couldn't delete MAC address. API / AJAX / network error` );
                         throw new Error("Error running ajax query for api/v4/l2-address/{id}/delete");
                     })
                 }

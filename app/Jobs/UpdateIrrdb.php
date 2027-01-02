@@ -97,4 +97,12 @@ class UpdateIrrdb extends Job implements ShouldQueue
         Cache::put( 'updated-irrdb-'  . $this->type . '-' . $this->protocol . '-' . $this->customer->id, $result , 900 );
         Cache::put( 'updating-irrdb-' . $this->type . '-' . $this->protocol . '-' . $this->customer->id, false, 3600 );
     }
+
+    /**
+     * Let the user try again, rather than say that it is still being updated.
+     */
+    public function failed(): void
+    {
+        Cache::forget( 'updating-irrdb-' . $this->type . '-' . $this->protocol . '-' . $this->customer->id );
+    }
 }

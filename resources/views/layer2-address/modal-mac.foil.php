@@ -45,7 +45,7 @@
             </div>
             <div class="modal-footer">
                 <button id="notes-modal-btn-case"  type="button" class="btn btn-success">
-                    <i class="fa fa-text-height"></i> UpperCase
+                    <i class="fa fa-text-height"></i> Uppercase
                 </button>
                 <button id="notes-modal-btn-cancel"  type="button" class="btn btn-secondary" data-dismiss="modal">
                     <i class="fa fa-times"></i> Close

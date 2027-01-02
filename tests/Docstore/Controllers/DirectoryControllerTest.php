@@ -26,10 +26,12 @@ namespace Tests\Docstore\Controllers;
 
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use IXP\Models\DocstoreDirectory;
 
 use IXP\Models\DocstoreFile;
 use IXP\Models\User;
+use Storage;
 use Tests\TestCase;
 
 /**
@@ -52,6 +54,15 @@ class DirectoryControllerTest extends TestCase
         'folderDescription2'    => 'This is the folder 3-1',
         'parentDirId2'          => 1,
     ];
+
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // temporary storage, not the installation's own
+        Storage::fake( 'docstore' );
+    }
 
     private function insertDocstoreDirectoryFixture1(): DocstoreDirectory
     {
@@ -506,5 +517,64 @@ class DirectoryControllerTest extends TestCase
         $this->actingAs( $this->getSuperUser( 'travis' ) )
             ->delete( route( 'docstore-dir@delete', [ 'dir' => $dir ] ) );
         $this->assertDatabaseMissing( 'docstore_directories', [ 'name' => self::testInfo[ 'folderName2' ],    'description' => self::testInfo[ 'folderDescription2' ], 'parent_dir_id' => self::testInfo[ 'parentDirId2' ] ] );
+    }
+
+    /**
+     * The directories one class of user can see are remembered, and must not include what another class can see.
+     */
+    public function testHierarchyIsSeparateForEachUserClass(): void
+    {
+        $expected = [];
+        foreach( [ User::AUTH_SUPERUSER, User::AUTH_CUSTUSER ] as $priv ) {
+            DocstoreDirectory::$dirs = [];
+            Cache::flush();
+            $expected[ $priv ] = DocstoreDirectory::getHierarchyForUserClass( $priv );
+        }
+        $this->assertNotEquals( $expected[ User::AUTH_SUPERUSER ], $expected[ User::AUTH_CUSTUSER ] );
+
+        // within one request
+        DocstoreDirectory::$dirs = [];
+        Cache::flush();
+        $this->assertSame( $expected[ User::AUTH_SUPERUSER ], DocstoreDirectory::getHierarchyForUserClass( User::AUTH_SUPERUSER ) );
+        $this->assertSame( $expected[ User::AUTH_CUSTUSER ], DocstoreDirectory::getHierarchyForUserClass( User::AUTH_CUSTUSER ) );
+    }
+
+    /**
+     * A directory is listed for as long as it has a file the user can see, whatever was remembered before.
+     */
+    public function testHierarchyFollowsChangesToFiles(): void
+    {
+        $listed = fn(): bool => collect( DocstoreDirectory::getHierarchyForUserClass( User::AUTH_PUBLIC )[ '' ] ?? [] )->contains( 'id', 3 );
+        $this->assertFalse( $listed() );
+
+        $file = DocstoreFile::create( [
+            'name' => 'notes.txt', 'docstore_directory_id' => 3, 'path' => 'notes.txt', 'min_privs' => User::AUTH_PUBLIC,
+            'file_last_updated' => now(), 'created_by' => 1,
+        ] );
+        $this->assertTrue( $listed() );
+
+        $file->update( [ 'min_privs' => User::AUTH_CUSTADMIN ] );
+        $this->assertFalse( $listed() );
+
+        $file->update( [ 'min_privs' => User::AUTH_PUBLIC ] );
+        $this->assertTrue( $listed() );
+
+        $file->delete();
+        $this->assertFalse( $listed() );
+    }
+
+    /**
+     * The document store is in the menu if its only files are not in a directory.
+     */
+    public function testMenuWithFilesInRootDirectoryOnly(): void
+    {
+        DocstoreFile::whereKey( 1 )->delete();
+        DocstoreFile::create( [
+            'name' => 'notes.txt', 'docstore_directory_id' => null, 'path' => 'notes.txt', 'min_privs' => User::AUTH_CUSTUSER,
+            'file_last_updated' => now(), 'created_by' => 1,
+        ] );
+
+        $this->assertNotEmpty( DocstoreDirectory::getHierarchyForUserClass( User::AUTH_CUSTUSER ) );
+        $this->assertEmpty( DocstoreDirectory::getHierarchyForUserClass( User::AUTH_PUBLIC ) );
     }
 }

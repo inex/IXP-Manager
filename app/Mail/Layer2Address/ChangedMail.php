@@ -58,6 +58,6 @@ final class ChangedMail extends Mailable
     public function build()
     {
         return $this->markdown( 'layer2-address.emails.changed' )
-            ->subject( config( 'identity.name' ) . " :: Layer2 / MAC Address Changed for " . $this->event->customer );
+            ->subject( config( 'identity.name' ) . " :: Layer2 / MAC Address Changed for " . $this->event->vli->virtualInterface->customer->getFormattedName() );
     }
 }

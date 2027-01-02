@@ -486,7 +486,7 @@ class IXP implements ExtensionInterface
      */
     public function isBilledByReseller( Customer $customer ): bool
     {
-        return config('ixp.reseller.enabled') && config('ixp.reseller.no_billing') && $customer->reseller !== null;
+        return $customer->isBilledByReseller();
     }
 
     /**

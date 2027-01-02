@@ -31,11 +31,12 @@ use IXP\Exceptions\GeneralException;
 
 use IXP\Http\Controllers\Controller;
 
+use IXP\Http\Requests\Customer\StoreNote;
+
 use IXP\Models\{Customer, CustomerNote, User};
 
 use Illuminate\Http\{
-    JsonResponse,
-    Request
+    JsonResponse
 };
 
 use IXP\Events\Customer\Note\{
@@ -58,14 +59,12 @@ class CustomerNotesController extends Controller
     /**
      * Create note for a customer
      *
-     * @param Request   $r      instance of the current HTTP request
+     * @param StoreNote $r      instance of the current HTTP request
      * @param Customer  $cust
      *
      * @return JsonResponse
-     *
-     * @throws
      */
-    public function create( Request $r, Customer $cust ): JsonResponse
+    public function create( StoreNote $r, Customer $cust ): JsonResponse
     {
         /** @var User $user */
         $user   = Auth::getUser();
@@ -73,7 +72,7 @@ class CustomerNotesController extends Controller
 
         $cn->title          =   $r->title;
         $cn->note           =   $r->note;
-        $cn->private        =   $r->public ? 0 : 1;
+        $cn->private        =   $r->input( 'public' ) ? 0 : 1;
         $cn->customer_id    =   $cust->id;
         $cn->save();
 
@@ -91,22 +90,22 @@ class CustomerNotesController extends Controller
     /**
      * Update note for a customer
      *
-     * @param  Request  $r  instance of the current HTTP request
+     * @param  StoreNote  $r  instance of the current HTTP request
      * @param  CustomerNote  $cn
      *
      * @return JsonResponse
      *
      * @throws GeneralException
      */
-    public function update( Request $r, CustomerNote $cn ): JsonResponse
+    public function update( StoreNote $r, CustomerNote $cn ): JsonResponse
     {
         /** @var User $user */
         $user = Auth::getUser();
         $old = clone( $cn );
 
-        $cn->title   =   e( $r->title );
-        $cn->note    =   e( $r->note  );
-        $cn->private =   $r->public ? 0 : 1;
+        $cn->title   =   $r->title;
+        $cn->note    =   $r->note;
+        $cn->private =   $r->input( 'public' ) ? 0 : 1;
         $cn->save();
 
         // update the user's notes last read so he won't be told his own is new

@@ -132,6 +132,11 @@ class FileController extends Controller
     {
         $this->authorize( 'create', DocstoreCustomerFile::class );
 
+        if( $r->old() ) {
+            // the form was refused: keep the directory that was chosen, rather than the one in the URL
+            $r->query->remove( 'docstore_customer_directory_id' );
+        }
+
         Former::populate([
             'min_privs' => $r->old( 'min_privs', (string) User::AUTH_SUPERUSER )
         ]);
@@ -197,7 +202,7 @@ class FileController extends Controller
 
         Former::populate([
             'name'                              => $r->old( 'name',           $file->name         ),
-            'description'                       => $r->old( 'descripton',     $file->description  ),
+            'description'                       => $r->old( 'description',    $file->description  ),
             'sha256'                            => $r->old( 'sha256',         $file->sha256       ),
             'min_privs'                         => $r->old( 'min_privs',      (string) $file->min_privs    ),
             'docstore_customer_directory_id'    => $r->old( 'docstore_customer_directory_id',$file->docstore_customer_directory_id ?? '' ),

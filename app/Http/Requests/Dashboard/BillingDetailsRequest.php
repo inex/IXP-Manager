@@ -50,8 +50,8 @@ class BillingDetailsRequest extends FormRequest
     {
         /** @var User $us */
         $us = Auth::getUser();
-        // middleware ensures custadmin access only so always authorised here:
-        return $us->isCustAdmin();
+        // the form is not shown if the customer is billed by its reseller
+        return $us->isCustAdmin() && !$us->customer->isBilledByReseller();
     }
 
     /**
@@ -75,5 +75,14 @@ class BillingDetailsRequest extends FormRequest
             'billingTelephone'      => ['nullable', 'string', 'max:25', new IsPhone()],
             'invoiceEmail'          => 'nullable|email|max:255',
         ];
+    }
+
+    /**
+     * Show the errors: the dashboard opens on another tab.
+     */
+    #[\Override]
+    protected function getRedirectUrl(): string
+    {
+        return route( 'dashboard@index', [ 'tab' => 'details' ] );
     }
 }

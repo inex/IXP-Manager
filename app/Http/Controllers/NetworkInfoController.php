@@ -176,7 +176,8 @@ class NetworkInfoController extends EloquentController
 
         return [
             'object'    => $this->object,
-            'vlans'     => Vlan::publicOnly()->orderBy('number')->get(),
+            // it may have been made private since
+            'vlans'     => Vlan::where( fn( Builder $q ) => $q->publicOnly()->orWhere( 'id', $this->object->vlanid ) )->orderBy('number')->get(),
         ];
     }
 
@@ -245,7 +246,7 @@ class NetworkInfoController extends EloquentController
             })->count();
 
         if( $exist ) {
-            AlertContainer::push( "Network information for this vlan (" . $vlan->name . ") and and protocol (ipv" . $r->protocol . ") already exists. Please edit that instead."   , Alert::DANGER );
+            AlertContainer::push( "Network information for this vlan (" . $vlan->name . ") and protocol (IPv" . $r->protocol . ") already exists. Please edit that instead."   , Alert::DANGER );
             return true;
         }
         return false;
@@ -260,11 +261,12 @@ class NetworkInfoController extends EloquentController
     public function checkForm( Request $r ): void
     {
         $rangeMasklen = (int)$r->protocol === 4 ? 'min:16|max:29' : 'min:32|max:64';
+        $address      = in_array( $r->protocol, [ '4', '6' ], true ) ? 'ipv' . $r->protocol : 'ip';
 
         $r->validate( [
             'vlanid'                => 'required|integer|exists:vlan,id',
             'protocol'              => 'required|integer|in:' . implode( ',', array_keys( Router::$PROTOCOLS ) ),
-            'network'               => 'required|max:255|ipv' . $r->protocol ,
+            'network'               => 'required|max:255|' . $address,
             'masklen'               => 'required|integer|' . $rangeMasklen ,
         ] );
     }

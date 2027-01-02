@@ -25,14 +25,14 @@ You have opted to connect to {{ config( 'identity.orgname' ) }} using {{ $c->vir
 ```
 @if( $vi->location )
 Location:        {{$vi->location->name}}
-Colo Cabinet ID: {{$vi->cabinet->name}}
+Colo Cabinet ID: {{ $vi->cabinet?->name }}
 @endif
 
 LAG Port:       @if( $vi->lag_framing || $vi->physicalinterfaces()->count() > 1 ) Yes, @if( $vi->physicalinterfaces()->count() === 1 )(single member)@endif comprising of: @else No @endif
 
 @foreach( $vi->physicalinterfaces as $pi )
 
-Switch Port:     {{$pi->switchPort->switcher->name}}.inex.ie, {{$pi->switchPort->name}}
+Switch Port:     {{ $pi->switchPort?->switcher?->name }}.inex.ie, {{ $pi->switchPort?->name }}
 Speed:           {{$pi->speed()}} ({{$pi->duplex}} duplex)
 @endforeach
 
@@ -52,7 +52,7 @@ Speed:           {{$pi->speed()}} ({{$pi->duplex}} duplex)
 
 @endif
 @if( $vli->ipv6enabled )
-IPv6 Address:  {{$vli->ipv6Address->address}}@isset( $netinfo[ $vlanid ][ 6 ][ 'masklen'] )/{{ $netinfo[ $vlanid ][ 6 ][ 'masklen'] }}@endisset
+IPv6 Address:  {{ $vli->ipv6Address?->address ?? 'To be confirmed' }}@isset( $netinfo[ $vlanid ][ 6 ][ 'masklen'] )/{{ $netinfo[ $vlanid ][ 6 ][ 'masklen'] }}@endisset
 
 IPv6 Hostname: {{$vli->ipv6hostname}}
 @else
@@ -60,7 +60,7 @@ IPv6:          Please contact us to enable IPv6
 @endif
 
 @if( $vli->ipv4enabled )
-IPv4 Address:  {{$vli->ipv4address->address}}@isset( $netinfo[ $vlanid ][ 4 ][ 'masklen'] )/{{ $netinfo[ $vlanid ][ 4 ][ 'masklen'] }}@endisset
+IPv4 Address:  {{ $vli->ipv4address?->address ?? 'To be confirmed' }}@isset( $netinfo[ $vlanid ][ 4 ][ 'masklen'] )/{{ $netinfo[ $vlanid ][ 4 ][ 'masklen'] }}@endisset
 
 IPv4 Hostname: {{$vli->ipv4hostname}}
 @else

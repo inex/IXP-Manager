@@ -158,7 +158,7 @@
                         <?php endif; ?>
                     <?php endif; ?>
 
-                    <?php if( $c->tags ): ?>
+                    <?php if( $c->tags->isNotEmpty() ): ?>
                         <?php foreach( $c->tags as $tag ): ?>
                             <span class="badge badge-secondary">
                                 <?= $t->ee( $tag->display_as ) ?>
@@ -199,8 +199,8 @@
                 </li>
 
                 <?php if( $t->resellerMode() && $c->isReseller ): ?>
-                    <li role="resold-customers" class="nav-item <?php if( $t->tab === 'resold-customers' ): ?>active<?php endif; ?>">
-                        <a class="nav-link " data-toggle="tab" href="#resold-customers" data-toggle="tab">
+                    <li role="resold-customers" class="nav-item">
+                        <a class="nav-link <?php if( $t->tab === 'resold-customers' ): ?> active <?php endif; ?>" data-toggle="tab" href="#resold-customers" data-toggle="tab">
                             Resold <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.many' ) ) ) ?>
                         </a>
                     </li>
@@ -317,7 +317,7 @@
                 </div>
 
                 <?php if( $t->resellerMode() && $c->isReseller ): ?>
-                    <div id="resold-customers" class="tab-pane fade">
+                    <div id="resold-customers" class="tab-pane fade <?php if( $t->tab === 'resold-customers' ): ?> active show <?php endif; ?>">
                         <?= $t->insert( 'customer/overview-tabs/resold-customers', [ 'isSuperUser' => $isSuperUser ] ); ?>
                     </div>
                 <?php endif ?>
@@ -354,7 +354,7 @@
                     <?= $t->insert( 'customer/overview-tabs/notes', [ 'isSuperUser' => $isSuperUser, 'user' => $user ] ); ?>
                 </div>
 
-                <div id="cross-connects" class="tab-pane fade">
+                <div id="cross-connects" class="tab-pane fade <?php if( $t->tab === 'cross-connects' ): ?> active show <?php endif; ?>">
                     <?= $t->insert( 'customer/overview-tabs/cross-connects', [ 'isSuperUser' => $isSuperUser ] ); ?>
                 </div>
 
@@ -365,7 +365,7 @@
                     </p>
                 </div>
 
-                <div id="console-server-connections" class="tab-pane fade">
+                <div id="console-server-connections" class="tab-pane fade <?php if( $t->tab === 'console-server-connections' ): ?> active show <?php endif; ?>">
                     <?= $t->insert( 'customer/overview-tabs/console-server-connections' ); ?>
                 </div>
             </div>

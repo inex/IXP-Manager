@@ -63,6 +63,15 @@ class FileControllerTest extends TestCase
         'parentDirId3'          => 1,
     ];
 
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // temporary storage, not the installation's own
+        Storage::fake( 'docstore' );
+    }
+
     private function insertDocstoreFileFixture1(UploadedFile $uploadedFile): DocstoreFile
     {
         $file = new DocstoreFile();

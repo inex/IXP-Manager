@@ -12,7 +12,7 @@
         </a>
     <?php endif;?>
 
-    <a class="btn btn-white" href="<?= route('customer@list', [ "tag" => $t->row['id'] ] ) ?>" title="List Customers with Tag">
+    <a class="btn btn-white" href="<?= route('customer@list', [ "tag" => $t->row['id'] ] ) ?>" title="List <?= $t->ee( ucfirst( config( 'ixp_fe.lang.customer.many' ) ), 'attr' ) ?> with Tag">
         <i class="fa fa-list"></i>
     </a>
 </div>

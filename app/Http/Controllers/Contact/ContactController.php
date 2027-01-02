@@ -243,7 +243,7 @@ class ContactController extends EloquentController
             $allGroups = ContactGroupAggregator::getGroupNamesTypeArray();
 
             // does role option exist?
-            if( !in_array( $role = request()->role, array_column( $allGroups[ "ROLE" ], 'id' ), false ) ) {
+            if( !in_array( $role = request()->role, array_column( $allGroups[ "ROLE" ] ?? [], 'id' ), false ) ) {
                 $role = null;
             }
 
@@ -267,7 +267,7 @@ class ContactController extends EloquentController
 
             $this->data[ 'params' ] = [
                 'role'              => $role,
-                'roles'             => $activeRoles[ "ROLE" ],
+                'roles'             => $activeRoles[ "ROLE" ] ?? [],
                 'cg'                => $cg,
                 'contactGroups'     => $cgs,
             ];
@@ -364,6 +364,10 @@ class ContactController extends EloquentController
         $this->checkForm( $r );
         $custid = $us->isSuperUser() ? $r->custid : $us->custid;
 
+        if( $this->hasFullGroup( $r, (int)$custid ) ) {
+            return redirect( route( self::route_prefix() . '@create' ) )->withInput();
+        }
+
         $this->object = Contact::make(
             array_merge( $r->all(), [
                 'creator'       => $us->username,
@@ -373,9 +377,7 @@ class ContactController extends EloquentController
         $this->object->custid = $custid;
         $this->object->save();
 
-        if( !$this->addGroupsToObject( $r->roles ?? [] ) ) {
-            return redirect( route( self::route_prefix() . '@edit', [ 'id' => $this->object->id ] ) );
-        }
+        $this->syncGroups( $r );
 
         return true;
     }
@@ -464,30 +466,16 @@ class ContactController extends EloquentController
             $custid = $r->custid;
         }
 
-        $this->object->fill(
-            array_merge( $r->all(), [
-                'creator'       => $us->username,
-                'lastupdatedby' => Auth::id()
-            ] )
-        );
+        if( $this->hasFullGroup( $r, (int)$custid ) ) {
+            return redirect( route( self::route_prefix() . '@edit', [ 'id' => $this->object->id ] ) )->withInput();
+        }
+
+        $this->object->fill( array_merge( $r->except( 'creator' ), [ 'lastupdatedby' => Auth::id() ] ) );
 
         $this->object->custid = $custid;
         $this->object->save();
 
-        $objectGroups   = $this->object->contactGroupsAll()->get()->keyBy( 'id' )->toArray();
-        $groupToAdd     = array_diff( $r->roles ?? [], array_keys( $objectGroups ) );
-        $groupToDelete  = array_diff( array_keys( $objectGroups ), $r->roles ?? [] );
-
-        if( !$this->addGroupsToObject( $groupToAdd ) ) {
-            return redirect( route( self::route_prefix() . '@edit', [ 'id' => $this->object->id ] ) );
-        }
-
-        // save the object if addGroupsToObject was success
-        foreach( $groupToDelete as $gToDelete ) {
-            if( ( $cgroup = ContactGroup::find( $gToDelete ) ) && $cgroup->active ) {
-                $this->object->contactGroupsAll()->detach( $cgroup->id );
-            }
-        }
+        $this->syncGroups( $r );
 
         return true;
     }
@@ -579,11 +567,13 @@ class ContactController extends EloquentController
     {
         $rules = [
             'name'                  => 'required|string|max:255',
-            'position'              => 'nullable|string|max:255',
+            'position'              => 'nullable|string|max:50',
             'email'                 => 'nullable|string|email|max:255',
             'phone'                 => ['nullable', 'string', 'max:25', new IsPhone()],
             'mobile'                => ['nullable', 'string', 'max:25', new IsPhone()],
             'notes'                 => 'nullable|string|max:255',
+            'roles'                 => 'nullable|array',
+            'roles.*'               => 'integer',
         ];
 
         /** @var User $us */
@@ -617,54 +607,88 @@ class ContactController extends EloquentController
     }
 
     /**
-     * return an array of contacts data
+     * Get the roles and groups for the form
      *
-     * @return ((array|mixed)[][]|null)[]
-     *
-     * @psalm-return array{roles: array<array>|null, allGroups: array<array<array>>}
+     * @return array
      */
     private function getContactsData(): array
     {
-        if( config('contact_group.types.ROLE') ) {
-            return [
-                'roles'     => ContactGroupAggregator::getGroupNamesTypeArray( 'ROLE' )[ "ROLE" ],
-                'allGroups' => ContactGroupAggregator::getGroupNamesTypeArray( null, null, true )
-            ];
-        }
-        return [ 'roles' => null, 'allGroups' => [] ];
+        $groups = $this->groupsOnForm();
+        return [ 'roles' => $groups[ ContactGroup::TYPE_ROLE ] ?? [], 'allGroups' => $groups ];
     }
 
     /**
-     * Add contact group to the contact object
+     * The contact groups that are on the form for this user: only those that are active, and whose type is configured.
      *
-     * @param array $groups
+     * Customer admins only see the roles.
+     *
+     * @return array<string, array<int, array{id: int, name: string}>> by type and then ID
+     */
+    private function groupsOnForm(): array
+    {
+        /** @var User $us */
+        $us     = Auth::getUser();
+        /** @var mixed $config - as the configuration file is optional */
+        $config = config( 'contact_group.types' );
+        $types  = is_array( $config ) ? array_keys( $config ) : [];
+
+        if( !$us->isSuperUser() ) {
+            $types = array_intersect( $types, [ ContactGroup::TYPE_ROLE ] );
+        }
+
+        return array_intersect_key( ContactGroupAggregator::getGroupNamesTypeArray( null, null, true ), array_flip( $types ) );
+    }
+
+    /**
+     * The IDs of the groups that were on the form, and of those which were chosen.
+     *
+     * @param Request $r
+     *
+     * @return array{0: int[], 1: int[]}
+     */
+    private function submittedGroups( Request $r ): array
+    {
+        $onForm = array_merge( ...array_map( array_keys( ... ), array_values( $this->groupsOnForm() ) ) );
+        return [ $onForm, array_intersect( $onForm, array_map( intval( ... ), $r->roles ?? [] ) ) ];
+    }
+
+    /**
+     * Would the contact be added to a group that already has as many of the customer's contacts as is allowed?
+     *
+     * @param Request $r
+     * @param int     $custid
      *
      * @return bool
      */
-    private function addGroupsToObject( array $groups ): bool
+    private function hasFullGroup( Request $r, int $custid ): bool
     {
-        foreach( $groups as $index => $groupid ) {
-            if( $cgroup = ContactGroup::find( $groupid ) ) {
-                if( $cgroup->limited_to !== 0 ) {
-                    $nbContactForCust = Contact::when( $groupid , function ( Builder $query, $groupid ) {
-                        return $query->leftJoin( 'contact_to_group', function( $join ) {
-                            $join->on( 'contact.id', 'contact_to_group.contact_id');
-                        })->where('contact_to_group.contact_group_id', $groupid );
-                    })
-                        ->where( 'custid', $this->object->custid  )
-                        ->get()->count();
+        [ , $chosen ] = $this->submittedGroups( $r );
 
-                    if( $cgroup->limited_to <= $nbContactForCust && !$this->object->contactGroupsAll->contains( 'id', $groupid ) ) {
-                        AlertContainer::push( "Contact group " . $cgroup->type . " : " . $cgroup->name . " has a limited membership and is full." , Alert::DANGER );
-                        return false;
-                    }
-                }
+        foreach( ContactGroup::whereIn( 'id', $chosen )->where( 'limited_to', '!=', 0 )->get() as $group ) {
+            $others = $group->contacts()->where( 'contact.custid', $custid )->where( 'contact.id', '!=', $this->object->id ?? 0 );
 
-                if( !$this->object->contactGroupsAll->contains( 'id', $groupid ) ) {
-                    $this->object->contactRoles()->attach( $cgroup );
-                }
+            if( !$this->object?->contactGroupsAll->contains( 'id', $group->id ) && $others->count() >= $group->limited_to ) {
+                AlertContainer::push( "Contact group " . $group->type . " : " . $group->name . " has a limited membership and is full." , Alert::DANGER );
+                return true;
             }
         }
-        return true;
+
+        return false;
+    }
+
+    /**
+     * Add the contact to the groups that were chosen, and remove it from the others that were on the form.
+     *
+     * It stays in any group that was not on the form, as the user could not see it.
+     *
+     * @param Request $r
+     */
+    private function syncGroups( Request $r ): void
+    {
+        [ $onForm, $chosen ] = $this->submittedGroups( $r );
+        $current = $this->object->contactGroupsAll()->pluck( 'contact_group.id' )->all();
+
+        $this->object->contactGroupsAll()->detach( array_diff( array_intersect( $onForm, $current ), $chosen ) );
+        $this->object->contactRoles()->attach( array_diff( $chosen, $current ) );
     }
 }

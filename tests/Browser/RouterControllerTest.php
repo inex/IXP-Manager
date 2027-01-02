@@ -25,11 +25,16 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 
+use Illuminate\Support\Facades\File;
 use IXP\Models\Router;
 
 use Laravel\Dusk\Browser;
 
+use Symfony\Component\Process\Process;
+
 use Tests\DuskTestCase;
+use Tests\Trait\FillsForms;
+use Tests\Trait\ModifiesEnv;
 use Throwable;
 
 /**
@@ -44,6 +49,21 @@ use Throwable;
  */
 class RouterControllerTest extends DuskTestCase
 {
+    use FillsForms;
+    use ModifiesEnv;
+
+    private const string ROUTER_API_DIR = 'framework/testing/router-api';
+
+    private ?Process $routerApi = null;
+
+    #[\Override]
+    protected function tearDown(): void
+    {
+        $this->routerApi?->stop();
+        File::deleteDirectory( storage_path( self::ROUTER_API_DIR ) );
+        parent::tearDown();
+    }
+
     /**
      * Test router controller - add, edit, make changes, delete
      *
@@ -290,5 +310,176 @@ class RouterControllerTest extends DuskTestCase
             // 12. do a D2EM findOneBy and verify false/null
             $this->assertEquals( null, Router::whereHandle( 'aaa-dusk-ci-test' )->get()->first() );
         } );
+    }
+
+    public function testPauseResumeAndResetTimestamps(): void
+    {
+        $router = Router::whereHandle( 'rs1-lan1-ipv4' )->firstOrFail();
+        $router->last_update_started = now()->subMinutes( 10 );
+        $router->save();
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $router ): void {
+            $others = $this->rows( Router::class, $router->id );
+            $before = $this->rowWithoutTimestamp( $router->refresh() );
+
+            // nothing changes if they close the dialog
+            $this->findRouter( $browser, $router );
+            $browser->assertSeeIn( '#router-list', '10 minutes ago' )
+                ->assertVisible( '#router-list .badge-danger .fa-cog' );
+            $this->openAction( $browser, $router, 'pause' );
+            $browser->press( 'Close' )
+                ->waitUntilMissing( '.bootbox' );
+            $this->assertSame( $before, $this->rowWithoutTimestamp( $router->refresh() ) );
+
+            $this->confirmAction( $browser, $router, 'pause', 'Pause', "Automatic updates for router {$router->handle} paused." );
+            $this->assertEquals( [ ...$before, 'pause_updates' => 1 ], $this->rowWithoutTimestamp( $router->refresh() ) );
+
+            // it can be resumed from the menu, or by clicking the paused badge
+            $this->findRouter( $browser, $router );
+            $browser->assertVisible( '#router-list .badge-warning .fa-pause' );
+            $this->confirmAction( $browser, $router, 'resume', 'Resume', "Automatic updates for router {$router->handle} resumed." );
+            $this->assertEquals( $before, $this->rowWithoutTimestamp( $router->refresh() ) );
+
+            $router->pause_updates = true;
+            $router->save();
+            $this->findRouter( $browser, $router );
+            $browser->click( '#router-list a.badge-warning' );
+            $this->confirmDialog( $browser, 'Resume', "Automatic updates for router {$router->handle} resumed." );
+            $this->assertEquals( $before, $this->rowWithoutTimestamp( $router->refresh() ) );
+
+            $this->findRouter( $browser, $router );
+            $browser->assertMissing( '#router-list .badge-warning' );
+            $this->confirmAction( $browser, $router, 'reset-ts', 'Reset', "Update timestamps for router {$router->handle} set to null." );
+            $this->assertEquals( [ ...$before, 'last_update_started' => null, 'last_updated' => null ], $this->rowWithoutTimestamp( $router->refresh() ) );
+            $this->findRouter( $browser, $router );
+            $browser->assertSeeIn( '#router-list', '(unknown)' );
+
+            $this->assertSame( $others, $this->rows( Router::class, $router->id ) );
+        } );
+    }
+
+    public function testLiveStatus(): void
+    {
+        $this->overrideEnv( [ 'IXP_FE_FRONTEND_DISABLED_LOOKING_GLASS' => 'false' ] );
+
+        $api = $this->startRouterApi( [
+            'good/status'        => [ 'api' => [ 'version' => '1.2.3' ], 'status' => [ 'version' => '2.17.1', 'last_reconfig' => '2026-01-02T03:04:05+00:00', 'last_reboot' => '2025-12-01T10:00:00+00:00' ] ],
+            'good/protocols/bgp' => [ 'protocols' => [ 'pb_0001' => [ 'state' => 'up' ], 'pb_0002' => [ 'state' => 'up' ], 'pb_0003' => [ 'state' => 'start' ] ] ],
+            'half/status'        => [ 'api' => [ 'version' => '1.2.0' ], 'status' => [ 'version' => '<b id="injected">3</b>', 'last_reconfig' => '2026-01-02T03:04:05+00:00', 'last_reboot' => '2025-12-01T10:00:00+00:00' ] ],
+        ] );
+        Router::query()->update( [ 'api_type' => Router::API_TYPE_NONE ] );
+        foreach( [ 'rs1-lan1-ipv4' => 'good', 'rs1-lan1-ipv6' => 'half', 'rc1-lan1-ipv4' => 'missing' ] as $handle => $path ) {
+            Router::whereHandle( $handle )->update( [ 'api_type' => Router::API_TYPE_BIRDSEYE, 'api' => $api . '/' . $path ] );
+        }
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $routers = $this->rows( Router::class );
+
+            $browser->visit( '/admin/router/status' )
+                ->waitForText( 'Fetched 2 of 3 router details with 1 errors.' )
+                ->waitForTextIn( '#rs1-lan1-ipv4-bgp-sessions', '3' )
+                ->waitForTextIn( '#rs1-lan1-ipv6-bgp-sessions', 'Error' )
+                ->assertSeeIn( '#rs1-lan1-ipv4-bgp-sessions-up', '2' )
+                ->assertSeeIn( '#rs1-lan1-ipv4-version', '2.17.1' )
+                ->assertSeeIn( '#rs1-lan1-ipv4-api-version', '1.2.3' )
+                ->assertSeeIn( '#rs1-lan1-ipv4-last-updated', '2026-01-02 03:04:05' )
+                ->assertSeeIn( '#rs1-lan1-ipv4-last-reboot', '2025-12-01 10:00:00' )
+                ->assertSeeIn( '#rc1-lan1-ipv4-version', 'Error' )
+                ->assertSeeIn( '#rc1-lan1-ipv6-version', 'No API access.' )
+                ->assertVisible( '#fetched-alert.alert-danger' )
+                ->assertSeeIn( '#daemon-stats', '2.17.1:' )
+                ->assertMissing( '#injected' );
+
+            $this->assertSame( $routers, $this->rows( Router::class ) );
+        } );
+    }
+
+    public function testLiveStatusIfNoRouterHasAnApi(): void
+    {
+        $this->overrideEnv( [ 'IXP_FE_FRONTEND_DISABLED_LOOKING_GLASS' => 'false' ] );
+        Router::query()->update( [ 'api_type' => Router::API_TYPE_NONE ] );
+
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/router/status' )
+                ->waitFor( '#router-list_wrapper' )
+                ->assertSee( 'Fetched 0 of 0 router details with 0 errors.' )
+                ->pause( 500 )
+                ->assertSee( 'Fetched 0 of 0 router details with 0 errors.' );
+        } );
+    }
+
+    public function testLiveStatusIfLookingGlassIsDisabled(): void
+    {
+        $this->browseAs( 'travis', function( Browser $browser ): void {
+            $browser->visit( '/admin/router/status' )
+                ->assertSee( 'the looking glass functionality is currently disabled' )
+                ->assertMissing( '#router-list' );
+        } );
+    }
+
+    /**
+     * Search for the router, which also draws the table again for each letter.
+     */
+    private function findRouter( Browser $browser, Router $router ): void
+    {
+        $browser->visit( '/admin/router/list' )
+            ->waitFor( '#router-list_wrapper' )
+            ->type( 'dt-search-input', "\"{$router->peering_ip}\"" )
+            ->waitUntil( "document.querySelectorAll( '#router-list tbody tr' ).length < 5" )
+            ->assertVisible( "#router-list a[href$='/router/view/{$router->id}']" );
+    }
+
+    private function openAction( Browser $browser, Router $router, string $action ): void
+    {
+        $browser->click( "#router-list a[href$='/router/view/{$router->id}'] + button" )
+            ->waitFor( ".dropdown-menu.show .btn-{$action}" )
+            ->click( ".dropdown-menu.show .btn-{$action}" );
+        $this->waitForModal( $browser, '.bootbox' );
+        $this->assertCount( 1, $browser->elements( '.bootbox' ), 'One dialog opens' );
+    }
+
+    private function confirmAction( Browser $browser, Router $router, string $action, string $button, string $message ): void
+    {
+        $this->findRouter( $browser, $router );
+        $this->openAction( $browser, $router, $action );
+        $this->confirmDialog( $browser, $button, $message );
+    }
+
+    private function confirmDialog( Browser $browser, string $button, string $message ): void
+    {
+        $this->waitForModal( $browser, '.bootbox' );
+        $browser->waitForReload( fn( Browser $browser ) => $browser->press( $button ) )
+            ->waitForText( $message )
+            ->assertPathIs( '/admin/router/list' );
+    }
+
+    /**
+     * Serve canned answers as a router's API would.
+     *
+     * @param array<string, array> $answers keyed by path
+     *
+     * @return string its URL
+     */
+    private function startRouterApi( array $answers ): string
+    {
+        $dir = storage_path( self::ROUTER_API_DIR );
+        foreach( $answers as $path => $answer ) {
+            @mkdir( dirname( "$dir/$path" ), 0777, true );
+            file_put_contents( "$dir/$path", json_encode( $answer ) );
+        }
+
+        // let the system pick a free port
+        $socket = stream_socket_server( 'tcp://127.0.0.1:0' );
+        $host   = stream_socket_get_name( $socket, false );
+        fclose( $socket );
+
+        $this->routerApi = new Process( [ PHP_BINARY, '-S', $host, '-t', $dir ], timeout: null );
+        $this->routerApi->disableOutput();
+        $this->routerApi->start();
+        for( $i = 0; $i < 50 && !@file_get_contents( "http://$host/good/status" ); $i++ ) {
+            usleep( 100_000 );
+        }
+
+        return "http://$host";
     }
 }

@@ -321,11 +321,10 @@ class VirtualInterfaceController extends Common
      */
     public function wizard( ?Customer $cust = null ): View
     {
-        if( $cust ) {
-            Former::populate( [
-                'custid' => $cust->id,
-            ] );
-        }
+        Former::populate( [
+            'duplex' => 'full',
+            ...( $cust ? [ 'custid' => $cust->id ] : [] ),
+        ] );
 
         return view( 'interfaces/virtual/wizard' )->with([
             'custs'                 => CustomerAggregator::reformatNameWithDetail( Customer::trafficking()->orderBy('name')->get() ),

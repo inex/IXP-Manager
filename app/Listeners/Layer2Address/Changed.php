@@ -62,6 +62,8 @@ final class Changed
         }
 
         Mail::to( config( 'ixp_fe.layer2-addresses.email_on_change_dest' ) )->send( new Layer2AddressChangedMail( $e ) );
-        Log::notice("Sending Layer2 Address change email regarding customer [" . $e->user->customer->id . "|" . $e->user->customer->name . "] ");
+
+        $customer = $e->vli->virtualInterface->customer;
+        Log::notice("Sending Layer2 Address change email regarding customer [" . $customer->id . "|" . $customer->name . "] ");
     }
 }
