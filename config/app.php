@@ -309,6 +309,12 @@ return [
         'Countries' => Webpatser\Countries\CountriesFacade::class,
 
         'Google2FA' => PragmaRX\Google2FALaravel\Facade::class,
+
+        // for Blade templates
+        'AlertContainer' => IXP\Utils\View\Alert\Container::class,
+        'BirdHelper'     => IXP\Utils\View\BirdHelper::class,
+        'GrapherHelper'  => IXP\Utils\View\GrapherHelper::class,
+        'ViewHelper'     => IXP\Utils\View\ViewHelper::class,
     ],
 
 ];

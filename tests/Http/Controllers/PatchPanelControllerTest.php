@@ -35,6 +35,20 @@ use Tests\TestCase;
 
 class PatchPanelControllerTest extends TestCase
 {
+    public function testMoveFormShowsThePatchPanelName(): void
+    {
+        $pp = new PatchPanel();
+        $pp->name = 'A & B';
+        $pp->cabinet_id = 1;
+        $pp->active = 1;
+        $pp->save();
+
+        $this->actingAs( $this->getSuperUser() )
+            ->get( route( 'patch-panel-port@move-form', [ 'ppp' => $this->createPatchPanelPort( $pp ) ] ) )
+            ->assertOk()
+            ->assertSee( 'value="A &amp; B :: ', false );
+    }
+
     /**
      * An active patch panel cannot be expunged - the user is redirected away with an alert.
      */

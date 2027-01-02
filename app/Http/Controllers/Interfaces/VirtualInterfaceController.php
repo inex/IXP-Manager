@@ -87,8 +87,8 @@ class VirtualInterfaceController extends Common
                             c.id AS custid, c.name AS custname,
                             l.id as locationid, l.name AS locationname,
                             s.id AS switchid, s.name AS switchname,
-                            GROUP_CONCAT( sp.name ) AS switchport,
-                            GROUP_CONCAT( sp.type ) AS switchporttype,
+                            GROUP_CONCAT( sp.name ORDER BY pi.id ) AS switchport,
+                            GROUP_CONCAT( sp.type ORDER BY pi.id ) AS switchporttype,
                             GROUP_CONCAT( ppi.id ) AS peering,
                             GROUP_CONCAT( fpi.id ) AS fanout'
                         )->from( 'virtualinterface AS vi' )
@@ -125,8 +125,8 @@ class VirtualInterfaceController extends Common
                             c.type AS custtype,
                             l.id as locationid, l.name AS locationname,
                             s.id AS switchid, s.name AS switchname,
-                            GROUP_CONCAT( sp.name ) AS switchport,
-                            GROUP_CONCAT( sp.type ) AS switchporttype,
+                            GROUP_CONCAT( sp.name ORDER BY pi.id ) AS switchport,
+                            GROUP_CONCAT( sp.type ORDER BY pi.id ) AS switchporttype,
                             GROUP_CONCAT( ppi.id ) AS peering,
                             GROUP_CONCAT( fpi.id ) AS fanout'
                 )->from( 'virtualinterface AS vi' )

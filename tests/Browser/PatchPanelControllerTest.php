@@ -370,4 +370,21 @@ class PatchPanelControllerTest extends DuskTestCase
         $this->waitForModal( $browser, '.bootbox' );
         $browser->press( $button );
     }
+
+    /**
+     * The racks to choose from are put into the page's script, and depend on the chosen location.
+     */
+    public function testFilterByRackWithSpecialCharacters(): void
+    {
+        $cabinet = Cabinet::findOrFail( 1 );
+        $cabinet->forceFill( [ 'name' => 'O\'Brien "A" & <b>B</b>' ] )->save();
+
+        $this->browseAs( 'travis', function( Browser $browser ) use ( $cabinet ): void {
+            $browser->visit( '/admin/patch-panel/list' )
+                ->click( '#btn-filter-options' )
+                ->waitFor( '#adv-search-select-locations' )
+                ->select( 'location', (string)$cabinet->locationid );
+            $this->assertSame( $cabinet->name, trim( $browser->script( "return document.querySelector( '#adv-search-select-cabinets option[value=\"1\"]' ).textContent;" )[ 0 ] ) );
+        } );
+    }
 }

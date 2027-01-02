@@ -1514,6 +1514,12 @@
       <code><![CDATA[public function interpret( AtlasMeasurement $atlasMeasurement ): AtlasResult]]></code>
     </MissingDocblockType>
   </file>
+  <file src="app/Utils/Foil/Template.php">
+    <TooManyArguments>
+      <code><![CDATA[fire]]></code>
+      <code><![CDATA[fire]]></code>
+    </TooManyArguments>
+  </file>
   <file src="data/SocialiteProviders/src/PeeringDB/Provider.php">
     <ImplicitToStringCast>
       <code><![CDATA[$response->getBody()]]></code>

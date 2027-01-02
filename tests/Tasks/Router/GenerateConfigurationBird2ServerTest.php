@@ -23,6 +23,8 @@ namespace Tests\Tasks\Router;
  *
  * http://www.gnu.org/licenses/gpl-2.0.html
  */
+use PHPUnit\Framework\Attributes\DataProvider;
+use Illuminate\Support\Facades\View;
 use Illuminate\Foundation\Testing\WithoutMiddleware;
 use IXP\Models\Router;
 use IXP\Tasks\Router\ConfigurationGenerator as RouterConfigurationGenerator;
@@ -65,5 +67,58 @@ class GenerateConfigurationBird2ServerTest extends TestCase
 
             $this->assertEquals( $knownGoodConf, $conf, "Known good and generated RS configuration for {$handle} do not match" );
         }
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function skins(): array
+    {
+        $cases = [];
+
+        foreach( [ 'foil', 'blade' ] as $skin ) {
+            foreach( [ 'bird2', 'bird2-2025' ] as $template ) {
+                foreach( [ 'b2-rs1-lan1-ipv4', 'b2-rs1-lan1-ipv6' ] as $handle ) {
+                    $cases[ "{$skin} skin, {$template}, {$handle}" ] = [ $skin, $template, $handle ];
+                }
+            }
+        }
+
+        return $cases;
+    }
+
+    /**
+     * An IXP can have its own filters for a network in its skin, as Foil or Blade templates. They must be in the
+     * import and export filters of that network, and nowhere else.
+     */
+    #[DataProvider( 'skins' )]
+    public function testFiltersOfSkinForOneNetwork( string $skin, string $template, string $handle ): void
+    {
+        $router           = Router::whereHandle( $handle )->firstOrFail();
+        $router->template = "api/v4/router/server/{$template}/standard";
+
+        $default = new RouterConfigurationGenerator( $router )->render()->render();
+        $this->assertStringNotContainsString( 'filter of a skin', $default );
+
+        View::getFinder()->prependLocation( __DIR__ . "/skins/{$skin}" );
+        View::getFinder()->flush();
+        $skinned = new RouterConfigurationGenerator( $router )->render()->render();
+
+        foreach( [ 'import', 'export' ] as $direction ) {
+            $expected = "    # {$skin} {$direction} filter of a skin for AS1213, IPv{$router->protocol}\n"
+                . "    if ( bgp_path.len > 1 && net.len < 24 ) then bgp_community.add( (0,1213) );\n";
+
+            // from the start of the network's filter to the closing brace at the start of a line
+            $this->assertSame( 1, preg_match( "/^filter f_{$direction}_as1213\b.*?^}/ms", $skinned, $filter ) );
+            $this->assertStringContainsString( trim( $expected ), $filter[ 0 ] );
+            $this->assertSame( 1, substr_count( $skinned, "{$direction} filter of a skin" ) );
+            $this->assertGreaterThan( 1, preg_match_all( "/^filter f_{$direction}_as/m", $skinned ) );
+        }
+
+        // nothing else is different
+        $lines = fn( string $config ): array => array_values( array_filter( explode( "\n", $config ),
+            fn( string $line ): bool => trim( $line ) !== '' && !str_starts_with( $line, '# Generated:' ) ) );
+        $this->assertCount( 4, $added = array_diff( $lines( $skinned ), $lines( $default ) ) ?: [] );
+        $this->assertSame( $lines( $default ), array_values( array_diff_key( $lines( $skinned ), $added ) ) );
     }
 }

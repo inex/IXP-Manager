@@ -26,6 +26,7 @@ When behaviour changes, **update the existing tests** that describe it. When add
 | A Task, Job, Listener, Rule, Policy or Service | A test in the matching `tests/` directory, following the existing tests there. |
 | A UI create, edit or delete flow | The Dusk test for that controller in `tests/Browser`. See section 4 for what it must check. |
 | A route that changes data | As well as its normal tests, an HTTP test that `GET` is refused (`assertMethodNotAllowed()`) and changes nothing. HTTP tests skip the CSRF check, so only a Dusk test proves that the page sends a valid token. |
+| A template (view), or anything that changes a rendered page or view-generated text | The view snapshot tests: `tests/Http/ViewSnapshotTest.php` (cases in `tests/Http/ViewSnapshot/pages.php`) and `tests/Http/SkinViewSnapshotTest.php`. Add a case for a new GET route or an uncovered template. Snapshots are local (not in git): generate them with `IXP_UPDATE_VIEW_SNAPSHOTS=1` before the change, and review every difference after it. |
 
 ## 3. Follow the conventions
 

@@ -1,0 +1,14 @@
+IXPM-OBJECT:    as-set
+IXPM-KEY:       AS-SET-IXP-RS-V4
+as-set:         AS-SET-IXP-RS-V4
+descr:          ASNs connected to the Route Server system at IXP via IPv4
+admin-c:        XYZ-RIPE
+tech-c:         XYZ-RIPE
+notify:         ripe-notify@example.com
+remarks:        IXP member ASNs are listed in AS-SET-IXP-CONNECTED
+mnt-by:         IXP-NOC
+members:        AS-PCH
+members:        AS112
+members:        AS-HEANET
+members:        AS-IBIS
+source:         RIPE

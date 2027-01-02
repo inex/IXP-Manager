@@ -58,6 +58,11 @@ class IxpServiceProvider extends ServiceProvider
     {
         $this->app->resolving('view', function( $view ) {
             View::composer('*', function($view) {
+                // a template that a Blade template includes already has it
+                if( isset( $view->dd_customer_id_name ) ) {
+                    return;
+                }
+
                 /** @var ?User $us */
                 $us = Auth::user();
 

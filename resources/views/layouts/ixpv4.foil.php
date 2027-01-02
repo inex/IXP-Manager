@@ -1,3 +1,4 @@
+<?php /* This is for Foil pages. Make any change to ixpv4.blade.php too. */ ?>
 <!DOCTYPE html>
 <html class="h-100" lang="en">
     <head>

@@ -28,7 +28,7 @@ use Cache;
 use IXP\Console\Commands\Command;
 use IXP\Jobs\FetchFilteredPrefixesForCustomer;
 use IXP\Models\Customer;
-use IXP\Utils\Foil\Extensions\Bird as BirdFoilExtension;
+use IXP\Utils\View\BirdHelper;
 
 
  /**
@@ -80,7 +80,7 @@ class FilteredPrefixes extends Command
 
         $headers = [ "Prefix", "Reason", "Routers Where Filtered" ];
         $prefixes = [];
-        $bfe = new BirdFoilExtension();
+        $bfe = new BirdHelper();
 
         foreach( $filteredPrefixes as $network => $p ) {
             $fp[0] = $network;

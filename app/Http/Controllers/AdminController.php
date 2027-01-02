@@ -234,7 +234,7 @@ class AdminController extends Controller
                 ->Join('vlan AS v', 'v.id', 'vli.vlanid')
                 ->where('v.private', false)
                 ->whereIn('c.type', [1, 4])
-                ->groupBy('vlanname')->get()->toArray();
+                ->groupBy('vlanname')->orderBy('vlanname')->get()->toArray();
 
             // full/probono customers with connected interface by vlan
             $cTypes[ 'percentByVlan' ]  = VirtualInterfaceAggregator::getPercentageCustomersByVlan();
